@@ -1,0 +1,204 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/song.dart';
+
+/// Biblioteca local: músicas, curtidas, playlists e tocadas recentemente.
+/// Tudo fica salvo no aparelho (shared_preferences), sem conta e sem rastreio.
+class LibraryService extends ChangeNotifier {
+  LibraryService(this._prefs) {
+    _load();
+  }
+
+  final SharedPreferences _prefs;
+
+  static const _kSongs = 'library.songs';
+  static const _kLiked = 'library.liked';
+  static const _kPlaylists = 'library.playlists';
+  static const _kRecent = 'library.recent';
+
+  final List<Song> _songs = [];
+  final Set<String> _liked = {};
+  final Map<String, List<String>> _playlists = {};
+  final List<String> _recent = [];
+
+  List<Song> get songs => List.unmodifiable(_songs);
+  bool get isEmpty => _songs.isEmpty;
+
+  List<Song> get likedSongs => _songs.where((s) => _liked.contains(s.id)).toList();
+
+  List<Song> get recentSongs => [for (final id in _recent) ..._songs.where((s) => s.id == id)];
+
+  List<Song> get newestSongs => [..._songs]..sort((a, b) => b.addedAt.compareTo(a.addedAt));
+
+  List<String> get playlistNames => _playlists.keys.toList();
+
+  List<Song> playlist(String name) => [
+    for (final id in _playlists[name] ?? const <String>[]) ..._songs.where((s) => s.id == id),
+  ];
+
+  bool isLiked(Song s) => _liked.contains(s.id);
+
+  List<Song> search(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return [];
+    return _songs.where((s) => s.title.toLowerCase().contains(q) || s.artist.toLowerCase().contains(q)).toList();
+  }
+
+  // ---- edição ----
+
+  /// Adiciona caminhos de arquivos de áudio. Devolve quantos eram novos.
+  int addPaths(Iterable<String> paths) {
+    final known = _songs.map((s) => s.id).toSet();
+    var added = 0;
+    for (final path in paths) {
+      if (!isAudioFile(path) || known.contains(path)) continue;
+      _songs.add(Song.fromPath(path));
+      known.add(path);
+      added++;
+    }
+    if (added > 0) {
+      _songs.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+      _save();
+    }
+    return added;
+  }
+
+  void removeSong(Song s) {
+    _songs.remove(s);
+    _liked.remove(s.id);
+    _recent.remove(s.id);
+    for (final list in _playlists.values) {
+      list.remove(s.id);
+    }
+    _save();
+  }
+
+  void toggleLike(Song s) {
+    if (!_liked.remove(s.id)) _liked.add(s.id);
+    _save();
+  }
+
+  void markPlayed(Song s) {
+    _recent
+      ..remove(s.id)
+      ..insert(0, s.id);
+    if (_recent.length > 50) _recent.removeLast();
+    _save();
+  }
+
+  bool createPlaylist(String name) {
+    final n = name.trim();
+    if (n.isEmpty || _playlists.containsKey(n)) return false;
+    _playlists[n] = [];
+    _save();
+    return true;
+  }
+
+  void deletePlaylist(String name) {
+    _playlists.remove(name);
+    _save();
+  }
+
+  void addToPlaylist(String name, Song s) {
+    final list = _playlists.putIfAbsent(name, () => []);
+    if (!list.contains(s.id)) list.add(s.id);
+    _save();
+  }
+
+  void removeFromPlaylist(String name, Song s) {
+    _playlists[name]?.remove(s.id);
+    _save();
+  }
+
+  // ---- importar ----
+
+  /// Escolhe arquivos de música. No Windows usa os arquivos onde estão;
+  /// no Android copia para a pasta do app (o seletor do Android não dá um caminho fixo).
+  Future<int> importFiles() async {
+    final files = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: audioExtensions.toList(),
+      dialogTitle: 'Escolha suas músicas',
+    );
+    if (files.isEmpty) return 0;
+    final paths = <String>[];
+    Directory? musicDir;
+    for (final f in files) {
+      final path = f.path;
+      if (path != null && !Platform.isAndroid && File(path).existsSync()) {
+        paths.add(path);
+        continue;
+      }
+      musicDir ??= await _appMusicDir();
+      final target = File(p.join(musicDir.path, f.name));
+      if (!target.existsSync()) {
+        final sink = target.openWrite();
+        await sink.addStream(f.readAsByteStream());
+        await sink.close();
+      }
+      paths.add(target.path);
+    }
+    return addPaths(paths);
+  }
+
+  /// Escolhe uma pasta e adiciona todas as músicas dentro dela (Windows).
+  Future<int> importFolder() async {
+    final uri = await FilePicker.pickDirectory(dialogTitle: 'Escolha a pasta de músicas');
+    if (uri == null || uri.scheme != 'file') return 0;
+    final dir = uri.toFilePath();
+    final found = <String>[];
+    try {
+      await for (final e in Directory(dir).list(recursive: true, followLinks: false)) {
+        if (e is File && isAudioFile(e.path)) found.add(e.path);
+      }
+    } on FileSystemException catch (e) {
+      debugPrint('KawaiiSongs: não consegui ler $dir: $e');
+    }
+    return addPaths(found);
+  }
+
+  static bool get canImportFolder => Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+
+  Future<Directory> _appMusicDir() async {
+    final docs = await getApplicationDocumentsDirectory();
+    final d = Directory(p.join(docs.path, 'KawaiiSongs', 'music'));
+    if (!d.existsSync()) d.createSync(recursive: true);
+    return d;
+  }
+
+  // ---- salvar/carregar ----
+
+  void _load() {
+    try {
+      final raw = _prefs.getString(_kSongs);
+      if (raw != null) {
+        _songs.addAll((jsonDecode(raw) as List).map((e) => Song.fromJson(e as Map<String, dynamic>)));
+      }
+      _liked.addAll(_prefs.getStringList(_kLiked) ?? const []);
+      _recent.addAll(_prefs.getStringList(_kRecent) ?? const []);
+      final pl = _prefs.getString(_kPlaylists);
+      if (pl != null) {
+        (jsonDecode(pl) as Map<String, dynamic>).forEach((k, v) {
+          _playlists[k] = (v as List).cast<String>().toList();
+        });
+      }
+    } catch (e) {
+      debugPrint('KawaiiSongs: biblioteca salva estava estragada, começando do zero ($e)');
+    }
+  }
+
+  void _save() {
+    notifyListeners();
+    _prefs.setString(_kSongs, jsonEncode(_songs.map((s) => s.toJson()).toList()));
+    _prefs.setStringList(_kLiked, _liked.toList());
+    _prefs.setStringList(_kRecent, _recent);
+    _prefs.setString(_kPlaylists, jsonEncode(_playlists));
+  }
+}

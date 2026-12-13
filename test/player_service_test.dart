@@ -1,0 +1,127 @@
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kawaii_songs/models/song.dart';
+import 'package:kawaii_songs/services/player_service.dart';
+
+import 'fakes.dart';
+
+List<Song> songs(int n) => [for (var i = 0; i < n; i++) Song.fromPath('/m/Artista - Música $i.mp3')];
+
+void main() {
+  late FakeAudio audio;
+  late PlayerService player;
+  final started = <Song>[];
+
+  setUp(() {
+    audio = FakeAudio();
+    started.clear();
+    player = PlayerService(audio, onSongStarted: started.add, random: Random(1));
+  });
+
+  test('toca a fila a partir da música escolhida', () async {
+    final s = songs(3);
+    await player.playQueue(s, start: 1);
+    expect(player.current, s[1]);
+    expect(player.isPlaying, isTrue);
+    expect(audio.played, [s[1].path]);
+    expect(started, [s[1]]);
+  });
+
+  test('próxima no fim da fila para, a menos que repita tudo', () async {
+    final s = songs(2);
+    await player.playQueue(s, start: 1);
+    await player.next();
+    expect(player.isPlaying, isFalse);
+
+    player.cycleRepeat(); // tudo
+    expect(player.repeat, LoopMode.all);
+    await player.playQueue(s, start: 1);
+    await player.next();
+    expect(player.current, s[0]);
+  });
+
+  test('repetir uma toca a mesma música quando acaba', () async {
+    final s = songs(2);
+    await player.playQueue(s);
+    player
+      ..cycleRepeat()
+      ..cycleRepeat();
+    expect(player.repeat, LoopMode.one);
+    audio.finishSong();
+    await Future<void>.delayed(Duration.zero);
+    expect(audio.played, [s[0].path, s[0].path]);
+  });
+
+  test('quando a música acaba, vai para a próxima', () async {
+    final s = songs(3);
+    await player.playQueue(s);
+    audio.finishSong();
+    await Future<void>.delayed(Duration.zero);
+    expect(player.current, s[1]);
+  });
+
+  test('aleatório mantém a música atual na frente e volta à ordem original', () async {
+    final s = songs(8);
+    await player.playQueue(s, start: 3);
+    player.toggleShuffle();
+    expect(player.current, s[3]);
+    expect(player.index, 0);
+    expect(player.queue.toSet(), s.toSet());
+    player.toggleShuffle();
+    expect(player.queue, s);
+    expect(player.index, 3);
+  });
+
+  test('anterior volta ao começo se já tocou mais de 3 segundos', () async {
+    final s = songs(3);
+    await player.playQueue(s, start: 2);
+    audio.emitPosition(const Duration(seconds: 10));
+    await Future<void>.delayed(Duration.zero);
+    await player.previous();
+    expect(player.current, s[2]);
+    expect(player.position, Duration.zero);
+    await player.previous();
+    expect(player.current, s[1]);
+  });
+
+  test('pausar e continuar', () async {
+    await player.playQueue(songs(1));
+    await player.togglePlay();
+    expect(player.isPlaying, isFalse);
+    expect(audio.paused, isTrue);
+    await player.togglePlay();
+    expect(player.isPlaying, isTrue);
+  });
+
+  test('erro ao tocar vira mensagem amigável', () async {
+    audio.failNext = true;
+    await player.playQueue(songs(1));
+    expect(player.isPlaying, isFalse);
+    expect(player.lastError, contains('Não consegui tocar'));
+  });
+
+  test('tirar a música atual da biblioteca para de tocar', () async {
+    final s = songs(3);
+    await player.playQueue(s, start: 1);
+    player.removeFromLibrary(s[1]);
+    expect(player.isPlaying, isFalse);
+    expect(player.queue, [s[0], s[2]]);
+  });
+
+  test('progresso e formatação de tempo', () async {
+    await player.playQueue(songs(1));
+    audio.emitDuration(const Duration(minutes: 3, seconds: 20));
+    audio.emitPosition(const Duration(seconds: 50));
+    await Future<void>.delayed(Duration.zero);
+    expect(player.progress, closeTo(0.25, 0.001));
+    expect(formatDuration(const Duration(minutes: 3, seconds: 5)), '3:05');
+  });
+
+  test('timer de soneca liga e desliga', () {
+    player.setSleepTimer(15);
+    expect(player.sleepAt, isNotNull);
+    player.setSleepTimer(null);
+    expect(player.sleepAt, isNull);
+  });
+}
