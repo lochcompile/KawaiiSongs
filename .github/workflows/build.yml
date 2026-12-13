@@ -52,7 +52,17 @@ jobs:
             echo "Sem chave de assinatura: o APK sai com a chave de teste."
             exit 0
           fi
-          printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > android/app/kawaiisongs.jks
+          clean=$(printf '%s' "$KEYSTORE_BASE64" | tr -d ' \t\r\n')
+          bad=$(printf '%s' "$clean" | tr -d 'A-Za-z0-9+/=' | wc -c)
+          echo "Chave colada: ${#clean} caracteres (o certo é ~3460), $bad fora do formato."
+          if ! printf '%s' "$clean" | base64 -d > android/app/kawaiisongs.jks 2>/dev/null; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 não é um texto base64 válido. Cole de novo o texto inteiro."
+            exit 1
+          fi
+          if ! keytool -list -keystore android/app/kawaiisongs.jks -storepass "$KEYSTORE_PASSWORD" -alias kawaiisongs > /dev/null; then
+            echo "::error::A chave abriu, mas a senha (ANDROID_KEYSTORE_PASSWORD) não confere."
+            exit 1
+          fi
           {
             echo "storeFile=kawaiisongs.jks"
             echo "storePassword=$KEYSTORE_PASSWORD"
