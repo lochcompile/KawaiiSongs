@@ -7,6 +7,7 @@ import '../services/player_service.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
+import 'account_page.dart';
 import 'home_page.dart';
 
 class LibraryPage extends StatefulWidget {
@@ -37,6 +38,11 @@ class _LibraryPageState extends State<LibraryPage> {
           subtitle: 'suas coisinhas',
           critter: CritterKind.bear,
           actions: [
+            InkIconButton(
+              icon: Icons.cloud_download_rounded,
+              label: 'Trazer do YouTube Music',
+              onPressed: () => openAccount(context),
+            ),
             InkIconButton(
               icon: Icons.library_add_rounded,
               label: 'Adicionar músicas',

@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Internet: YouTube Music, letras (LRCLIB) e login do Google. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="KawaiiSongs"
         android:name="${applicationName}"

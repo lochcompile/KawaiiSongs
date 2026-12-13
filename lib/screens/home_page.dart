@@ -8,6 +8,7 @@ import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
+import 'account_page.dart';
 import 'playlist_page.dart';
 
 enum HomeMood { forYou, liked, recent, newest }
@@ -112,15 +113,21 @@ class _HomePageState extends State<HomePage> {
               if (empty)
                 EmptyBunny(
                   title: 'Sua biblioteca está vazia',
-                  message: 'Toque num clima acima para ouvir do YouTube Music,\nou traga suas músicas (MP3, M4A, FLAC, OGG, OPUS, WAV).',
+                  message: 'Toque num clima acima para ouvir do YouTube Music,\ntraga suas playlists de lá ou as músicas do aparelho.',
                   action: Wrap(
                     spacing: 10,
                     runSpacing: 10,
                     alignment: WrapAlignment.center,
                     children: [
                       PillButton(
+                        icon: Icons.cloud_download_rounded,
+                        label: 'Trazer do YouTube Music',
+                        onPressed: () => openAccount(context),
+                      ),
+                      PillButton(
                         icon: Icons.library_add_rounded,
                         label: 'Adicionar músicas',
+                        filled: false,
                         onPressed: () => importMusic(context),
                       ),
                       if (LibraryService.canImportFolder)

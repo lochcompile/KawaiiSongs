@@ -1,9 +1,14 @@
 import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart';
+import 'package:http/testing.dart';
 
 import 'package:kawaii_songs/models/lyrics.dart';
 import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/services/lyrics_service.dart';
 import 'package:kawaii_songs/services/audio_backend.dart';
+import 'package:kawaii_songs/services/google_account.dart';
 import 'package:kawaii_songs/services/online_music.dart';
 
 /// Tocador de mentirinha para testes (não toca som de verdade).
@@ -103,3 +108,129 @@ class FakeLyricsSource implements LyricsSource {
     return lyrics;
   }
 }
+
+/// Login do Google de mentirinha.
+class FakeGoogleLogin implements GoogleLogin {
+  FakeGoogleLogin({this.available = true, this.cancel = false});
+  @override
+  final bool available;
+  bool cancel;
+  bool signedIn = false;
+  int refreshes = 0;
+  Completer<void>? hold;
+
+  @override
+  Future<GoogleUser?> restore() async => null;
+
+  @override
+  Future<GoogleUser> signIn() async {
+    await hold?.future;
+    if (cancel) throw LoginCanceled();
+    signedIn = true;
+    return const GoogleUser(name: 'Mamãe', email: 'mae@example.com');
+  }
+
+  @override
+  Future<String> accessToken({bool forceRefresh = false}) async {
+    if (!signedIn) throw LoginNeeded();
+    if (forceRefresh) refreshes++;
+    return 'token-$refreshes';
+  }
+
+  @override
+  Future<void> signOut() async => signedIn = false;
+}
+
+/// API do YouTube de mentirinha: um canal com curtidas e duas playlists.
+MockClient fakeYouTube({List<String>? log, bool quota = false}) =>
+    MockClient((req) async {
+      log?.add('${req.url.path.split('/').last} ${req.url.query}');
+      Response json(Object body, [int status = 200]) => Response.bytes(
+        utf8.encode(jsonEncode(body)),
+        status,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+      if (quota) {
+        return json({
+          'error': {
+            'code': 403,
+            'errors': [
+              {'reason': 'quotaExceeded'},
+            ],
+          },
+        }, 403);
+      }
+      Map<String, Object> item(String id, String title, String? owner) => {
+        'snippet': {
+          'title': title,
+          'videoOwnerChannelTitle': ?owner,
+          'resourceId': {'videoId': id},
+          'thumbnails': {
+            'default': {'url': 'https://i.ytimg.com/$id.jpg'},
+          },
+        },
+      };
+      final q = req.url.queryParameters;
+      switch (req.url.path.split('/').last) {
+        case 'channels':
+          return json({
+            'items': [
+              {
+                'snippet': {'title': 'Canal da Mamãe'},
+                'contentDetails': {
+                  'relatedPlaylists': {'likes': 'LL'},
+                },
+              },
+            ],
+          });
+        case 'playlists':
+          return json({
+            'items': [
+              {
+                'id': 'PL1',
+                'snippet': {'title': 'Para cozinhar'},
+                'contentDetails': {'itemCount': 3},
+              },
+              {
+                'id': 'PL2',
+                'snippet': {'title': 'Sertanejo'},
+                'contentDetails': {'itemCount': 1},
+              },
+            ],
+          });
+        case 'playlistItems':
+          return switch (q['playlistId']) {
+            'LL' => json({
+              'items': [
+                item('a1', 'Fofura (Official Video)', 'Banda Fofa - Topic'),
+                item('a2', 'Outra Curtida', 'Cantora'),
+              ],
+            }),
+            'PL1' when q['pageToken'] == null => json({
+              'nextPageToken': 'p2',
+              'items': [
+                item('c1', 'Bolo de Cenoura', 'Cozinha Musical'),
+                item('xx', 'Deleted video', null),
+              ],
+            }),
+            'PL1' => json({
+              'items': [item('c2', 'Café Quentinho', 'Cozinha Musical')],
+            }),
+            _ => json({
+              'items': [item('s1', 'Moda de Viola', 'Dupla')],
+            }),
+          };
+        case 'videos':
+          final ids = q['id']!.split(',');
+          return json({
+            'items': [
+              for (final id in ids)
+                {
+                  'id': id,
+                  'contentDetails': {'duration': 'PT3M5S'},
+                },
+            ],
+          });
+      }
+      return json({}, 404);
+    });

@@ -32,6 +32,7 @@ com músicas do YouTube Music e das suas pastas.**
 - **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma
 - **Curtidas, recentes e novidades** na tela inicial
 - **Playlists**: criar, apagar, pôr e tirar músicas
+- **Entrar com Google e trazer do YouTube Music**: pelo login oficial do Google (só leitura), traz as músicas curtidas e as playlists da conta para o app, com um toque. No Android usa a conta do celular; no Windows abre o navegador. Precisa configurar uma vez: veja [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md)
 - **Busca** na sua biblioteca e no YouTube Music ao mesmo tempo
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
 - **5 temas fofos** com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
@@ -39,7 +40,7 @@ com músicas do YouTube Music e das suas pastas.**
 - **Capinhas**: a do YouTube quando a música é online; nas locais, uma cor pastel e um desenho (coração, estrela, nuvem, lua ou cereja)
 - **Bichinhos em traço** (coelhinha, gatinho, ursinho, pandinha e pintinho, desenhos originais) que piscam, mexem as orelhas e pulam enquanto a música toca; cada música ganha o seu, e o botão de tocar tem orelhinhas de coelho
 - **Dois layouts**: navegação embaixo no celular; barra lateral, painel *Tocando agora* e barra de player no computador
-- Sem conta, sem anúncios, sem rastreio: biblioteca, curtidas e playlists ficam no aparelho
+- Sem anúncios e sem rastreio: biblioteca, curtidas e playlists ficam no aparelho. Entrar com Google é opcional e só lê a lista de músicas; o app não guarda a senha nem muda nada na conta
 
 ## Sobre o YouTube Music
 
@@ -93,7 +94,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 48 testes
+flutter test                  # 61 testes
 ```
 
 Para atualizar as capturas do README:
@@ -127,7 +128,10 @@ lib/
     online_music.dart          # busca e áudio do YouTube Music
     audio_backend.dart         # tocador (audioplayers); trocável nos testes
     settings_service.dart      # tema escolhido
-  screens/                     # início, buscar, biblioteca, temas, playlist, player
+    google_account.dart        # login oficial do Google (Android e Windows)
+    youtube_library.dart       # YouTube Data API: curtidas e playlists da conta
+    account_service.dart       # entrar, listar e trazer para a biblioteca
+  screens/                     # início, buscar, biblioteca, temas, playlist, player, conta
   widgets/                     # bichinhos (art.dart), caixas com traço (doodle.dart), mini player, barra do Windows
 ```
 

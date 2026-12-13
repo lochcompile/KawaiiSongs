@@ -145,6 +145,39 @@ class LibraryService extends ChangeNotifier {
     _save();
   }
 
+  /// Curte várias músicas de uma vez (importação). A primeira da lista fica
+  /// como a curtida mais recente. Devolve quantas eram novas.
+  int likeAll(List<Song> songs) {
+    var added = 0;
+    for (final s in songs.reversed) {
+      _remember(s);
+      if (_liked.remove(s.id)) {
+        _liked.add(s.id);
+      } else {
+        _liked.add(s.id);
+        added++;
+      }
+    }
+    _save();
+    return added;
+  }
+
+  /// Põe várias músicas numa playlist (cria se não existir). Devolve quantas
+  /// eram novas nela.
+  int addAllToPlaylist(String name, List<Song> songs) {
+    final list = _playlists.putIfAbsent(name.trim(), () => []);
+    var added = 0;
+    for (final s in songs) {
+      _remember(s);
+      if (!list.contains(s.id)) {
+        list.add(s.id);
+        added++;
+      }
+    }
+    _save();
+    return added;
+  }
+
   void removeFromPlaylist(String name, Song s) {
     _playlists[name]?.remove(s.id);
     _save();
