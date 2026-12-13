@@ -47,9 +47,12 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        if: env.KEYSTORE_BASE64 != ''
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > android/app/kawaiisongs.jks
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "Sem chave de assinatura: o APK sai com a chave de teste."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > android/app/kawaiisongs.jks
           {
             echo "storeFile=kawaiisongs.jks"
             echo "storePassword=$KEYSTORE_PASSWORD"
