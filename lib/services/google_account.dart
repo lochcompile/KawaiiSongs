@@ -52,6 +52,25 @@ class LoginCanceled implements Exception {
   String toString() => 'login cancelado';
 }
 
+/// A pessoa entrou, mas o Google não deu a permissão de ver o YouTube.
+/// Acontece quando a conta não está em "Usuários de teste" (aparece
+/// "Acesso bloqueado") ou quando a pessoa não aceita a permissão.
+class PermissionDenied implements Exception {
+  PermissionDenied(this.email, this.detail);
+  final String? email;
+  final String detail;
+  @override
+  String toString() => 'sem permissão ($email): $detail';
+}
+
+/// Outro erro do Google, com o detalhe técnico para mostrar.
+class LoginFailed implements Exception {
+  LoginFailed(this.detail);
+  final String detail;
+  @override
+  String toString() => 'login falhou: $detail';
+}
+
 /// O login expirou e precisa ser feito de novo.
 class LoginNeeded implements Exception {
   @override
@@ -146,11 +165,26 @@ class AndroidGoogleLogin implements GoogleLogin {
     return _user(a);
   }
 
+  static String _detail(GoogleSignInException e) =>
+      '${e.code.name}${e.description == null ? '' : ': ${e.description}'}';
+
   @override
   Future<GoogleUser> signIn() async {
     await _ready();
+    // 1º a conta (a janelinha de contas do celular)...
+    final GoogleSignInAccount a;
     try {
-      final a = await _g.authenticate(scopeHint: GoogleConfig.scopes);
+      a = await _g.authenticate(scopeHint: GoogleConfig.scopes);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled ||
+          e.code == GoogleSignInExceptionCode.interrupted) {
+        throw LoginCanceled();
+      }
+      throw LoginFailed(_detail(e));
+    }
+    // ...depois a permissão de ver o YouTube. Fechar a tela de "Acesso
+    // bloqueado" também chega aqui como "cancelado", então não fica calado.
+    try {
       final authz = await a.authorizationClient.authorizeScopes(
         GoogleConfig.scopes,
       );
@@ -158,11 +192,9 @@ class AndroidGoogleLogin implements GoogleLogin {
       _token = authz.accessToken;
       return _user(a);
     } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled ||
-          e.code == GoogleSignInExceptionCode.interrupted) {
-        throw LoginCanceled();
-      }
-      rethrow;
+      throw PermissionDenied(a.email, _detail(e));
+    } catch (e) {
+      throw PermissionDenied(a.email, '$e');
     }
   }
 

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/models/song.dart';
+import 'package:kawaii_songs/services/online_music.dart';
 import 'package:kawaii_songs/services/player_service.dart';
 
 import 'fakes.dart';
@@ -171,6 +172,55 @@ void main() {
         expect(player.current, other);
       },
     );
+
+    group('áudio ou clipe', () {
+      final clip = Song.online(
+        videoId: 'clip',
+        title: 'Um (Clipe Oficial)',
+        artist: 'A',
+      );
+      final audioV = Song.online(
+        videoId: 'aud',
+        title: 'Um',
+        artist: 'A',
+        duration: const Duration(minutes: 3, seconds: 5),
+      );
+      setUp(() {
+        final v = SongVersions(audio: audioV, video: clip);
+        online.versionsFor = {'clip': v, 'aud': v};
+      });
+
+      test('um clipe toca a versão em áudio', () async {
+        await player.playQueue([clip, other]);
+        expect(audio.played, ['https://audio.example/aud.m4a']);
+        expect(player.current, audioV);
+        expect(player.duration, const Duration(minutes: 3, seconds: 5));
+        expect(player.canSwitchVersion, isTrue);
+        expect(player.onVideo, isFalse);
+        expect(started, [audioV]);
+      });
+
+      test('trocar para o clipe e voltar', () async {
+        await player.playQueue([audioV]);
+        expect(player.canSwitchVersion, isTrue);
+        await player.switchVersion();
+        expect(player.current, clip);
+        expect(player.onVideo, isTrue);
+        expect(audio.played.last, 'https://audio.example/clip.m4a');
+        // escolheu o clipe: tocar de novo continua no clipe
+        await player.playQueue([clip]);
+        expect(player.current, clip);
+        await player.switchVersion();
+        expect(player.current, audioV);
+        expect(audio.played.last, 'https://audio.example/aud.m4a');
+      });
+
+      test('sem par, toca como veio e não mostra a troca', () async {
+        await player.playQueue([song]);
+        expect(player.current, song);
+        expect(player.canSwitchVersion, isFalse);
+      });
+    });
 
     test('sem internet vira mensagem amigável', () async {
       online.fail = true;

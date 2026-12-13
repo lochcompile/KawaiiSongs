@@ -190,6 +190,32 @@ void main() {
       expect(a.state, AccountState.signedOut);
     });
 
+    test('Acesso bloqueado do Google: explica e mostra o detalhe', () async {
+      final a = AccountService(
+        FakeGoogleLogin(deny: true),
+        await newLibrary(),
+        client: fakeYouTube(),
+      );
+      await a.signIn();
+      expect(a.state, AccountState.signedOut);
+      expect(a.error.toString(), contains('mae@example.com'));
+      expect(a.error.toString(), contains('Usuários de teste'));
+      expect(a.errorDetail, 'canceled');
+    });
+
+    test('conta sem canal entra mesmo assim e explica', () async {
+      final a = AccountService(
+        FakeGoogleLogin(),
+        await newLibrary(),
+        client: fakeYouTube(noChannel: true),
+      );
+      await a.signIn();
+      expect(a.state, AccountState.signedIn);
+      expect(a.user!.name, 'Mamãe');
+      expect(a.playlists, isEmpty);
+      expect(a.error.toString(), contains('canal'));
+    });
+
     test('erro da API aparece e não trava a tela', () async {
       final a = AccountService(
         FakeGoogleLogin(),

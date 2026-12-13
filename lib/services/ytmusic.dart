@@ -186,7 +186,21 @@ class YtMusicApi {
     ];
   }
 
+  /// As duas versões de uma música: o áudio oficial e o clipe.
+  Future<SongVersions?> versions(String videoId) async =>
+      parseVersions(await _post('next', {'videoId': videoId}), videoId);
+
   void close() => _http.close();
+}
+
+/// A versão em áudio (a gravação de estúdio) e a do clipe de uma música.
+class SongVersions {
+  const SongVersions({this.audio, this.video});
+  final Song? audio;
+  final Song? video;
+
+  bool get hasBoth => audio != null && video != null;
+  bool isVideo(Song s) => video != null && s.videoId == video!.videoId;
 }
 
 // ---------------------------------------------------------------------------
@@ -704,10 +718,61 @@ List<Song> parseQueue(Object? json) {
   final out = <Song>[];
   final seen = <String>{};
   _walk(json, (m) {
+    // Num par áudio/clipe, só a versão principal entra na fila.
+    final wrapped = _at(m, [
+      'playlistPanelVideoWrapperRenderer',
+      'primaryRenderer',
+      'playlistPanelVideoRenderer',
+    ]);
+    if (wrapped is JsonMap) {
+      final s = parseQueueItem(wrapped);
+      if (s != null && seen.add(s.id)) out.add(s);
+      return true;
+    }
     final r = m['playlistPanelVideoRenderer'];
     if (r is! Map<String, dynamic>) return false;
     final s = parseQueueItem(r);
     if (s != null && seen.add(s.id)) out.add(s);
+    return true;
+  });
+  return out;
+}
+
+bool _isVideoItem(JsonMap r) =>
+    _kindOfVideo(_videoType(r['navigationEndpoint'])) == MusicKind.video;
+
+/// Acha [videoId] na fila do "a seguir" e o par dele (áudio ↔ clipe).
+SongVersions? parseVersions(Object? json, String videoId) {
+  SongVersions? out;
+  _walk(json, (m) {
+    if (out != null) return true;
+    final w = m['playlistPanelVideoWrapperRenderer'];
+    final List<JsonMap> group;
+    if (w is JsonMap) {
+      group = [
+        ?(_at(w, ['primaryRenderer', 'playlistPanelVideoRenderer'])
+            as JsonMap?),
+        for (final c in (w['counterpart'] as List? ?? const []))
+          ?(_at(c, ['counterpartRenderer', 'playlistPanelVideoRenderer'])
+              as JsonMap?),
+      ];
+    } else if (m['playlistPanelVideoRenderer'] is JsonMap) {
+      group = [m['playlistPanelVideoRenderer'] as JsonMap];
+    } else {
+      return false;
+    }
+    if (!group.any((r) => r['videoId'] == videoId)) return true;
+    Song? audio, video;
+    for (final r in group) {
+      final s = parseQueueItem(r);
+      if (s == null) continue;
+      if (_isVideoItem(r)) {
+        video ??= s;
+      } else {
+        audio ??= s;
+      }
+    }
+    out = SongVersions(audio: audio, video: video);
     return true;
   });
   return out;

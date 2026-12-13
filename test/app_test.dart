@@ -154,6 +154,37 @@ void main() {
     expect(ctx.read<PlayerService>().current?.videoId, 'abc');
   });
 
+  testWidgets('player: toca o áudio e deixa trocar para o clipe', (
+    tester,
+  ) async {
+    final clip = Song.online(
+      videoId: 'clip',
+      title: 'Chuva (Clipe Oficial)',
+      artist: 'Mochi Band',
+    );
+    final audio = Song.online(
+      videoId: 'aud',
+      title: 'Chuva',
+      artist: 'Mochi Band',
+    );
+    final v = SongVersions(audio: audio, video: clip);
+    final online = FakeOnline()..versionsFor = {'clip': v, 'aud': v};
+    await pumpApp(tester, phone, online: online);
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    final player = ctx.read<PlayerService>();
+    player.playQueue([clip]); // termina nos pumps abaixo
+    Navigator.of(ctx)
+        .push(MaterialPageRoute<void>(builder: (_) => const PlayerPage()));
+    await tester.pumpAndSettle();
+    expect(find.text('Chuva'), findsWidgets);
+    expect(find.text('Áudio'), findsOneWidget);
+    await tester.tap(find.text('Clipe'));
+    await tester.pumpAndSettle();
+    expect(player.current, clip);
+    expect(online.resolved.last, 'clip');
+    expect(find.text('Chuva (Clipe Oficial)'), findsWidgets);
+  });
+
   testWidgets('sem internet a busca mostra um aviso fofo', (tester) async {
     final online = FakeOnline()..fail = true;
     await pumpApp(tester, phone, online: online);

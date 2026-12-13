@@ -27,6 +27,7 @@ com músicas do YouTube Music e das suas pastas.**
 ## O que ele faz
 
 - **Busca e toca do YouTube Music**: só o áudio, sem anúncios, direto no app (veja o aviso abaixo). A busca é a do próprio YouTube Music, com abas **Tudo, Músicas, Álbuns, Artistas, Playlists e Clipes**: o "melhor resultado" em destaque, as faixas oficiais (não os clipes) e páginas de **álbum** e de **artista** (mais tocadas, álbuns, singles, parecidos). Um álbum ou playlist vira playlist sua com **Salvar como playlist**
+- **Áudio oficial por padrão, clipe se quiser**: tocou um clipe? O app troca sozinho pela gravação de estúdio da mesma música (sem falas nem barulhos do vídeo). No player, a chave **Áudio | Clipe** troca para o som do clipe e volta
 - **Descobrir, com sugestões do seu gosto**: o app lembra o que você ouviu, até onde ouviu, o que pulou e o que pesquisou, e monta um mix "Feito pra você" com músicas novas parecidas, cada uma dizendo o porquê ("Porque você ouviu…"). Tem prateleiras por música, "Ouvidas recentemente", "Suas buscas" e um **✕ Não curti** que ensina o algoritmo. Tudo fica só no aparelho (veja [Como o Descobrir escolhe](#como-o-descobrir-escolhe))
 - **Climas**: cartões (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
 - **Busca pela letra ("Aparece na letra")**: lembra só de um pedaço? Escolha **Pela letra**, digite o trecho e o app procura, confere nas letras e mostra a linha onde ele aparece
@@ -38,7 +39,7 @@ com músicas do YouTube Music e das suas pastas.**
 - **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma
 - **Curtidas, recentes e novidades** na tela inicial
 - **Playlists**: criar, apagar, pôr e tirar músicas
-- **Entrar com Google e trazer do YouTube Music**: pelo login oficial do Google (só leitura), traz as músicas curtidas e as playlists da conta para o app, com um toque. No Android usa a conta do celular; no Windows abre o navegador. Precisa configurar uma vez: veja [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md)
+- **Entrar com Google e trazer do YouTube Music**: pelo login oficial do Google (só leitura), traz as músicas curtidas e as playlists da conta para o app, com um toque. No Android usa a conta do celular; no Windows abre o navegador. Precisa configurar uma vez: veja [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md). Se o Google não deixar ("Acesso bloqueado"), o app explica o porquê e mostra o código do erro. Conta sem canal ou sem playlists entra normalmente
 - **Busca** na sua biblioteca e no YouTube Music ao mesmo tempo, com as buscas recentes à mão. O Descobrir usa o "rádio" do YouTube Music de cada música para achar parecidas
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
 - **5 temas fofos** com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
@@ -125,7 +126,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 112 testes
+flutter test                  # 121 testes
 KAWAII_LIVE=1 flutter test test/live   # confere com o YouTube Music de verdade
 ```
 

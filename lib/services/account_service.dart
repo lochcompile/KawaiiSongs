@@ -38,6 +38,7 @@ class AccountService extends ChangeNotifier {
   AccountState _state;
   GoogleUser? _user;
   Msg? _error;
+  String? _errorDetail;
   YouTubeLibraryApi? _api;
   List<RemotePlaylist> _playlists = const [];
   bool _loading = false;
@@ -47,6 +48,9 @@ class AccountService extends ChangeNotifier {
   AccountState get state => _state;
   GoogleUser? get user => _user;
   Msg? get error => _error;
+
+  /// Detalhe técnico do último erro de login (para mandar num print).
+  String? get errorDetail => _errorDetail;
   List<RemotePlaylist> get playlists => _playlists;
   bool get loadingPlaylists => _loading;
   ImportProgress progressFor(RemotePlaylist p) =>
@@ -75,6 +79,7 @@ class AccountService extends ChangeNotifier {
     final attempt = ++_attempt;
     _state = AccountState.signingIn;
     _error = null;
+    _errorDetail = null;
     notifyListeners();
     try {
       final u = await _login.signIn();
@@ -84,6 +89,19 @@ class AccountService extends ChangeNotifier {
       if (attempt != _attempt) return;
       _state = AccountState.signedOut;
       notifyListeners();
+    } on PermissionDenied catch (e) {
+      if (attempt != _attempt) return;
+      debugPrint('KawaiiSongs: $e');
+      _state = AccountState.signedOut;
+      _error = Msg(
+        'O Google não deixou o app ver o YouTube da conta {email}. Se '
+        'apareceu "Acesso bloqueado", essa conta precisa estar em "Usuários '
+        'de teste" no Google Cloud (veja docs/LOGIN-GOOGLE.md). Se foi a '
+        'tela de permissão, toque em Continuar e marque a opção do YouTube.',
+        {'email': e.email ?? '?'},
+      );
+      _errorDetail = e.detail;
+      notifyListeners();
     } catch (e) {
       if (attempt != _attempt) return;
       debugPrint('KawaiiSongs: login falhou: $e');
@@ -91,6 +109,7 @@ class AccountService extends ChangeNotifier {
       _error = const Msg(
         'Não consegui entrar com o Google agora. Confira a internet e tente de novo.',
       );
+      _errorDetail = e is LoginFailed ? e.detail : '$e';
       notifyListeners();
     }
   }

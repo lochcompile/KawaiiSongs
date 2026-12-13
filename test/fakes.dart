@@ -176,6 +176,15 @@ class FakeOnline implements OnlineMusic {
 
   String language = 'pt';
 
+  /// Pares áudio/clipe por videoId.
+  Map<String, SongVersions> versionsFor = {};
+
+  @override
+  Future<SongVersions?> versions(Song song) async {
+    await Future<void>.delayed(delay);
+    return versionsFor[song.videoId];
+  }
+
   @override
   void dispose() {}
 }
@@ -197,10 +206,17 @@ class FakeLyricsSource implements LyricsSource {
 
 /// Login do Google de mentirinha.
 class FakeGoogleLogin implements GoogleLogin {
-  FakeGoogleLogin({this.available = true, this.cancel = false});
+  FakeGoogleLogin({
+    this.available = true,
+    this.cancel = false,
+    this.deny = false,
+  });
   @override
   final bool available;
   bool cancel;
+
+  /// Simula o "Acesso bloqueado" do Google (conta fora dos testadores).
+  bool deny;
   bool signedIn = false;
   int refreshes = 0;
   Completer<void>? hold;
@@ -212,6 +228,7 @@ class FakeGoogleLogin implements GoogleLogin {
   Future<GoogleUser> signIn() async {
     await hold?.future;
     if (cancel) throw LoginCanceled();
+    if (deny) throw PermissionDenied('mae@example.com', 'canceled');
     signedIn = true;
     return const GoogleUser(name: 'Mamãe', email: 'mae@example.com');
   }
@@ -228,98 +245,103 @@ class FakeGoogleLogin implements GoogleLogin {
 }
 
 /// API do YouTube de mentirinha: um canal com curtidas e duas playlists.
-MockClient fakeYouTube({List<String>? log, bool quota = false}) =>
-    MockClient((req) async {
-      log?.add('${req.url.path.split('/').last} ${req.url.query}');
-      Response json(Object body, [int status = 200]) => Response.bytes(
-        utf8.encode(jsonEncode(body)),
-        status,
-        headers: {'content-type': 'application/json; charset=utf-8'},
-      );
-      if (quota) {
-        return json({
-          'error': {
-            'code': 403,
-            'errors': [
-              {'reason': 'quotaExceeded'},
-            ],
+MockClient fakeYouTube({
+  List<String>? log,
+  bool quota = false,
+  bool noChannel = false,
+}) => MockClient((req) async {
+  log?.add('${req.url.path.split('/').last} ${req.url.query}');
+  Response json(Object body, [int status = 200]) => Response.bytes(
+    utf8.encode(jsonEncode(body)),
+    status,
+    headers: {'content-type': 'application/json; charset=utf-8'},
+  );
+  if (quota) {
+    return json({
+      'error': {
+        'code': 403,
+        'errors': [
+          {'reason': 'quotaExceeded'},
+        ],
+      },
+    }, 403);
+  }
+  Map<String, Object> item(String id, String title, String? owner) => {
+    'snippet': {
+      'title': title,
+      'videoOwnerChannelTitle': ?owner,
+      'resourceId': {'videoId': id},
+      'thumbnails': {
+        'default': {'url': 'https://i.ytimg.com/$id.jpg'},
+      },
+    },
+  };
+  final q = req.url.queryParameters;
+  switch (req.url.path.split('/').last) {
+    case 'channels' when noChannel:
+      return json({'items': <Object>[]});
+    case 'channels':
+      return json({
+        'items': [
+          {
+            'snippet': {'title': 'Canal da Mamãe'},
+            'contentDetails': {
+              'relatedPlaylists': {'likes': 'LL'},
+            },
           },
-        }, 403);
-      }
-      Map<String, Object> item(String id, String title, String? owner) => {
-        'snippet': {
-          'title': title,
-          'videoOwnerChannelTitle': ?owner,
-          'resourceId': {'videoId': id},
-          'thumbnails': {
-            'default': {'url': 'https://i.ytimg.com/$id.jpg'},
+        ],
+      });
+    case 'playlists':
+      return json({
+        'items': [
+          {
+            'id': 'PL1',
+            'snippet': {'title': 'Para cozinhar'},
+            'contentDetails': {'itemCount': 3},
           },
-        },
+          {
+            'id': 'PL2',
+            'snippet': {'title': 'Sertanejo'},
+            'contentDetails': {'itemCount': 1},
+          },
+        ],
+      });
+    case 'playlistItems':
+      return switch (q['playlistId']) {
+        'LL' => json({
+          'items': [
+            item('a1', 'Fofura (Official Video)', 'Banda Fofa - Topic'),
+            item('a2', 'Outra Curtida', 'Cantora'),
+          ],
+        }),
+        'PL1' when q['pageToken'] == null => json({
+          'nextPageToken': 'p2',
+          'items': [
+            item('c1', 'Bolo de Cenoura', 'Cozinha Musical'),
+            item('xx', 'Deleted video', null),
+          ],
+        }),
+        'PL1' => json({
+          'items': [item('c2', 'Café Quentinho', 'Cozinha Musical')],
+        }),
+        _ => json({
+          'items': [item('s1', 'Moda de Viola', 'Dupla')],
+        }),
       };
-      final q = req.url.queryParameters;
-      switch (req.url.path.split('/').last) {
-        case 'channels':
-          return json({
-            'items': [
-              {
-                'snippet': {'title': 'Canal da Mamãe'},
-                'contentDetails': {
-                  'relatedPlaylists': {'likes': 'LL'},
-                },
-              },
-            ],
-          });
-        case 'playlists':
-          return json({
-            'items': [
-              {
-                'id': 'PL1',
-                'snippet': {'title': 'Para cozinhar'},
-                'contentDetails': {'itemCount': 3},
-              },
-              {
-                'id': 'PL2',
-                'snippet': {'title': 'Sertanejo'},
-                'contentDetails': {'itemCount': 1},
-              },
-            ],
-          });
-        case 'playlistItems':
-          return switch (q['playlistId']) {
-            'LL' => json({
-              'items': [
-                item('a1', 'Fofura (Official Video)', 'Banda Fofa - Topic'),
-                item('a2', 'Outra Curtida', 'Cantora'),
-              ],
-            }),
-            'PL1' when q['pageToken'] == null => json({
-              'nextPageToken': 'p2',
-              'items': [
-                item('c1', 'Bolo de Cenoura', 'Cozinha Musical'),
-                item('xx', 'Deleted video', null),
-              ],
-            }),
-            'PL1' => json({
-              'items': [item('c2', 'Café Quentinho', 'Cozinha Musical')],
-            }),
-            _ => json({
-              'items': [item('s1', 'Moda de Viola', 'Dupla')],
-            }),
-          };
-        case 'videos':
-          final ids = q['id']!.split(',');
-          return json({
-            'items': [
-              for (final id in ids)
-                {
-                  'id': id,
-                  'contentDetails': {'duration': 'PT3M5S'},
-                },
-            ],
-          });
-      }
-      return json({}, 404);
-    });
+    case 'videos':
+      final ids = q['id']!.split(',');
+      return json({
+        'items': [
+          for (final id in ids)
+            {
+              'id': id,
+              'contentDetails': {'duration': 'PT3M5S'},
+            },
+        ],
+      });
+  }
+  return json({}, 404);
+});
 
 class FakeEqualizer implements EqualizerControl {
   final ready = Completer<void>();

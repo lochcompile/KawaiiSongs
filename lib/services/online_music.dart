@@ -4,6 +4,8 @@ import 'package:youtube_explode_dart/youtube_explode_dart.dart';
 import '../models/song.dart';
 import 'ytmusic.dart';
 
+import 'discover_service.dart' show artistKey, titleKey;
+
 export 'ytmusic.dart'
     show
         MusicFilter,
@@ -11,7 +13,8 @@ export 'ytmusic.dart'
         MusicKind,
         MusicPage,
         MusicSearch,
-        MusicSection;
+        MusicSection,
+        SongVersions;
 
 /// Músicas online. Separado em interface para que os testes não usem a internet.
 abstract class OnlineMusic {
@@ -24,6 +27,9 @@ abstract class OnlineMusic {
 
   /// Abre um álbum, artista ou playlist.
   Future<MusicPage> browse(String browseId);
+
+  /// A versão em áudio e a do clipe desta música (null se não souber).
+  Future<SongVersions?> versions(Song song);
 
   /// Idioma dos títulos que vêm do YouTube Music ("Álbuns", "Albums"...).
   set language(String code) {}
@@ -62,6 +68,37 @@ class YouTubeMusicSource implements OnlineMusic {
 
   @override
   Future<MusicPage> browse(String browseId) => _music.browse(browseId);
+
+  /// O YouTube Music já diz o par (áudio ↔ clipe) de quase toda música.
+  /// Quando não diz, procuramos o outro pelo nome e pelo artista.
+  @override
+  Future<SongVersions?> versions(Song song) async {
+    final id = song.videoId;
+    if (id == null) return null;
+    final v = await _music.versions(id);
+    if (v == null || v.hasBoth) return v;
+    final have = v.audio ?? v.video!;
+    final wantVideo = v.video == null;
+    try {
+      final found = await _music.search(
+        '${have.title} ${have.artist}',
+        filter: wantVideo ? MusicFilter.videos : MusicFilter.songs,
+      );
+      final key = '${artistKey(have.artist)}|${titleKey(have.title)}';
+      for (final it in found.items.take(6)) {
+        final s = it.song;
+        if (s == null || s.videoId == id) continue;
+        if ('${artistKey(s.artist)}|${titleKey(s.title)}' == key) {
+          return wantVideo
+              ? SongVersions(audio: have, video: s)
+              : SongVersions(audio: s, video: have);
+        }
+      }
+    } catch (e) {
+      debugPrint('KawaiiSongs: não achei a outra versão ($e)');
+    }
+    return v;
+  }
 
   /// Músicas do YouTube Music (as faixas de áudio oficiais). Se o YouTube
   /// Music falhar, cai na busca de vídeos do YouTube.

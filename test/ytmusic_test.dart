@@ -370,31 +370,33 @@ final artistResponse = {
   },
 };
 
-Map<String, Object> queueItem(String id, String title) => {
-  'playlistPanelVideoRenderer': {
-    'videoId': id,
-    'title': {
-      'runs': [run(title)],
-    },
-    'longBylineText': {
-      'runs': [
-        run('Taylor Swift', taylor),
-        dot,
-        run('Lover', lover),
-        dot,
-        run('2019'),
-      ],
-    },
-    'lengthText': {
-      'runs': [run('3:41')],
-    },
-    'thumbnail': {
-      'thumbnails': [
-        {'url': 'https://i.ytimg.com/vi/$id/sddefault.jpg'},
-      ],
-    },
-  },
-};
+Map<String, Object> queueItem(String id, String title, [String type = 'ATV']) =>
+    {
+      'playlistPanelVideoRenderer': {
+        'videoId': id,
+        'navigationEndpoint': watchNav(id, type),
+        'title': {
+          'runs': [run(title)],
+        },
+        'longBylineText': {
+          'runs': [
+            run('Taylor Swift', taylor),
+            dot,
+            run('Lover', lover),
+            dot,
+            run('2019'),
+          ],
+        },
+        'lengthText': {
+          'runs': [run('3:41')],
+        },
+        'thumbnail': {
+          'thumbnails': [
+            {'url': 'https://i.ytimg.com/vi/$id/sddefault.jpg'},
+          ],
+        },
+      },
+    };
 
 final nextResponse = {
   'contents': {
@@ -523,6 +525,53 @@ void main() {
     expect(q.map((s) => s.videoId), ['seed', 'r1', 'r2']);
     expect(q[1].artist, 'Taylor Swift');
     expect(q[1].duration, const Duration(minutes: 3, seconds: 41));
+  });
+
+  group('áudio e clipe', () {
+    Map<String, Object> wrapped(Map<String, Object> primary, Object other) => {
+      'contents': [
+        {
+          'playlistPanelVideoWrapperRenderer': {
+            'primaryRenderer': primary,
+            'counterpart': [
+              {'counterpartRenderer': other},
+            ],
+          },
+        },
+      ],
+    };
+
+    test('clipe com a versão em áudio ao lado', () {
+      final json = wrapped(
+        queueItem('clip', 'Anti-Hero (Official Video)', 'OMV'),
+        queueItem('audio', 'Anti-Hero'),
+      );
+      final v = parseVersions(json, 'clip')!;
+      expect(v.hasBoth, isTrue);
+      expect(v.audio!.videoId, 'audio');
+      expect(v.video!.videoId, 'clip');
+      expect(v.isVideo(v.video!), isTrue);
+      expect(v.isVideo(v.audio!), isFalse);
+      // o par é o mesmo começando pelo áudio
+      expect(parseVersions(json, 'audio')!.video!.videoId, 'clip');
+    });
+
+    test('música sem par e música que não está na fila', () {
+      final single = {
+        'contents': [queueItem('só', 'Sozinha')],
+      };
+      final v = parseVersions(single, 'só')!;
+      expect(v.audio!.videoId, 'só');
+      expect(v.hasBoth, isFalse);
+      expect(parseVersions(single, 'outra'), isNull);
+    });
+
+    test('o rádio não mistura o par (só a principal entra na fila)', () {
+      final q = parseQueue(
+        wrapped(queueItem('a', 'A'), queueItem('a-clip', 'A', 'OMV')),
+      );
+      expect(q.map((s) => s.videoId), ['a']);
+    });
   });
 
   test('durações e miniaturas', () {

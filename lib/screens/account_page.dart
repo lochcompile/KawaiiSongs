@@ -63,7 +63,10 @@ class _AccountPageState extends State<AccountPage> {
                   ),
                   const SizedBox(height: 16),
                   if (account.error != null) ...[
-                    _ErrorNote(account.error!.of(context)),
+                    _ErrorNote(
+                      account.error!.of(context),
+                      detail: account.errorDetail,
+                    ),
                     const SizedBox(height: 12),
                   ],
                   switch (account.state) {
@@ -94,8 +97,11 @@ class _AccountPageState extends State<AccountPage> {
 }
 
 class _ErrorNote extends StatelessWidget {
-  const _ErrorNote(this.text);
+  const _ErrorNote(this.text, {this.detail});
   final String text;
+
+  /// O código do erro do Google, pequenininho (ajuda num print).
+  final String? detail;
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +114,19 @@ class _ErrorNote extends StatelessWidget {
           const Critter(CritterKind.bear, size: 38),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(text, style: kStyle(14, weight: 800, color: p.text)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(text, style: kStyle(14, weight: 800, color: p.text)),
+                if (detail != null && detail!.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  SelectableText(
+                    context.tr('Detalhe: {d}', {'d': detail}),
+                    style: kStyle(11.5, weight: 700, color: p.muted),
+                  ),
+                ],
+              ],
+            ),
           ),
         ],
       ),

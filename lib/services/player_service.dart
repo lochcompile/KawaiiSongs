@@ -73,6 +73,12 @@ class PlayerService extends ChangeNotifier {
   /// Cada pedido de tocar ganha um número; respostas atrasadas de músicas puladas são ignoradas.
   int _request = 0;
 
+  /// Áudio/clipe já descobertos, por videoId (das duas versões).
+  final Map<String, SongVersions?> _versions = {};
+
+  /// Clipes que a pessoa escolheu ouvir (senão vale a versão em áudio).
+  final Set<String> _wantsVideo = {};
+
   List<Song> get queue => List.unmodifiable(_queue);
   int get index => _index;
   Song? get current =>
@@ -88,6 +94,61 @@ class PlayerService extends ChangeNotifier {
 
   /// true enquanto buscamos o áudio de uma música online.
   bool get isLoading => _loading;
+
+  /// As versões da música atual (áudio e clipe), se o YouTube Music disse.
+  SongVersions? get versions {
+    final id = current?.videoId;
+    return id == null ? null : _versions[id];
+  }
+
+  /// Dá para trocar entre o áudio e o clipe.
+  bool get canSwitchVersion => versions?.hasBoth ?? false;
+
+  /// Tocando a versão do clipe.
+  bool get onVideo {
+    final s = current;
+    return s != null && (versions?.isVideo(s) ?? false);
+  }
+
+  /// Troca entre o áudio oficial e o clipe (começa do início).
+  Future<void> switchVersion() async {
+    final s = current;
+    final v = versions;
+    if (s == null || v == null || !v.hasBoth) return;
+    final toVideo = !v.isVideo(s);
+    if (toVideo) {
+      _wantsVideo.add(v.video!.videoId!);
+    } else {
+      _wantsVideo.remove(v.video!.videoId!);
+    }
+    _replaceCurrent(toVideo ? v.video! : v.audio!);
+    await _playCurrent();
+  }
+
+  void _replaceCurrent(Song to) {
+    final from = _queue[_index];
+    _queue[_index] = to;
+    final i = _original.indexOf(from);
+    if (i >= 0) _original[i] = to;
+  }
+
+  Future<SongVersions?> _lookupVersions(OnlineMusic source, Song s) async {
+    final id = s.videoId!;
+    if (_versions.containsKey(id)) return _versions[id];
+    SongVersions? v;
+    try {
+      // Não seguramos a música por muito tempo por causa disso.
+      v = await source.versions(s).timeout(const Duration(seconds: 3));
+    } catch (e) {
+      debugPrint('KawaiiSongs: versões de $id: $e');
+    }
+    _versions[id] = v;
+    for (final x in [v?.audio, v?.video]) {
+      final xid = x?.videoId;
+      if (xid != null) _versions[xid] = v;
+    }
+    return v;
+  }
 
   double get progress {
     final total = _duration.inMilliseconds;
@@ -250,8 +311,9 @@ class PlayerService extends ChangeNotifier {
   }
 
   Future<void> _playCurrent() async {
-    final s = current;
-    if (s == null) return;
+    final first = current;
+    if (first == null) return;
+    var s = first;
     final request = ++_request;
     _reportEnd();
     _position = Duration.zero;
@@ -264,8 +326,30 @@ class PlayerService extends ChangeNotifier {
       if (s.isOnline) {
         final source = online;
         if (source == null) throw StateError('sem fonte online');
-        final url = await source.audioUrl(s.videoId!);
+        // Ao mesmo tempo: o endereço do áudio e qual versão é esta.
+        final urlFuture = source.audioUrl(s.videoId!)
+          // Se der erro antes de esperarmos por ele, o erro aparece no
+          // `await` lá embaixo (e não como erro solto).
+          ..ignore();
+        final v = await _lookupVersions(source, s);
         if (request != _request) return; // a pessoa já pulou para outra música
+        String url;
+        // Um clipe com versão em áudio: toca o áudio (o "MP3" de estúdio),
+        // a menos que a pessoa tenha escolhido o clipe.
+        if (v != null &&
+            v.hasBoth &&
+            v.isVideo(s) &&
+            !_wantsVideo.contains(s.videoId)) {
+          final audio = v.audio!;
+          _replaceCurrent(audio);
+          s = audio;
+          _duration = audio.duration ?? _duration;
+          notifyListeners();
+          url = await source.audioUrl(audio.videoId!);
+        } else {
+          url = await urlFuture;
+        }
+        if (request != _request) return;
         await _audio.playUrl(url);
       } else {
         await _audio.playFile(s.path);

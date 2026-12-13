@@ -189,6 +189,10 @@ class PlayerPage extends StatelessWidget {
                                         ),
                                       ],
                                     ),
+                                    if (player.canSwitchVersion) ...[
+                                      const SizedBox(height: 10),
+                                      const VersionSwitch(),
+                                    ],
                                     const SizedBox(height: 10),
                                     WindowPanel(
                                       title: context.tr('tocando'),
@@ -365,6 +369,36 @@ class PlayerPage extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "Áudio | Clipe": por padrão toca o áudio oficial (o de estúdio);
+/// aqui dá para trocar para o som do clipe e voltar.
+class VersionSwitch extends StatelessWidget {
+  const VersionSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final player = context.watch<PlayerService>();
+    final video = player.onVideo;
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      children: [
+        KawaiiChip(
+          label: context.tr('Áudio'),
+          icon: Icons.graphic_eq_rounded,
+          selected: !video,
+          onTap: video ? player.switchVersion : () {},
+        ),
+        KawaiiChip(
+          label: context.tr('Clipe'),
+          icon: Icons.smart_display_rounded,
+          selected: video,
+          onTap: video ? () {} : player.switchVersion,
+        ),
+      ],
     );
   }
 }

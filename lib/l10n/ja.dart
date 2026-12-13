@@ -9,6 +9,7 @@ const jaStrings = <String, String>{
   'Trazer do YouTube Music': 'YouTube Musicから持ってくる',
   'suas playlists e curtidas': 'プレイリストと高評価',
   'O KawaiiSongs só pede para ver suas playlists e curtidas (não muda nada na sua conta) e guarda as músicas só neste aparelho. Você pode tirar o acesso quando quiser em myaccount.google.com, em "Segurança".': 'KawaiiSongsがお願いするのは、プレイリストと高評価を見ることだけ（アカウントは何も変えません）。曲はこの端末だけに保存されます。アクセスはいつでも myaccount.google.com の「セキュリティ」から取り消せます。',
+  'Detalhe: {d}': '詳細: {d}',
   'login desligado': 'ログインはオフ',
   'Esta versão do app foi montada sem as chaves do Google, então ainda não dá para entrar.':
       'このバージョンのアプリはGoogleのキーなしでビルドされているので、まだログインできません。',
@@ -144,6 +145,8 @@ const jaStrings = <String, String>{
   'Equalizador': 'イコライザー',
   'Timer de soneca': 'おやすみタイマー',
   'Pôr numa playlist': 'プレイリストに追加',
+  'Áudio': 'オーディオ',
+  'Clipe': 'MV',
   'Apagar playlist': 'プレイリストを削除',
   'Apagar "{name}"?': '「{name}」を削除しますか？',
   'As músicas continuam na sua biblioteca.': '曲はライブラリに残ります。',
@@ -187,6 +190,7 @@ const jaStrings = <String, String>{
   'vestindo agora': 'いま着ているよ',
   'toque para vestir': 'タップして着がえる',
   'Tema atual': '今のテーマ',
+  'O Google não deixou o app ver o YouTube da conta {email}. Se apareceu "Acesso bloqueado", essa conta precisa estar em "Usuários de teste" no Google Cloud (veja docs/LOGIN-GOOGLE.md). Se foi a tela de permissão, toque em Continuar e marque a opção do YouTube.': 'Google が {email} の YouTube へのアクセスを許可しませんでした。「アクセスをブロック」と表示された場合は、Google Cloud の「テストユーザー」にこのアカウントを追加してください（docs/LOGIN-GOOGLE.md を参照）。許可の画面だった場合は「続行」を押して YouTube の項目にチェックを入れてください。',
   'Não consegui entrar com o Google agora. Confira a internet e tente de novo.':
       'いまはGoogleでログインできませんでした。インターネットを確認して、もう一度ためしてね。',
   'Esta conta ainda não tem um canal no YouTube, então não tem playlists para trazer.':

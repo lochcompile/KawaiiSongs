@@ -57,5 +57,19 @@ void main() {
     final radio = await api.radio(page.songs.first.videoId!);
     show('rádio', radio.take(5).map((s) => '${s.title} – ${s.artist}'));
     expect(radio, isNotEmpty);
+
+    // Um clipe famoso deve ter a versão em áudio ao lado.
+    final videos = await api.search(
+      'Taylor Swift Anti-Hero',
+      filter: MusicFilter.videos,
+    );
+    final clip = videos.items.firstWhere((i) => i.kind == MusicKind.video);
+    final v = await api.versions(clip.song!.videoId!);
+    show(
+      'versões',
+      'clipe ${v?.video?.videoId} ${v?.video?.title} / '
+          'áudio ${v?.audio?.videoId} ${v?.audio?.title}',
+    );
+    expect(v, isNotNull);
   }, skip: !enabled);
 }
