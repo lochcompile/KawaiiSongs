@@ -60,12 +60,9 @@ O Android usa o ID do cliente **da Web**. Parece estranho, mas é assim que o lo
 
 No repositório, vá em **Settings → Secrets and variables → Actions**.
 
-Na aba **Variables**, crie:
-
-| Nome | Valor |
-|---|---|
-| `GOOGLE_WEB_CLIENT_ID` | ID do cliente **da Web** |
-| `GOOGLE_DESKTOP_CLIENT_ID` | ID do cliente **para computador** |
+Os IDs dos clientes (Web e para computador) não são segredo: ficam no código, em
+`lib/services/google_account.dart` (`GoogleConfig`). Se você fizer seu próprio projeto no Google Cloud,
+troque os dois IDs lá.
 
 Na aba **Secrets**, crie:
 

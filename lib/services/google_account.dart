@@ -17,9 +17,15 @@ import 'package:url_launcher/url_launcher.dart';
 class GoogleConfig {
   GoogleConfig._();
 
-  static const webClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+  // Os IDs dos clientes não são segredo (vão dentro de qualquer app), então
+  // ficam aqui. Dá para trocar na hora de montar com --dart-define.
+  static const webClientId = String.fromEnvironment(
+    'GOOGLE_WEB_CLIENT_ID',
+    defaultValue: '208241833265-5t14kaohpg6kbmlhicatl3mki6kn90js.apps.googleusercontent.com',
+  );
   static const desktopClientId = String.fromEnvironment(
     'GOOGLE_DESKTOP_CLIENT_ID',
+    defaultValue: '208241833265-79k2uh3de4dor6pcp40iei5hhf27vp7s.apps.googleusercontent.com',
   );
 
   /// Em apps de computador o Google chama de "segredo", mas ele vai dentro
