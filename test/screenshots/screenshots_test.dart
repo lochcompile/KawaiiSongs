@@ -5,10 +5,11 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/main.dart';
+import 'package:kawaii_songs/models/lyrics.dart';
 import 'package:kawaii_songs/services/library_service.dart';
 import 'package:kawaii_songs/services/player_service.dart';
 import 'package:kawaii_songs/theme/kawaii_theme.dart';
-import 'package:kawaii_songs/widgets/glass.dart';
+import 'package:kawaii_songs/widgets/doodle.dart';
 import 'package:kawaii_songs/widgets/player_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -24,6 +25,15 @@ const demo = [
   '/m/Lua de Pelúcia - Soninho Bom.mp3',
   '/m/Pipoca Lunar - Pulinho Feliz.mp3',
 ];
+
+/// Letra de exemplo (inventada) para as capturas mostrarem os balõezinhos.
+final demoLyrics = parseLrc('''
+[01:10.00]Guardei estrelinhas no bolso
+[01:18.00]pra te dar quando a noite chegar
+[01:26.00]Uma pra cada sonho bonito
+[01:34.00]outra pro seu sorriso brilhar
+[01:42.00]Pulinho, pulinho, lá vou eu
+''', source: 'exemplo');
 
 Future<void> loadFonts() async {
   for (final (family, asset) in [
@@ -44,9 +54,6 @@ Future<void> shoot(
   bool openPlayerPage = false,
 }) async {
   kawaiiMotion = false;
-  // O modo de teste desenha sombras sem desfoque; nas capturas queremos o brilho de verdade.
-  debugDisableShadows = false;
-  addTearDown(() => debugDisableShadows = true);
   SharedPreferences.setMockInitialValues({'settings.theme': t.id});
   final prefs = await SharedPreferences.getInstance();
   tester.view.physicalSize = size * dpr;
@@ -59,6 +66,7 @@ Future<void> shoot(
       prefs: prefs,
       audio: audio,
       online: FakeOnline(),
+      lyricsSources: [FakeLyricsSource(lyrics: demoLyrics)],
     ),
   );
   await tester.pump();
@@ -87,7 +95,7 @@ Future<void> shoot(
   if (openPlayerPage) {
     openPlayer(tester.element(find.byType(Scaffold).first));
   }
-  // A coelhinha dança sem parar enquanto toca, então não dá para esperar "assentar".
+  // Os bichinhos pulam sem parar enquanto toca, então não dá para esperar "assentar".
   for (var i = 0; i < 4; i++) {
     await tester.pump(const Duration(milliseconds: 250));
   }

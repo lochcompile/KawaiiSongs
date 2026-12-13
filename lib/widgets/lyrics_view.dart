@@ -7,7 +7,8 @@ import '../screens/lyrics_page.dart';
 import '../services/lyrics_service.dart';
 import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
-import 'glass.dart';
+import 'art.dart';
+import 'doodle.dart';
 
 void openLyrics(BuildContext context) {
   Navigator.of(context).push(
@@ -40,12 +41,13 @@ void requestLyrics(BuildContext context, Song song, Duration duration) {
 /// Texto de "♪" para as pausas da letra.
 String lyricText(LyricLine l) => l.text.isEmpty ? '♪' : l.text;
 
-/// Cartão de vidro com a linha da letra que está tocando agora,
-/// a anterior e as próximas. Toque para abrir a letra inteira.
+/// Janelinha "letrinha": a linha que está tocando aparece num balão de
+/// conversa falado pelo bichinho da música, e a próxima vem logo abaixo.
+/// Toque para abrir a letra inteira.
 class LyricsCard extends StatelessWidget {
   const LyricsCard({super.key, this.compact = false});
 
-  /// Versão menor, para o painel "Tocando agora" do Windows.
+  /// Versão sem janelinha, para o painel "Tocando agora" do Windows.
   final bool compact;
 
   @override
@@ -58,6 +60,7 @@ class LyricsCard extends StatelessWidget {
     requestLyrics(context, s, player.duration);
     final state = service.stateFor(s);
     final l = service.lyricsFor(s);
+    final kind = CritterKind.forMotif(s.motif);
 
     final Widget body = switch (state) {
       LyricsState.idle || LyricsState.loading => _Note(
@@ -82,83 +85,72 @@ class LyricsCard extends StatelessWidget {
       LyricsState.found when l!.synced => _SyncedPreview(
         lyrics: l,
         index: l.indexAt(player.position),
+        kind: kind,
         compact: compact,
       ),
       LyricsState.found => _PlainPreview(lyrics: l!, compact: compact),
     };
 
-    return Glass(
-      radius: compact ? 20 : 28,
-      blur: compact ? 0 : 22,
+    final live = l != null && l.synced;
+    final open = Icon(
+      Icons.open_in_full_rounded,
+      size: compact ? 16 : 15,
+      color: p.ink,
+      semanticLabel: 'Abrir letra inteira',
+    );
+
+    if (compact) {
+      return InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => openLyrics(context),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  DoodleIcon(Doodle.pencil, size: 15, color: p.ink),
+                  const SizedBox(width: 5),
+                  Text(
+                    live ? 'letrinha · ao vivo' : 'letrinha',
+                    style: kStyle(14, weight: 600, display: true, color: p.ink),
+                  ),
+                  const Spacer(),
+                  open,
+                ],
+              ),
+              const SizedBox(height: 6),
+              body,
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Panel(
+      radius: 16,
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
           onTap: () => openLyrics(context),
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(
-              compact ? 14 : 18,
-              compact ? 12 : 14,
-              compact ? 10 : 12,
-              compact ? 12 : 16,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 26,
-                      height: 26,
-                      decoration: BoxDecoration(
-                        gradient: p.accentGradient,
-                        borderRadius: BorderRadius.circular(9),
-                      ),
-                      child: Icon(
-                        Icons.lyrics_rounded,
-                        size: 15,
-                        color: p.onAccent,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Letra',
-                      style: kStyle(
-                        compact ? 15 : 17,
-                        weight: 600,
-                        display: true,
-                        color: p.text,
-                      ),
-                    ),
-                    if (l != null && l.synced) ...[
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: p.accent.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(99),
-                        ),
-                        child: Text(
-                          'ao vivo',
-                          style: kStyle(11, weight: 800, color: p.accent),
-                        ),
-                      ),
-                    ],
-                    const Spacer(),
-                    Icon(
-                      Icons.open_in_full_rounded,
-                      size: 18,
-                      color: p.muted,
-                      semanticLabel: 'Abrir letra inteira',
-                    ),
-                  ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              WindowBar(
+                title: live ? 'letrinha · ao vivo' : 'letrinha',
+                icon: Doodle.pencil,
+                buttons: const [WinGlyph.heart, WinGlyph.close],
+                trailing: Padding(
+                  padding: const EdgeInsets.only(right: 4),
+                  child: open,
                 ),
-                SizedBox(height: compact ? 8 : 10),
-                body,
-              ],
-            ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
+                child: body,
+              ),
+            ],
           ),
         ),
       ),
@@ -184,24 +176,101 @@ class _Note extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.kp;
     return SizedBox(
-      height: compact ? 44 : 64,
+      height: compact ? 56 : 98,
       child: Row(
         children: [
-          if (loading) ...[
-            SizedBox(
-              width: 16,
-              height: 16,
-              child: CircularProgressIndicator(strokeWidth: 2, color: p.accent),
-            ),
-            const SizedBox(width: 10),
-          ],
-          Expanded(
-            child: Text(text, style: kStyle(14, weight: 700, color: p.muted)),
+          Critter(
+            loading ? CritterKind.cat : CritterKind.bear,
+            size: compact ? 34 : 44,
           ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(text, style: kStyle(14, weight: 800, color: p.muted)),
+          ),
+          if (loading)
+            Padding(
+              padding: const EdgeInsets.only(right: 6),
+              child: SizedBox(
+                width: 16,
+                height: 16,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: p.ink,
+                ),
+              ),
+            ),
           if (action != null)
-            TextButton(onPressed: onAction, child: Text(action!)),
+            InkButton(
+              label: action!,
+              onPressed: onAction,
+              fill: p.soft,
+              borderWidth: 2,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Text(
+                action!,
+                style: kStyle(13, weight: 900, color: p.text),
+              ),
+            ),
         ],
       ),
+    );
+  }
+}
+
+/// Balão de conversa com traço. [dashed] é o balão da próxima linha.
+class LyricBubble extends StatelessWidget {
+  const LyricBubble({
+    super.key,
+    required this.text,
+    this.now = false,
+    this.compact = false,
+    this.maxLines = 2,
+  });
+  final String text;
+  final bool now;
+  final bool compact;
+  final int maxLines;
+
+  static const shape = BorderRadius.only(
+    topLeft: Radius.circular(14),
+    topRight: Radius.circular(14),
+    bottomRight: Radius.circular(14),
+    bottomLeft: Radius.circular(4),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    final style = now
+        ? kStyle(
+            compact ? 14.5 : 16.5,
+            weight: 600,
+            display: true,
+            color: p.text,
+            height: 1.25,
+          )
+        : kStyle(compact ? 12.5 : 13, weight: 800, color: p.text, height: 1.3);
+    final label = Text(
+      text,
+      maxLines: maxLines,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
+    const pad = EdgeInsets.symmetric(horizontal: 11, vertical: 6);
+    if (!now) {
+      return CustomPaint(
+        foregroundPainter: DashedRRectPainter(color: p.ink, radius: shape),
+        child: Padding(padding: pad, child: label),
+      );
+    }
+    return Container(
+      padding: pad,
+      decoration: BoxDecoration(
+        color: p.soft,
+        borderRadius: shape,
+        border: Border.all(color: p.ink, width: 2),
+      ),
+      child: label,
     );
   }
 }
@@ -210,34 +279,34 @@ class _SyncedPreview extends StatelessWidget {
   const _SyncedPreview({
     required this.lyrics,
     required this.index,
+    required this.kind,
     required this.compact,
   });
   final Lyrics lyrics;
   final int index;
+  final CritterKind kind;
   final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.kp;
     final lines = lyrics.lines;
     String? at(int i) =>
         i >= 0 && i < lines.length ? lyricText(lines[i]) : null;
     final current = index < 0 ? '♪' : at(index)!;
     final next = at(index + 1);
-    final after = compact ? null : at(index + 2);
+    final avatar = compact ? 26.0 : 30.0;
     return SizedBox(
-      height: compact ? 78 : 112,
+      height: compact ? 96 : 98,
       child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 380),
-        switchInCurve: Curves.easeOutCubic,
-        switchOutCurve: Curves.easeInCubic,
+        duration: const Duration(milliseconds: 450),
         transitionBuilder: (child, anim) => FadeTransition(
-          opacity: anim,
-          child: SlideTransition(
-            position: Tween(
-              begin: const Offset(0, 0.25),
-              end: Offset.zero,
-            ).animate(anim),
+          opacity: CurvedAnimation(parent: anim, curve: Curves.easeOut),
+          child: ScaleTransition(
+            scale: CurvedAnimation(
+              parent: anim,
+              curve: Curves.easeOutBack,
+            ).drive(Tween(begin: 0.7, end: 1.0)),
+            alignment: Alignment.bottomLeft,
             child: child,
           ),
         ),
@@ -249,41 +318,34 @@ class _SyncedPreview extends StatelessWidget {
           key: ValueKey(index),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              current,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: kStyle(
-                compact ? 17 : 21,
-                weight: 600,
-                display: true,
-                color: p.text,
-                height: 1.2,
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Critter(kind, size: avatar),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: FractionallySizedBox(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: 1,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: LyricBubble(
+                        text: current,
+                        now: true,
+                        compact: compact,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
             if (next != null) ...[
-              const SizedBox(height: 6),
-              Text(
-                next,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: kStyle(
-                  compact ? 13.5 : 15,
-                  weight: 700,
-                  color: p.muted.withValues(alpha: 0.85),
-                ),
-              ),
-            ],
-            if (after != null) ...[
-              const SizedBox(height: 4),
-              Text(
-                after,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: kStyle(
-                  14,
-                  weight: 700,
-                  color: p.muted.withValues(alpha: 0.5),
+              const SizedBox(height: 7),
+              Padding(
+                padding: EdgeInsets.only(left: avatar + 6),
+                child: Opacity(
+                  opacity: 0.55,
+                  child: LyricBubble(text: next, compact: compact, maxLines: 1),
                 ),
               ),
             ],
@@ -310,16 +372,11 @@ class _PlainPreview extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          shown,
-          maxLines: compact ? 2 : 3,
-          overflow: TextOverflow.ellipsis,
-          style: kStyle(15, weight: 700, color: p.text, height: 1.4),
-        ),
+        LyricBubble(text: shown, compact: compact, maxLines: compact ? 2 : 3),
         const SizedBox(height: 6),
         Text(
           'Letra sem tempos · toque para ver inteira',
-          style: kStyle(12, weight: 700, color: p.muted),
+          style: kStyle(12, weight: 800, color: p.muted),
         ),
       ],
     );

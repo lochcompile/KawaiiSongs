@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Um tema fofo do KawaiiSongs. As cores são as mesmas dos mockups.
+/// Um tema fofo do KawaiiSongs, no estilo "traço" (lineart): papel claro,
+/// contorno colorido, fundo de bolinhas e bichinhos. As cores são as mesmas
+/// do protótipo.
 @immutable
 class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
   const KawaiiPalette({
@@ -9,19 +11,15 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
     required this.tagline,
     required this.isDark,
     required this.bg,
-    required this.surface,
+    required this.dot,
+    required this.paper,
     required this.soft,
-    required this.soft2,
-    required this.accent,
-    required this.onAccent,
+    required this.ink,
     required this.text,
     required this.muted,
-    required this.line,
+    required this.accent,
     required this.covers,
-    required this.motif,
-    required this.face,
-    required this.accent2,
-    required this.blobs,
+    this.face = Colors.white,
   });
 
   final String id;
@@ -32,76 +30,50 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
   /// Fundo das telas.
   final Color bg;
 
-  /// Cartões, barras e listas.
-  final Color surface;
+  /// Bolinhas do fundo.
+  final Color dot;
 
-  /// Tom suave principal (chips ativos, mini player, trilhas).
+  /// "Papel" das caixas, cartões e barras.
+  final Color paper;
+
+  /// Tom suave (item ativo, barra das janelinhas, balão da letra atual).
   final Color soft;
 
-  /// Tom suave secundário.
-  final Color soft2;
-
-  /// Botões principais (play, chip ativo). Texto por cima usa [onAccent].
-  final Color accent;
-  final Color onAccent;
+  /// Cor do traço: contornos, ícones e links.
+  final Color ink;
   final Color text;
   final Color muted;
-  final Color line;
 
-  /// Quatro cores pastel para as capinhas geradas.
+  /// Cor de destaque (botão de tocar, barra de progresso, coração).
+  final Color accent;
+
+  /// Texto/ícone em cima da cor de destaque.
+  Color get onAccent => isDark ? bg : text;
+
+  /// Quatro cores pastel para o fundo das capinhas e polaroides.
   final List<Color> covers;
 
-  /// Cor do desenhinho dentro das capinhas.
-  final Color motif;
-
-  /// Cor do rostinho da coelhinha mascote.
+  /// Cor do rostinho dos bichinhos.
   final Color face;
 
-  /// Segunda cor do degradê dos botões principais.
-  final Color accent2;
+  /// Bochechas coradas dos bichinhos.
+  static const blush = Color(0xFFFF9BB8);
 
-  /// Três cores das "bolhas" em degradê que flutuam atrás de tudo.
-  final List<Color> blobs;
+  /// Olhinhos e boca dos bichinhos.
+  static const eye = Color(0xFF4A2A3A);
 
-  /// Superfície de vidro (liquid glass): translúcida para deixar o fundo aparecer.
-  Color get glass => isDark
-      ? surface.withValues(alpha: 0.55)
-      : Colors.white.withValues(alpha: 0.5);
+  Color get surface => paper;
 
-  /// Borda clarinha do vidro.
-  Color get glassEdge => isDark
-      ? Colors.white.withValues(alpha: 0.14)
-      : Colors.white.withValues(alpha: 0.85);
+  /// Linhas finas (divisórias, trilhos).
+  Color get line => ink.withValues(alpha: 0.35);
 
-  /// Reflexo de luz no topo do vidro.
-  Color get glassHighlight => isDark
-      ? Colors.white.withValues(alpha: 0.16)
-      : Colors.white.withValues(alpha: 0.7);
+  /// A sombra "carimbada" (sem desfoque) das caixas.
+  Color get shade => ink.withValues(alpha: 0.25);
 
-  /// Sombra suave dos painéis.
-  Color get shade =>
-      isDark ? Colors.black.withValues(alpha: 0.4) : const Color(0x24501E3C);
+  /// Meio-termo entre o papel e o tom suave.
+  Color get softPaper => Color.lerp(paper, soft, 0.5)!;
 
-  /// Degradê dos botões principais (da cor 2 para a cor de destaque).
-  LinearGradient get accentGradient => LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [accent2, accent],
-  );
-
-  /// Degradê de uma capinha: a cor pastel e uma vizinha mais clara.
-  LinearGradient coverGradient(int i) {
-    final c = covers[i % covers.length];
-    final n = covers[(i + 1) % covers.length];
-    return LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [
-        Color.lerp(c, Colors.white, isDark ? 0.08 : 0.25)!,
-        Color.lerp(c, n, 0.55)!,
-      ],
-    );
-  }
+  Color cover(int i) => covers[i % covers.length];
 
   @override
   KawaiiPalette copyWith() => this;
@@ -111,9 +83,6 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
   KawaiiPalette lerp(covariant KawaiiPalette? other, double t) {
     if (other == null) return this;
     Color c(Color a, Color b) => Color.lerp(a, b, t)!;
-    List<Color> l(List<Color> a, List<Color> b) => [
-      for (var i = 0; i < a.length; i++) c(a[i], b[i % b.length]),
-    ];
     final o = t < 0.5 ? this : other;
     return KawaiiPalette(
       id: o.id,
@@ -121,19 +90,18 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
       tagline: o.tagline,
       isDark: o.isDark,
       bg: c(bg, other.bg),
-      surface: c(surface, other.surface),
+      dot: c(dot, other.dot),
+      paper: c(paper, other.paper),
       soft: c(soft, other.soft),
-      soft2: c(soft2, other.soft2),
-      accent: c(accent, other.accent),
-      onAccent: c(onAccent, other.onAccent),
+      ink: c(ink, other.ink),
       text: c(text, other.text),
       muted: c(muted, other.muted),
-      line: c(line, other.line),
-      covers: l(covers, other.covers),
-      motif: c(motif, other.motif),
+      accent: c(accent, other.accent),
+      covers: [
+        for (var i = 0; i < covers.length; i++)
+          c(covers[i], other.covers[i % other.covers.length]),
+      ],
       face: c(face, other.face),
-      accent2: c(accent2, other.accent2),
-      blobs: l(blobs, other.blobs),
     );
   }
 }
@@ -146,25 +114,20 @@ class KawaiiThemes {
     name: 'Morango com Leite',
     tagline: 'Rosa pastel, creme e bochechas coradas.',
     isDark: false,
-    bg: Color(0xFFFFF4F6),
-    surface: Color(0xFFFFFFFF),
-    accent2: Color(0xFFF0609A),
-    blobs: [Color(0xFFFFB3C9), Color(0xFFFFD9B0), Color(0xFFE7D4FF)],
-    soft: Color(0xFFFFE1EA),
-    soft2: Color(0xFFFFF0D9),
-    accent: Color(0xFFD6336C),
-    onAccent: Color(0xFFFFFFFF),
-    text: Color(0xFF4A2433),
-    muted: Color(0xFF8C4F66),
-    line: Color(0xFFF6CAD8),
+    bg: Color(0xFFFFE6EE),
+    dot: Color(0xFFFFF7FA),
+    paper: Color(0xFFFFFDFE),
+    soft: Color(0xFFFFDDE8),
+    ink: Color(0xFFC2577C),
+    text: Color(0xFF6E2C47),
+    muted: Color(0xFFA2687F),
+    accent: Color(0xFFF28AB0),
     covers: [
-      Color(0xFFFF9EBB),
-      Color(0xFFFFC99A),
-      Color(0xFFC8B6FF),
-      Color(0xFF9FDFC4),
+      Color(0xFFFFC7D8),
+      Color(0xFFFFDDBF),
+      Color(0xFFE2D3FF),
+      Color(0xFFC9EEDC),
     ],
-    motif: Color(0xFFFFFFFF),
-    face: Color(0xFFFFFFFF),
   );
 
   static const lavanda = KawaiiPalette(
@@ -172,25 +135,20 @@ class KawaiiThemes {
     name: 'Lavanda Sonhadora',
     tagline: 'Lilás, azul-bebê e nuvens.',
     isDark: false,
-    bg: Color(0xFFF6F3FF),
-    surface: Color(0xFFFFFFFF),
-    accent2: Color(0xFF9B7BFF),
-    blobs: [Color(0xFFC9B8FF), Color(0xFFFFC9E6), Color(0xFFB5E0FF)],
-    soft: Color(0xFFE8E0FF),
-    soft2: Color(0xFFDDF1FF),
-    accent: Color(0xFF6A4BD1),
-    onAccent: Color(0xFFFFFFFF),
-    text: Color(0xFF2B2152),
-    muted: Color(0xFF5F5390),
-    line: Color(0xFFD9CEFB),
+    bg: Color(0xFFECE6FF),
+    dot: Color(0xFFFAF8FF),
+    paper: Color(0xFFFFFEFF),
+    soft: Color(0xFFE4DBFF),
+    ink: Color(0xFF7A5CC8),
+    text: Color(0xFF3B2C6B),
+    muted: Color(0xFF7D70A6),
+    accent: Color(0xFFAE96FF),
     covers: [
-      Color(0xFFB9A5FF),
-      Color(0xFFFFC2E2),
-      Color(0xFFA9D8FF),
-      Color(0xFFFFE3A3),
+      Color(0xFFD6CAFF),
+      Color(0xFFFFD3E8),
+      Color(0xFFC9E6FF),
+      Color(0xFFFFE9B5),
     ],
-    motif: Color(0xFFFFFFFF),
-    face: Color(0xFFFFFFFF),
   );
 
   static const menta = KawaiiPalette(
@@ -198,25 +156,20 @@ class KawaiiThemes {
     name: 'Menta & Pêssego',
     tagline: 'Verde-menta fresquinho com toques de pêssego.',
     isDark: false,
-    bg: Color(0xFFF1FAF5),
-    surface: Color(0xFFFFFFFF),
-    accent2: Color(0xFF2FB58A),
-    blobs: [Color(0xFFA8EBCB), Color(0xFFFFD0B8), Color(0xFFC2E6FF)],
-    soft: Color(0xFFD4F2E3),
-    soft2: Color(0xFFFFE4D6),
-    accent: Color(0xFF157A5C),
-    onAccent: Color(0xFFFFFFFF),
-    text: Color(0xFF173A30),
-    muted: Color(0xFF4B6E63),
-    line: Color(0xFFBFE7D3),
+    bg: Color(0xFFDFF5EA),
+    dot: Color(0xFFF6FFFA),
+    paper: Color(0xFFFFFFFE),
+    soft: Color(0xFFCFF0DF),
+    ink: Color(0xFF3C8C70),
+    text: Color(0xFF1F4A3C),
+    muted: Color(0xFF5F8577),
+    accent: Color(0xFF6DCFA8),
     covers: [
-      Color(0xFF8FDDBA),
-      Color(0xFFFFBFA3),
-      Color(0xFFB8E1FF),
-      Color(0xFFFFE08A),
+      Color(0xFFB9EDD5),
+      Color(0xFFFFD8C6),
+      Color(0xFFCFEAFF),
+      Color(0xFFFFEDAA),
     ],
-    motif: Color(0xFFFFFFFF),
-    face: Color(0xFFFFFFFF),
   );
 
   static const mel = KawaiiPalette(
@@ -224,25 +177,20 @@ class KawaiiThemes {
     name: 'Bolinho de Mel',
     tagline: 'Amarelo-manteiga, mel e pêssego.',
     isDark: false,
-    bg: Color(0xFFFFFAEC),
-    surface: Color(0xFFFFFFFF),
-    accent2: Color(0xFFE08A2E),
-    blobs: [Color(0xFFFFE08A), Color(0xFFFFC2A8), Color(0xFFD4EDB5)],
-    soft: Color(0xFFFFEDB8),
-    soft2: Color(0xFFFFE0D0),
-    accent: Color(0xFFA0521A),
-    onAccent: Color(0xFFFFFFFF),
-    text: Color(0xFF43300E),
-    muted: Color(0xFF7A5A26),
-    line: Color(0xFFF2DB98),
+    bg: Color(0xFFFFF0C9),
+    dot: Color(0xFFFFFAEC),
+    paper: Color(0xFFFFFEF7),
+    soft: Color(0xFFFFE8AE),
+    ink: Color(0xFFB0702F),
+    text: Color(0xFF5A3B12),
+    muted: Color(0xFF8E6B3C),
+    accent: Color(0xFFF5B259),
     covers: [
-      Color(0xFFFFD166),
-      Color(0xFFFFA98F),
-      Color(0xFFBDE3A8),
-      Color(0xFFF7B8D4),
+      Color(0xFFFFE39A),
+      Color(0xFFFFC9B5),
+      Color(0xFFD8F0C6),
+      Color(0xFFFBCFE2),
     ],
-    motif: Color(0xFFFFFFFF),
-    face: Color(0xFFFFFFFF),
   );
 
   static const meiaNoite = KawaiiPalette(
@@ -250,25 +198,21 @@ class KawaiiThemes {
     name: 'Coelhinho da Meia-Noite',
     tagline: 'Modo escuro: céu roxo, estrelinhas e rosa neon.',
     isDark: true,
-    bg: Color(0xFF17142B),
-    surface: Color(0xFF221D3D),
-    accent2: Color(0xFFB79CFF),
-    blobs: [Color(0xFF5B3FA8), Color(0xFFB0408A), Color(0xFF2D5BA8)],
-    soft: Color(0xFF2E2752),
-    soft2: Color(0xFF2A2F55),
+    bg: Color(0xFF1E1A38),
+    dot: Color(0xFF2B2652),
+    paper: Color(0xFF29234B),
+    soft: Color(0xFF3A3168),
+    ink: Color(0xFFF3A9CF),
+    text: Color(0xFFF8F0FF),
+    muted: Color(0xFFC4B8E6),
     accent: Color(0xFFFF8BC6),
-    onAccent: Color(0xFF2A0F22),
-    text: Color(0xFFF6F0FF),
-    muted: Color(0xFFBCB2DE),
-    line: Color(0xFF3B3366),
+    face: Color(0xFFFFF6FB),
     covers: [
-      Color(0xFFFF8BC6),
-      Color(0xFF9F8CFF),
-      Color(0xFF7CD6FF),
-      Color(0xFFFFD47A),
+      Color(0xFFFFA4CF),
+      Color(0xFFBBAAFF),
+      Color(0xFF95DAFF),
+      Color(0xFFFFDB94),
     ],
-    motif: Color(0xFF17142B),
-    face: Color(0xFFF6F0FF),
   );
 
   static const all = [morango, lavanda, menta, mel, meiaNoite];
@@ -304,8 +248,8 @@ TextStyle kStyle(
 ThemeData buildKawaiiTheme(KawaiiPalette p) {
   final scheme = ColorScheme(
     brightness: p.isDark ? Brightness.dark : Brightness.light,
-    primary: p.accent,
-    onPrimary: p.onAccent,
+    primary: p.ink,
+    onPrimary: p.paper,
     secondary: p.covers[1],
     onSecondary: p.text,
     surface: p.bg,
@@ -326,56 +270,66 @@ ThemeData buildKawaiiTheme(KawaiiPalette p) {
   );
   return base.copyWith(
     textTheme: base.textTheme.apply(bodyColor: p.text, displayColor: p.text),
-    iconTheme: IconThemeData(color: p.text),
+    iconTheme: IconThemeData(color: p.ink),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: p.ink,
+      selectionColor: p.accent.withValues(alpha: 0.4),
+      selectionHandleColor: p.ink,
+    ),
     dividerColor: p.line,
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: Color.lerp(
-        p.surface,
-        p.soft,
-        0.4,
-      )!.withValues(alpha: 0.96),
+      backgroundColor: p.paper,
       contentTextStyle: kStyle(14, weight: 800, color: p.text),
       behavior: SnackBarBehavior.floating,
-      elevation: 6,
-      shape: StadiumBorder(side: BorderSide(color: p.glassEdge)),
+      elevation: 0,
+      shape: StadiumBorder(side: BorderSide(color: p.ink, width: 2.5)),
     ),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: p.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      backgroundColor: p.paper,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+        side: BorderSide(color: p.ink, width: 2.5),
       ),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: p.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      backgroundColor: p.paper,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: p.ink, width: 2.5),
+      ),
     ),
     popupMenuTheme: PopupMenuThemeData(
-      color: p.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      color: p.paper,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: p.ink, width: 2),
+      ),
       textStyle: kStyle(14, weight: 700, color: p.text),
     ),
-    sliderTheme: SliderThemeData(
-      activeTrackColor: p.accent,
-      inactiveTrackColor: p.soft,
-      thumbColor: p.surface,
-      overlayColor: p.accent.withValues(alpha: 0.12),
-      trackHeight: 8,
+    tooltipTheme: TooltipThemeData(
+      decoration: BoxDecoration(
+        color: p.paper,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: p.ink, width: 1.5),
+      ),
+      textStyle: kStyle(12.5, weight: 800, color: p.text),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: p.surface,
+      fillColor: p.paper,
       hintStyle: kStyle(15, weight: 600, color: p.muted),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(999),
-        borderSide: BorderSide(color: p.line, width: 1.5),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: p.ink, width: 2),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(999),
-        borderSide: BorderSide(color: p.line, width: 1.5),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: p.ink, width: 2),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(999),
-        borderSide: BorderSide(color: p.accent, width: 2),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: p.ink, width: 2.5),
       ),
     ),
   );

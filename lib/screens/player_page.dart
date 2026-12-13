@@ -8,11 +8,12 @@ import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
-import '../widgets/glass.dart';
+import '../widgets/doodle.dart';
 import '../widgets/lyrics_view.dart';
 import '../widgets/player_widgets.dart';
 
-/// Player em tela cheia, com orelhinhas de coelho espiando a capa.
+/// Player em tela cheia: a capa vira uma polaroide com fita adesiva (e um
+/// gatinho espiando), e os controles e a letra ficam em janelinhas.
 class PlayerPage extends StatelessWidget {
   const PlayerPage({super.key});
 
@@ -22,16 +23,9 @@ class PlayerPage extends StatelessWidget {
     final player = context.watch<PlayerService>();
     final lib = context.watch<LibraryService>();
     final s = player.current;
-    // O fundo do player usa as cores da capa que está tocando.
-    final blobs = s == null
-        ? null
-        : [
-            p.covers[s.coverColorIndex],
-            p.covers[(s.coverColorIndex + 1) % 4],
-            p.accent2.withValues(alpha: 0.7),
-          ];
+    // O fundo do player puxa para a cor da capinha que está tocando.
     return KawaiiBackdrop(
-      colors: blobs,
+      tint: s == null ? null : p.cover(s.coverColorIndex),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
@@ -47,9 +41,9 @@ class PlayerPage extends StatelessWidget {
                 )
               : LayoutBuilder(
                   builder: (context, c) {
-                    final coverSize = math.min(
-                      320.0,
-                      math.min(c.maxWidth - 56, c.maxHeight * 0.38),
+                    final photo = math.min(
+                      280.0,
+                      math.min(c.maxWidth - 140, c.maxHeight * 0.3),
                     );
                     return Center(
                       child: ConstrainedBox(
@@ -60,10 +54,9 @@ class PlayerPage extends StatelessWidget {
                               padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                               child: Row(
                                 children: [
-                                  RoundIconButton(
+                                  InkIconButton(
                                     icon: Icons.keyboard_arrow_down_rounded,
                                     label: 'Minimizar player',
-                                    iconSize: 30,
                                     onPressed: () => Navigator.pop(context),
                                   ),
                                   Expanded(
@@ -73,23 +66,37 @@ class PlayerPage extends StatelessWidget {
                                           'TOCANDO AGORA',
                                           style: kStyle(
                                             11,
-                                            weight: 800,
+                                            weight: 900,
                                             color: p.muted,
-                                            letterSpacing: 1,
+                                            letterSpacing: 0.6,
                                           ),
                                         ),
                                         Text(
                                           '${player.index + 1} de ${player.queue.length}',
                                           style: kStyle(
-                                            14,
-                                            weight: 800,
-                                            color: p.text,
+                                            15,
+                                            weight: 600,
+                                            display: true,
+                                            color: p.ink,
                                           ),
                                         ),
                                       ],
                                     ),
                                   ),
-                                  SongMenuButton(song: s),
+                                  Container(
+                                    width: 42,
+                                    height: 42,
+                                    decoration: BoxDecoration(
+                                      color: p.paper,
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: p.ink,
+                                        width: 2,
+                                      ),
+                                      boxShadow: inkShadow(p, x: 2, y: 3),
+                                    ),
+                                    child: SongMenuButton(song: s),
+                                  ),
                                 ],
                               ),
                             ),
@@ -103,42 +110,34 @@ class PlayerPage extends StatelessWidget {
                                 ),
                                 child: Column(
                                   children: [
-                                    SizedBox(height: coverSize * 0.18),
+                                    const SizedBox(height: 26),
                                     Stack(
                                       clipBehavior: Clip.none,
-                                      alignment: Alignment.topCenter,
                                       children: [
-                                        Positioned(
-                                          top: -coverSize * 0.165,
-                                          child: BunnyEars(
-                                            width: coverSize / 2,
+                                        Polaroid(
+                                          width: photo + 22,
+                                          photoHeight: photo * 0.9,
+                                          angle: -0.035,
+                                          twoTapes: true,
+                                          big: true,
+                                          caption: s.title,
+                                          photo: SongPhoto(
+                                            song: s,
+                                            critterSize: photo * 0.55,
+                                            bounce: player.isPlaying,
                                           ),
                                         ),
-                                        DecoratedBox(
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              coverSize * 0.19,
-                                            ),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: p.accent.withValues(
-                                                  alpha: 0.55,
-                                                ),
-                                                blurRadius: 50,
-                                                spreadRadius: -16,
-                                                offset: const Offset(0, 26),
-                                              ),
-                                            ],
-                                          ),
-                                          child: SongCover.forSong(
-                                            s,
-                                            size: coverSize,
-                                            radius: coverSize * 0.19,
+                                        const Positioned(
+                                          right: -34,
+                                          bottom: -10,
+                                          child: Critter(
+                                            CritterKind.cat,
+                                            size: 46,
                                           ),
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 22),
+                                    const SizedBox(height: 20),
                                     Row(
                                       children: [
                                         Expanded(
@@ -151,7 +150,7 @@ class PlayerPage extends StatelessWidget {
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: kStyle(
-                                                  23,
+                                                  21,
                                                   weight: 600,
                                                   display: true,
                                                   color: p.text,
@@ -160,8 +159,8 @@ class PlayerPage extends StatelessWidget {
                                               Text(
                                                 s.artist,
                                                 style: kStyle(
-                                                  15,
-                                                  weight: 600,
+                                                  14.5,
+                                                  weight: 800,
                                                   color: p.muted,
                                                 ),
                                               ),
@@ -185,20 +184,22 @@ class PlayerPage extends StatelessWidget {
                                       ],
                                     ),
                                     const SizedBox(height: 10),
-                                    Glass(
-                                      radius: 28,
-                                      padding: const EdgeInsets.fromLTRB(
-                                        14,
-                                        6,
-                                        14,
-                                        12,
-                                      ),
-                                      child: const Column(
-                                        children: [
-                                          SeekBar(),
-                                          SizedBox(height: 6),
-                                          TransportControls(),
-                                        ],
+                                    const WindowPanel(
+                                      title: 'tocando',
+                                      icon: Doodle.note,
+                                      child: Padding(
+                                        padding: EdgeInsets.fromLTRB(
+                                          12,
+                                          10,
+                                          12,
+                                          10,
+                                        ),
+                                        child: Column(
+                                          children: [
+                                            SeekBar(),
+                                            TransportControls(),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                     const SizedBox(height: 14),
@@ -210,8 +211,8 @@ class PlayerPage extends StatelessWidget {
                                         textAlign: TextAlign.center,
                                         style: kStyle(
                                           14,
-                                          weight: 700,
-                                          color: p.accent,
+                                          weight: 800,
+                                          color: p.ink,
                                         ),
                                       ),
                                     ],
@@ -225,7 +226,11 @@ class PlayerPage extends StatelessWidget {
                                         decoration: BoxDecoration(
                                           color: p.soft,
                                           borderRadius: BorderRadius.circular(
-                                            18,
+                                            99,
+                                          ),
+                                          border: Border.all(
+                                            color: p.ink,
+                                            width: 2,
                                           ),
                                         ),
                                         child: Row(
@@ -234,7 +239,7 @@ class PlayerPage extends StatelessWidget {
                                             Icon(
                                               Icons.bedtime_rounded,
                                               size: 18,
-                                              color: p.accent,
+                                              color: p.ink,
                                             ),
                                             const SizedBox(width: 8),
                                             Text(
@@ -259,30 +264,27 @@ class PlayerPage extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceAround,
                                 children: [
-                                  RoundIconButton(
+                                  InkIconButton(
                                     icon: Icons.queue_music_rounded,
                                     label: 'Fila',
-                                    color: p.muted,
                                     onPressed: () => _showQueue(context),
                                   ),
-                                  RoundIconButton(
+                                  InkIconButton(
                                     icon: Icons.lyrics_rounded,
                                     label: 'Letra',
-                                    color: p.muted,
                                     onPressed: () => openLyrics(context),
                                   ),
-                                  RoundIconButton(
+                                  InkIconButton(
                                     icon: Icons.bedtime_rounded,
                                     label: 'Timer de soneca',
-                                    color: player.sleepAt != null
-                                        ? p.accent
-                                        : p.muted,
+                                    fill: player.sleepAt != null
+                                        ? p.soft
+                                        : null,
                                     onPressed: () => showSleepTimer(context),
                                   ),
-                                  RoundIconButton(
+                                  InkIconButton(
                                     icon: Icons.playlist_add_rounded,
                                     label: 'Pôr numa playlist',
-                                    color: p.muted,
                                     onPressed: () =>
                                         showAddToPlaylist(context, s),
                                   ),
@@ -320,7 +322,7 @@ class PlayerPage extends StatelessWidget {
               const SizedBox(height: 8),
               for (final (i, s) in player.queue.indexed)
                 ListTile(
-                  leading: SongCover.forSong(s, size: 40, radius: 12),
+                  leading: SongCover.forSong(s, size: 40, radius: 10),
                   title: Text(
                     s.title,
                     maxLines: 1,
@@ -328,7 +330,7 @@ class PlayerPage extends StatelessWidget {
                     style: kStyle(
                       14.5,
                       weight: i == player.index ? 900 : 700,
-                      color: i == player.index ? p.accent : p.text,
+                      color: i == player.index ? p.ink : p.text,
                     ),
                   ),
                   subtitle: Text(

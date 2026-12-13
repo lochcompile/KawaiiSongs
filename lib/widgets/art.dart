@@ -4,47 +4,68 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/song.dart';
 import '../theme/kawaii_theme.dart';
-import 'glass.dart';
+import 'doodle.dart';
 
-/// A coelhinha mascote do KawaiiSongs (desenhada em código, sem imagens).
-class Bunny extends StatelessWidget {
-  const Bunny({super.key, this.size = 40, this.bounce = false});
+/// Os bichinhos do KawaiiSongs (desenhos originais, em traço).
+enum CritterKind {
+  bunny('coelhinha'),
+  cat('gatinho'),
+  bear('ursinho'),
+  panda('pandinha'),
+  chick('pintinho');
 
+  const CritterKind(this.label);
+  final String label;
+
+  /// Cada capinha ganha um bichinho, de acordo com o desenho dela.
+  static CritterKind forMotif(Motif m) => switch (m) {
+    Motif.heart => bunny,
+    Motif.star => cat,
+    Motif.cloud => bear,
+    Motif.moon => panda,
+    Motif.cherry => chick,
+  };
+}
+
+/// Um bichinho em traço que pisca e mexe as orelhas de vez em quando.
+/// Com [bounce], ele também pula no ritmo (enquanto a música toca).
+class Critter extends StatefulWidget {
+  const Critter(
+    this.kind, {
+    super.key,
+    this.size = 40,
+    this.bounce = false,
+    this.semanticLabel,
+  });
+
+  final CritterKind kind;
   final double size;
-
-  /// Quando true, a coelhinha balança no ritmo (usado enquanto toca música).
   final bool bounce;
+  final String? semanticLabel;
 
   @override
-  Widget build(BuildContext context) {
-    final p = context.kp;
-    final painter = CustomPaint(
-      size: Size.square(size),
-      painter: _BunnyPainter(p),
-    );
-    if (!bounce || !motionOn(context)) {
-      return Semantics(label: 'Coelhinha do KawaiiSongs', child: painter);
-    }
-    return Semantics(
-      label: 'Coelhinha dançando',
-      child: _Bouncy(child: painter),
-    );
-  }
+  State<Critter> createState() => _CritterState();
 }
 
-class _Bouncy extends StatefulWidget {
-  const _Bouncy({required this.child});
-  final Widget child;
+int _critterSeed = 0;
 
-  @override
-  State<_Bouncy> createState() => _BouncyState();
-}
-
-class _BouncyState extends State<_Bouncy> with SingleTickerProviderStateMixin {
+class _CritterState extends State<Critter> with SingleTickerProviderStateMixin {
+  // 17 s = 5 piscadas e 5 balançadas de orelha, cada bichinho com o seu atraso.
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..repeat();
+    duration: const Duration(seconds: 17),
+  );
+  final double _delay = ((_critterSeed++) % 7) * 0.6;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (motionOn(context)) {
+      if (!_c.isAnimating) _c.repeat();
+    } else {
+      _c.stop();
+    }
+  }
 
   @override
   void dispose() {
@@ -54,86 +75,306 @@ class _BouncyState extends State<_Bouncy> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
+    final p = context.kp;
+    final moving = motionOn(context);
+    Widget art = AnimatedBuilder(
       animation: _c,
-      builder: (context, child) {
-        final t = _c.value * 2 * math.pi;
+      builder: (context, _) {
+        final secs = _c.value * 17 + _delay;
+        final bounce = widget.bounce && moving
+            ? math.sin((secs % 1.2) / 1.2 * math.pi)
+            : 0.0;
         return Transform.translate(
-          offset: Offset(0, -2.5 * math.sin(t).abs()),
-          child: Transform.rotate(angle: 0.06 * math.sin(t), child: child),
+          offset: Offset(0, -widget.size * 0.07 * bounce),
+          child: Transform.rotate(
+            angle: -0.05 * bounce,
+            child: CustomPaint(
+              size: Size.square(widget.size),
+              painter: CritterPainter(
+                widget.kind,
+                ink: p.ink,
+                face: p.face,
+                blink: moving ? _blink((secs % 5) / 5) : 1,
+                ear: moving ? _wiggle((secs % 3.4) / 3.4) : 0,
+              ),
+            ),
+          ),
         );
       },
-      child: widget.child,
     );
+    final label = widget.semanticLabel;
+    return label == null
+        ? ExcludeSemantics(child: art)
+        : Semantics(label: label, image: true, child: art);
+  }
+
+  /// Altura dos olhos (1 = abertos), fecha rapidinho em 96% do ciclo.
+  static double _blink(double t) {
+    if (t < 0.93) return 1;
+    final k = t < 0.96 ? (t - 0.93) / 0.03 : 1 - (t - 0.96) / 0.04;
+    return 1 - 0.88 * k.clamp(0.0, 1.0);
+  }
+
+  /// Ângulo das orelhas em radianos.
+  static double _wiggle(double t) {
+    const a = -6 * math.pi / 180, b = 5 * math.pi / 180;
+    double ease(double x) => Curves.easeInOut.transform(x.clamp(0.0, 1.0));
+    if (t < 0.7) return 0;
+    if (t < 0.78) return a * ease((t - 0.7) / 0.08);
+    if (t < 0.86) return a + (b - a) * ease((t - 0.78) / 0.08);
+    return b * (1 - ease((t - 0.86) / 0.14));
   }
 }
 
-class _BunnyPainter extends CustomPainter {
-  _BunnyPainter(this.p);
-  final KawaiiPalette p;
+/// Desenha um bichinho numa caixa de 48×48 (escalada para o tamanho pedido).
+class CritterPainter extends CustomPainter {
+  CritterPainter(
+    this.kind, {
+    required this.ink,
+    required this.face,
+    this.blink = 1,
+    this.ear = 0,
+  });
+
+  final CritterKind kind;
+  final Color ink;
+  final Color face;
+  final double blink;
+  final double ear;
+
+  static const _dark = KawaiiPalette.eye;
+  static const _chickHead = Color(0xFFFFF1B5);
+  static const _beak = Color(0xFFFFB259);
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 64);
+    canvas.save();
+    canvas.scale(size.width / 48);
     final stroke = Paint()
-      ..color = p.text
+      ..color = ink
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.2;
-    final face = Paint()..color = p.face;
-    final pink = Paint()..color = p.covers[0];
+      ..strokeWidth = 2.3
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round;
+    final fill = Paint()..color = face;
+    final blush = Paint()..color = KawaiiPalette.blush.withValues(alpha: 0.75);
 
-    void ear(double cx, double angle) {
+    void shape(Path path) {
+      canvas.drawPath(path, fill);
+      canvas.drawPath(path, stroke);
+    }
+
+    void ears(Offset pivot, void Function() draw) {
       canvas.save();
-      canvas.translate(cx, 17);
-      canvas.rotate(angle);
-      final r = Rect.fromCenter(center: Offset.zero, width: 13, height: 28);
-      canvas.drawOval(r, face);
-      canvas.drawOval(r, stroke);
-      canvas.drawOval(
-        Rect.fromCenter(center: const Offset(0, 1), width: 5.6, height: 18),
-        pink,
-      );
+      canvas.translate(pivot.dx, pivot.dy);
+      canvas.rotate(ear);
+      canvas.translate(-pivot.dx, -pivot.dy);
+      draw();
       canvas.restore();
     }
 
-    ear(23, -0.21);
-    ear(41, 0.21);
-    final head = Rect.fromCenter(
-      center: const Offset(32, 41),
-      width: 40,
-      height: 34,
-    );
-    canvas.drawOval(head, face);
-    canvas.drawOval(head, stroke);
-    final ink = Paint()..color = p.text;
-    canvas.drawCircle(const Offset(25, 39), 2.5, ink);
-    canvas.drawCircle(const Offset(39, 39), 2.5, ink);
-    canvas.drawOval(
-      Rect.fromCenter(center: const Offset(20.5, 46), width: 7.2, height: 4.2),
-      pink,
-    );
-    canvas.drawOval(
-      Rect.fromCenter(center: const Offset(43.5, 46), width: 7.2, height: 4.2),
-      pink,
-    );
-    final mouth = Path()
-      ..moveTo(29, 45)
-      ..quadraticBezierTo(32, 48, 35, 45);
-    canvas.drawPath(
-      mouth,
-      Paint()
-        ..color = p.text
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..strokeCap = StrokeCap.round,
-    );
+    Path oval(double cx, double cy, double rx, double ry) => Path()
+      ..addOval(
+        Rect.fromCenter(center: Offset(cx, cy), width: rx * 2, height: ry * 2),
+      );
+    Path tri(List<Offset> pts) => Path()..addPolygon(pts, true);
+
+    var head = oval(24, 31, 16, 13);
+    switch (kind) {
+      case CritterKind.bunny:
+        ears(const Offset(24, 22), () {
+          shape(
+            Path()
+              ..moveTo(16, 22)
+              ..cubicTo(11, 11, 12, 2, 17, 2)
+              ..cubicTo(22, 2, 22, 12, 21, 22),
+          );
+          shape(
+            Path()
+              ..moveTo(32, 22)
+              ..cubicTo(37, 11, 36, 2, 31, 2)
+              ..cubicTo(26, 2, 26, 12, 27, 22),
+          );
+          canvas.drawPath(
+            Path()
+              ..moveTo(17, 17)
+              ..cubicTo(15, 11, 15.5, 7, 17.5, 6),
+            blush,
+          );
+          canvas.drawPath(
+            Path()
+              ..moveTo(31, 17)
+              ..cubicTo(33, 11, 32.5, 7, 30.5, 6),
+            blush,
+          );
+        });
+      case CritterKind.cat:
+        ears(const Offset(24, 27), () {
+          shape(tri(const [Offset(10, 27), Offset(11, 11), Offset(21, 19)]));
+          shape(tri(const [Offset(38, 27), Offset(37, 11), Offset(27, 19)]));
+          canvas.drawPath(
+            tri(const [Offset(13, 21), Offset(13.5, 15), Offset(17.5, 18)]),
+            blush,
+          );
+          canvas.drawPath(
+            tri(const [Offset(35, 21), Offset(34.5, 15), Offset(30.5, 18)]),
+            blush,
+          );
+        });
+      case CritterKind.bear:
+        ears(const Offset(24, 26), () {
+          for (final x in [12.0, 36.0]) {
+            shape(oval(x, 20, 6, 6));
+            canvas.drawCircle(Offset(x, 20), 2.6, blush);
+          }
+        });
+      case CritterKind.panda:
+        ears(const Offset(24, 26), () {
+          for (final x in [12.0, 36.0]) {
+            final e = oval(x, 20, 6, 6);
+            canvas.drawPath(e, Paint()..color = _dark);
+            canvas.drawPath(e, stroke..strokeWidth = 2);
+            stroke.strokeWidth = 2.3;
+          }
+        });
+      case CritterKind.chick:
+        head = oval(24, 30, 16, 14);
+        ears(const Offset(25, 17), () {
+          canvas.drawPath(
+            Path()
+              ..moveTo(22, 17)
+              ..cubicTo(22, 12, 25, 11, 25, 15)
+              ..moveTo(25, 16)
+              ..cubicTo(26, 12, 29, 12, 28, 16),
+            stroke,
+          );
+        });
+    }
+
+    // Cabeça.
+    if (kind == CritterKind.chick) {
+      canvas.drawPath(head, Paint()..color = _chickHead);
+      canvas.drawPath(head, stroke);
+    } else {
+      shape(head);
+    }
+    if (kind == CritterKind.panda) {
+      for (final (x, a) in [(17.5, -20.0), (30.5, 20.0)]) {
+        canvas.save();
+        canvas.translate(x, 31);
+        canvas.rotate(a * math.pi / 180);
+        canvas.drawOval(
+          Rect.fromCenter(center: Offset.zero, width: 8.4, height: 7.2),
+          Paint()..color = _dark,
+        );
+        canvas.restore();
+      }
+    }
+    if (kind == CritterKind.chick) {
+      final beak = tri(const [
+        Offset(22, 34),
+        Offset(24, 36.6),
+        Offset(26, 34),
+      ]);
+      canvas.drawPath(beak, Paint()..color = _beak);
+      canvas.drawPath(
+        beak,
+        Paint()
+          ..color = ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+
+    // Bochechas, olhos e boquinha.
+    for (final x in [14.0, 34.0]) {
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(x, 34.5), width: 6.4, height: 3.8),
+        blush,
+      );
+    }
+    final eye = Paint()
+      ..color = kind == CritterKind.panda ? Colors.white : _dark;
+    for (final x in [18.0, 30.0]) {
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(x, 30.5),
+          width: 3.8,
+          height: 4.8 * blink,
+        ),
+        eye,
+      );
+    }
+    if (kind != CritterKind.chick) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(21, 35)
+          ..quadraticBezierTo(22.5, 36.8, 24, 35)
+          ..quadraticBezierTo(25.5, 36.8, 27, 35),
+        Paint()
+          ..color = _dark
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_BunnyPainter old) => old.p != p;
+  bool shouldRepaint(CritterPainter old) =>
+      old.kind != kind ||
+      old.ink != ink ||
+      old.face != face ||
+      old.blink != blink ||
+      old.ear != ear;
 }
 
-/// Capinha: a capa online quando existe; senão um degradê pastel com um desenho fofo.
+/// A coelhinha mascote do KawaiiSongs.
+class Bunny extends StatelessWidget {
+  const Bunny({super.key, this.size = 40, this.bounce = false});
+
+  final double size;
+
+  /// Quando true, a coelhinha pula no ritmo (usado enquanto toca música).
+  final bool bounce;
+
+  @override
+  Widget build(BuildContext context) => Critter(
+    CritterKind.bunny,
+    size: size,
+    bounce: bounce,
+    semanticLabel: bounce && motionOn(context)
+        ? 'Coelhinha dançando'
+        : 'Coelhinha do KawaiiSongs',
+  );
+}
+
+/// Bichinhos espiando por cima de uma caixa (use dentro de um Stack, com
+/// Positioned).
+class PeekingCritters extends StatelessWidget {
+  const PeekingCritters(this.kinds, {super.key, this.size = 40});
+  final List<CritterKind> kinds;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final k in kinds)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            child: Critter(k, size: size),
+          ),
+      ],
+    ),
+  );
+}
+
+/// Capinha: a capa online quando existe; senão um bichinho em traço num
+/// fundo pastel.
 class SongCover extends StatelessWidget {
   const SongCover({
     super.key,
@@ -142,209 +383,105 @@ class SongCover extends StatelessWidget {
     this.size = 52,
     this.radius,
     this.thumbnail,
+    this.border = true,
+    this.bounce = false,
   });
 
-  SongCover.forSong(Song s, {super.key, this.size = 52, this.radius})
-    : colorIndex = s.coverColorIndex,
-      motif = s.motif,
-      thumbnail = s.thumbnail;
+  SongCover.forSong(
+    Song s, {
+    super.key,
+    this.size = 52,
+    this.radius,
+    this.border = true,
+    this.bounce = false,
+  }) : colorIndex = s.coverColorIndex,
+       motif = s.motif,
+       thumbnail = s.thumbnail;
 
   final int colorIndex;
   final Motif motif;
   final double size;
   final double? radius;
   final String? thumbnail;
+  final bool border;
+  final bool bounce;
 
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    final r = BorderRadius.circular(radius ?? math.max(10, size / 5));
-    final drawn = Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(gradient: p.coverGradient(colorIndex)),
-      alignment: Alignment.center,
-      child: CustomPaint(
-        size: Size.square(size * 0.62),
-        painter: _MotifPainter(motif, p.motif.withValues(alpha: 0.92)),
-      ),
-    );
-    return ClipRRect(
-      borderRadius: r,
-      child: SizedBox(
-        width: size,
-        height: size,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (thumbnail == null)
-              drawn
-            else
-              Image.network(
-                thumbnail!,
-                fit: BoxFit.cover,
-                cacheWidth: (size * 2.5).round(),
-                frameBuilder: (_, child, frame, sync) =>
-                    frame == null && !sync ? drawn : child,
-                errorBuilder: (_, _, _) => drawn,
-              ),
-            // Brilho de vidro na capa.
-            IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.center,
-                    colors: [
-                      Colors.white.withValues(alpha: 0.28),
-                      Colors.white.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
+    final r = BorderRadius.circular(radius ?? math.max(8, size / 4));
+    final drawn = ColoredBox(
+      color: p.cover(colorIndex),
+      child: Center(
+        child: Critter(
+          CritterKind.forMotif(motif),
+          size: size * 0.8,
+          bounce: bounce,
         ),
       ),
     );
-  }
-}
-
-/// Um desenhinho (coração, estrela, nuvem, lua ou cereja) usado como ícone.
-class MotifIcon extends StatelessWidget {
-  const MotifIcon(this.motif, {super.key, this.size = 26, this.color});
-  final Motif motif;
-  final double size;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) => CustomPaint(
-    size: Size.square(size),
-    painter: _MotifPainter(motif, color ?? Colors.white),
-  );
-}
-
-class _MotifPainter extends CustomPainter {
-  _MotifPainter(this.motif, this.color);
-  final Motif motif;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 40);
-    final fill = Paint()..color = color;
-    switch (motif) {
-      case Motif.heart:
-        canvas.drawPath(heartPath(), fill);
-      case Motif.star:
-        final path = Path();
-        for (var i = 0; i < 10; i++) {
-          final r = i.isEven ? 14.5 : 6.8;
-          final a = -math.pi / 2 + i * math.pi / 5;
-          final pt = Offset(20 + r * math.cos(a), 20.5 + r * math.sin(a));
-          i == 0 ? path.moveTo(pt.dx, pt.dy) : path.lineTo(pt.dx, pt.dy);
-        }
-        canvas.drawPath(path..close(), fill);
-      case Motif.cloud:
-        final path = Path()
-          ..moveTo(12, 29)
-          ..arcToPoint(const Offset(11.4, 17), radius: const Radius.circular(6))
-          ..arcToPoint(
-            const Offset(27.8, 15),
-            radius: const Radius.circular(8.5),
-          )
-          ..arcToPoint(const Offset(28, 29), radius: const Radius.circular(6.9))
-          ..close();
-        canvas.drawPath(path, fill);
-      case Motif.moon:
-        final path = Path()
-          ..moveTo(26, 31)
-          ..arcToPoint(
-            const Offset(26, 9),
-            radius: const Radius.circular(12),
-            largeArc: true,
-          )
-          ..arcToPoint(
-            const Offset(26, 31),
-            radius: const Radius.circular(9.5),
-            clockwise: false,
-          )
-          ..close();
-        canvas.drawPath(path, fill);
-      case Motif.cherry:
-        canvas.drawCircle(const Offset(13, 27), 6, fill);
-        canvas.drawCircle(const Offset(27, 25), 6, fill);
-        final stem = Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5
-          ..strokeCap = StrokeCap.round;
-        canvas.drawPath(
-          Path()
-            ..moveTo(13, 21)
-            ..quadraticBezierTo(16, 11, 25, 8)
-            ..moveTo(27, 19)
-            ..quadraticBezierTo(26, 12, 25, 8),
-          stem,
-        );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_MotifPainter old) =>
-      old.motif != motif || old.color != color;
-}
-
-Path heartPath() => Path()
-  ..moveTo(20, 33)
-  ..cubicTo(14, 29.5, 8, 24, 8, 17)
-  ..arcToPoint(const Offset(20, 13.5), radius: const Radius.circular(6.5))
-  ..arcToPoint(const Offset(32, 17), radius: const Radius.circular(6.5))
-  ..cubicTo(32, 24, 26, 29.5, 20, 33)
-  ..close();
-
-/// Orelhinhas de coelho que espiam por trás da capa no player.
-class BunnyEars extends StatelessWidget {
-  const BunnyEars({super.key, this.width = 150});
-  final double width;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomPaint(
-      size: Size(width, width * 70 / 150),
-      painter: _EarsPainter(context.kp),
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(borderRadius: r),
+      foregroundDecoration: border
+          ? BoxDecoration(
+              borderRadius: r,
+              border: Border.all(color: p.ink, width: 2),
+            )
+          : null,
+      clipBehavior: Clip.antiAlias,
+      child: thumbnail == null
+          ? drawn
+          : Image.network(
+              thumbnail!,
+              fit: BoxFit.cover,
+              cacheWidth: (size * 2.5).round(),
+              frameBuilder: (_, child, frame, sync) =>
+                  frame == null && !sync ? drawn : child,
+              errorBuilder: (_, _, _) => drawn,
+            ),
     );
   }
 }
 
-class _EarsPainter extends CustomPainter {
-  _EarsPainter(this.p);
-  final KawaiiPalette p;
+/// A "foto" de uma música para as polaroides: preenche o espaço todo, com a
+/// capa online ou com o bichinho dela num fundo pastel.
+class SongPhoto extends StatelessWidget {
+  const SongPhoto({
+    super.key,
+    required this.song,
+    this.critterSize = 110,
+    this.bounce = false,
+  });
+
+  final Song song;
+  final double critterSize;
+  final bool bounce;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 150);
-    final face = Paint()..color = p.face;
-    final stroke = Paint()
-      ..color = p.text
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3;
-    final pink = Paint()..color = p.covers[0];
-    for (final (cx, a) in [(40.0, -0.244), (110.0, 0.244)]) {
-      canvas.save();
-      canvas.translate(cx, 45);
-      canvas.rotate(a);
-      final r = Rect.fromCenter(center: Offset.zero, width: 32, height: 76);
-      canvas.drawOval(r, face);
-      canvas.drawOval(r, stroke);
-      canvas.drawOval(
-        Rect.fromCenter(center: const Offset(0, 2), width: 14, height: 52),
-        pink,
-      );
-      canvas.restore();
-    }
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    final drawn = ColoredBox(
+      color: p.cover(song.coverColorIndex),
+      child: Center(
+        child: Critter(
+          CritterKind.forMotif(song.motif),
+          size: critterSize,
+          bounce: bounce,
+        ),
+      ),
+    );
+    final thumb = song.thumbnail;
+    if (thumb == null) return SizedBox.expand(child: drawn);
+    return SizedBox.expand(
+      child: Image.network(
+        thumb,
+        fit: BoxFit.cover,
+        frameBuilder: (_, child, frame, sync) =>
+            frame == null && !sync ? drawn : child,
+        errorBuilder: (_, _, _) => drawn,
+      ),
+    );
   }
-
-  @override
-  bool shouldRepaint(_EarsPainter old) => old.p != p;
 }

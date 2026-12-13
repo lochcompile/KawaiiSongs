@@ -5,7 +5,7 @@ import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
-import '../widgets/glass.dart';
+import '../widgets/doodle.dart';
 import '../widgets/player_widgets.dart';
 import '../services/library_service.dart';
 import 'home_page.dart';
@@ -15,20 +15,21 @@ import 'search_page.dart';
 import 'themes_page.dart';
 
 class _Dest {
-  const _Dest(this.icon, this.label);
-  final IconData icon;
+  const _Dest(this.critter, this.label);
+  final CritterKind critter;
   final String label;
 }
 
+/// Cada aba tem um bichinho: coelhinha, gatinho, ursinho e pintinho.
 const _dests = [
-  _Dest(Icons.home_rounded, 'Início'),
-  _Dest(Icons.search_rounded, 'Buscar'),
-  _Dest(Icons.library_music_rounded, 'Biblioteca'),
-  _Dest(Icons.palette_rounded, 'Temas'),
+  _Dest(CritterKind.bunny, 'Início'),
+  _Dest(CritterKind.cat, 'Buscar'),
+  _Dest(CritterKind.bear, 'Biblioteca'),
+  _Dest(CritterKind.chick, 'Temas'),
 ];
 
-/// Celular (Android): barra de navegação de vidro flutuando + mini player.
-/// Tela larga (Windows): barra lateral, painel "Tocando agora" e barra de player, tudo de vidro.
+/// Celular (Android): barra de navegação com bichinhos + mini player.
+/// Tela larga (Windows): barra lateral, janelinha "Tocando agora" e barra de player.
 class Shell extends StatefulWidget {
   const Shell({super.key});
 
@@ -109,7 +110,7 @@ class _ShellState extends State<Shell> {
             children: [
               const MiniPlayer(),
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                padding: const EdgeInsets.fromLTRB(10, 0, 10, 12),
                 child: KawaiiNavBar(selected: _tab, onSelect: _select),
               ),
             ],
@@ -120,7 +121,8 @@ class _ShellState extends State<Shell> {
   }
 }
 
-/// Barra de navegação de vidro flutuante; o item ativo ganha uma pílula em degradê.
+/// Barra de navegação com traço; o item ativo ganha fundo, contorno e o
+/// bichinho dele fica pulando.
 class KawaiiNavBar extends StatelessWidget {
   const KawaiiNavBar({
     super.key,
@@ -133,8 +135,8 @@ class KawaiiNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    return Glass(
-      radius: 30,
+    return Panel(
+      radius: 24,
       child: SizedBox(
         height: 66,
         child: Row(
@@ -147,7 +149,7 @@ class KawaiiNavBar extends StatelessWidget {
                   label: d.label,
                   excludeSemantics: true,
                   child: InkWell(
-                    customBorder: const StadiumBorder(),
+                    borderRadius: BorderRadius.circular(18),
                     onTap: () => onSelect(i),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -155,37 +157,32 @@ class KawaiiNavBar extends StatelessWidget {
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 300),
                           curve: Curves.easeOutCubic,
-                          width: 54,
-                          height: 30,
+                          width: 50,
+                          height: 36,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(15),
-                            gradient: i == selected ? p.accentGradient : null,
-                            boxShadow: i == selected
-                                ? [
-                                    BoxShadow(
-                                      color: p.accent.withValues(alpha: 0.5),
-                                      blurRadius: 14,
-                                      spreadRadius: -5,
-                                      offset: const Offset(0, 5),
-                                    ),
-                                  ]
-                                : null,
+                            borderRadius: BorderRadius.circular(14),
+                            color: i == selected ? p.soft : Colors.transparent,
+                            border: Border.all(
+                              color: i == selected ? p.ink : Colors.transparent,
+                              width: 2,
+                            ),
                           ),
-                          child: Icon(
-                            d.icon,
-                            size: 22,
-                            color: i == selected ? p.onAccent : p.muted,
+                          alignment: Alignment.center,
+                          child: Critter(
+                            d.critter,
+                            size: 30,
+                            bounce: i == selected,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: 1),
                         Text(
                           d.label,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: kStyle(
-                            11.5,
-                            weight: 800,
-                            color: i == selected ? p.accent : p.muted,
+                            11,
+                            weight: 900,
+                            color: i == selected ? p.ink : p.muted,
                           ),
                         ),
                       ],
@@ -205,84 +202,34 @@ class _Sidebar extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelect;
 
+  static const _friends = [
+    CritterKind.cat,
+    CritterKind.panda,
+    CritterKind.chick,
+    CritterKind.bear,
+    CritterKind.bunny,
+  ];
+
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
     final playing = context.select<PlayerService, bool>((pl) => pl.isPlaying);
     final playlists = context.watch<LibraryService>().playlistNames;
-    Widget item({
-      IconData? icon,
-      required String label,
-      required bool active,
-      required VoidCallback onTap,
-    }) {
-      final fg = active ? p.onAccent : p.muted;
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 3),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            gradient: active ? p.accentGradient : null,
-            boxShadow: active
-                ? [
-                    BoxShadow(
-                      color: p.accent.withValues(alpha: 0.45),
-                      blurRadius: 18,
-                      spreadRadius: -6,
-                      offset: const Offset(0, 7),
-                    ),
-                  ]
-                : null,
-          ),
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: onTap,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                child: Row(
-                  children: [
-                    if (icon != null) ...[
-                      Icon(icon, size: 20, color: fg),
-                      const SizedBox(width: 10),
-                    ],
-                    Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: kStyle(14, weight: 800, color: fg),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
 
     return Padding(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       child: SizedBox(
-        width: 220,
-        child: Glass(
-          radius: 22,
-          padding: const EdgeInsets.fromLTRB(10, 16, 10, 10),
+        width: 206,
+        child: Panel(
+          padding: const EdgeInsets.fromLTRB(10, 14, 10, 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Row(
                   children: [
-                    Bunny(size: 36, bounce: playing),
+                    Bunny(size: 38, bounce: playing),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
@@ -290,51 +237,146 @@ class _Sidebar extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: kStyle(
-                          20,
+                          19,
                           weight: 600,
                           display: true,
-                          color: p.text,
+                          color: p.ink,
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               for (final (i, d) in _dests.indexed)
-                item(
-                  icon: d.icon,
-                  label: d.label,
-                  active: i == selected,
-                  onTap: () => onSelect(i),
-                ),
-              if (playlists.isNotEmpty) ...[
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 4),
-                  child: Text(
-                    'Playlists',
-                    style: kStyle(12, weight: 800, color: p.muted),
-                  ),
-                ),
-                Expanded(
-                  child: ListView(
-                    padding: EdgeInsets.zero,
-                    children: [
-                      for (final name in playlists)
-                        item(
-                          label: name,
-                          active: false,
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => PlaylistPage(name: name),
+                  padding: const EdgeInsets.only(bottom: 5),
+                  child: Semantics(
+                    selected: i == selected,
+                    button: true,
+                    label: d.label,
+                    excludeSemantics: true,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        color: i == selected ? p.soft : Colors.transparent,
+                        border: Border.all(
+                          color: i == selected ? p.ink : Colors.transparent,
+                          width: 2,
+                        ),
+                      ),
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () => onSelect(i),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            child: Row(
+                              children: [
+                                Critter(
+                                  d.critter,
+                                  size: 28,
+                                  bounce: i == selected,
+                                ),
+                                const SizedBox(width: 9),
+                                Flexible(
+                                  child: Text(
+                                    d.label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: kStyle(
+                                      14,
+                                      weight: 900,
+                                      color: i == selected ? p.ink : p.muted,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
+                      ),
+                    ),
+                  ),
+                ),
+              if (playlists.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 10, 8, 4),
+                  child: Row(
+                    children: [
+                      const Critter(CritterKind.chick, size: 20),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Playlists',
+                        style: kStyle(
+                          14,
+                          weight: 600,
+                          display: true,
+                          color: p.ink,
+                        ),
+                      ),
                     ],
                   ),
                 ),
-              ] else
-                const Spacer(),
+                Flexible(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: p.softPaper,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: p.ink, width: 2),
+                    ),
+                    padding: const EdgeInsets.all(4),
+                    child: ListView(
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      children: [
+                        for (final (i, name) in playlists.indexed)
+                          InkWell(
+                            borderRadius: BorderRadius.circular(9),
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => PlaylistPage(name: name),
+                              ),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 4,
+                              ),
+                              child: Row(
+                                children: [
+                                  Critter(
+                                    _friends[i % _friends.length],
+                                    size: 24,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      name,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: kStyle(
+                                        13,
+                                        weight: 800,
+                                        color: p.text,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+              const Spacer(),
               const SizedBox(height: 8),
               const ThemeSwitchCard(),
             ],

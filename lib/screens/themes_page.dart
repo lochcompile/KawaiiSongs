@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../models/song.dart';
 import '../services/settings_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
+import '../widgets/common.dart';
+import '../widgets/doodle.dart';
 
 /// Escolha entre os 5 temas fofos, com uma miniatura de cada.
 class ThemesPage extends StatelessWidget {
@@ -12,34 +13,30 @@ class ThemesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.kp;
     final settings = context.watch<SettingsService>();
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+      padding: const EdgeInsets.fromLTRB(14, 30, 14, 24),
       children: [
-        Text(
-          'Temas',
-          style: kStyle(28, weight: 600, display: true, color: p.text),
+        const PageBanner(
+          title: 'Temas',
+          subtitle: 'roupinhas do app',
+          critter: CritterKind.chick,
         ),
-        const SizedBox(height: 2),
-        Text(
-          'Escolha a roupinha do seu KawaiiSongs.',
-          style: kStyle(14.5, weight: 600, color: p.muted),
-        ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 18),
         LayoutBuilder(
           builder: (context, c) {
             final cols = c.maxWidth > 900 ? 3 : (c.maxWidth > 560 ? 2 : 1);
-            final w = (c.maxWidth - (cols - 1) * 14) / cols;
+            final w = ((c.maxWidth - (cols - 1) * 14) / cols).floorToDouble();
             return Wrap(
               spacing: 14,
-              runSpacing: 14,
+              runSpacing: 16,
               children: [
-                for (final t in KawaiiThemes.all)
+                for (final (i, t) in KawaiiThemes.all.indexed)
                   SizedBox(
                     width: w,
                     child: _ThemeCard(
                       palette: t,
+                      critter: themeCritter(i),
                       selected: t.id == settings.palette.id,
                       onTap: () => settings.setTheme(t),
                     ),
@@ -53,150 +50,197 @@ class ThemesPage extends StatelessWidget {
   }
 }
 
+/// Cartão de um tema, desenhado com as cores dele: uma janelinha com
+/// bolinhas, o bichinho do tema e uma mini barra de player.
 class _ThemeCard extends StatelessWidget {
   const _ThemeCard({
     required this.palette,
+    required this.critter,
     required this.selected,
     required this.onTap,
   });
   final KawaiiPalette palette;
+  final CritterKind critter;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = palette;
-    final current = context.kp;
-    // A miniatura usa o próprio tema dela.
     return Semantics(
       selected: selected,
       button: true,
       label: 'Tema ${t.name}',
+      excludeSemantics: true,
       child: Theme(
         data: buildKawaiiTheme(t),
-        child: Material(
-          color: t.soft2,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(26),
-            side: BorderSide(
-              color: selected ? current.accent : current.line,
-              width: selected ? 3 : 1.5,
-            ),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          decoration: BoxDecoration(
+            color: selected ? t.soft : t.paper,
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: [
+              BoxShadow(
+                color: t.ink.withValues(alpha: 0.25),
+                offset: selected ? const Offset(4, 5) : const Offset(3, 4),
+              ),
+            ],
+          ),
+          foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: t.ink, width: selected ? 3 : 2.5),
           ),
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.all(14),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onTap,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Container(
-                    height: 110,
-                    decoration: BoxDecoration(
-                      color: t.bg,
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      children: [
-                        const Bunny(size: 64),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  for (final (i, m) in [
-                                    Motif.heart,
-                                    Motif.star,
-                                    Motif.cloud,
-                                  ].indexed)
-                                    Padding(
-                                      padding: const EdgeInsets.only(right: 6),
-                                      child: SongCover(
-                                        colorIndex: i,
-                                        motif: m,
-                                        size: 34,
-                                        radius: 10,
-                                      ),
-                                    ),
-                                ],
+                  WindowBar(
+                    title: selected ? 'vestindo agora' : 'toque para vestir',
+                    icon: selected ? Doodle.heart : Doodle.spark,
+                    buttons: const [WinGlyph.minimize, WinGlyph.close],
+                  ),
+                  SizedBox(
+                    height: 104,
+                    child: KawaiiBackdrop(
+                      doodles: false,
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 76,
+                              height: 76,
+                              decoration: BoxDecoration(
+                                color: t.covers[0],
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(color: t.ink, width: 2),
                               ),
-                              const SizedBox(height: 10),
-                              Row(
+                              alignment: Alignment.center,
+                              child: Critter(
+                                critter,
+                                size: 60,
+                                bounce: selected,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Container(
-                                    width: 34,
-                                    height: 22,
-                                    decoration: BoxDecoration(
-                                      color: t.accent,
-                                      borderRadius: BorderRadius.circular(99),
-                                    ),
-                                    child: Icon(
-                                      Icons.play_arrow_rounded,
-                                      size: 16,
-                                      color: t.onAccent,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Container(
-                                      height: 6,
-                                      decoration: BoxDecoration(
-                                        color: t.soft,
-                                        borderRadius: BorderRadius.circular(99),
-                                      ),
-                                      alignment: Alignment.centerLeft,
-                                      child: FractionallySizedBox(
-                                        widthFactor: 0.45,
-                                        child: Container(
+                                  Row(
+                                    children: [
+                                      for (final i in [1, 2, 3])
+                                        Container(
+                                          width: 26,
+                                          height: 26,
+                                          margin: const EdgeInsets.only(
+                                            right: 6,
+                                          ),
                                           decoration: BoxDecoration(
-                                            color: t.accent,
+                                            color: t.covers[i],
                                             borderRadius: BorderRadius.circular(
-                                              99,
+                                              8,
+                                            ),
+                                            border: Border.all(
+                                              color: t.ink,
+                                              width: 2,
                                             ),
                                           ),
                                         ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Row(
+                                    children: [
+                                      Container(
+                                        width: 26,
+                                        height: 26,
+                                        decoration: BoxDecoration(
+                                          color: t.accent,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: t.ink,
+                                            width: 2,
+                                          ),
+                                        ),
+                                        child: const Icon(
+                                          Icons.play_arrow_rounded,
+                                          size: 16,
+                                          color: Colors.white,
+                                        ),
                                       ),
-                                    ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Container(
+                                          height: 10,
+                                          decoration: BoxDecoration(
+                                            color: t.paper,
+                                            borderRadius: BorderRadius.circular(
+                                              6,
+                                            ),
+                                            border: Border.all(
+                                              color: t.ink,
+                                              width: 2,
+                                            ),
+                                          ),
+                                          clipBehavior: Clip.antiAlias,
+                                          alignment: Alignment.centerLeft,
+                                          child: FractionallySizedBox(
+                                            widthFactor: 0.45,
+                                            heightFactor: 1,
+                                            child: ColoredBox(color: t.accent),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Container(height: 2.5, color: t.ink),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                t.name,
+                                style: kStyle(
+                                  18,
+                                  weight: 600,
+                                  display: true,
+                                  color: t.text,
+                                ),
+                              ),
+                            ),
+                            if (selected)
+                              Icon(
+                                Icons.check_circle_rounded,
+                                color: t.ink,
+                                semanticLabel: 'Tema atual',
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          t.tagline,
+                          style: kStyle(13, weight: 700, color: t.muted),
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          t.name,
-                          style: kStyle(
-                            18,
-                            weight: 600,
-                            display: true,
-                            color: t.text,
-                          ),
-                        ),
-                      ),
-                      if (selected)
-                        Icon(
-                          Icons.check_circle_rounded,
-                          color: t.accent,
-                          semanticLabel: 'Tema atual',
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    t.tagline,
-                    style: kStyle(13, weight: 600, color: t.muted),
                   ),
                 ],
               ),

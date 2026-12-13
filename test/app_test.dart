@@ -11,7 +11,7 @@ import 'package:kawaii_songs/services/settings_service.dart';
 import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/theme/kawaii_theme.dart';
 import 'package:kawaii_songs/widgets/common.dart';
-import 'package:kawaii_songs/widgets/glass.dart';
+import 'package:kawaii_songs/widgets/doodle.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';

@@ -8,8 +8,9 @@ import '../services/library_service.dart';
 import '../services/online_music.dart';
 import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
+import '../widgets/art.dart';
 import '../widgets/common.dart';
-import '../widgets/glass.dart';
+import '../widgets/doodle.dart';
 
 /// Busca na biblioteca e no YouTube Music ao mesmo tempo.
 class SearchPage extends StatefulWidget {
@@ -101,16 +102,16 @@ class _SearchPageState extends State<SearchPage> {
     final local = lib.search(_query);
     final hasQuery = _query.trim().isNotEmpty;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
+      padding: const EdgeInsets.fromLTRB(14, 30, 14, 24),
       children: [
-        Text(
-          'Buscar',
-          style: kStyle(28, weight: 600, display: true, color: p.text),
+        const PageBanner(
+          title: 'Buscar',
+          subtitle: 'no YouTube Music e nas suas músicas',
+          critter: CritterKind.cat,
         ),
-        const SizedBox(height: 12),
-        Glass(
-          radius: 999,
-          blur: 16,
+        const SizedBox(height: 14),
+        Panel(
+          radius: 24,
           child: TextField(
             controller: _controller,
             onChanged: _onChanged,
@@ -126,13 +127,13 @@ class _SearchPageState extends State<SearchPage> {
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
-              contentPadding: const EdgeInsets.symmetric(vertical: 15),
-              prefixIcon: Icon(Icons.search_rounded, color: p.text),
+              contentPadding: const EdgeInsets.symmetric(vertical: 13),
+              prefixIcon: Icon(Icons.search_rounded, color: p.ink),
               suffixIcon: !hasQuery
                   ? null
                   : IconButton(
                       tooltip: 'Limpar',
-                      icon: Icon(Icons.close_rounded, color: p.muted),
+                      icon: Icon(Icons.close_rounded, color: p.ink),
                       onPressed: () => _setQuery(''),
                     ),
             ),
@@ -170,7 +171,7 @@ class _SearchPageState extends State<SearchPage> {
             const SizedBox(height: 8),
             for (final (i, s) in local.indexed)
               Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.only(bottom: 9),
                 child: SongTile(
                   song: s,
                   onTap: () => player.playQueue(local, start: i),
@@ -186,7 +187,7 @@ class _SearchPageState extends State<SearchPage> {
                     height: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2.5,
-                      color: p.accent,
+                      color: p.ink,
                     ),
                   )
                 : null,
@@ -208,7 +209,7 @@ class _SearchPageState extends State<SearchPage> {
           else
             for (final (i, s) in _online.indexed)
               Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.only(bottom: 9),
                 child: SongTile(
                   song: s,
                   onTap: () => player.playQueue(_online, start: i),

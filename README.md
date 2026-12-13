@@ -28,16 +28,16 @@ com músicas do YouTube Music e das suas pastas.**
 - **Busca e toca do YouTube Music**: só o áudio, sem anúncios, direto no app (veja o aviso abaixo)
 - **Descobrir**: cartões de clima (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
 - **Toca suas músicas**: MP3, M4A, AAC, FLAC, OGG, OPUS e WAV (e WMA no Windows)
-- **Letras sincronizadas**: a linha que está tocando aparece no player e a letra inteira rola sozinha (toque numa linha para pular até ela). Vêm do [LRCLIB](https://lrclib.net), um banco aberto e gratuito, ou de um arquivo `.lrc` com o mesmo nome ao lado da música
+- **Letras sincronizadas**: a linha que está tocando aparece num balãozinho de conversa, falada pelo bichinho da música, e a letra inteira rola sozinha (toque numa linha para pular até ela). Vêm do [LRCLIB](https://lrclib.net), um banco aberto e gratuito, ou de um arquivo `.lrc` com o mesmo nome ao lado da música
 - **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma
 - **Curtidas, recentes e novidades** na tela inicial
 - **Playlists**: criar, apagar, pôr e tirar músicas
 - **Busca** na sua biblioteca e no YouTube Music ao mesmo tempo
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
 - **5 temas fofos** com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
-- **Visual *liquid glass***: painéis de vidro fosco, degradês e bolhas de cor que flutuam no fundo; no player, as bolhas pegam as cores da capinha
+- **Visual kawaii com traço (*lineart*)**: caixas contornadas com sombra carimbada, fundo de bolinhas que desliza, rabisquinhos flutuando, polaroides com fita adesiva e janelinhas com barra de título; no player, o fundo puxa para a cor da capinha
 - **Capinhas**: a do YouTube quando a música é online; nas locais, uma cor pastel e um desenho (coração, estrela, nuvem, lua ou cereja)
-- **Coelhinha mascote** que dança enquanto a música toca (no Windows)
+- **Bichinhos em traço** (coelhinha, gatinho, ursinho, pandinha e pintinho, desenhos originais) que piscam, mexem as orelhas e pulam enquanto a música toca; cada música ganha o seu, e o botão de tocar tem orelhinhas de coelho
 - **Dois layouts**: navegação embaixo no celular; barra lateral, painel *Tocando agora* e barra de player no computador
 - Sem conta, sem anúncios, sem rastreio: biblioteca, curtidas e playlists ficam no aparelho
 
@@ -128,7 +128,7 @@ lib/
     audio_backend.dart         # tocador (audioplayers); trocável nos testes
     settings_service.dart      # tema escolhido
   screens/                     # início, buscar, biblioteca, temas, playlist, player
-  widgets/                     # coelhinha, capinhas, vidro (glass.dart), mini player, barra do Windows
+  widgets/                     # bichinhos (art.dart), caixas com traço (doodle.dart), mini player, barra do Windows
 ```
 
 ## Inspiração e próximos passos

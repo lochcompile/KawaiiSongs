@@ -7,7 +7,7 @@ import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
-import '../widgets/glass.dart';
+import '../widgets/doodle.dart';
 import '../widgets/lyrics_view.dart';
 import '../widgets/player_widgets.dart';
 
@@ -71,13 +71,6 @@ class _LyricsPageState extends State<LyricsPage> {
     final player = context.watch<PlayerService>();
     final service = context.watch<LyricsService>();
     final s = player.current;
-    final blobs = s == null
-        ? null
-        : [
-            p.covers[s.coverColorIndex],
-            p.covers[(s.coverColorIndex + 1) % 4],
-            p.accent2.withValues(alpha: 0.7),
-          ];
     if (s != null) requestLyrics(context, s, player.duration);
     final l = s == null ? null : service.lyricsFor(s);
     final state = s == null ? LyricsState.notFound : service.stateFor(s);
@@ -98,7 +91,7 @@ class _LyricsPageState extends State<LyricsPage> {
             return false;
           },
           child: ShaderMask(
-            // Some as bordas de cima e de baixo, como um vidro embaçado.
+            // As linhas somem suavemente nas bordas de cima e de baixo.
             shaderCallback: (r) => const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -125,6 +118,7 @@ class _LyricsPageState extends State<LyricsPage> {
                   for (final (i, line) in l.lines.indexed)
                     _Line(
                       key: _keys[i],
+                      kind: CritterKind.forMotif(s!.motif),
                       text: lyricText(line),
                       active: i == index,
                       past: i < index,
@@ -154,7 +148,10 @@ class _LyricsPageState extends State<LyricsPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Bunny(size: 84),
+              Critter(
+                state == LyricsState.error ? CritterKind.bear : CritterKind.cat,
+                size: 84,
+              ),
               const SizedBox(height: 14),
               Text(
                 switch (state) {
@@ -187,7 +184,7 @@ class _LyricsPageState extends State<LyricsPage> {
     }
 
     return KawaiiBackdrop(
-      colors: blobs,
+      tint: s == null ? null : p.cover(s.coverColorIndex),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
@@ -200,15 +197,14 @@ class _LyricsPageState extends State<LyricsPage> {
                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                     child: Row(
                       children: [
-                        RoundIconButton(
+                        InkIconButton(
                           icon: Icons.keyboard_arrow_down_rounded,
                           label: 'Fechar letra',
-                          iconSize: 30,
                           onPressed: () => Navigator.pop(context),
                         ),
                         if (s != null) ...[
-                          const SizedBox(width: 6),
-                          SongCover.forSong(s, size: 44, radius: 13),
+                          const SizedBox(width: 10),
+                          SongCover.forSong(s, size: 44, radius: 11),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Column(
@@ -231,7 +227,7 @@ class _LyricsPageState extends State<LyricsPage> {
                                   overflow: TextOverflow.ellipsis,
                                   style: kStyle(
                                     13,
-                                    weight: 700,
+                                    weight: 800,
                                     color: p.muted,
                                   ),
                                 ),
@@ -247,13 +243,12 @@ class _LyricsPageState extends State<LyricsPage> {
                   if (s != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                      child: Glass(
-                        radius: 28,
+                      child: Panel(
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
                         child: Column(
                           children: [
-                            const SeekBar(compact: true),
                             const TransportControls(compact: true),
+                            const SeekBar(compact: true),
                             if (l != null) ...[
                               const SizedBox(height: 4),
                               Text(
@@ -279,14 +274,18 @@ class _LyricsPageState extends State<LyricsPage> {
   }
 }
 
+/// Uma linha da letra. A que está tocando vira um balão de conversa,
+/// falado pelo bichinho da música.
 class _Line extends StatelessWidget {
   const _Line({
     super.key,
+    required this.kind,
     required this.text,
     required this.active,
     required this.past,
     required this.onTap,
   });
+  final CritterKind kind;
   final String text;
   final bool active;
   final bool past;
@@ -295,6 +294,13 @@ class _Line extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
+    final style = kStyle(
+      active ? 25 : 23,
+      weight: 600,
+      display: true,
+      height: 1.25,
+      color: active ? p.text : p.muted.withValues(alpha: past ? 0.45 : 0.75),
+    );
     return Semantics(
       button: true,
       label: text,
@@ -303,35 +309,45 @@ class _Line extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
-          child: AnimatedScale(
-            scale: active ? 1 : 0.92,
-            alignment: Alignment.centerLeft,
-            duration: const Duration(milliseconds: 320),
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+          child: AnimatedSize(
+            duration: const Duration(milliseconds: 280),
             curve: Curves.easeOutCubic,
-            child: AnimatedDefaultTextStyle(
-              duration: const Duration(milliseconds: 320),
-              style: kStyle(
-                27,
-                weight: 600,
-                display: true,
-                height: 1.25,
-                color: active
-                    ? p.text
-                    : p.muted.withValues(alpha: past ? 0.45 : 0.7),
-              ),
-              child: active
-                  ? ShaderMask(
-                      // Um brilho em degradê passando pela linha atual.
-                      shaderCallback: (r) => LinearGradient(
-                        colors: [p.text, p.text, p.accent],
-                        stops: const [0, 0.55, 1],
-                      ).createShader(r),
-                      blendMode: BlendMode.srcIn,
-                      child: Text(text),
-                    )
-                  : Text(text),
-            ),
+            alignment: Alignment.centerLeft,
+            child: active
+                ? TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0.75, end: 1),
+                    duration: const Duration(milliseconds: 450),
+                    curve: Curves.easeOutBack,
+                    builder: (context, v, child) => Transform.scale(
+                      scale: v,
+                      alignment: Alignment.bottomLeft,
+                      child: child,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Critter(kind, size: 40, bounce: true),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.fromLTRB(14, 8, 14, 9),
+                            decoration: BoxDecoration(
+                              color: p.soft,
+                              borderRadius: LyricBubble.shape,
+                              border: Border.all(color: p.ink, width: 2.5),
+                              boxShadow: inkShadow(p, x: 2, y: 3),
+                            ),
+                            child: Text(text, style: style),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : Padding(
+                    padding: const EdgeInsets.fromLTRB(50, 4, 0, 4),
+                    child: Text(text, style: style),
+                  ),
           ),
         ),
       ),

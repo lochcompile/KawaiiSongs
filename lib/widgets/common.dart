@@ -7,7 +7,7 @@ import '../services/player_service.dart';
 import '../services/settings_service.dart';
 import '../theme/kawaii_theme.dart';
 import 'art.dart';
-import 'glass.dart';
+import 'doodle.dart';
 
 /// Botão redondo só com ícone (sempre com dica/rótulo para acessibilidade).
 class RoundIconButton extends StatelessWidget {
@@ -87,7 +87,7 @@ class SectionTitle extends StatelessWidget {
   }
 }
 
-/// Link pequeno na cor de destaque, ao lado do título de uma seção.
+/// Link pequeno na cor do traço, ao lado do título de uma seção.
 class SectionLink extends StatelessWidget {
   const SectionLink(this.text, {super.key, this.onTap});
   final String text;
@@ -97,7 +97,7 @@ class SectionLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final label = Text(
       text,
-      style: kStyle(13, weight: 800, color: context.kp.accent),
+      style: kStyle(12.5, weight: 900, color: context.kp.ink),
     );
     if (onTap == null) return label;
     return InkWell(
@@ -127,37 +127,26 @@ class KawaiiChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    final fg = selected ? p.onAccent : p.text;
-    final content = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[
-            Icon(icon, size: 16, color: fg),
-            const SizedBox(width: 6),
-          ],
-          Text(label, style: kStyle(13.5, weight: 800, color: fg)),
-        ],
-      ),
-    );
     return Semantics(
       selected: selected,
-      button: true,
-      child: selected
-          ? GradientButton(label: label, onPressed: onTap, child: content)
-          : Glass(
-              radius: 999,
-              blur: 0,
-              child: Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  customBorder: const StadiumBorder(),
-                  onTap: onTap,
-                  child: content,
-                ),
-              ),
-            ),
+      child: InkButton(
+        label: label,
+        onPressed: onTap,
+        fill: selected ? p.soft : p.paper,
+        shadow: selected,
+        borderWidth: 2,
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 16, color: p.ink),
+              const SizedBox(width: 6),
+            ],
+            Text(label, style: kStyle(13, weight: 800, color: p.text)),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -178,50 +167,51 @@ class PillButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    final content = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 20, color: filled ? p.onAccent : p.text),
-        const SizedBox(width: 8),
-        Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: kStyle(
-              14.5,
-              weight: 800,
-              color: filled ? p.onAccent : p.text,
+    final fg = filled ? p.onAccent : p.ink;
+    return InkButton(
+      onPressed: onPressed,
+      label: label,
+      fill: filled ? p.accent : p.paper,
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 20, color: fg),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: kStyle(14.5, weight: 900, color: fg),
             ),
           ),
-        ),
-      ],
-    );
-    const pad = EdgeInsets.symmetric(horizontal: 18, vertical: 12);
-    if (filled) {
-      return GradientButton(
-        onPressed: onPressed,
-        label: label,
-        padding: pad,
-        child: content,
-      );
-    }
-    return Glass(
-      radius: 999,
-      blur: 0,
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: onPressed,
-          child: Padding(padding: pad, child: content),
-        ),
+        ],
       ),
     );
   }
 }
 
-/// Uma linha de música de vidro: capinha, título, artista, duração e menu.
+/// Pílula com a duração da música (com traço).
+class DurationPill extends StatelessWidget {
+  const DurationPill(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: p.ink, width: 1.5),
+      ),
+      child: Text(text, style: kStyle(11.5, weight: 900, color: p.ink)),
+    );
+  }
+}
+
+/// Uma linha de música (caixinha com traço): capinha, título, artista, duração e menu.
 class SongTile extends StatelessWidget {
   const SongTile({
     super.key,
@@ -245,18 +235,24 @@ class SongTile extends StatelessWidget {
     final lib = context.watch<LibraryService>();
     final isCurrent = player.current == song;
     final liked = lib.isLiked(song);
-    return Glass(
-      radius: 20,
-      blur: 0,
+    return Panel(
+      radius: 16,
+      fill: isCurrent ? p.soft : null,
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
           onTap: onTap,
+          splashColor: p.ink.withValues(alpha: 0.1),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 2, 8),
+            padding: const EdgeInsets.fromLTRB(7, 7, 0, 7),
             child: Row(
               children: [
-                SongCover.forSong(song, size: coverSize, radius: 14),
+                SongCover.forSong(
+                  song,
+                  size: coverSize,
+                  radius: 12,
+                  bounce: isCurrent && player.isPlaying,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -266,20 +262,16 @@ class SongTile extends StatelessWidget {
                         song.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: kStyle(
-                          14.5,
-                          weight: 800,
-                          color: isCurrent ? p.accent : p.text,
-                        ),
+                        style: kStyle(14.5, weight: 900, color: p.text),
                       ),
                       const SizedBox(height: 1),
                       Row(
                         children: [
                           if (song.isOnline) ...[
                             Icon(
-                              Icons.cloud_rounded,
+                              Icons.cloud_outlined,
                               size: 15,
-                              color: p.accent,
+                              color: p.ink,
                               semanticLabel: 'Online',
                             ),
                             const SizedBox(width: 4),
@@ -314,17 +306,14 @@ class SongTile extends StatelessWidget {
                       height: 18,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.5,
-                        color: p.accent,
+                        color: p.ink,
                       ),
                     ),
                   )
                 else if (song.duration != null)
                   Padding(
                     padding: const EdgeInsets.only(left: 6),
-                    child: Text(
-                      formatDuration(song.duration!),
-                      style: kStyle(13, weight: 700, color: p.muted),
-                    ),
+                    child: DurationPill(formatDuration(song.duration!)),
                   ),
                 SongMenuButton(song: song, playlist: playlist),
               ],
@@ -356,7 +345,7 @@ class SongMenuButton extends StatelessWidget {
         minimumSize: WidgetStatePropertyAll(Size(36, 44)),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
-      icon: Icon(Icons.more_vert_rounded, color: p.muted),
+      icon: Icon(Icons.more_vert_rounded, color: p.ink),
       onSelected: (v) async {
         final player = context.read<PlayerService>();
         switch (v) {
@@ -409,6 +398,15 @@ class SongMenuButton extends StatelessWidget {
   }
 }
 
+/// O bichinho que "veste" cada tema (na ordem de [KawaiiThemes.all]).
+CritterKind themeCritter(int i) => const [
+  CritterKind.bunny,
+  CritterKind.cat,
+  CritterKind.bear,
+  CritterKind.chick,
+  CritterKind.panda,
+][i % 5];
+
 void _cycleTheme(BuildContext context) {
   final t = context.read<SettingsService>().nextTheme();
   showCuteSnack(context, 'Tema: ${t.name}');
@@ -416,13 +414,13 @@ void _cycleTheme(BuildContext context) {
 
 /// Botão de trocar de tema: toque troca para o próximo, segure para escolher.
 class ThemeSwitchButton extends StatelessWidget {
-  const ThemeSwitchButton({super.key, this.size = 44});
+  const ThemeSwitchButton({super.key, this.size = 42});
   final double size;
 
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsService>();
-    return GlassIconButton(
+    return InkIconButton(
       icon: Icons.palette_rounded,
       size: size,
       label:
@@ -443,9 +441,8 @@ class ThemeSwitchCard extends StatelessWidget {
     final settings = context.watch<SettingsService>();
     return Tooltip(
       message: 'Trocar tema (clique com o botão direito para escolher)',
-      child: Glass(
-        radius: 16,
-        blur: 0,
+      child: Panel(
+        radius: 14,
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
@@ -461,15 +458,9 @@ class ThemeSwitchCard extends StatelessWidget {
                     height: 36,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: p.accentGradient,
-                      boxShadow: [
-                        BoxShadow(
-                          color: p.accent.withValues(alpha: 0.5),
-                          blurRadius: 14,
-                          spreadRadius: -4,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
+                      color: p.accent,
+                      border: Border.all(color: p.ink, width: 2.5),
+                      boxShadow: inkShadow(p, x: 2, y: 3),
                     ),
                     child: Icon(
                       Icons.palette_rounded,
@@ -514,9 +505,8 @@ Future<void> showThemePicker(BuildContext context) {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Consumer<SettingsService>(
-          builder: (ctx, s, _) => Glass(
-            radius: 30,
-            tint: ctx.kp.surface.withValues(alpha: 0.8),
+          builder: (ctx, s, _) => Panel(
+            radius: 24,
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -532,19 +522,23 @@ Future<void> showThemePicker(BuildContext context) {
                   ),
                 ),
                 const SizedBox(height: 8),
-                for (final t in KawaiiThemes.all)
+                for (final (i, t) in KawaiiThemes.all.indexed)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: Container(
-                      width: 40,
-                      height: 40,
+                      width: 44,
+                      height: 44,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: LinearGradient(
-                          colors: [t.blobs[0], t.accent, t.blobs[2]],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [t.covers[0], t.accent],
                         ),
-                        border: Border.all(color: ctx.kp.glassEdge, width: 2),
+                        border: Border.all(color: t.ink, width: 2),
                       ),
+                      alignment: Alignment.center,
+                      child: Critter(themeCritter(i), size: 34),
                     ),
                     title: Text(
                       t.name,
@@ -557,7 +551,7 @@ Future<void> showThemePicker(BuildContext context) {
                     trailing: s.palette.id == t.id
                         ? Icon(
                             Icons.check_circle_rounded,
-                            color: ctx.kp.accent,
+                            color: ctx.kp.ink,
                             semanticLabel: 'Tema atual',
                           )
                         : null,
@@ -577,7 +571,13 @@ void showCuteSnack(BuildContext context, String text) {
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(text),
+        content: Row(
+          children: [
+            const Critter(CritterKind.bunny, size: 26),
+            const SizedBox(width: 8),
+            Expanded(child: Text(text)),
+          ],
+        ),
         duration: const Duration(milliseconds: 1600),
       ),
     );
@@ -632,7 +632,7 @@ Future<void> showAddToPlaylist(BuildContext context, Song song) async {
             const SizedBox(height: 8),
             for (final name in lib.playlistNames)
               ListTile(
-                leading: Icon(Icons.queue_music_rounded, color: p.accent),
+                leading: Icon(Icons.queue_music_rounded, color: p.ink),
                 title: Text(
                   name,
                   style: kStyle(15, weight: 700, color: p.text),
@@ -640,7 +640,7 @@ Future<void> showAddToPlaylist(BuildContext context, Song song) async {
                 onTap: () => Navigator.pop(ctx, name),
               ),
             ListTile(
-              leading: Icon(Icons.add_rounded, color: p.text),
+              leading: Icon(Icons.add_rounded, color: p.ink),
               title: Text(
                 'Criar nova playlist',
                 style: kStyle(15, weight: 700, color: p.text),
@@ -685,7 +685,7 @@ class EmptyBunny extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Bunny(size: 96),
+            const Bunny(size: 104),
             const SizedBox(height: 14),
             Text(
               title,
@@ -722,5 +722,70 @@ Future<void> importMusic(BuildContext context, {bool folder = false}) async {
     if (context.mounted) {
       showCuteSnack(context, 'Ops! Não consegui importar: $e');
     }
+  }
+}
+
+/// Faixa de título das páginas, com um bichinho espiando por cima da caixa.
+/// Deixe ~30 px livres acima dela para as orelhinhas.
+class PageBanner extends StatelessWidget {
+  const PageBanner({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.critter,
+    this.actions = const [],
+  });
+  final String title;
+  final String subtitle;
+  final CritterKind critter;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Panel(
+          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      subtitle,
+                      style: kStyle(12.5, weight: 800, color: p.muted),
+                    ),
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: kStyle(
+                        22,
+                        weight: 600,
+                        display: true,
+                        color: p.text,
+                        height: 1.15,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              for (final (i, a) in actions.indexed) ...[
+                if (i > 0) const SizedBox(width: 8),
+                a,
+              ],
+            ],
+          ),
+        ),
+        Positioned(
+          top: -34,
+          left: 14,
+          child: PeekingCritters([critter], size: 40),
+        ),
+      ],
+    );
   }
 }

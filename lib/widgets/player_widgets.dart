@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -7,7 +9,7 @@ import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
 import 'art.dart';
 import 'common.dart';
-import 'glass.dart';
+import 'doodle.dart';
 import 'lyrics_view.dart';
 
 void openPlayer(BuildContext context) {
@@ -26,55 +28,140 @@ void openPlayer(BuildContext context) {
   );
 }
 
-/// Play/pausa em degradê com brilho; vira uma rodinha enquanto a música online carrega.
-class PlayPauseButton extends StatelessWidget {
-  const PlayPauseButton({
-    super.key,
-    this.size = 68,
-    this.radius = 24,
-    this.iconSize = 34,
-  });
+/// Play/pausa redondo com orelhinhas de coelho que balançam enquanto toca;
+/// vira uma rodinha enquanto a música online carrega.
+class PlayPauseButton extends StatefulWidget {
+  const PlayPauseButton({super.key, this.size = 60, this.iconSize = 30});
   final double size;
-  final double radius;
   final double iconSize;
+
+  @override
+  State<PlayPauseButton> createState() => _PlayPauseButtonState();
+}
+
+class _PlayPauseButtonState extends State<PlayPauseButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ears = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1000),
+  );
+
+  @override
+  void dispose() {
+    _ears.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
     final player = context.watch<PlayerService>();
     final label = player.isPlaying ? 'Pausar' : 'Tocar';
-    return GradientButton(
-      label: label,
-      size: Size.square(size),
-      radius: radius,
-      onPressed: player.current == null ? null : player.togglePlay,
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 220),
-        transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
-        child: player.isLoading
-            ? SizedBox(
-                key: const ValueKey('loading'),
-                width: iconSize * 0.7,
-                height: iconSize * 0.7,
-                child: CircularProgressIndicator(
-                  strokeWidth: 3,
-                  color: p.onAccent,
-                ),
-              )
-            : Icon(
-                player.isPlaying
-                    ? Icons.pause_rounded
-                    : Icons.play_arrow_rounded,
-                key: ValueKey(player.isPlaying),
-                size: iconSize,
-                color: p.onAccent,
-              ),
+    if (player.isPlaying && motionOn(context)) {
+      if (!_ears.isAnimating) _ears.repeat();
+    } else if (_ears.isAnimating) {
+      _ears.stop();
+      _ears.value = 0;
+    }
+    final size = widget.size;
+    final earW = size * 0.3, earH = size * 0.39;
+    final shadow = [
+      Shadow(color: p.ink.withValues(alpha: 0.6), offset: const Offset(0, 1)),
+    ];
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // Orelhinhas atrás do botão.
+          AnimatedBuilder(
+            animation: _ears,
+            builder: (context, _) {
+              final lift = -2 * math.sin(_ears.value * math.pi);
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  for (final left in [true, false])
+                    Positioned(
+                      top: -size * 0.28 + lift,
+                      left: left ? size * 0.15 : null,
+                      right: left ? null : size * 0.15,
+                      child: Transform.rotate(
+                        angle: left ? -0.24 : 0.24,
+                        child: CustomPaint(
+                          size: Size(earW, earH),
+                          painter: _EarPainter(fill: p.accent, ink: p.ink),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+          InkButton(
+            label: label,
+            size: Size.square(size),
+            onPressed: player.current == null ? null : player.togglePlay,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 220),
+              transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
+              child: player.isLoading
+                  ? SizedBox(
+                      key: const ValueKey('loading'),
+                      width: widget.iconSize * 0.7,
+                      height: widget.iconSize * 0.7,
+                      child: const CircularProgressIndicator(
+                        strokeWidth: 3,
+                        color: Colors.white,
+                      ),
+                    )
+                  : Icon(
+                      player.isPlaying
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded,
+                      key: ValueKey(player.isPlaying),
+                      size: widget.iconSize,
+                      color: Colors.white,
+                      shadows: shadow,
+                    ),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// Mini player de vidro do celular, acima da barra de navegação.
+/// Uma orelhinha: arco por cima, aberta embaixo (fica escondida atrás do botão).
+class _EarPainter extends CustomPainter {
+  _EarPainter({required this.fill, required this.ink});
+  final Color fill;
+  final Color ink;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final path = Path()
+      ..moveTo(0, h)
+      ..lineTo(0, w / 2)
+      ..arcToPoint(Offset(w, w / 2), radius: Radius.circular(w / 2))
+      ..lineTo(w, h);
+    canvas.drawPath(path, Paint()..color = fill);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = ink
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_EarPainter old) => old.fill != fill || old.ink != ink;
+}
+
+/// Mini player do celular, acima da barra de navegação.
 class MiniPlayer extends StatelessWidget {
   const MiniPlayer({super.key});
 
@@ -85,9 +172,9 @@ class MiniPlayer extends StatelessWidget {
     final s = player.current;
     if (s == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-      child: Glass(
-        radius: 22,
+      padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+      child: Panel(
+        radius: 20,
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
@@ -95,11 +182,16 @@ class MiniPlayer extends StatelessWidget {
             child: Stack(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
+                  padding: const EdgeInsets.fromLTRB(7, 14, 9, 15),
                   child: Row(
                     children: [
-                      SongCover.forSong(s, size: 48, radius: 14),
-                      const SizedBox(width: 10),
+                      SongCover.forSong(
+                        s,
+                        size: 46,
+                        radius: 12,
+                        bounce: player.isPlaying,
+                      ),
+                      const SizedBox(width: 9),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,26 +200,26 @@ class MiniPlayer extends StatelessWidget {
                               s.title,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: kStyle(14, weight: 800, color: p.text),
+                              style: kStyle(14, weight: 900, color: p.text),
                             ),
                             Text(
                               s.artist,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: kStyle(12.5, weight: 600, color: p.muted),
+                              style: kStyle(12, weight: 700, color: p.muted),
                             ),
                           ],
                         ),
                       ),
-                      const PlayPauseButton(size: 46, radius: 46, iconSize: 24),
+                      const PlayPauseButton(size: 46, iconSize: 24),
                     ],
                   ),
                 ),
                 Positioned(
-                  left: 16,
-                  right: 16,
+                  left: 14,
+                  right: 14,
                   bottom: 5,
-                  child: _GradientProgress(value: player.progress),
+                  child: _DottedProgress(value: player.progress),
                 ),
               ],
             ),
@@ -138,28 +230,37 @@ class MiniPlayer extends StatelessWidget {
   }
 }
 
-class _GradientProgress extends StatelessWidget {
-  const _GradientProgress({required this.value});
+class _DottedProgress extends StatelessWidget {
+  const _DottedProgress({required this.value});
   final double value;
 
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(3),
-      child: Container(
-        height: 3,
-        color: p.text.withValues(alpha: 0.12),
-        alignment: Alignment.centerLeft,
-        child: FractionallySizedBox(
-          widthFactor: value.clamp(0.0, 1.0),
-          heightFactor: 1,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [p.accent2, p.accent]),
+    return SizedBox(
+      height: 4,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: DottedLinePainter(
+                color: p.ink.withValues(alpha: 0.4),
+                dot: 2,
+                gap: 2,
+              ),
             ),
           ),
-        ),
+          FractionallySizedBox(
+            widthFactor: value.clamp(0.0, 1.0),
+            heightFactor: 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: p.ink,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -183,11 +284,11 @@ class _SeekBarState extends State<SeekBar> {
     final total = player.duration;
     final value = _dragging ?? player.progress;
     final shown = _dragging != null ? total * _dragging! : player.position;
-    final times = kStyle(12, weight: 700, color: p.muted);
-    final slider = GradientSeekBar(
+    final times = kStyle(11.5, weight: 900, color: p.muted);
+    final slider = DottedSeekBar(
       value: value,
-      trackHeight: widget.compact ? 6 : 8,
-      thumbSize: widget.compact ? 14 : 18,
+      bob: player.isPlaying,
+      thumbSize: widget.compact ? 26 : 30,
       semanticValue: '${formatDuration(shown)} de ${formatDuration(total)}',
       onChanged: total == Duration.zero
           ? null
@@ -212,7 +313,7 @@ class _SeekBarState extends State<SeekBar> {
       children: [
         slider,
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2),
+          padding: const EdgeInsets.fromLTRB(2, 2, 2, 4),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -226,13 +327,67 @@ class _SeekBarState extends State<SeekBar> {
   }
 }
 
+/// Botãozinho redondo dos controles; quando ligado, ganha fundo e contorno.
+class ToggleCircle extends StatelessWidget {
+  const ToggleCircle({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.active = false,
+    this.size = 42,
+    this.iconSize = 24,
+  });
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+  final bool active;
+  final double size;
+  final double iconSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        button: true,
+        toggled: active ? true : null,
+        label: label,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: active ? p.soft : Colors.transparent,
+            border: Border.all(
+              color: active ? p.ink : Colors.transparent,
+              width: 2,
+            ),
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onPressed,
+              child: ExcludeSemantics(
+                child: Icon(icon, size: iconSize, color: p.ink),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class TransportControls extends StatelessWidget {
   const TransportControls({super.key, this.compact = false});
   final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.kp;
     final player = context.watch<PlayerService>();
     final repeatIcon = player.repeat == LoopMode.one
         ? Icons.repeat_one_rounded
@@ -242,52 +397,58 @@ class TransportControls extends StatelessWidget {
       LoopMode.all => 'Repetir: tudo',
       LoopMode.one => 'Repetir: esta música',
     };
-    final small = compact ? 38.0 : 44.0;
-    final gap = SizedBox(width: compact ? 8 : 0);
-    return Row(
-      mainAxisAlignment: compact
-          ? MainAxisAlignment.center
-          : MainAxisAlignment.spaceBetween,
-      mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
-      children: [
-        RoundIconButton(
-          icon: Icons.shuffle_rounded,
-          label: player.shuffle ? 'Aleatório: ligado' : 'Aleatório: desligado',
-          color: player.shuffle ? p.accent : p.text,
-          size: small,
-          iconSize: compact ? 20 : 24,
-          onPressed: player.toggleShuffle,
-        ),
-        gap,
-        RoundIconButton(
-          icon: Icons.skip_previous_rounded,
-          label: 'Anterior',
-          size: small,
-          iconSize: compact ? 24 : 30,
-          onPressed: player.previous,
-        ),
-        gap,
-        compact
-            ? const PlayPauseButton(size: 46, radius: 16, iconSize: 26)
-            : const PlayPauseButton(),
-        gap,
-        RoundIconButton(
-          icon: Icons.skip_next_rounded,
-          label: 'Próxima',
-          size: small,
-          iconSize: compact ? 24 : 30,
-          onPressed: player.next,
-        ),
-        gap,
-        RoundIconButton(
-          icon: repeatIcon,
-          label: repeatLabel,
-          color: player.repeat == LoopMode.off ? p.text : p.accent,
-          size: small,
-          iconSize: compact ? 20 : 24,
-          onPressed: player.cycleRepeat,
-        ),
-      ],
+    final small = compact ? 36.0 : 42.0;
+    final gap = SizedBox(width: compact ? 10 : 0);
+    return Padding(
+      // Espaço para as orelhinhas do botão de tocar.
+      padding: EdgeInsets.only(top: compact ? 12 : 16),
+      child: Row(
+        mainAxisAlignment: compact
+            ? MainAxisAlignment.center
+            : MainAxisAlignment.spaceBetween,
+        mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
+        children: [
+          ToggleCircle(
+            icon: Icons.shuffle_rounded,
+            label: player.shuffle
+                ? 'Aleatório: ligado'
+                : 'Aleatório: desligado',
+            active: player.shuffle,
+            size: small,
+            iconSize: compact ? 19 : 22,
+            onPressed: player.toggleShuffle,
+          ),
+          gap,
+          ToggleCircle(
+            icon: Icons.skip_previous_rounded,
+            label: 'Anterior',
+            size: small,
+            iconSize: compact ? 24 : 28,
+            onPressed: player.previous,
+          ),
+          gap,
+          compact
+              ? const PlayPauseButton(size: 44, iconSize: 24)
+              : const PlayPauseButton(),
+          gap,
+          ToggleCircle(
+            icon: Icons.skip_next_rounded,
+            label: 'Próxima',
+            size: small,
+            iconSize: compact ? 24 : 28,
+            onPressed: player.next,
+          ),
+          gap,
+          ToggleCircle(
+            icon: repeatIcon,
+            label: repeatLabel,
+            active: player.repeat != LoopMode.off,
+            size: small,
+            iconSize: compact ? 19 : 22,
+            onPressed: player.cycleRepeat,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -317,7 +478,7 @@ Future<void> showSleepTimer(BuildContext context) async {
             const SizedBox(height: 8),
             for (final m in [5, 15, 30, 45, 60])
               ListTile(
-                leading: Icon(Icons.bedtime_rounded, color: p.accent),
+                leading: Icon(Icons.bedtime_rounded, color: p.ink),
                 title: Text(
                   '$m minutos',
                   style: kStyle(15, weight: 700, color: p.text),
@@ -329,7 +490,7 @@ Future<void> showSleepTimer(BuildContext context) async {
               ),
             if (player.sleepAt != null)
               ListTile(
-                leading: Icon(Icons.alarm_off_rounded, color: p.text),
+                leading: Icon(Icons.alarm_off_rounded, color: p.ink),
                 title: Text(
                   'Desligar timer',
                   style: kStyle(15, weight: 700, color: p.text),
@@ -346,7 +507,7 @@ Future<void> showSleepTimer(BuildContext context) async {
   );
 }
 
-/// Barra de player de vidro na parte de baixo da versão Windows.
+/// Barra do player na parte de baixo da versão Windows.
 class DesktopPlayerBar extends StatelessWidget {
   const DesktopPlayerBar({super.key});
 
@@ -357,10 +518,10 @@ class DesktopPlayerBar extends StatelessWidget {
     final lib = context.watch<LibraryService>();
     final s = player.current;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-      child: Glass(
-        radius: 22,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+      child: Panel(
+        radius: 18,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         child: Row(
           children: [
             Expanded(
@@ -373,18 +534,23 @@ class DesktopPlayerBar extends StatelessWidget {
                         Flexible(
                           child: Text(
                             'Escolha uma música fofa!',
-                            style: kStyle(14, weight: 700, color: p.muted),
+                            style: kStyle(14, weight: 800, color: p.muted),
                           ),
                         ),
                       ],
                     )
                   : InkWell(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(14),
                       onTap: () => openPlayer(context),
                       child: Row(
                         children: [
-                          SongCover.forSong(s, size: 48, radius: 14),
-                          const SizedBox(width: 12),
+                          SongCover.forSong(
+                            s,
+                            size: 46,
+                            radius: 12,
+                            bounce: player.isPlaying,
+                          ),
+                          const SizedBox(width: 10),
                           Flexible(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -394,7 +560,7 @@ class DesktopPlayerBar extends StatelessWidget {
                                   s.title,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: kStyle(14, weight: 800, color: p.text),
+                                  style: kStyle(14, weight: 900, color: p.text),
                                 ),
                                 Text(
                                   s.artist,
@@ -402,7 +568,7 @@ class DesktopPlayerBar extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                   style: kStyle(
                                     12,
-                                    weight: 600,
+                                    weight: 700,
                                     color: p.muted,
                                   ),
                                 ),
@@ -415,13 +581,14 @@ class DesktopPlayerBar extends StatelessWidget {
                                 : Icons.favorite_border_rounded,
                             label: lib.isLiked(s) ? 'Descurtir' : 'Curtir',
                             color: lib.isLiked(s) ? p.accent : p.muted,
-                            iconSize: 20,
+                            iconSize: 22,
                             onPressed: () => lib.toggleLike(s),
                           ),
                         ],
                       ),
                     ),
             ),
+            const SizedBox(width: 12),
             const Expanded(
               flex: 4,
               child: Column(
@@ -432,6 +599,7 @@ class DesktopPlayerBar extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(width: 12),
             Expanded(
               flex: 3,
               child: Row(
@@ -441,30 +609,29 @@ class DesktopPlayerBar extends StatelessWidget {
                     RoundIconButton(
                       icon: Icons.lyrics_rounded,
                       label: 'Letra',
-                      color: p.muted,
                       iconSize: 20,
                       onPressed: () => openLyrics(context),
                     ),
-                  RoundIconButton(
+                  ToggleCircle(
                     icon: Icons.bedtime_rounded,
                     label: 'Timer de soneca',
-                    color: player.sleepAt != null ? p.accent : p.muted,
+                    active: player.sleepAt != null,
+                    size: 38,
                     iconSize: 20,
                     onPressed: () => showSleepTimer(context),
                   ),
+                  const SizedBox(width: 6),
                   Icon(
                     Icons.volume_up_rounded,
-                    color: p.muted,
-                    size: 20,
+                    color: p.ink,
+                    size: 22,
                     semanticLabel: 'Volume',
                   ),
                   const SizedBox(width: 8),
                   SizedBox(
-                    width: 120,
-                    child: GradientSeekBar(
+                    width: 110,
+                    child: InkLevelBar(
                       value: player.volume,
-                      trackHeight: 6,
-                      thumbSize: 14,
                       semanticValue: 'Volume ${(player.volume * 100).round()}%',
                       onChanged: player.setVolume,
                     ),
@@ -479,7 +646,7 @@ class DesktopPlayerBar extends StatelessWidget {
   }
 }
 
-/// Painel de vidro "Tocando agora" à direita na versão Windows.
+/// Janelinha "Tocando agora" à direita na versão Windows.
 class NowPlayingPanel extends StatelessWidget {
   const NowPlayingPanel({super.key});
 
@@ -492,101 +659,124 @@ class NowPlayingPanel extends StatelessWidget {
         ? player.queue.skip(player.index + 1).take(6).toList()
         : const [];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(0, 12, 12, 12),
+      padding: const EdgeInsets.fromLTRB(0, 14, 14, 14),
       child: SizedBox(
         width: 290,
-        child: Glass(
-          radius: 22,
-          padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
-          child: s == null
-              ? Center(
-                  child: Text(
-                    'Nada tocando ainda.\nQue tal buscar algo no YouTube Music?',
-                    textAlign: TextAlign.center,
-                    style: kStyle(14, weight: 700, color: p.muted),
-                  ),
-                )
-              : ListView(
-                  children: [
-                    Text(
-                      'Tocando agora',
-                      style: kStyle(13, weight: 800, color: p.muted),
-                    ),
-                    const SizedBox(height: 14),
-                    LayoutBuilder(
-                      builder: (_, c) => DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(28),
-                          boxShadow: [
-                            BoxShadow(
-                              color: p.accent.withValues(alpha: 0.5),
-                              blurRadius: 40,
-                              spreadRadius: -16,
-                              offset: const Offset(0, 20),
-                            ),
-                          ],
-                        ),
-                        child: SongCover.forSong(
-                          s,
-                          size: c.maxWidth,
-                          radius: 28,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      s.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: kStyle(
-                        19,
-                        weight: 600,
-                        display: true,
-                        color: p.text,
-                      ),
-                    ),
-                    Text(
-                      s.artist,
-                      style: kStyle(14, weight: 600, color: p.muted),
-                    ),
-                    const SizedBox(height: 14),
-                    const LyricsCard(compact: true),
-                    const SizedBox(height: 16),
-                    if (upNext.isNotEmpty) ...[
-                      Text(
-                        'A seguir',
-                        style: kStyle(13, weight: 800, color: p.muted),
-                      ),
-                      const SizedBox(height: 8),
-                      for (final (i, n) in upNext.indexed)
-                        InkWell(
-                          borderRadius: BorderRadius.circular(14),
-                          onTap: () => player.jumpTo(player.index + 1 + i),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 5),
-                            child: Row(
-                              children: [
-                                SongCover.forSong(n, size: 36, radius: 11),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Text(
-                                    n.title,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: kStyle(
-                                      13.5,
-                                      weight: 700,
-                                      color: p.text,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+        child: Panel(
+          child: Column(
+            children: [
+              const WindowBar(
+                title: 'tocando agora',
+                icon: Doodle.note,
+                buttons: [WinGlyph.minimize, WinGlyph.close],
+              ),
+              Expanded(
+                child: s == null
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(18),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Critter(CritterKind.cat, size: 64),
+                              const SizedBox(height: 10),
+                              Text(
+                                'Nada tocando ainda.\nQue tal buscar algo no YouTube Music?',
+                                textAlign: TextAlign.center,
+                                style: kStyle(14, weight: 800, color: p.muted),
+                              ),
+                            ],
                           ),
                         ),
-                    ],
-                  ],
-                ),
+                      )
+                    : ListView(
+                        padding: const EdgeInsets.fromLTRB(14, 18, 14, 10),
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            child: Polaroid(
+                              width: double.infinity,
+                              photoHeight: 150,
+                              angle: 0.026,
+                              twoTapes: true,
+                              big: true,
+                              caption: s.title,
+                              photo: SongPhoto(
+                                song: s,
+                                critterSize: 96,
+                                bounce: player.isPlaying,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            s.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: kStyle(
+                              18,
+                              weight: 600,
+                              display: true,
+                              color: p.text,
+                            ),
+                          ),
+                          Text(
+                            s.artist,
+                            style: kStyle(13, weight: 800, color: p.muted),
+                          ),
+                          const DashedDivider(),
+                          const LyricsCard(compact: true),
+                          if (upNext.isNotEmpty) ...[
+                            const DashedDivider(height: 22),
+                            Text(
+                              'A seguir',
+                              style: kStyle(
+                                14,
+                                weight: 600,
+                                display: true,
+                                color: p.ink,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            for (final (i, n) in upNext.indexed)
+                              InkWell(
+                                borderRadius: BorderRadius.circular(12),
+                                onTap: () =>
+                                    player.jumpTo(player.index + 1 + i),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 4,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      SongCover.forSong(
+                                        n,
+                                        size: 36,
+                                        radius: 10,
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: Text(
+                                          n.title,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: kStyle(
+                                            13.5,
+                                            weight: 800,
+                                            color: p.text,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ],
+                      ),
+              ),
+            ],
+          ),
         ),
       ),
     );

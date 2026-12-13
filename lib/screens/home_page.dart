@@ -7,7 +7,7 @@ import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
-import '../widgets/glass.dart';
+import '../widgets/doodle.dart';
 import 'playlist_page.dart';
 
 enum HomeMood { forYou, liked, recent, newest }
@@ -75,9 +75,12 @@ class _HomePageState extends State<HomePage> {
             (HomeMood.newest, 'Novidades'),
           ])
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.only(right: 7),
               child: KawaiiChip(
                 label: label,
+                icon: m == HomeMood.forYou
+                    ? Icons.favorite_border_rounded
+                    : null,
                 selected: _mood == m,
                 onTap: () => setState(() => _mood = m),
               ),
@@ -90,62 +93,22 @@ class _HomePageState extends State<HomePage> {
       slivers: [
         SliverPadding(
           padding: EdgeInsets.fromLTRB(
-            desktop ? 6 : 16,
-            desktop ? 14 : 8,
-            desktop ? 6 : 16,
+            desktop ? 4 : 14,
+            desktop ? 32 : 30,
+            desktop ? 4 : 14,
             24,
           ),
           sliver: SliverList.list(
             children: [
-              if (desktop)
-                Text(
-                  greeting(DateTime.now()),
-                  style: kStyle(30, weight: 600, display: true, color: p.text),
-                )
-              else
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            greeting(DateTime.now()),
-                            style: kStyle(13, weight: 700, color: p.muted),
-                          ),
-                          Text(
-                            'Oi, coelhinho',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: kStyle(
-                              26,
-                              weight: 600,
-                              display: true,
-                              color: p.text,
-                              height: 1.15,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const ThemeSwitchButton(),
-                    const SizedBox(width: 8),
-                    GlassIconButton(
-                      icon: Icons.add_rounded,
-                      label: 'Adicionar músicas do aparelho',
-                      onPressed: () => importMusic(context),
-                    ),
-                  ],
-                ),
-              const SizedBox(height: 14),
-              if (!empty) ...[chips, const SizedBox(height: 18)],
+              _Banner(desktop: desktop),
+              const SizedBox(height: 12),
+              if (!empty) ...[chips, const SizedBox(height: 14)],
               SectionTitle(
                 desktop ? 'Descobrir no YouTube Music' : 'Descobrir',
                 trailing: desktop ? null : const SectionLink('YouTube Music'),
               ),
-              const SizedBox(height: 10),
               _Discover(onExplore: widget.onExplore, grid: desktop),
-              const SizedBox(height: 18),
+              const SizedBox(height: 10),
               if (empty)
                 EmptyBunny(
                   title: 'Sua biblioteca está vazia',
@@ -202,7 +165,7 @@ class _HomePageState extends State<HomePage> {
                           .floorToDouble();
                       return Wrap(
                         spacing: 10,
-                        runSpacing: 8,
+                        runSpacing: 9,
                         children: [
                           for (final (i, s) in quick.indexed)
                             SizedBox(
@@ -218,7 +181,6 @@ class _HomePageState extends State<HomePage> {
                   ),
                 const SizedBox(height: 22),
                 SectionTitle('Suas playlists'),
-                const SizedBox(height: 10),
                 if (playlists.isEmpty)
                   Text(
                     'Crie playlists na Biblioteca ou pelo menu de cada música.',
@@ -226,9 +188,11 @@ class _HomePageState extends State<HomePage> {
                   )
                 else
                   SizedBox(
-                    height: 170,
+                    height: 176,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
+                      clipBehavior: Clip.none,
+                      padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
                       itemCount: playlists.length,
                       separatorBuilder: (_, _) => const SizedBox(width: 12),
                       itemBuilder: (context, i) =>
@@ -244,110 +208,138 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-/// Climas para descobrir músicas no YouTube Music: cartões em degradê com brilho.
+/// Faixa de boas-vindas com um bichinho espiando por cima.
+class _Banner extends StatelessWidget {
+  const _Banner({required this.desktop});
+  final bool desktop;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    final hello = _HomePageState.greeting(DateTime.now());
+    final Widget content;
+    if (desktop) {
+      content = Panel(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    hello,
+                    style: kStyle(
+                      26,
+                      weight: 600,
+                      display: true,
+                      color: p.text,
+                    ),
+                  ),
+                  Text(
+                    'O que vamos ouvir hoje?',
+                    style: kStyle(13.5, weight: 800, color: p.muted),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 120),
+          ],
+        ),
+      );
+    } else {
+      content = Panel(
+        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(hello, style: kStyle(12.5, weight: 800, color: p.muted)),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          'Oi, coelhinho',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: kStyle(
+                            20,
+                            weight: 600,
+                            display: true,
+                            color: p.text,
+                            height: 1.15,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      const DoodleIcon(Doodle.heart, size: 20),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const ThemeSwitchButton(),
+            const SizedBox(width: 8),
+            InkIconButton(
+              icon: Icons.add_rounded,
+              label: 'Adicionar músicas do aparelho',
+              onPressed: () => importMusic(context),
+            ),
+          ],
+        ),
+      );
+    }
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        content,
+        Positioned(
+          top: -34,
+          left: desktop ? null : 14,
+          right: desktop ? 18 : null,
+          child: PeekingCritters(
+            desktop
+                ? const [CritterKind.panda, CritterKind.cat]
+                : const [CritterKind.bunny],
+            size: 40,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Climas para descobrir músicas no YouTube Music: polaroides com bichinhos.
 class _Discover extends StatelessWidget {
   const _Discover({required this.onExplore, required this.grid});
   final ValueChanged<String> onExplore;
 
-  /// No Windows os cartões ficam numa grade de 3 colunas.
+  /// No Windows as polaroides ficam lado a lado, quebrando a linha.
   final bool grid;
 
   static const moods = [
-    ('Lo-fi fofinho', 'lofi cute', Motif.cloud, 0, 1),
-    ('J-pop', 'j-pop hits', Motif.star, 1, 2),
-    ('K-pop', 'k-pop hits', Motif.heart, 2, 3),
-    ('Anime', 'anime opening songs', Motif.moon, 3, 0),
-    ('City pop', 'japanese city pop', Motif.cherry, 0, 2),
-    ('Pop BR', 'pop brasileiro hits', Motif.star, 1, 3),
+    ('Lo-fi fofinho', 'lofi cute', CritterKind.bunny, 0),
+    ('J-pop', 'j-pop hits', CritterKind.cat, 1),
+    ('K-pop', 'k-pop hits', CritterKind.bear, 2),
+    ('Anime', 'anime opening songs', CritterKind.panda, 3),
+    ('City pop', 'japanese city pop', CritterKind.chick, 0),
+    ('Pop BR', 'pop brasileiro hits', CritterKind.cat, 2),
   ];
 
-  Widget _card(BuildContext context, int i) {
+  Widget _card(BuildContext context, int i, double width) {
     final p = context.kp;
-    final (label, query, motif, a, b) = moods[i];
-    const r = 20.0;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(r),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color.lerp(p.covers[a], p.accent2, 0.2)!,
-            Color.lerp(p.covers[b], p.accent, 0.4)!,
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: p.shade,
-            blurRadius: 20,
-            spreadRadius: -10,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(r),
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      stops: const [0, 0.5],
-                      colors: [
-                        Colors.white.withValues(alpha: 0.35),
-                        Colors.white.withValues(alpha: 0),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Positioned.fill(
-              child: Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  onTap: () => onExplore(query),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Opacity(
-                          opacity: 0.92,
-                          child: MotifIcon(motif, size: 26),
-                        ),
-                        Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style:
-                              kStyle(
-                                15.5,
-                                weight: 600,
-                                display: true,
-                                color: Colors.white,
-                              ).copyWith(
-                                shadows: const [
-                                  Shadow(
-                                    color: Color(0x2E000000),
-                                    blurRadius: 6,
-                                  ),
-                                ],
-                              ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+    final (label, query, kind, c) = moods[i];
+    return Polaroid(
+      width: width,
+      photoHeight: width * 0.71,
+      angle: i.isEven ? -0.044 : 0.035,
+      caption: label,
+      onTap: () => onExplore(query),
+      photo: ColoredBox(
+        color: p.cover(c),
+        child: Center(child: Critter(kind, size: width * 0.5)),
       ),
     );
   }
@@ -355,31 +347,26 @@ class _Discover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (grid) {
-      return LayoutBuilder(
-        builder: (context, c) {
-          final cols = c.maxWidth > 900 ? 6 : 3;
-          final w = ((c.maxWidth - (cols - 1) * 10) / cols).floorToDouble();
-          return Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (var i = 0; i < moods.length; i++)
-                SizedBox(width: w, height: 84, child: _card(context, i)),
-            ],
-          );
-        },
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
+        child: Wrap(
+          spacing: 14,
+          runSpacing: 22,
+          children: [
+            for (var i = 0; i < moods.length; i++) _card(context, i, 118),
+          ],
+        ),
       );
     }
     return SizedBox(
-      height: 96,
+      height: 158,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
-        padding: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.fromLTRB(4, 18, 4, 12),
         itemCount: moods.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 10),
-        itemBuilder: (context, i) =>
-            SizedBox(width: 124, child: _card(context, i)),
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
+        itemBuilder: (context, i) => _card(context, i, 104),
       ),
     );
   }
@@ -396,38 +383,44 @@ class PlaylistCard extends StatelessWidget {
   final int index;
   final double size;
 
+  static const _kinds = [
+    CritterKind.cat,
+    CritterKind.panda,
+    CritterKind.chick,
+    CritterKind.bear,
+    CritterKind.bunny,
+  ];
+
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
     final count = context.watch<LibraryService>().playlist(name).length;
-    return InkWell(
-      borderRadius: BorderRadius.circular(24),
-      onTap: () => Navigator.of(context)
-          .push(MaterialPageRoute(builder: (_) => PlaylistPage(name: name))),
-      child: SizedBox(
-        width: size,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SongCover(
-              colorIndex: index,
-              motif: Motif.values[(index + 3) % Motif.values.length],
-              size: size,
-              radius: 26,
+    return SizedBox(
+      width: size + 8,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Polaroid(
+            width: size,
+            photoHeight: size * 0.62,
+            angle: index.isEven ? 0.03 : -0.035,
+            caption: name,
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => PlaylistPage(name: name))),
+            photo: ColoredBox(
+              color: p.cover(index),
+              child: Center(
+                child: Critter(_kinds[index % _kinds.length], size: size * 0.5),
+              ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: kStyle(13.5, weight: 800, color: p.text),
-            ),
-            Text(
-              count == 1 ? '1 música' : '$count músicas',
-              style: kStyle(12, weight: 600, color: p.muted),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            count == 1 ? '1 música' : '$count músicas',
+            style: kStyle(12, weight: 800, color: p.muted),
+          ),
+        ],
       ),
     );
   }

@@ -5,7 +5,7 @@ import '../services/library_service.dart';
 import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/common.dart';
-import '../widgets/glass.dart';
+import '../widgets/doodle.dart';
 import '../widgets/player_widgets.dart';
 
 /// Uma lista de músicas com título: playlist, curtidas etc.
@@ -25,6 +25,7 @@ class PlaylistPage extends StatelessWidget {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
+          foregroundColor: p.ink,
           title: Text(
             name,
             style: kStyle(22, weight: 600, display: true, color: p.text),
@@ -32,7 +33,7 @@ class PlaylistPage extends StatelessWidget {
           actions: [
             IconButton(
               tooltip: 'Apagar playlist',
-              icon: Icon(Icons.delete_outline_rounded, color: p.muted),
+              icon: Icon(Icons.delete_outline_rounded, color: p.ink),
               onPressed: () async {
                 final ok = await showDialog<bool>(
                   context: context,
@@ -94,7 +95,7 @@ class PlaylistPage extends StatelessWidget {
                         const SizedBox(height: 14),
                         for (final (i, s) in songs.indexed)
                           Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
+                            padding: const EdgeInsets.only(bottom: 9),
                             child: SongTile(
                               song: s,
                               playlist: name,

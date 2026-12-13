@@ -4,8 +4,9 @@ import 'package:provider/provider.dart';
 import '../models/song.dart';
 import '../services/library_service.dart';
 import '../services/player_service.dart';
-import '../theme/kawaii_theme.dart';
+import '../widgets/art.dart';
 import '../widgets/common.dart';
+import '../widgets/doodle.dart';
 import 'home_page.dart';
 
 class LibraryPage extends StatefulWidget {
@@ -20,7 +21,6 @@ class _LibraryPageState extends State<LibraryPage> {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.kp;
     final lib = context.watch<LibraryService>();
     final player = context.read<PlayerService>();
     final List<Song> songs = switch (_tab) {
@@ -30,32 +30,29 @@ class _LibraryPageState extends State<LibraryPage> {
     };
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+      padding: const EdgeInsets.fromLTRB(14, 30, 14, 24),
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                'Biblioteca',
-                style: kStyle(28, weight: 600, display: true, color: p.text),
-              ),
-            ),
-            RoundIconButton(
+        PageBanner(
+          title: 'Biblioteca',
+          subtitle: 'suas coisinhas',
+          critter: CritterKind.bear,
+          actions: [
+            InkIconButton(
               icon: Icons.library_add_rounded,
               label: 'Adicionar músicas',
               onPressed: () => importMusic(context),
             ),
             if (LibraryService.canImportFolder)
-              RoundIconButton(
+              InkIconButton(
                 icon: Icons.create_new_folder_rounded,
                 label: 'Adicionar pasta',
                 onPressed: () => importMusic(context, folder: true),
               ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         Wrap(
-          spacing: 8,
+          spacing: 7,
           runSpacing: 8,
           children: [
             KawaiiChip(
@@ -101,8 +98,8 @@ class _LibraryPageState extends State<LibraryPage> {
             )
           else
             Wrap(
-              spacing: 14,
-              runSpacing: 14,
+              spacing: 16,
+              runSpacing: 22,
               children: [
                 for (final (i, n) in lib.playlistNames.indexed)
                   PlaylistCard(name: n, index: i, size: 140),
@@ -135,7 +132,7 @@ class _LibraryPageState extends State<LibraryPage> {
           const SizedBox(height: 12),
           for (final (i, s) in songs.indexed)
             Padding(
-              padding: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.only(bottom: 9),
               child: SongTile(
                 song: s,
                 onTap: () => player.playQueue(songs, start: i),
