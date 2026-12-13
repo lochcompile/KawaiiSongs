@@ -54,6 +54,8 @@ android {
         release {
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug")
+            // O kit do Spotify usa reflexão: veja proguard-rules.pro.
+            proguardFiles("proguard-rules.pro")
         }
     }
 }
