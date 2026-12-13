@@ -1,0 +1,301 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:spotify_sdk/spotify_sdk.dart';
+
+import '../l10n/l10n.dart';
+import '../models/song.dart';
+import 'discover_service.dart' show artistKey, titleKey;
+import 'remote_player.dart';
+
+/// O endereço de volta cadastrado no painel do Spotify (igual ao do
+/// AndroidManifest.xml).
+const spotifyRedirectUrl = 'spotify-sdk://auth';
+
+/// Client ID padrão (dá para trocar em Ajustes ou ao montar o app com
+/// --dart-define=SPOTIFY_CLIENT_ID=...). Não é segredo: o Spotify trata o
+/// app do celular como "público".
+const spotifyDefaultClientId = String.fromEnvironment('SPOTIFY_CLIENT_ID');
+
+/// O que o KawaiiSongs usa do kit oficial do Spotify. Separado para os testes.
+abstract class SpotifyBridge {
+  Future<bool> isInstalled();
+  Future<void> connect(String clientId);
+  Future<String> token(String clientId);
+  Future<void> play(String uri);
+  Future<void> pause();
+  Future<void> resume();
+  Future<void> seek(Duration to);
+  Stream<RemoteState> states();
+}
+
+/// O kit oficial de verdade (Spotify App Remote + login do Spotify).
+class SdkSpotifyBridge implements SpotifyBridge {
+  @override
+  Future<bool> isInstalled() => SpotifySdk.isSpotifyInstalled();
+
+  @override
+  Future<void> connect(String clientId) async {
+    final ok = await SpotifySdk.connectToSpotifyRemote(
+      clientId: clientId,
+      redirectUrl: spotifyRedirectUrl,
+      scope: 'app-remote-control',
+      playerName: 'KawaiiSongs',
+    );
+    if (!ok) throw StateError('o Spotify recusou a conexão');
+  }
+
+  @override
+  Future<String> token(String clientId) => SpotifySdk.getAccessToken(
+    clientId: clientId,
+    redirectUrl: spotifyRedirectUrl,
+    scope: 'app-remote-control',
+  );
+
+  @override
+  Future<void> play(String uri) => SpotifySdk.play(spotifyUri: uri);
+  @override
+  Future<void> pause() => SpotifySdk.pause();
+  @override
+  Future<void> resume() => SpotifySdk.resume();
+  @override
+  Future<void> seek(Duration to) =>
+      SpotifySdk.seekTo(positionedMilliseconds: to.inMilliseconds);
+
+  @override
+  Stream<RemoteState> states() => SpotifySdk.subscribePlayerState().map((p) {
+    final t = p.track;
+    return RemoteState(
+      // O Spotify às vezes troca a faixa por outra igual do seu país; o
+      // linkedFromUri é a que pedimos.
+      key: t == null ? null : (t.linkedFromUri ?? t.uri),
+      playing: !p.isPaused,
+      position: Duration(milliseconds: p.playbackPosition),
+      duration: Duration(milliseconds: t?.duration ?? 0),
+    );
+  });
+}
+
+/// Toca pelo app do Spotify (conta Premium: sem anúncios, qualquer música).
+/// As músicas da busca vêm do YouTube Music; aqui achamos a mesma no Spotify.
+class SpotifyRemote extends TrackingRemote {
+  SpotifyRemote({
+    required this._clientId,
+    SpotifyBridge? bridge,
+    http.Client? client,
+    super.clock,
+  }) : _bridge = bridge ?? SdkSpotifyBridge(),
+       _http = client ?? http.Client();
+
+  final String Function() _clientId;
+  final SpotifyBridge _bridge;
+  final http.Client _http;
+  bool _connected = false;
+  String? _token;
+  Stream<RemoteState>? _states;
+
+  /// Já achadas: nome+artista → endereço no Spotify.
+  final Map<String, String> _found = {};
+
+  @override
+  String get name => 'Spotify';
+
+  @override
+  Stream<RemoteState> get states => _states ??= _bridge.states();
+
+  String _id() {
+    final id = _clientId().trim();
+    if (id.isEmpty) {
+      throw RemoteUnavailable(
+        const Msg(
+          'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).',
+        ),
+      );
+    }
+    return id;
+  }
+
+  Future<void> _connect(String id) async {
+    if (_connected) return;
+    if (!await _bridge.isInstalled()) {
+      throw RemoteUnavailable(
+        const Msg('O app do Spotify não está instalado neste celular.'),
+      );
+    }
+    try {
+      await _bridge.connect(id);
+      _connected = true;
+    } catch (e) {
+      throw RemoteUnavailable(
+        const Msg(
+          'O Spotify não deixou conectar. Abra o Spotify e entre na conta; '
+          'confira também o Client ID e se o seu e-mail está em "Users" no '
+          'painel do Spotify (veja docs/SPOTIFY.md).',
+        ),
+        _short(e),
+      );
+    }
+  }
+
+  @override
+  Future<void> play(Song song) async {
+    final id = _id();
+    await _connect(id);
+    final uri = await find(song, id);
+    if (uri == null) {
+      throw RemoteUnavailable(
+        Msg('Não achei "{title}" no Spotify.', {'title': song.title}),
+      );
+    }
+    startTracking(expectedKey: uri);
+    try {
+      await _bridge.play(uri);
+    } catch (e) {
+      // A conexão pode ter caído (o Spotify foi fechado): tenta mais uma vez.
+      _connected = false;
+      try {
+        await _connect(id);
+        await _bridge.play(uri);
+      } on RemoteUnavailable {
+        rethrow;
+      } catch (e) {
+        throw RemoteUnavailable(
+          const Msg(
+            'O Spotify não tocou. Para escolher a música é preciso ter o '
+            'Spotify Premium.',
+          ),
+          _short(e),
+        );
+      }
+    }
+  }
+
+  /// O endereço da mesma música no Spotify (pela busca oficial dele).
+  @visibleForTesting
+  Future<String?> find(Song song, String clientId) async {
+    final cacheKey = '${artistKey(song.artist)}|${titleKey(song.title)}';
+    final cached = _found[cacheKey];
+    if (cached != null) return cached;
+    final hasArtist = song.artist != Song.unknownArtist;
+    final queries = [
+      if (hasArtist) 'track:"${song.title}" artist:"${song.artist}"',
+      [song.title, if (hasArtist) song.artist].join(' '),
+    ];
+    for (final q in queries) {
+      final items = await _search(q, clientId);
+      final best = pickSpotifyTrack(items, song);
+      if (best != null) return _found[cacheKey] = best;
+    }
+    return null;
+  }
+
+  Future<List<SpotifyTrack>> _search(String q, String clientId) async {
+    for (var attempt = 0; attempt < 2; attempt++) {
+      final token = _token ??= await _getToken(clientId);
+      final res = await _http
+          .get(
+            Uri.https('api.spotify.com', '/v1/search', {
+              'q': q,
+              'type': 'track',
+              'limit': '8',
+              'market': 'from_token',
+            }),
+            headers: {'Authorization': 'Bearer $token'},
+          )
+          .timeout(const Duration(seconds: 12));
+      if (res.statusCode == 401) {
+        _token = null; // venceu (dura 1 hora): pede outro
+        continue;
+      }
+      if (res.statusCode != 200) {
+        throw RemoteUnavailable(
+          const Msg('A busca do Spotify falhou. Tente de novo.'),
+          'search ${res.statusCode}',
+        );
+      }
+      return parseSpotifyTracks(jsonDecode(utf8.decode(res.bodyBytes)));
+    }
+    throw RemoteUnavailable(
+      const Msg('A busca do Spotify falhou. Tente de novo.'),
+      'search 401',
+    );
+  }
+
+  Future<String> _getToken(String clientId) async {
+    try {
+      return await _bridge.token(clientId);
+    } catch (e) {
+      throw RemoteUnavailable(
+        const Msg(
+          'O Spotify não deixou conectar. Abra o Spotify e entre na conta; '
+          'confira também o Client ID e se o seu e-mail está em "Users" no '
+          'painel do Spotify (veja docs/SPOTIFY.md).',
+        ),
+        _short(e),
+      );
+    }
+  }
+
+  @override
+  Future<void> pause() => _bridge.pause();
+  @override
+  Future<void> resume() => _bridge.resume();
+  @override
+  Future<void> seek(Duration to) => _bridge.seek(to);
+
+  @override
+  void dispose() {
+    super.dispose();
+    _http.close();
+  }
+
+  static String _short(Object e) {
+    final t = e.toString().split('\n').first.trim();
+    return t.length > 160 ? '${t.substring(0, 160)}…' : t;
+  }
+}
+
+/// Uma faixa da busca do Spotify.
+class SpotifyTrack {
+  const SpotifyTrack(this.uri, this.name, this.artists);
+  final String uri;
+  final String name;
+  final List<String> artists;
+}
+
+List<SpotifyTrack> parseSpotifyTracks(Object? json) {
+  final items =
+      ((json as Map?)?['tracks'] as Map?)?['items'] as List? ?? const [];
+  return [
+    for (final it in items)
+      if (it is Map && it['uri'] is String)
+        SpotifyTrack(it['uri'] as String, it['name'] as String? ?? '', [
+          for (final a in (it['artists'] as List? ?? const []))
+            if (a is Map && a['name'] is String) a['name'] as String,
+        ]),
+  ];
+}
+
+/// A faixa que mais parece a música: mesmo nome e artista, senão mesmo
+/// artista, senão a primeira da busca.
+SpotifyTrack? _best(List<SpotifyTrack> items, Song song) {
+  if (items.isEmpty) return null;
+  final t = titleKey(song.title);
+  final a = artistKey(song.artist);
+  bool sameArtist(SpotifyTrack x) =>
+      x.artists.any((n) => artistKey(n) == a || a.contains(artistKey(n)));
+  return items.firstWhere(
+    (x) => titleKey(x.name) == t && sameArtist(x),
+    orElse: () => items.firstWhere(
+      (x) =>
+          sameArtist(x) &&
+          (titleKey(x.name).contains(t) || t.contains(titleKey(x.name))),
+      orElse: () => items.firstWhere(sameArtist, orElse: () => items.first),
+    ),
+  );
+}
+
+String? pickSpotifyTrack(List<SpotifyTrack> items, Song song) =>
+    _best(items, song)?.uri;

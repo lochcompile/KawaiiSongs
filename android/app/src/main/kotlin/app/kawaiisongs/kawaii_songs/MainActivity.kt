@@ -11,5 +11,8 @@ class MainActivity : AudioServiceActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, KawaiiEqualizer.CHANNEL)
             .setMethodCallHandler(KawaiiEqualizer::handle)
+        val ytMusic = YtMusicApp(applicationContext)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, YtMusicApp.CHANNEL)
+            .setMethodCallHandler(ytMusic::handle)
     }
 }

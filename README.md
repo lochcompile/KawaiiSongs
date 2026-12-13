@@ -27,6 +27,7 @@ com músicas do YouTube Music e das suas pastas.**
 ## O que ele faz
 
 - **Busca e toca do YouTube Music**: só o áudio, sem anúncios, direto no app (veja o aviso abaixo). A busca é a do próprio YouTube Music, com abas **Tudo, Músicas, Álbuns, Artistas, Playlists e Clipes**: o "melhor resultado" em destaque, as faixas oficiais (não os clipes) e páginas de **álbum** e de **artista** (mais tocadas, álbuns, singles, parecidos). Um álbum ou playlist vira playlist sua com **Salvar como playlist**
+- **Toca pelo Spotify ou pelo YouTube Music oficiais (Android)**: o YouTube barra o áudio tocado fora dos apps dele, então em **Ajustes › Tocar músicas online por** dá para escolher o **Spotify** ou o **YouTube Music**. O app oficial toca, com a conta Premium de quem usa (sem anúncios, com a tela apagada), e o KawaiiSongs continua com a busca, a fila, a letra, o Descobrir e os controles. Veja [docs/SPOTIFY.md](docs/SPOTIFY.md)
 - **Áudio oficial por padrão, clipe se quiser**: tocou um clipe? O app troca sozinho pela gravação de estúdio da mesma música (sem falas nem barulhos do vídeo). No player, a chave **Áudio | Clipe** troca para o som do clipe e volta
 - **Descobrir, com sugestões do seu gosto**: o app lembra o que você ouviu, até onde ouviu, o que pulou e o que pesquisou, e monta um mix "Feito pra você" com músicas novas parecidas, cada uma dizendo o porquê ("Porque você ouviu…"). Tem prateleiras por música, "Ouvidas recentemente", "Suas buscas" e um **✕ Não curti** que ensina o algoritmo. Tudo fica só no aparelho (veja [Como o Descobrir escolhe](#como-o-descobrir-escolhe))
 - **Climas**: cartões (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
@@ -71,6 +72,13 @@ Não tem servidor nem conta: o "algoritmo" roda no próprio aparelho, em
 As sugestões se atualizam sozinhas depois de 6 horas ou de 8 músicas novas, ou no botão de atualizar.
 
 ## Sobre o YouTube Music
+
+**Para tocar sem falhas, use o Spotify ou o YouTube Music oficiais** (Ajustes ›
+Tocar músicas online por; guia em [docs/SPOTIFY.md](docs/SPOTIFY.md)). O Spotify
+é ligado pelo kit oficial dele ([spotify_sdk](https://pub.dev/packages/spotify_sdk)):
+a música é achada pela busca do Spotify com o mesmo nome e artista. O YouTube
+Music oficial é aberto na música e acompanhado pelos controles de mídia do
+Android. O jeito "Direto do YouTube" abaixo costuma ser barrado pelo YouTube.
 
 Como o Blazify, o KawaiiSongs conversa com o YouTube Music do mesmo jeito que o site
 music.youtube.com (a API interna dele, sem conta) para buscar músicas, álbuns e artistas, e usa a
@@ -129,7 +137,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 126 testes
+flutter test                  # 139 testes
 KAWAII_LIVE=1 flutter test test/live   # confere com o YouTube Music de verdade
 ```
 
@@ -167,6 +175,9 @@ lib/
   services/
     library_service.dart       # biblioteca, curtidas, playlists, importar (salvo no aparelho)
     player_service.dart        # fila, aleatório, repetir, timer de soneca
+    remote_player.dart         # tocar por um app oficial e acompanhar
+    spotify_remote.dart        # pelo Spotify (kit oficial + busca do Spotify)
+    ytmusic_app_remote.dart    # pelo app do YouTube Music (controles do Android)
     online_music.dart          # busca, rádio e áudio do YouTube Music (com plano B)
     ytmusic.dart               # leitura do YouTube Music: busca, álbum, artista, rádio
     audio_backend.dart         # tocador: just_audio no Android, audioplayers no Windows
@@ -175,7 +186,7 @@ lib/
     history_service.dart       # o que foi ouvido, pulado e pesquisado (no aparelho)
     discover_service.dart      # o algoritmo do Descobrir
     lyrics_search.dart         # "Aparece na letra"
-    settings_service.dart      # tema e idioma
+    settings_service.dart      # tema, idioma e por onde tocar
     google_account.dart        # login oficial do Google (Android e Windows)
     youtube_library.dart       # YouTube Data API: curtidas e playlists da conta
     account_service.dart       # entrar, listar e trazer para a biblioteca

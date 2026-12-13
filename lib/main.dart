@@ -20,6 +20,9 @@ import 'services/lyrics_service.dart';
 import 'services/media_handler.dart';
 import 'services/online_music.dart';
 import 'services/player_service.dart';
+import 'services/remote_player.dart';
+import 'services/spotify_remote.dart';
+import 'services/ytmusic_app_remote.dart';
 import 'services/settings_service.dart';
 import 'theme/kawaii_theme.dart';
 
@@ -46,6 +49,17 @@ Future<void> main() async {
       audio: audio,
       mediaHandler: media,
       online: YouTubeMusicSource(),
+      remotes: Platform.isAndroid
+          ? {
+              PlayVia.spotify: SpotifyRemote(
+                clientId: () {
+                  final id = SettingsService.spotifyClientIdIn(prefs);
+                  return id.isNotEmpty ? id : spotifyDefaultClientId;
+                },
+              ),
+              PlayVia.youtubeMusic: YtMusicAppRemote(),
+            }
+          : const {},
       lyricsSources: [const LocalLrcSource(), LrcLibSource()],
       googleLogin: platformGoogleLogin(),
     ),
@@ -62,7 +76,11 @@ class KawaiiSongsApp extends StatelessWidget {
     this.googleLogin = const NoGoogleLogin(),
     this.googleHttp,
     this.mediaHandler,
+    this.remotes = const {},
   });
+
+  /// Apps oficiais que tocam as músicas online (Spotify, YouTube Music).
+  final Map<PlayVia, RemotePlayer> remotes;
 
   final SharedPreferences prefs;
   final AudioBackend audio;
@@ -85,6 +103,7 @@ class KawaiiSongsApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         Provider<OnlineMusic?>.value(value: online),
+        Provider<Map<PlayVia, RemotePlayer>>.value(value: remotes),
         ChangeNotifierProvider(create: (_) => SettingsService(prefs)),
         ChangeNotifierProvider(create: (_) => LibraryService(prefs)),
         ChangeNotifierProvider(create: (_) => HistoryService(prefs)),
@@ -121,6 +140,11 @@ class KawaiiSongsApp extends StatelessWidget {
               onSongEnded: history.recordEnd,
             );
             mediaHandler?.attach(player);
+            // Por onde tocar as músicas online: segue o que está em Ajustes.
+            final settings = ctx.read<SettingsService>();
+            void sync() => player.remote = remotes[settings.playVia];
+            sync();
+            settings.addListener(sync);
             return player;
           },
         ),

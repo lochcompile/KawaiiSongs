@@ -138,6 +138,7 @@ const jaStrings = <String, String>{
   '{i} de {n}': '{i} / {n}',
   'Descurtir': 'お気に入りをはずす',
   'Curtir': 'お気に入り',
+  'tocando pelo {app}': '{app} で再生中',
   'tocando': '再生中',
   'Soneca às {time}': '{time}におやすみ',
   'Fila': '再生キュー',
@@ -206,6 +207,15 @@ const jaStrings = <String, String>{
   'Porque você curte {artist}': '{artist}が好きなあなたに',
   'Parecida com a sua busca "{q}"': '「{q}」の検索に似ている曲',
   'Combina com várias que você ouve': 'よく聴く曲たちにぴったり',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Spotify の Client ID がありません。設定に入れてください（docs/SPOTIFY.md を参照）。',
+  'O app do Spotify não está instalado neste celular.':
+      'このスマホに Spotify アプリが入っていません。',
+  'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify に接続できませんでした。Spotify を開いてログインしてください。Client ID と、Spotify のダッシュボードの「Users」にメールアドレスがあるかも確認してください（docs/SPOTIFY.md を参照）。',
+  'Não achei "{title}" no Spotify.': 'Spotify で「{title}」が見つかりませんでした。',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify で再生できませんでした。曲を選んで再生するには Spotify Premium が必要です。',
+  'A busca do Spotify falhou. Tente de novo.': 'Spotify の検索に失敗しました。もう一度どうぞ。',
   'O limite diário de importação do YouTube acabou. Tente de novo amanhã.':
       'YouTubeの1日の読みこみ上限に達しました。また明日ためしてね。',
   'A API do YouTube não está ligada no Google Cloud deste app.':
@@ -215,6 +225,12 @@ const jaStrings = <String, String>{
       'Googleがこのアカウントを読ませてくれませんでした。ログアウトして、もう一度ログインしてね。',
   'O YouTube não respondeu direito (erro {code}).':
       'YouTubeからうまく返事がありませんでした（エラー {code}）。',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      '「{title}」を再生できませんでした。ファイルはまだありますか？',
+  'O app do YouTube Music não está instalado neste celular.':
+      'このスマホに YouTube Music アプリが入っていません。',
+  'Falta a permissão para o KawaiiSongs acompanhar o YouTube Music: em Ajustes, toque em "Dar permissão".':
+      'KawaiiSongs が YouTube Music を見守るための許可がありません。設定で「許可する」をタップしてください。',
   'Coelhinha dançando': 'おどるうさぎ',
   'Coelhinha do KawaiiSongs': 'KawaiiSongsのうさぎ',
   'Online': 'オンライン',
@@ -258,6 +274,18 @@ const jaStrings = <String, String>{
   'Letra sem tempos · toque para ver inteira': 'タイミングなしの歌詞 · タップでぜんぶ見る',
   'Melhor resultado': 'トップの結果',
   'Abrir': '開く',
+  'Tocar músicas online por': 'オンラインの曲の再生方法',
+  'Direto do YouTube': 'YouTube から直接',
+  'O YouTube costuma barrar o áudio tocado fora dos apps dele. Se não tocar, escolha o Spotify ou o YouTube Music.': 'YouTube は自分のアプリ以外での再生をよく止めます。再生できないときは Spotify か YouTube Music を選んでください。',
+  'Toca pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Spotify アプリとそのアカウントで再生します。Premium なら広告なしでどの曲でも。無料プランでは Spotify のルール（広告とシャッフル）になります。',
+  'Client ID do Spotify': 'Spotify の Client ID',
+  'do painel do Spotify (veja o guia)': 'Spotify のダッシュボードから（ガイドを参照）',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      '無料の登録は一度だけ：アプリの GitHub の docs/SPOTIFY.md。',
+  'Toca pelo app do YouTube Music, com a conta dele. Com Premium: sem anúncios e com a tela apagada. Ao escolher uma música, o YouTube Music abre por um instante; depois é só voltar para cá.': 'YouTube Music アプリとそのアカウントで再生します。Premium なら広告なし、画面オフでも再生。曲を選ぶと YouTube Music が一瞬開くので、そのあとこちらに戻ってください。',
+  'Permissão dada': '許可済み',
+  'Para o KawaiiSongs ver o que está tocando e pausar/pular, o Android pede a permissão "Acesso às notificações". Nenhuma notificação é lida.': 'KawaiiSongs が再生中の曲を表示して一時停止・スキップするには、Android の「通知へのアクセス」の許可が必要です。通知は読みません。',
+  'Dar permissão': '許可する',
   'Pausar': '一時停止',
   '{a} de {b}': '{a} / {b}',
   'Repetir: desligado': 'リピート：オフ',
@@ -308,4 +336,7 @@ const jaStrings = <String, String>{
   'Músicas curtidas': '高評価した曲',
   'Artista desconhecido': '不明なアーティスト',
   'arquivo .lrc': '.lrcファイル',
+  'O YouTube não deixou tocar "{title}". Em Ajustes, escolha tocar pelo Spotify ou pelo YouTube Music.': 'YouTube が「{title}」を再生させてくれませんでした。設定で Spotify か YouTube Music での再生を選んでください。',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      '「{title}」を再生できませんでした。ネット接続を確認してもう一度どうぞ。',
 };

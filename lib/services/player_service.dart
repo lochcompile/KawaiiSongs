@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../models/song.dart';
 import 'audio_backend.dart';
 import 'online_music.dart';
+import 'remote_player.dart';
 
 enum LoopMode { off, all, one }
 
@@ -79,6 +80,43 @@ class PlayerService extends ChangeNotifier {
   /// Clipes que a pessoa escolheu ouvir (senão vale a versão em áudio).
   final Set<String> _wantsVideo = {};
 
+  /// App oficial que toca as músicas online (Spotify, YouTube Music), ou null
+  /// para tocar direto.
+  RemotePlayer? _remote;
+  StreamSubscription<RemotePlayback>? _remoteSub;
+
+  /// A música atual está tocando no app oficial.
+  bool _onRemote = false;
+
+  RemotePlayer? get remote => _remote;
+  set remote(RemotePlayer? r) {
+    if (identical(r, _remote)) return;
+    if (_onRemote) {
+      _remote?.pause().ignore();
+      _onRemote = false;
+      _playing = false;
+    }
+    _remoteSub?.cancel();
+    _remote = r;
+    _remoteSub = r?.playback.listen(_onRemotePlayback);
+    notifyListeners();
+  }
+
+  /// "Spotify" / "YouTube Music" quando a música atual toca por lá.
+  String? get playingVia => _onRemote ? _remote?.name : null;
+
+  void _onRemotePlayback(RemotePlayback p) {
+    if (!_onRemote || _loading) return;
+    if (p.ended) {
+      _onCompleted();
+      return;
+    }
+    _playing = p.playing;
+    _position = p.position;
+    if (p.duration > Duration.zero) _duration = p.duration;
+    notifyListeners();
+  }
+
   List<Song> get queue => List.unmodifiable(_queue);
   int get index => _index;
   Song? get current =>
@@ -106,7 +144,7 @@ class PlayerService extends ChangeNotifier {
   }
 
   /// Dá para trocar entre o áudio e o clipe.
-  bool get canSwitchVersion => versions?.hasBoth ?? false;
+  bool get canSwitchVersion => !_onRemote && (versions?.hasBoth ?? false);
 
   /// Tocando a versão do clipe.
   bool get onVideo {
@@ -181,10 +219,10 @@ class PlayerService extends ChangeNotifier {
   Future<void> togglePlay() async {
     if (current == null) return;
     if (_playing) {
-      await _audio.pause();
+      await (_onRemote ? _remote!.pause() : _audio.pause());
       _playing = false;
     } else {
-      await _audio.resume();
+      await (_onRemote ? _remote!.resume() : _audio.resume());
       _playing = true;
     }
     notifyListeners();
@@ -197,7 +235,8 @@ class PlayerService extends ChangeNotifier {
     } else if (_repeat == LoopMode.all) {
       _index = 0;
     } else {
-      await _audio.stop();
+      // Fim da fila. No app oficial, para também a música que ele puxou sozinho.
+      await (_onRemote ? _remote!.pause() : _audio.stop());
       _playing = false;
       _position = Duration.zero;
       notifyListeners();
@@ -224,7 +263,7 @@ class PlayerService extends ChangeNotifier {
   }
 
   Future<void> seek(Duration to) async {
-    await _audio.seek(to);
+    await (_onRemote ? _remote!.seek(to) : _audio.seek(to));
     _position = to;
     notifyListeners();
   }
@@ -327,8 +366,16 @@ class PlayerService extends ChangeNotifier {
     _playing = true;
     _loading = s.isOnline;
     notifyListeners();
+    final remote = _remote;
     try {
-      if (s.isOnline) {
+      if (s.isOnline && remote != null) {
+        // Pelo app oficial (Spotify / YouTube Music): ele toca, nós acompanhamos.
+        if (!_onRemote) await _audio.stop();
+        _onRemote = true;
+        await remote.play(s);
+        if (request != _request) return;
+      } else if (s.isOnline) {
+        await _leaveRemote();
         final source = online;
         if (source == null) throw StateError('sem fonte online');
         // Ao mesmo tempo: o endereço do áudio e qual versão é esta.
@@ -357,6 +404,7 @@ class PlayerService extends ChangeNotifier {
         if (request != _request) return;
         await _audio.playUrl(url);
       } else {
+        await _leaveRemote();
         await _audio.playFile(s.path);
       }
       if (request != _request) return;
@@ -368,9 +416,16 @@ class PlayerService extends ChangeNotifier {
       if (request != _request) return;
       _playing = false;
       _loading = false;
+      if (e is RemoteUnavailable) {
+        _error = e.message;
+        _errorDetail = e.detail;
+        debugPrint('KawaiiSongs: $e');
+        notifyListeners();
+        return;
+      }
       _error = Msg(
         e is AudioUnavailable
-            ? 'O YouTube não deixou tocar "{title}" agora. Tente outra música ou de novo daqui a pouco.'
+            ? 'O YouTube não deixou tocar "{title}". Em Ajustes, escolha tocar pelo Spotify ou pelo YouTube Music.'
             : s.isOnline
             ? 'Não consegui tocar "{title}". Confira a internet e tente de novo.'
             : 'Não consegui tocar "{title}". O arquivo ainda existe?',
@@ -384,9 +439,19 @@ class PlayerService extends ChangeNotifier {
     }
   }
 
+  /// Saindo do app oficial (música do celular, ou tocar direto): pausa ele.
+  Future<void> _leaveRemote() async {
+    if (!_onRemote) return;
+    _onRemote = false;
+    try {
+      await _remote?.pause();
+    } catch (_) {}
+  }
+
   @override
   void dispose() {
     _sleepTimer?.cancel();
+    _remoteSub?.cancel();
     for (final s in _subs) {
       s.cancel();
     }

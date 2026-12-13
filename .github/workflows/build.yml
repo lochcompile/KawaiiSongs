@@ -78,7 +78,7 @@ jobs:
             echo "keyAlias=kawaiisongs"
             echo "keyPassword=$KEYSTORE_PASSWORD"
           } > android/key.properties
-      - run: flutter build apk --release
+      - run: flutter build apk --release --dart-define=SPOTIFY_CLIENT_ID=${{ secrets.SPOTIFY_CLIENT_ID }}
       - run: mv build/app/outputs/flutter-apk/app-release.apk KawaiiSongs-android.apk
       - uses: actions/upload-artifact@v4
         with:

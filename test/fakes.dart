@@ -10,6 +10,7 @@ import 'package:kawaii_songs/services/lyrics_service.dart';
 import 'package:kawaii_songs/services/audio_backend.dart';
 import 'package:kawaii_songs/services/google_account.dart';
 import 'package:kawaii_songs/services/online_music.dart';
+import 'package:kawaii_songs/services/remote_player.dart';
 
 /// Tocador de mentirinha para testes (não toca som de verdade).
 class FakeAudio implements AudioBackend {
@@ -373,4 +374,35 @@ class FakeEqualizer implements EqualizerControl {
 
   @override
   Future<void> setGain(int band, double db) async => gains[band] = db;
+}
+
+/// Um app oficial de mentirinha (Spotify / YouTube Music).
+class FakeRemote implements RemotePlayer {
+  FakeRemote([this.name = 'Spotify']);
+  @override
+  final String name;
+  final List<String> played = [];
+  final List<String> log = [];
+  RemoteUnavailable? failWith;
+  final _ctl = StreamController<RemotePlayback>.broadcast();
+
+  void emit(RemotePlayback p) => _ctl.add(p);
+
+  @override
+  Stream<RemotePlayback> get playback => _ctl.stream;
+
+  @override
+  Future<void> play(Song song) async {
+    if (failWith != null) throw failWith!;
+    played.add(song.videoId ?? song.path);
+  }
+
+  @override
+  Future<void> pause() async => log.add('pause');
+  @override
+  Future<void> resume() async => log.add('resume');
+  @override
+  Future<void> seek(Duration to) async => log.add('seek ${to.inSeconds}');
+  @override
+  void dispose() => _ctl.close();
 }

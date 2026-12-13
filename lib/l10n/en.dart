@@ -141,6 +141,7 @@ const enStrings = <String, String>{
   '{i} de {n}': '{i} of {n}',
   'Descurtir': 'Unlike',
   'Curtir': 'Like',
+  'tocando pelo {app}': 'playing on {app}',
   'tocando': 'playing',
   'Soneca às {time}': 'Sleep at {time}',
   'Fila': 'Queue',
@@ -204,6 +205,15 @@ const enStrings = <String, String>{
   'Porque você curte {artist}': 'Because you like {artist}',
   'Parecida com a sua busca "{q}"': 'Like your search "{q}"',
   'Combina com várias que você ouve': 'Goes with lots of what you play',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'The Spotify Client ID is missing. Add it in Settings (see docs/SPOTIFY.md).',
+  'O app do Spotify não está instalado neste celular.':
+      'The Spotify app is not installed on this phone.',
+  'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify did not allow the connection. Open Spotify and sign in; also check the Client ID and that your e-mail is in "Users" on the Spotify dashboard (see docs/SPOTIFY.md).',
+  'Não achei "{title}" no Spotify.': 'I couldn\'t find "{title}" on Spotify.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify did not play. Choosing a specific song needs Spotify Premium.',
+  'A busca do Spotify falhou. Tente de novo.':
+      'The Spotify search failed. Try again.',
   'O limite diário de importação do YouTube acabou. Tente de novo amanhã.':
       'YouTube\'s daily import limit ran out. Try again tomorrow.',
   'A API do YouTube não está ligada no Google Cloud deste app.':
@@ -214,6 +224,11 @@ const enStrings = <String, String>{
       'Google didn\'t let me read this account. Try signing out and in again.',
   'O YouTube não respondeu direito (erro {code}).':
       'YouTube didn\'t answer properly (error {code}).',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'I couldn\'t play "{title}". Does the file still exist?',
+  'O app do YouTube Music não está instalado neste celular.':
+      'The YouTube Music app is not installed on this phone.',
+  'Falta a permissão para o KawaiiSongs acompanhar o YouTube Music: em Ajustes, toque em "Dar permissão".': 'KawaiiSongs needs permission to follow YouTube Music: in Settings, tap "Give permission".',
   'Coelhinha dançando': 'Dancing bunny',
   'Coelhinha do KawaiiSongs': 'KawaiiSongs bunny',
   'Online': 'Online',
@@ -257,6 +272,19 @@ const enStrings = <String, String>{
       'Unsynced lyrics · tap to see all',
   'Melhor resultado': 'Top result',
   'Abrir': 'Open',
+  'Tocar músicas online por': 'Play online songs through',
+  'Direto do YouTube': 'Straight from YouTube',
+  'O YouTube costuma barrar o áudio tocado fora dos apps dele. Se não tocar, escolha o Spotify ou o YouTube Music.': 'YouTube usually blocks audio played outside its apps. If it does not play, choose Spotify or YouTube Music.',
+  'Toca pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Plays through the Spotify app, with its account. With Premium: no ads and any song. On Spotify Free its rules apply (ads and shuffle).',
+  'Client ID do Spotify': 'Spotify Client ID',
+  'do painel do Spotify (veja o guia)':
+      'from the Spotify dashboard (see the guide)',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'One-time free setup: docs/SPOTIFY.md on the app\'s GitHub.',
+  'Toca pelo app do YouTube Music, com a conta dele. Com Premium: sem anúncios e com a tela apagada. Ao escolher uma música, o YouTube Music abre por um instante; depois é só voltar para cá.': 'Plays through the YouTube Music app, with its account. With Premium: no ads and with the screen off. When you pick a song, YouTube Music opens for a moment; then just come back here.',
+  'Permissão dada': 'Permission given',
+  'Para o KawaiiSongs ver o que está tocando e pausar/pular, o Android pede a permissão "Acesso às notificações". Nenhuma notificação é lida.': 'For KawaiiSongs to see what is playing and pause/skip, Android asks for "Notification access". No notification is read.',
+  'Dar permissão': 'Give permission',
   'Pausar': 'Pause',
   '{a} de {b}': '{a} of {b}',
   'Repetir: desligado': 'Repeat: off',
@@ -309,4 +337,7 @@ const enStrings = <String, String>{
   'Músicas curtidas': 'Liked songs',
   'Artista desconhecido': 'Unknown artist',
   'arquivo .lrc': '.lrc file',
+  'O YouTube não deixou tocar "{title}". Em Ajustes, escolha tocar pelo Spotify ou pelo YouTube Music.': 'YouTube did not let "{title}" play. In Settings, choose to play through Spotify or YouTube Music.',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'I couldn\'t play "{title}". Check your internet and try again.',
 };

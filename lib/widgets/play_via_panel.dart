@@ -1,0 +1,202 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../l10n/l10n.dart';
+import '../services/remote_player.dart';
+import '../services/settings_service.dart';
+import '../services/ytmusic_app_remote.dart';
+import '../theme/kawaii_theme.dart';
+import 'common.dart';
+
+/// Ajustes › "Tocar músicas online por": direto, Spotify ou YouTube Music.
+/// Só aparece onde há apps oficiais para usar (Android).
+class PlayViaPanel extends StatefulWidget {
+  const PlayViaPanel({super.key});
+
+  @override
+  State<PlayViaPanel> createState() => _PlayViaPanelState();
+}
+
+class _PlayViaPanelState extends State<PlayViaPanel>
+    with WidgetsBindingObserver {
+  late final TextEditingController _clientId;
+
+  /// A permissão do YouTube Music (null: ainda vendo).
+  bool? _access;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _clientId = TextEditingController(
+      text: context.read<SettingsService>().spotifyClientId,
+    );
+    _checkAccess();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _clientId.dispose();
+    super.dispose();
+  }
+
+  // Voltou da tela de permissão do Android: confere de novo.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _checkAccess();
+  }
+
+  YtMusicAppRemote? get _yt {
+    final r = context.read<Map<PlayVia, RemotePlayer>>()[PlayVia.youtubeMusic];
+    return r is YtMusicAppRemote ? r : null;
+  }
+
+  Future<void> _checkAccess() async {
+    final yt = _yt;
+    if (yt == null) return;
+    bool ok;
+    try {
+      ok = await yt.hasAccess();
+    } catch (_) {
+      ok = false;
+    }
+    if (mounted) setState(() => _access = ok);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final remotes = context.watch<Map<PlayVia, RemotePlayer>>();
+    if (remotes.isEmpty) return const SizedBox.shrink();
+    final p = context.kp;
+    final settings = context.watch<SettingsService>();
+    final via = settings.playVia;
+    Widget note(String text) => Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Text(text, style: kStyle(13.5, weight: 700, color: p.muted)),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionTitle(context.tr('Tocar músicas online por')),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            KawaiiChip(
+              label: context.tr('Direto do YouTube'),
+              icon: Icons.public_rounded,
+              selected: via == PlayVia.direct,
+              onTap: () => settings.setPlayVia(PlayVia.direct),
+            ),
+            if (remotes.containsKey(PlayVia.spotify))
+              KawaiiChip(
+                label: 'Spotify',
+                icon: Icons.graphic_eq_rounded,
+                selected: via == PlayVia.spotify,
+                onTap: () => settings.setPlayVia(PlayVia.spotify),
+              ),
+            if (remotes.containsKey(PlayVia.youtubeMusic))
+              KawaiiChip(
+                label: 'YouTube Music',
+                icon: Icons.play_circle_rounded,
+                selected: via == PlayVia.youtubeMusic,
+                onTap: () => settings.setPlayVia(PlayVia.youtubeMusic),
+              ),
+          ],
+        ),
+        switch (via) {
+          PlayVia.direct => note(
+            context.tr(
+              'O YouTube costuma barrar o áudio tocado fora dos apps dele. '
+              'Se não tocar, escolha o Spotify ou o YouTube Music.',
+            ),
+          ),
+          PlayVia.spotify => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              note(
+                context.tr(
+                  'Toca pelo app do Spotify, com a conta dele. Com Premium: '
+                  'sem anúncios e qualquer música. No Spotify Grátis valem '
+                  'as regras dele (anúncios e modo aleatório).',
+                ),
+              ),
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  color: p.paper,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: p.ink, width: 2),
+                ),
+                child: TextField(
+                  controller: _clientId,
+                  onChanged: settings.setSpotifyClientId,
+                  style: kStyle(14, weight: 700, color: p.text),
+                  decoration: InputDecoration(
+                    labelText: context.tr('Client ID do Spotify'),
+                    hintText: context.tr('do painel do Spotify (veja o guia)'),
+                    filled: false,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                  ),
+                ),
+              ),
+              note(
+                context.tr(
+                  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub '
+                  'do app.',
+                ),
+              ),
+            ],
+          ),
+          PlayVia.youtubeMusic => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              note(
+                context.tr(
+                  'Toca pelo app do YouTube Music, com a conta dele. Com '
+                  'Premium: sem anúncios e com a tela apagada. Ao escolher '
+                  'uma música, o YouTube Music abre por um instante; depois é '
+                  'só voltar para cá.',
+                ),
+              ),
+              const SizedBox(height: 10),
+              if (_access == true)
+                Row(
+                  children: [
+                    Icon(Icons.check_circle_rounded, color: p.accent),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        context.tr('Permissão dada'),
+                        style: kStyle(14, weight: 800, color: p.text),
+                      ),
+                    ),
+                  ],
+                )
+              else ...[
+                note(
+                  context.tr(
+                    'Para o KawaiiSongs ver o que está tocando e pausar/pular, '
+                    'o Android pede a permissão "Acesso às notificações". '
+                    'Nenhuma notificação é lida.',
+                  ),
+                ),
+                const SizedBox(height: 10),
+                PillButton(
+                  icon: Icons.verified_user_rounded,
+                  label: context.tr('Dar permissão'),
+                  onPressed: () => _yt?.openAccessSettings(),
+                ),
+              ],
+            ],
+          ),
+        },
+      ],
+    );
+  }
+}

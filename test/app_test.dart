@@ -10,6 +10,7 @@ import 'package:kawaii_songs/services/online_music.dart';
 import 'package:kawaii_songs/screens/music_page.dart';
 import 'package:kawaii_songs/services/lyrics_service.dart';
 import 'package:kawaii_songs/services/player_service.dart';
+import 'package:kawaii_songs/services/remote_player.dart';
 import 'package:kawaii_songs/services/settings_service.dart';
 import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/theme/kawaii_theme.dart';
@@ -28,6 +29,7 @@ Future<void> pumpApp(
   FakeOnline? online,
   FakeAudio? audio,
   List<LyricsSource> lyrics = const [],
+  Map<PlayVia, RemotePlayer> remotes = const {},
 }) async {
   kawaiiMotion = false;
   SharedPreferences.setMockInitialValues({'settings.language': 'pt', ...prefs});
@@ -41,6 +43,7 @@ Future<void> pumpApp(
       audio: audio ?? FakeAudio(),
       online: online ?? FakeOnline(),
       lyricsSources: lyrics,
+      remotes: remotes,
     ),
   );
   await tester.pump();
@@ -328,6 +331,37 @@ void main() {
     expect(find.text('Aparece na letra'), findsOneWidget);
     expect(find.text('Gatinho'), findsOneWidget);
     expect(find.textContaining('o gatinho dormia no sol'), findsOneWidget);
+  });
+
+  testWidgets('Ajustes: tocar pelo Spotify, com o Client ID guardado', (
+    tester,
+  ) async {
+    final spotify = FakeRemote();
+    final online = FakeOnline();
+    await pumpApp(
+      tester,
+      phone,
+      online: online,
+      remotes: {PlayVia.spotify: spotify},
+    );
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tocar músicas online por'), findsOneWidget);
+    await tester.tap(find.text('Spotify'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, ' abc123 ');
+    await tester.pumpAndSettle();
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    final settings = ctx.read<SettingsService>();
+    expect(settings.playVia, PlayVia.spotify);
+    expect(settings.spotifyClientId, 'abc123');
+    // A música online agora vai pelo Spotify.
+    final player = ctx.read<PlayerService>();
+    expect(player.remote, same(spotify));
+    player.playQueue([Song.online(videoId: 'v', title: 'T', artist: 'A')]);
+    await tester.pumpAndSettle();
+    expect(spotify.played, ['v']);
+    expect(online.resolved, isEmpty);
   });
 
   testWidgets('equalizador: escolher um jeito pronto liga e aplica', (

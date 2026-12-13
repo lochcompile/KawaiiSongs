@@ -189,6 +189,29 @@ class PlayerPage extends StatelessWidget {
                                         ),
                                       ],
                                     ),
+                                    if (player.playingVia != null) ...[
+                                      const SizedBox(height: 8),
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            Icons.cast_connected_rounded,
+                                            size: 16,
+                                            color: p.muted,
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Text(
+                                            context.tr('tocando pelo {app}', {
+                                              'app': player.playingVia,
+                                            }),
+                                            style: kStyle(
+                                              13,
+                                              weight: 800,
+                                              color: p.muted,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                     if (player.canSwitchVersion) ...[
                                       const SizedBox(height: 10),
                                       const VersionSwitch(),
