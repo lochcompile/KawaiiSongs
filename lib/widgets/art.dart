@@ -22,8 +22,9 @@ class Bunny extends StatelessWidget {
       size: Size.square(size),
       painter: _BunnyPainter(p),
     );
-    if (!bounce || !motionOn(context))
+    if (!bounce || !motionOn(context)) {
       return Semantics(label: 'Coelhinha do KawaiiSongs', child: painter);
+    }
     return Semantics(
       label: 'Coelhinha dançando',
       child: _Bouncy(child: painter),

@@ -349,11 +349,12 @@ class SongMenuButton extends StatelessWidget {
           case 'remove':
             player.removeFromLibrary(song);
             lib.removeSong(song);
-            if (context.mounted)
+            if (context.mounted) {
               showCuteSnack(
                 context,
                 'Tirada da biblioteca (o arquivo continua no lugar).',
               );
+            }
         }
       },
       itemBuilder: (_) => [
@@ -658,7 +659,8 @@ Future<void> importMusic(BuildContext context, {bool folder = false}) async {
       );
     }
   } catch (e) {
-    if (context.mounted)
+    if (context.mounted) {
       showCuteSnack(context, 'Ops! Não consegui importar: $e');
+    }
   }
 }

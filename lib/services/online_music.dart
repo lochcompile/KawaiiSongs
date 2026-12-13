@@ -62,8 +62,9 @@ class YouTubeMusicSource implements OnlineMusic {
       ],
     );
     final audio = manifest.audioOnly;
-    if (audio.isEmpty)
+    if (audio.isEmpty) {
       throw StateError('o YouTube não mandou nenhum áudio para $videoId');
+    }
     // M4A (AAC) toca no Android e no Windows; o WebM/Opus não toca no Windows.
     final m4a = audio.where((s) => s.container == StreamContainer.mp4);
     final best = (m4a.isNotEmpty ? m4a : audio).withHighestBitrate();
