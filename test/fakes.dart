@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/services/audio_backend.dart';
+import 'package:kawaii_songs/services/online_music.dart';
 
 /// Tocador de mentirinha para testes (não toca som de verdade).
 class FakeAudio implements AudioBackend {
@@ -33,6 +35,16 @@ class FakeAudio implements AudioBackend {
   }
 
   @override
+  Future<void> playUrl(String url) async {
+    if (failNext) {
+      failNext = false;
+      throw Exception('internet caiu');
+    }
+    played.add(url);
+    paused = false;
+  }
+
+  @override
   Future<void> pause() async => paused = true;
   @override
   Future<void> resume() async => paused = false;
@@ -44,4 +56,33 @@ class FakeAudio implements AudioBackend {
   Future<void> setVolume(double v) async {}
   @override
   Future<void> dispose() async {}
+}
+
+/// YouTube Music de mentirinha.
+class FakeOnline implements OnlineMusic {
+  FakeOnline({this.results = const [], this.delay = Duration.zero});
+  List<Song> results;
+  Duration delay;
+  final List<String> searches = [];
+  final List<String> resolved = [];
+  bool fail = false;
+
+  @override
+  Future<List<Song>> search(String query) async {
+    searches.add(query);
+    await Future<void>.delayed(delay);
+    if (fail) throw Exception('sem internet');
+    return results;
+  }
+
+  @override
+  Future<String> audioUrl(String videoId) async {
+    resolved.add(videoId);
+    await Future<void>.delayed(delay);
+    if (fail) throw Exception('sem internet');
+    return 'https://audio.example/$videoId.m4a';
+  }
+
+  @override
+  void dispose() {}
 }

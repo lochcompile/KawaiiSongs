@@ -6,7 +6,9 @@ import 'package:kawaii_songs/services/player_service.dart';
 
 import 'fakes.dart';
 
-List<Song> songs(int n) => [for (var i = 0; i < n; i++) Song.fromPath('/m/Artista - Música $i.mp3')];
+List<Song> songs(int n) => [
+  for (var i = 0; i < n; i++) Song.fromPath('/m/Artista - Música $i.mp3'),
+];
 
 void main() {
   late FakeAudio audio;
@@ -16,7 +18,11 @@ void main() {
   setUp(() {
     audio = FakeAudio();
     started.clear();
-    player = PlayerService(audio, onSongStarted: started.add, random: Random(1));
+    player = PlayerService(
+      audio,
+      onSongStarted: started.add,
+      random: Random(1),
+    );
   });
 
   test('toca a fila a partir da música escolhida', () async {
@@ -61,17 +67,20 @@ void main() {
     expect(player.current, s[1]);
   });
 
-  test('aleatório mantém a música atual na frente e volta à ordem original', () async {
-    final s = songs(8);
-    await player.playQueue(s, start: 3);
-    player.toggleShuffle();
-    expect(player.current, s[3]);
-    expect(player.index, 0);
-    expect(player.queue.toSet(), s.toSet());
-    player.toggleShuffle();
-    expect(player.queue, s);
-    expect(player.index, 3);
-  });
+  test(
+    'aleatório mantém a música atual na frente e volta à ordem original',
+    () async {
+      final s = songs(8);
+      await player.playQueue(s, start: 3);
+      player.toggleShuffle();
+      expect(player.current, s[3]);
+      expect(player.index, 0);
+      expect(player.queue.toSet(), s.toSet());
+      player.toggleShuffle();
+      expect(player.queue, s);
+      expect(player.index, 3);
+    },
+  );
 
   test('anterior volta ao começo se já tocou mais de 3 segundos', () async {
     final s = songs(3);
@@ -123,5 +132,51 @@ void main() {
     expect(player.sleepAt, isNotNull);
     player.setSleepTimer(null);
     expect(player.sleepAt, isNull);
+  });
+
+  group('músicas online', () {
+    late FakeOnline online;
+    final song = Song.online(
+      videoId: 'v1',
+      title: 'Um',
+      artist: 'A',
+      duration: const Duration(minutes: 3),
+    );
+    final other = Song.online(videoId: 'v2', title: 'Dois', artist: 'B');
+
+    setUp(() {
+      online = FakeOnline();
+      player = PlayerService(audio, online: online, onSongStarted: started.add);
+    });
+
+    test('pede o endereço do áudio e toca pela internet', () async {
+      await player.playQueue([song]);
+      expect(online.resolved, ['v1']);
+      expect(audio.played, ['https://audio.example/v1.m4a']);
+      expect(player.isLoading, isFalse);
+      expect(player.duration, const Duration(minutes: 3));
+      expect(started, [song]);
+    });
+
+    test(
+      'pular rápido ignora a resposta atrasada da música anterior',
+      () async {
+        online.delay = const Duration(milliseconds: 30);
+        final first = player.playQueue([song, other]);
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+        expect(player.isLoading, isTrue);
+        final second = player.next();
+        await Future.wait([first, second]);
+        expect(audio.played, ['https://audio.example/v2.m4a']);
+        expect(player.current, other);
+      },
+    );
+
+    test('sem internet vira mensagem amigável', () async {
+      online.fail = true;
+      await player.playQueue([song]);
+      expect(player.isPlaying, isFalse);
+      expect(player.lastError, contains('internet'));
+    });
   });
 }

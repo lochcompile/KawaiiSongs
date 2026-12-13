@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/song.dart';
 import '../theme/kawaii_theme.dart';
+import 'glass.dart';
 
 /// A coelhinha mascote do KawaiiSongs (desenhada em código, sem imagens).
 class Bunny extends StatelessWidget {
@@ -17,8 +18,12 @@ class Bunny extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    final painter = CustomPaint(size: Size.square(size), painter: _BunnyPainter(p));
-    if (!bounce) return Semantics(label: 'Coelhinha do KawaiiSongs', child: painter);
+    final painter = CustomPaint(
+      size: Size.square(size),
+      painter: _BunnyPainter(p),
+    );
+    if (!bounce || !motionOn(context))
+      return Semantics(label: 'Coelhinha do KawaiiSongs', child: painter);
     return Semantics(
       label: 'Coelhinha dançando',
       child: _Bouncy(child: painter),
@@ -35,8 +40,10 @@ class _Bouncy extends StatefulWidget {
 }
 
 class _BouncyState extends State<_Bouncy> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
-    ..repeat();
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..repeat();
 
   @override
   void dispose() {
@@ -81,20 +88,33 @@ class _BunnyPainter extends CustomPainter {
       final r = Rect.fromCenter(center: Offset.zero, width: 13, height: 28);
       canvas.drawOval(r, face);
       canvas.drawOval(r, stroke);
-      canvas.drawOval(Rect.fromCenter(center: const Offset(0, 1), width: 5.6, height: 18), pink);
+      canvas.drawOval(
+        Rect.fromCenter(center: const Offset(0, 1), width: 5.6, height: 18),
+        pink,
+      );
       canvas.restore();
     }
 
     ear(23, -0.21);
     ear(41, 0.21);
-    final head = Rect.fromCenter(center: const Offset(32, 41), width: 40, height: 34);
+    final head = Rect.fromCenter(
+      center: const Offset(32, 41),
+      width: 40,
+      height: 34,
+    );
     canvas.drawOval(head, face);
     canvas.drawOval(head, stroke);
     final ink = Paint()..color = p.text;
     canvas.drawCircle(const Offset(25, 39), 2.5, ink);
     canvas.drawCircle(const Offset(39, 39), 2.5, ink);
-    canvas.drawOval(Rect.fromCenter(center: const Offset(20.5, 46), width: 7.2, height: 4.2), pink);
-    canvas.drawOval(Rect.fromCenter(center: const Offset(43.5, 46), width: 7.2, height: 4.2), pink);
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(20.5, 46), width: 7.2, height: 4.2),
+      pink,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(43.5, 46), width: 7.2, height: 4.2),
+      pink,
+    );
     final mouth = Path()
       ..moveTo(29, 45)
       ..quadraticBezierTo(32, 48, 35, 45);
@@ -112,31 +132,78 @@ class _BunnyPainter extends CustomPainter {
   bool shouldRepaint(_BunnyPainter old) => old.p != p;
 }
 
-/// Capinha gerada: um quadradinho pastel com um desenho fofo.
+/// Capinha: a capa online quando existe; senão um degradê pastel com um desenho fofo.
 class SongCover extends StatelessWidget {
-  const SongCover({super.key, required this.colorIndex, required this.motif, this.size = 52, this.radius});
+  const SongCover({
+    super.key,
+    required this.colorIndex,
+    required this.motif,
+    this.size = 52,
+    this.radius,
+    this.thumbnail,
+  });
 
-  SongCover.forSong(Song s, {super.key, this.size = 52, this.radius}) : colorIndex = s.coverColorIndex, motif = s.motif;
+  SongCover.forSong(Song s, {super.key, this.size = 52, this.radius})
+    : colorIndex = s.coverColorIndex,
+      motif = s.motif,
+      thumbnail = s.thumbnail;
 
   final int colorIndex;
   final Motif motif;
   final double size;
   final double? radius;
+  final String? thumbnail;
 
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    return Container(
+    final r = BorderRadius.circular(radius ?? math.max(10, size / 5));
+    final drawn = Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        color: p.covers[colorIndex % p.covers.length],
-        borderRadius: BorderRadius.circular(radius ?? math.max(10, size / 5)),
-      ),
+      decoration: BoxDecoration(gradient: p.coverGradient(colorIndex)),
       alignment: Alignment.center,
       child: CustomPaint(
         size: Size.square(size * 0.62),
         painter: _MotifPainter(motif, p.motif.withValues(alpha: 0.92)),
+      ),
+    );
+    return ClipRRect(
+      borderRadius: r,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (thumbnail == null)
+              drawn
+            else
+              Image.network(
+                thumbnail!,
+                fit: BoxFit.cover,
+                cacheWidth: (size * 2.5).round(),
+                frameBuilder: (_, child, frame, sync) =>
+                    frame == null && !sync ? drawn : child,
+                errorBuilder: (_, _, _) => drawn,
+              ),
+            // Brilho de vidro na capa.
+            IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.center,
+                    colors: [
+                      Colors.white.withValues(alpha: 0.28),
+                      Colors.white.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -167,15 +234,26 @@ class _MotifPainter extends CustomPainter {
         final path = Path()
           ..moveTo(12, 29)
           ..arcToPoint(const Offset(11.4, 17), radius: const Radius.circular(6))
-          ..arcToPoint(const Offset(27.8, 15), radius: const Radius.circular(8.5))
+          ..arcToPoint(
+            const Offset(27.8, 15),
+            radius: const Radius.circular(8.5),
+          )
           ..arcToPoint(const Offset(28, 29), radius: const Radius.circular(6.9))
           ..close();
         canvas.drawPath(path, fill);
       case Motif.moon:
         final path = Path()
           ..moveTo(26, 31)
-          ..arcToPoint(const Offset(26, 9), radius: const Radius.circular(12), largeArc: true)
-          ..arcToPoint(const Offset(26, 31), radius: const Radius.circular(9.5), clockwise: false)
+          ..arcToPoint(
+            const Offset(26, 9),
+            radius: const Radius.circular(12),
+            largeArc: true,
+          )
+          ..arcToPoint(
+            const Offset(26, 31),
+            radius: const Radius.circular(9.5),
+            clockwise: false,
+          )
           ..close();
         canvas.drawPath(path, fill);
       case Motif.cherry:
@@ -198,7 +276,8 @@ class _MotifPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_MotifPainter old) => old.motif != motif || old.color != color;
+  bool shouldRepaint(_MotifPainter old) =>
+      old.motif != motif || old.color != color;
 }
 
 Path heartPath() => Path()
@@ -216,7 +295,10 @@ class BunnyEars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(size: Size(width, width * 70 / 150), painter: _EarsPainter(context.kp));
+    return CustomPaint(
+      size: Size(width, width * 70 / 150),
+      painter: _EarsPainter(context.kp),
+    );
   }
 }
 
@@ -240,7 +322,10 @@ class _EarsPainter extends CustomPainter {
       final r = Rect.fromCenter(center: Offset.zero, width: 32, height: 76);
       canvas.drawOval(r, face);
       canvas.drawOval(r, stroke);
-      canvas.drawOval(Rect.fromCenter(center: const Offset(0, 2), width: 14, height: 52), pink);
+      canvas.drawOval(
+        Rect.fromCenter(center: const Offset(0, 2), width: 14, height: 52),
+        pink,
+      );
       canvas.restore();
     }
   }

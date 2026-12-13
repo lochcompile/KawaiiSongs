@@ -12,7 +12,14 @@ import 'playlist_page.dart';
 enum HomeMood { forYou, liked, recent, newest }
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required this.showHeader});
+  const HomePage({
+    super.key,
+    required this.showHeader,
+    required this.onExplore,
+  });
+
+  /// Abre a busca do YouTube Music já com um termo.
+  final ValueChanged<String> onExplore;
 
   /// No celular a página mostra a coelhinha + logo no topo; no Windows isso fica na barra lateral.
   final bool showHeader;
@@ -33,7 +40,11 @@ class _HomePageState extends State<HomePage> {
   }
 
   List<Song> _songsFor(LibraryService lib) => switch (_mood) {
-    HomeMood.forYou => ([...lib.recentSongs, ...lib.likedSongs, ...lib.songs]).toSet().toList(),
+    HomeMood.forYou => ([
+      ...lib.recentSongs,
+      ...lib.likedSongs,
+      ...lib.songs,
+    ]).toSet().toList(),
     HomeMood.liked => lib.likedSongs,
     HomeMood.recent => lib.recentSongs,
     HomeMood.newest => lib.newestSongs,
@@ -71,14 +82,20 @@ class _HomePageState extends State<HomePage> {
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: kStyle(23, weight: 700, display: true, color: p.text),
+                      style: kStyle(
+                        23,
+                        weight: 700,
+                        display: true,
+                        color: p.text,
+                      ),
                     ),
                   ),
                   RoundIconButton(
                     icon: Icons.library_add_rounded,
-                    label: 'Adicionar músicas',
+                    label: 'Adicionar músicas do aparelho',
                     onPressed: () => importMusic(context),
                   ),
+                  const ThemeSwitchButton(),
                 ],
               ),
             ),
@@ -89,15 +106,28 @@ class _HomePageState extends State<HomePage> {
             children: [
               Text(
                 greeting(DateTime.now()),
-                style: kStyle(28, weight: 600, display: true, color: p.text, height: 1.15),
+                style: kStyle(
+                  28,
+                  weight: 600,
+                  display: true,
+                  color: p.text,
+                  height: 1.15,
+                ),
               ),
               const SizedBox(height: 2),
-              Text('Que tal um cafuné em forma de música?', style: kStyle(14.5, weight: 600, color: p.muted)),
+              Text(
+                'Que tal um cafuné em forma de música?',
+                style: kStyle(14.5, weight: 600, color: p.muted),
+              ),
               const SizedBox(height: 16),
-              if (lib.isEmpty)
+              _Discover(onExplore: widget.onExplore),
+              const SizedBox(height: 18),
+              if (lib.isEmpty &&
+                  lib.recentSongs.isEmpty &&
+                  lib.likedSongs.isEmpty)
                 EmptyBunny(
                   title: 'Sua biblioteca está vazia',
-                  message: 'Traga suas músicas para a toca da coelhinha!\nMP3, M4A, FLAC, OGG, OPUS e WAV.',
+                  message: 'Toque num clima acima para ouvir do YouTube Music,\nou traga suas músicas (MP3, M4A, FLAC, OGG, OPUS, WAV).',
                   action: Wrap(
                     spacing: 10,
                     runSpacing: 10,
@@ -131,7 +161,11 @@ class _HomePageState extends State<HomePage> {
                       ])
                         Padding(
                           padding: const EdgeInsets.only(right: 8),
-                          child: KawaiiChip(label: label, selected: _mood == m, onTap: () => setState(() => _mood = m)),
+                          child: KawaiiChip(
+                            label: label,
+                            selected: _mood == m,
+                            onTap: () => setState(() => _mood = m),
+                          ),
                         ),
                     ],
                   ),
@@ -197,7 +231,8 @@ class _HomePageState extends State<HomePage> {
                       scrollDirection: Axis.horizontal,
                       itemCount: playlists.length,
                       separatorBuilder: (_, _) => const SizedBox(width: 12),
-                      itemBuilder: (context, i) => PlaylistCard(name: playlists[i], index: i),
+                      itemBuilder: (context, i) =>
+                          PlaylistCard(name: playlists[i], index: i),
                     ),
                   ),
               ],
@@ -209,8 +244,97 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
+/// Climas para descobrir músicas no YouTube Music: cartões de vidro em degradê.
+class _Discover extends StatelessWidget {
+  const _Discover({required this.onExplore});
+  final ValueChanged<String> onExplore;
+
+  static const moods = [
+    ('Lo-fi fofinho', 'lofi cute', Icons.cloud_rounded),
+    ('J-pop', 'j-pop hits', Icons.star_rounded),
+    ('K-pop', 'k-pop hits', Icons.favorite_rounded),
+    ('Anime', 'anime opening songs', Icons.auto_awesome_rounded),
+    ('City pop', 'japanese city pop', Icons.nightlight_round),
+    ('Pop BR', 'pop brasileiro hits', Icons.music_note_rounded),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SectionTitle('Descobrir no YouTube Music'),
+        const SizedBox(height: 10),
+        SizedBox(
+          height: 96,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            itemCount: moods.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (context, i) {
+              final (label, query, icon) = moods[i];
+              final g = p.coverGradient(i);
+              return SizedBox(
+                width: 132,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: g,
+                    borderRadius: BorderRadius.circular(26),
+                    border: Border.all(color: p.glassEdge, width: 1.2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: g.colors.last.withValues(alpha: 0.35),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(26),
+                      onTap: () => onExplore(query),
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Icon(icon, color: p.motif, size: 26),
+                            Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: kStyle(
+                                15,
+                                weight: 800,
+                                color: p.isDark ? p.motif : p.text,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class PlaylistCard extends StatelessWidget {
-  const PlaylistCard({super.key, required this.name, required this.index, this.size = 120});
+  const PlaylistCard({
+    super.key,
+    required this.name,
+    required this.index,
+    this.size = 120,
+  });
   final String name;
   final int index;
   final double size;
@@ -221,7 +345,8 @@ class PlaylistCard extends StatelessWidget {
     final count = context.watch<LibraryService>().playlist(name).length;
     return InkWell(
       borderRadius: BorderRadius.circular(24),
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PlaylistPage(name: name))),
+      onTap: () => Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => PlaylistPage(name: name))),
       child: SizedBox(
         width: size,
         child: Column(
@@ -240,7 +365,10 @@ class PlaylistCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: kStyle(13.5, weight: 800, color: p.text),
             ),
-            Text(count == 1 ? '1 música' : '$count músicas', style: kStyle(12, weight: 600, color: p.muted)),
+            Text(
+              count == 1 ? '1 música' : '$count músicas',
+              style: kStyle(12, weight: 600, color: p.muted),
+            ),
           ],
         ),
       ),

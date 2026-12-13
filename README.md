@@ -4,7 +4,8 @@
 
 # KawaiiSongs
 
-**Um player de música fofinho, moderno e sem anúncios, para Android e Windows.**
+**Um player de música fofinho, moderno e sem anúncios, para Android e Windows,
+com músicas do YouTube Music e das suas pastas.**
 
 *Músicas com cafuné. :3*
 
@@ -24,17 +25,29 @@
 
 ## O que ele faz
 
+- **Busca e toca do YouTube Music**: só o áudio, sem anúncios, direto no app (veja o aviso abaixo)
+- **Descobrir**: cartões de clima (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
 - **Toca suas músicas**: MP3, M4A, AAC, FLAC, OGG, OPUS e WAV (e WMA no Windows)
 - **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma
 - **Curtidas, recentes e novidades** na tela inicial
 - **Playlists**: criar, apagar, pôr e tirar músicas
-- **Busca** por título ou artista
+- **Busca** na sua biblioteca e no YouTube Music ao mesmo tempo
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
-- **5 temas fofos** com troca instantânea (fica salvo)
-- **Capinhas geradas**: cada música ganha uma cor pastel e um desenho (coração, estrela, nuvem, lua ou cereja)
+- **5 temas fofos** com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
+- **Visual *liquid glass***: painéis de vidro fosco, degradês e bolhas de cor que flutuam no fundo; no player, as bolhas pegam as cores da capinha
+- **Capinhas**: a do YouTube quando a música é online; nas locais, uma cor pastel e um desenho (coração, estrela, nuvem, lua ou cereja)
 - **Coelhinha mascote** que dança enquanto a música toca (no Windows)
 - **Dois layouts**: navegação embaixo no celular; barra lateral, painel *Tocando agora* e barra de player no computador
-- Sem conta, sem anúncios, sem rastreio: tudo fica no aparelho
+- Sem conta, sem anúncios, sem rastreio: biblioteca, curtidas e playlists ficam no aparelho
+
+## Sobre o YouTube Music
+
+Como o Blazify, o KawaiiSongs lê os dados públicos do YouTube (com a biblioteca
+[youtube_explode_dart](https://pub.dev/packages/youtube_explode_dart)) e toca só o áudio. Não baixa nem
+redistribui nada: a música vem do YouTube na hora, como num navegador. Mesmo assim, os
+[Termos de Serviço do YouTube](https://www.youtube.com/t/terms) não permitem tocar o conteúdo fora dos
+apps deles, então use por sua conta, para uso pessoal. Se o YouTube mudar algo por dentro, a busca pode
+parar até a biblioteca ser atualizada (`flutter pub upgrade youtube_explode_dart`).
 
 ## Os 5 temas
 
@@ -46,8 +59,9 @@
 | 4 | **Bolinho de Mel** | Amarelo-manteiga, mel e pêssego |
 | 5 | **Coelhinho da Meia-Noite** | Modo escuro: céu roxo, estrelinhas e rosa neon |
 
-Os mockups de cada tema (Android e Windows) estão em [`docs/mockups`](docs/mockups), e as capturas do
-app de verdade em [`docs/screenshots`](docs/screenshots). As cores ficam em
+Há um protótipo interativo (abra no navegador, troque de tema e toque nas músicas) em
+[`docs/prototipo/index.html`](docs/prototipo/index.html), mockups em [`docs/mockups`](docs/mockups) e
+capturas do app de verdade em [`docs/screenshots`](docs/screenshots). As cores ficam em
 [`lib/theme/kawaii_theme.dart`](lib/theme/kawaii_theme.dart): para criar um sexto tema, copie um
 `KawaiiPalette`, mude as cores e coloque-o em `KawaiiThemes.all`.
 
@@ -78,7 +92,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 27 testes
+flutter test                  # 36 testes
 ```
 
 Para atualizar as capturas do README:
@@ -89,10 +103,12 @@ KAWAII_SCREENSHOTS=1 flutter test test/screenshots --update-goldens
 
 ## Como usar
 
-1. Toque em **Adicionar músicas** (no Windows também dá para **Adicionar pasta**).
-2. Nomes no formato `Artista - Título.mp3` viram artista e título automaticamente.
-3. Toque no coração para curtir e no **…** para tocar depois, pôr numa playlist ou tirar da biblioteca.
-4. Em **Temas**, escolha a roupinha do app.
+1. Na aba **Buscar**, procure uma música ou artista: os resultados do YouTube Music têm uma nuvenzinha.
+   Toque para ouvir; curtir ou pôr numa playlist guarda a música na sua biblioteca.
+2. Para as suas músicas, toque em **Adicionar músicas** (no Windows também dá para **Adicionar pasta**).
+3. Nomes no formato `Artista - Título.mp3` viram artista e título automaticamente.
+4. Toque no coração para curtir e no **…** para tocar depois, pôr numa playlist ou tirar da biblioteca.
+5. Toque no botão de paleta para trocar de tema, segure para escolher na lista, ou abra a aba **Temas**.
 
 No Android, o seletor do sistema não dá um caminho fixo para os arquivos, então as músicas escolhidas
 são **copiadas** para a pasta do app. No Windows elas são tocadas de onde estão.
@@ -107,10 +123,11 @@ lib/
   services/
     library_service.dart       # biblioteca, curtidas, playlists, importar (salvo no aparelho)
     player_service.dart        # fila, aleatório, repetir, timer de soneca
+    online_music.dart          # busca e áudio do YouTube Music
     audio_backend.dart         # tocador (audioplayers); trocável nos testes
     settings_service.dart      # tema escolhido
   screens/                     # início, buscar, biblioteca, temas, playlist, player
-  widgets/                     # coelhinha, capinhas, mini player, barra do Windows
+  widgets/                     # coelhinha, capinhas, vidro (glass.dart), mini player, barra do Windows
 ```
 
 ## Inspiração e próximos passos
@@ -119,8 +136,7 @@ A ideia vem do [Blazify](https://github.com/rajendra7169/blazify), um player abe
 "roupas" de player. O KawaiiSongs **não usa código dele**: é um projeto novo, em Flutter, com um
 único código para Android e Windows.
 
-O Blazify também toca músicas do YouTube Music; o KawaiiSongs, por enquanto, toca **só arquivos
-locais**. Ideias para as próximas versões:
+Ideias para as próximas versões:
 
 - [ ] Controles na notificação e tocar com a tela apagada no Android (`audio_service`)
 - [ ] Ler título, artista e capa de dentro do arquivo (tags ID3/Vorbis)

@@ -10,6 +10,7 @@ abstract class AudioBackend {
   Stream<void> get completed;
 
   Future<void> playFile(String path);
+  Future<void> playUrl(String url);
   Future<void> pause();
   Future<void> resume();
   Future<void> stop();
@@ -30,6 +31,8 @@ class AudioplayersBackend implements AudioBackend {
 
   @override
   Future<void> playFile(String path) => _p.play(DeviceFileSource(path));
+  @override
+  Future<void> playUrl(String url) => _p.play(UrlSource(url));
   @override
   Future<void> pause() => _p.pause();
   @override

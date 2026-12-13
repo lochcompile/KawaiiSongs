@@ -22,33 +22,60 @@ class LibraryService extends ChangeNotifier {
   static const _kLiked = 'library.liked';
   static const _kPlaylists = 'library.playlists';
   static const _kRecent = 'library.recent';
+  static const _kOnline = 'library.online';
 
   final List<Song> _songs = [];
   final Set<String> _liked = {};
   final Map<String, List<String>> _playlists = {};
   final List<String> _recent = [];
 
+  /// Músicas online que a pessoa curtiu, tocou ou pôs em playlists.
+  final Map<String, Song> _online = {};
+
   List<Song> get songs => List.unmodifiable(_songs);
   bool get isEmpty => _songs.isEmpty;
 
-  List<Song> get likedSongs => _songs.where((s) => _liked.contains(s.id)).toList();
+  /// Procura uma música pelo id, entre as do aparelho e as online guardadas.
+  Song? byId(String id) {
+    for (final s in _songs) {
+      if (s.id == id) return s;
+    }
+    return _online[id];
+  }
 
-  List<Song> get recentSongs => [for (final id in _recent) ..._songs.where((s) => s.id == id)];
+  List<Song> _resolve(Iterable<String> ids) => [
+    for (final id in ids) ?byId(id),
+  ];
 
-  List<Song> get newestSongs => [..._songs]..sort((a, b) => b.addedAt.compareTo(a.addedAt));
+  /// Curtidas, da mais recente para a mais antiga.
+  List<Song> get likedSongs => _resolve(_liked).reversed.toList();
+
+  List<Song> get recentSongs => _resolve(_recent);
+
+  List<Song> get newestSongs =>
+      [..._songs]..sort((a, b) => b.addedAt.compareTo(a.addedAt));
 
   List<String> get playlistNames => _playlists.keys.toList();
 
-  List<Song> playlist(String name) => [
-    for (final id in _playlists[name] ?? const <String>[]) ..._songs.where((s) => s.id == id),
-  ];
+  List<Song> playlist(String name) =>
+      _resolve(_playlists[name] ?? const <String>[]);
+
+  void _remember(Song s) {
+    if (s.isOnline) _online[s.id] = s;
+  }
 
   bool isLiked(Song s) => _liked.contains(s.id);
 
   List<Song> search(String query) {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return [];
-    return _songs.where((s) => s.title.toLowerCase().contains(q) || s.artist.toLowerCase().contains(q)).toList();
+    return _songs
+        .where(
+          (s) =>
+              s.title.toLowerCase().contains(q) ||
+              s.artist.toLowerCase().contains(q),
+        )
+        .toList();
   }
 
   // ---- edição ----
@@ -64,7 +91,9 @@ class LibraryService extends ChangeNotifier {
       added++;
     }
     if (added > 0) {
-      _songs.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+      _songs.sort(
+        (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+      );
       _save();
     }
     return added;
@@ -72,6 +101,7 @@ class LibraryService extends ChangeNotifier {
 
   void removeSong(Song s) {
     _songs.remove(s);
+    _online.remove(s.id);
     _liked.remove(s.id);
     _recent.remove(s.id);
     for (final list in _playlists.values) {
@@ -81,11 +111,13 @@ class LibraryService extends ChangeNotifier {
   }
 
   void toggleLike(Song s) {
+    _remember(s);
     if (!_liked.remove(s.id)) _liked.add(s.id);
     _save();
   }
 
   void markPlayed(Song s) {
+    _remember(s);
     _recent
       ..remove(s.id)
       ..insert(0, s.id);
@@ -107,6 +139,7 @@ class LibraryService extends ChangeNotifier {
   }
 
   void addToPlaylist(String name, Song s) {
+    _remember(s);
     final list = _playlists.putIfAbsent(name, () => []);
     if (!list.contains(s.id)) list.add(s.id);
     _save();
@@ -150,12 +183,16 @@ class LibraryService extends ChangeNotifier {
 
   /// Escolhe uma pasta e adiciona todas as músicas dentro dela (Windows).
   Future<int> importFolder() async {
-    final uri = await FilePicker.pickDirectory(dialogTitle: 'Escolha a pasta de músicas');
+    final uri = await FilePicker.pickDirectory(
+      dialogTitle: 'Escolha a pasta de músicas',
+    );
     if (uri == null || uri.scheme != 'file') return 0;
     final dir = uri.toFilePath();
     final found = <String>[];
     try {
-      await for (final e in Directory(dir).list(recursive: true, followLinks: false)) {
+      await for (final e in Directory(
+        dir,
+      ).list(recursive: true, followLinks: false)) {
         if (e is File && isAudioFile(e.path)) found.add(e.path);
       }
     } on FileSystemException catch (e) {
@@ -164,7 +201,8 @@ class LibraryService extends ChangeNotifier {
     return addPaths(found);
   }
 
-  static bool get canImportFolder => Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+  static bool get canImportFolder =>
+      Platform.isWindows || Platform.isLinux || Platform.isMacOS;
 
   Future<Directory> _appMusicDir() async {
     final docs = await getApplicationDocumentsDirectory();
@@ -179,10 +217,21 @@ class LibraryService extends ChangeNotifier {
     try {
       final raw = _prefs.getString(_kSongs);
       if (raw != null) {
-        _songs.addAll((jsonDecode(raw) as List).map((e) => Song.fromJson(e as Map<String, dynamic>)));
+        _songs.addAll(
+          (jsonDecode(raw) as List).map(
+            (e) => Song.fromJson(e as Map<String, dynamic>),
+          ),
+        );
       }
       _liked.addAll(_prefs.getStringList(_kLiked) ?? const []);
       _recent.addAll(_prefs.getStringList(_kRecent) ?? const []);
+      final online = _prefs.getString(_kOnline);
+      if (online != null) {
+        for (final e in jsonDecode(online) as List) {
+          final s = Song.fromJson(e as Map<String, dynamic>);
+          _online[s.id] = s;
+        }
+      }
       final pl = _prefs.getString(_kPlaylists);
       if (pl != null) {
         (jsonDecode(pl) as Map<String, dynamic>).forEach((k, v) {
@@ -190,15 +239,24 @@ class LibraryService extends ChangeNotifier {
         });
       }
     } catch (e) {
-      debugPrint('KawaiiSongs: biblioteca salva estava estragada, começando do zero ($e)');
+      debugPrint(
+        'KawaiiSongs: biblioteca salva estava estragada, começando do zero ($e)',
+      );
     }
   }
 
   void _save() {
     notifyListeners();
-    _prefs.setString(_kSongs, jsonEncode(_songs.map((s) => s.toJson()).toList()));
+    _prefs.setString(
+      _kSongs,
+      jsonEncode(_songs.map((s) => s.toJson()).toList()),
+    );
     _prefs.setStringList(_kLiked, _liked.toList());
     _prefs.setStringList(_kRecent, _recent);
     _prefs.setString(_kPlaylists, jsonEncode(_playlists));
+    _prefs.setString(
+      _kOnline,
+      jsonEncode(_online.values.map((s) => s.toJson()).toList()),
+    );
   }
 }

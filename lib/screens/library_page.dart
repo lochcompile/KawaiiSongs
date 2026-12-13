@@ -35,7 +35,10 @@ class _LibraryPageState extends State<LibraryPage> {
         Row(
           children: [
             Expanded(
-              child: Text('Biblioteca', style: kStyle(28, weight: 600, display: true, color: p.text)),
+              child: Text(
+                'Biblioteca',
+                style: kStyle(28, weight: 600, display: true, color: p.text),
+              ),
             ),
             RoundIconButton(
               icon: Icons.library_add_rounded,
@@ -82,7 +85,9 @@ class _LibraryPageState extends State<LibraryPage> {
               filled: false,
               onPressed: () async {
                 final name = await askPlaylistName(context);
-                if (name != null && !lib.createPlaylist(name) && context.mounted) {
+                if (name != null &&
+                    !lib.createPlaylist(name) &&
+                    context.mounted) {
                   showCuteSnack(context, 'Esse nome está vazio ou já existe.');
                 }
               },
@@ -90,12 +95,18 @@ class _LibraryPageState extends State<LibraryPage> {
           ),
           const SizedBox(height: 16),
           if (lib.playlistNames.isEmpty)
-            const EmptyBunny(title: 'Nenhuma playlist', message: 'Crie a primeira e encha de músicas fofas!')
+            const EmptyBunny(
+              title: 'Nenhuma playlist',
+              message: 'Crie a primeira e encha de músicas fofas!',
+            )
           else
             Wrap(
               spacing: 14,
               runSpacing: 14,
-              children: [for (final (i, n) in lib.playlistNames.indexed) PlaylistCard(name: n, index: i, size: 140)],
+              children: [
+                for (final (i, n) in lib.playlistNames.indexed)
+                  PlaylistCard(name: n, index: i, size: 140),
+              ],
             ),
         ] else if (songs.isEmpty)
           EmptyBunny(
@@ -114,7 +125,11 @@ class _LibraryPageState extends State<LibraryPage> {
         else ...[
           Row(
             children: [
-              PillButton(icon: Icons.play_arrow_rounded, label: 'Tocar tudo', onPressed: () => player.playQueue(songs)),
+              PillButton(
+                icon: Icons.play_arrow_rounded,
+                label: 'Tocar tudo',
+                onPressed: () => player.playQueue(songs),
+              ),
             ],
           ),
           const SizedBox(height: 12),

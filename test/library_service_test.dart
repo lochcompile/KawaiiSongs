@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/services/library_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,7 +9,10 @@ void main() {
   test('adiciona só arquivos de áudio novos e guarda tudo', () async {
     final prefs = await SharedPreferences.getInstance();
     final lib = LibraryService(prefs);
-    expect(lib.addPaths(['/m/B - Dois.mp3', '/m/A - Um.flac', '/m/capa.jpg']), 2);
+    expect(
+      lib.addPaths(['/m/B - Dois.mp3', '/m/A - Um.flac', '/m/capa.jpg']),
+      2,
+    );
     expect(lib.addPaths(['/m/A - Um.flac']), 0);
     expect(lib.songs.map((s) => s.title), ['Dois', 'Um']);
 
@@ -63,8 +67,28 @@ void main() {
   });
 
   test('dados estragados não derrubam o app', () async {
-    SharedPreferences.setMockInitialValues({'library.songs': 'isso não é json'});
+    SharedPreferences.setMockInitialValues({
+      'library.songs': 'isso não é json',
+    });
     final prefs = await SharedPreferences.getInstance();
     expect(LibraryService(prefs).isEmpty, isTrue);
+  });
+
+  test('músicas online curtidas e em playlists ficam guardadas', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final lib = LibraryService(prefs);
+    final s = Song.online(videoId: 'yt1', title: 'Online', artist: 'Nuvem');
+    lib.toggleLike(s);
+    lib.createPlaylist('Mix');
+    lib.addToPlaylist('Mix', s);
+    expect(
+      lib.isEmpty,
+      isTrue,
+      reason: 'a lista de arquivos do aparelho continua vazia',
+    );
+
+    final again = LibraryService(prefs);
+    expect(again.likedSongs.single.title, 'Online');
+    expect(again.playlist('Mix').single.videoId, 'yt1');
   });
 }

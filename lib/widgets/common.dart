@@ -4,8 +4,10 @@ import 'package:provider/provider.dart';
 import '../models/song.dart';
 import '../services/library_service.dart';
 import '../services/player_service.dart';
+import '../services/settings_service.dart';
 import '../theme/kawaii_theme.dart';
 import 'art.dart';
+import 'glass.dart';
 
 /// Botão redondo só com ícone (sempre com dica/rótulo para acessibilidade).
 class RoundIconButton extends StatelessWidget {
@@ -37,14 +39,21 @@ class RoundIconButton extends StatelessWidget {
       message: label,
       child: Material(
         color: background ?? Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius ?? size)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radius ?? size),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onPressed,
           child: SizedBox(
             width: size,
             height: size,
-            child: Icon(icon, size: iconSize, color: color ?? p.text, semanticLabel: label),
+            child: Icon(
+              icon,
+              size: iconSize,
+              color: color ?? p.text,
+              semanticLabel: label,
+            ),
           ),
         ),
       ),
@@ -62,7 +71,15 @@ class SectionTitle extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Text(text, style: kStyle(19, weight: 600, display: true, color: context.kp.text)),
+          child: Text(
+            text,
+            style: kStyle(
+              19,
+              weight: 600,
+              display: true,
+              color: context.kp.text,
+            ),
+          ),
         ),
         ?trailing,
       ],
@@ -71,26 +88,68 @@ class SectionTitle extends StatelessWidget {
 }
 
 class KawaiiChip extends StatelessWidget {
-  const KawaiiChip({super.key, required this.label, required this.selected, required this.onTap});
+  const KawaiiChip({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.icon,
+  });
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
+    final fg = selected ? p.onAccent : p.text;
     return Semantics(
       selected: selected,
       button: true,
-      child: Material(
-        color: selected ? p.accent : p.surface,
-        shape: StadiumBorder(side: selected ? BorderSide.none : BorderSide(color: p.line, width: 1.5)),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-            child: Text(label, style: kStyle(13.5, weight: 700, color: selected ? p.onAccent : p.text)),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOutBack,
+        decoration: BoxDecoration(
+          gradient: selected
+              ? LinearGradient(
+                  colors: [p.accent, Color.lerp(p.accent, p.accent2, 0.45)!],
+                )
+              : null,
+          color: selected ? null : p.glass,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(
+            color: selected ? Colors.transparent : p.glassEdge,
+            width: 1.2,
+          ),
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: p.accent.withValues(alpha: 0.3),
+                    blurRadius: 14,
+                    offset: const Offset(0, 5),
+                  ),
+                ]
+              : null,
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: 16, color: fg),
+                    const SizedBox(width: 6),
+                  ],
+                  Text(label, style: kStyle(13.5, weight: 700, color: fg)),
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -99,7 +158,13 @@ class KawaiiChip extends StatelessWidget {
 }
 
 class PillButton extends StatelessWidget {
-  const PillButton({super.key, required this.icon, required this.label, required this.onPressed, this.filled = true});
+  const PillButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.filled = true,
+  });
   final IconData icon;
   final String label;
   final VoidCallback? onPressed;
@@ -108,29 +173,43 @@ class PillButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    return Material(
-      color: filled ? p.accent : p.surface,
-      shape: StadiumBorder(side: filled ? BorderSide.none : BorderSide(color: p.line, width: 1.5)),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onPressed,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 20, color: filled ? p.onAccent : p.text),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: kStyle(14.5, weight: 800, color: filled ? p.onAccent : p.text),
-                ),
-              ),
-            ],
+    final content = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 20, color: filled ? p.onAccent : p.text),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: kStyle(
+              14.5,
+              weight: 800,
+              color: filled ? p.onAccent : p.text,
+            ),
           ),
+        ),
+      ],
+    );
+    const pad = EdgeInsets.symmetric(horizontal: 18, vertical: 12);
+    if (filled) {
+      return GradientButton(
+        onPressed: onPressed,
+        label: label,
+        padding: pad,
+        child: content,
+      );
+    }
+    return Glass(
+      radius: 999,
+      blur: 0,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onPressed,
+          child: Padding(padding: pad, child: content),
         ),
       ),
     );
@@ -139,7 +218,13 @@ class PillButton extends StatelessWidget {
 
 /// Uma linha de música: capinha, título, artista, coração e menu.
 class SongTile extends StatelessWidget {
-  const SongTile({super.key, required this.song, required this.onTap, this.playlist, this.coverSize = 52});
+  const SongTile({
+    super.key,
+    required this.song,
+    required this.onTap,
+    this.playlist,
+    this.coverSize = 52,
+  });
 
   final Song song;
   final VoidCallback onTap;
@@ -155,46 +240,81 @@ class SongTile extends StatelessWidget {
     final player = context.watch<PlayerService>();
     final isCurrent = player.current == song;
     final liked = lib.isLiked(song);
-    return Material(
-      color: isCurrent ? p.soft : p.surface,
-      borderRadius: BorderRadius.circular(20),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(6),
-          child: Row(
-            children: [
-              SongCover.forSong(song, size: coverSize),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      song.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: kStyle(15, weight: 800, color: p.text),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      song.artist,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: kStyle(13, weight: 600, color: p.muted),
-                    ),
-                  ],
+    return Glass(
+      radius: 22,
+      blur: 0,
+      tint: isCurrent ? p.soft.withValues(alpha: 0.85) : null,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(6),
+            child: Row(
+              children: [
+                SongCover.forSong(song, size: coverSize),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        song.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: kStyle(15, weight: 800, color: p.text),
+                      ),
+                      const SizedBox(height: 2),
+                      Row(
+                        children: [
+                          if (song.isOnline) ...[
+                            Icon(
+                              Icons.cloud_rounded,
+                              size: 14,
+                              color: p.muted,
+                              semanticLabel: 'Online',
+                            ),
+                            const SizedBox(width: 4),
+                          ],
+                          Flexible(
+                            child: Text(
+                              song.duration == null
+                                  ? song.artist
+                                  : '${song.artist} · ${formatDuration(song.duration!)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: kStyle(13, weight: 600, color: p.muted),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              RoundIconButton(
-                icon: liked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-                label: liked ? 'Descurtir' : 'Curtir',
-                color: liked ? p.accent : p.muted,
-                onPressed: () => lib.toggleLike(song),
-              ),
-              SongMenuButton(song: song, playlist: playlist),
-            ],
+                if (isCurrent && player.isLoading)
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: p.accent,
+                      ),
+                    ),
+                  )
+                else
+                  RoundIconButton(
+                    icon: liked
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    label: liked ? 'Descurtir' : 'Curtir',
+                    color: liked ? p.accent : p.muted,
+                    onPressed: () => lib.toggleLike(song),
+                  ),
+                SongMenuButton(song: song, playlist: playlist),
+              ],
+            ),
           ),
         ),
       ),
@@ -210,6 +330,8 @@ class SongMenuButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
+    final inLibrary =
+        !song.isOnline && context.read<LibraryService>().byId(song.id) != null;
     return PopupMenuButton<String>(
       tooltip: 'Mais opções',
       icon: Icon(Icons.more_horiz_rounded, color: p.muted),
@@ -227,23 +349,177 @@ class SongMenuButton extends StatelessWidget {
           case 'remove':
             player.removeFromLibrary(song);
             lib.removeSong(song);
-            if (context.mounted) showCuteSnack(context, 'Tirada da biblioteca (o arquivo continua no lugar).');
+            if (context.mounted)
+              showCuteSnack(
+                context,
+                'Tirada da biblioteca (o arquivo continua no lugar).',
+              );
         }
       },
       itemBuilder: (_) => [
         const PopupMenuItem(value: 'queue', child: Text('Tocar depois')),
-        const PopupMenuItem(value: 'playlist', child: Text('Pôr numa playlist')),
-        if (playlist != null) const PopupMenuItem(value: 'unlist', child: Text('Tirar desta playlist')),
-        const PopupMenuItem(value: 'remove', child: Text('Tirar da biblioteca')),
+        const PopupMenuItem(
+          value: 'playlist',
+          child: Text('Pôr numa playlist'),
+        ),
+        if (playlist != null)
+          const PopupMenuItem(
+            value: 'unlist',
+            child: Text('Tirar desta playlist'),
+          ),
+        if (inLibrary)
+          const PopupMenuItem(
+            value: 'remove',
+            child: Text('Tirar da biblioteca'),
+          ),
       ],
     );
   }
 }
 
+/// Botão de trocar de tema: toque troca para o próximo, segure para escolher.
+class ThemeSwitchButton extends StatelessWidget {
+  const ThemeSwitchButton({super.key, this.size = 44});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    final settings = context.watch<SettingsService>();
+    final all = KawaiiThemes.all;
+    final next =
+        all[(all.indexWhere((t) => t.id == settings.palette.id) + 1) %
+            all.length];
+    return Tooltip(
+      message: 'Trocar tema (segure para escolher)',
+      child: Semantics(
+        button: true,
+        label:
+            'Trocar tema. Agora: ${settings.palette.name}. Próximo: ${next.name}',
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onLongPress: () => showThemePicker(context),
+          onTap: () {
+            final t = settings.nextTheme();
+            showCuteSnack(context, 'Tema: ${t.name}');
+          },
+          child: SizedBox(
+            width: size,
+            height: size,
+            child: Center(
+              child: Container(
+                width: size * 0.72,
+                height: size * 0.72,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  // Uma bolinha com as cores do tema atual e do próximo.
+                  gradient: SweepGradient(
+                    colors: [
+                      p.accent,
+                      next.accent,
+                      next.covers[1],
+                      p.covers[2],
+                      p.accent,
+                    ],
+                  ),
+                  border: Border.all(color: p.glassEdge, width: 2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: p.accent.withValues(alpha: 0.35),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  Icons.palette_rounded,
+                  size: size * 0.36,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+Future<void> showThemePicker(BuildContext context) {
+  final settings = context.read<SettingsService>();
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: Colors.transparent,
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Consumer<SettingsService>(
+          builder: (ctx, s, _) => Glass(
+            radius: 30,
+            tint: ctx.kp.surface.withValues(alpha: 0.8),
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Escolha o tema',
+                  style: kStyle(
+                    20,
+                    weight: 600,
+                    display: true,
+                    color: ctx.kp.text,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final t in KawaiiThemes.all)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          colors: [t.blobs[0], t.accent, t.blobs[2]],
+                        ),
+                        border: Border.all(color: ctx.kp.glassEdge, width: 2),
+                      ),
+                    ),
+                    title: Text(
+                      t.name,
+                      style: kStyle(15, weight: 800, color: ctx.kp.text),
+                    ),
+                    subtitle: Text(
+                      t.tagline,
+                      style: kStyle(12.5, weight: 600, color: ctx.kp.muted),
+                    ),
+                    trailing: s.palette.id == t.id
+                        ? Icon(
+                            Icons.check_circle_rounded,
+                            color: ctx.kp.accent,
+                            semanticLabel: 'Tema atual',
+                          )
+                        : null,
+                    onTap: () => settings.setTheme(t),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 void showCuteSnack(BuildContext context, String text) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(text)));
+    ..showSnackBar(
+      SnackBar(
+        content: Text(text),
+        duration: const Duration(milliseconds: 1600),
+      ),
+    );
 }
 
 Future<String?> askPlaylistName(BuildContext context) {
@@ -252,7 +528,10 @@ Future<String?> askPlaylistName(BuildContext context) {
   return showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text('Nova playlist', style: kStyle(22, weight: 600, display: true, color: p.text)),
+      title: Text(
+        'Nova playlist',
+        style: kStyle(22, weight: 600, display: true, color: p.text),
+      ),
       content: TextField(
         controller: controller,
         autofocus: true,
@@ -260,8 +539,14 @@ Future<String?> askPlaylistName(BuildContext context) {
         onSubmitted: (v) => Navigator.pop(ctx, v),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancelar')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, controller.text), child: const Text('Criar')),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: const Text('Cancelar'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(ctx, controller.text),
+          child: const Text('Criar'),
+        ),
       ],
     ),
   );
@@ -279,17 +564,26 @@ Future<void> showAddToPlaylist(BuildContext context, Song song) async {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Pôr em qual playlist?', style: kStyle(20, weight: 600, display: true, color: p.text)),
+            Text(
+              'Pôr em qual playlist?',
+              style: kStyle(20, weight: 600, display: true, color: p.text),
+            ),
             const SizedBox(height: 8),
             for (final name in lib.playlistNames)
               ListTile(
                 leading: Icon(Icons.queue_music_rounded, color: p.accent),
-                title: Text(name, style: kStyle(15, weight: 700, color: p.text)),
+                title: Text(
+                  name,
+                  style: kStyle(15, weight: 700, color: p.text),
+                ),
                 onTap: () => Navigator.pop(ctx, name),
               ),
             ListTile(
               leading: Icon(Icons.add_rounded, color: p.text),
-              title: Text('Criar nova playlist', style: kStyle(15, weight: 700, color: p.text)),
+              title: Text(
+                'Criar nova playlist',
+                style: kStyle(15, weight: 700, color: p.text),
+              ),
               onTap: () => Navigator.pop(ctx, '\u0000new'),
             ),
           ],
@@ -311,7 +605,12 @@ Future<void> showAddToPlaylist(BuildContext context, Song song) async {
 
 /// Estado vazio fofo, com a coelhinha.
 class EmptyBunny extends StatelessWidget {
-  const EmptyBunny({super.key, required this.title, required this.message, this.action});
+  const EmptyBunny({
+    super.key,
+    required this.title,
+    required this.message,
+    this.action,
+  });
   final String title;
   final String message;
   final Widget? action;
@@ -353,9 +652,13 @@ Future<void> importMusic(BuildContext context, {bool folder = false}) async {
     final n = folder ? await lib.importFolder() : await lib.importFiles();
     if (!context.mounted) return;
     if (n > 0) {
-      showCuteSnack(context, n == 1 ? 'Uma música nova chegou!' : '$n músicas novas chegaram!');
+      showCuteSnack(
+        context,
+        n == 1 ? 'Uma música nova chegou!' : '$n músicas novas chegaram!',
+      );
     }
   } catch (e) {
-    if (context.mounted) showCuteSnack(context, 'Ops! Não consegui importar: $e');
+    if (context.mounted)
+      showCuteSnack(context, 'Ops! Não consegui importar: $e');
   }
 }

@@ -20,6 +20,8 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
     required this.covers,
     required this.motif,
     required this.face,
+    required this.accent2,
+    required this.blobs,
   });
 
   final String id;
@@ -55,11 +57,75 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
   /// Cor do rostinho da coelhinha mascote.
   final Color face;
 
+  /// Segunda cor do degradê dos botões principais.
+  final Color accent2;
+
+  /// Três cores das "bolhas" em degradê que flutuam atrás de tudo.
+  final List<Color> blobs;
+
+  /// Superfície de vidro (liquid glass): translúcida para deixar o fundo aparecer.
+  Color get glass => isDark
+      ? surface.withValues(alpha: 0.55)
+      : Colors.white.withValues(alpha: 0.5);
+
+  /// Borda clarinha do vidro.
+  Color get glassEdge => isDark
+      ? Colors.white.withValues(alpha: 0.14)
+      : Colors.white.withValues(alpha: 0.85);
+
+  LinearGradient get accentGradient => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [accent, accent2],
+  );
+
+  /// Degradê de uma capinha: a cor pastel e uma vizinha mais clara.
+  LinearGradient coverGradient(int i) {
+    final c = covers[i % covers.length];
+    final n = covers[(i + 1) % covers.length];
+    return LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        Color.lerp(c, Colors.white, isDark ? 0.08 : 0.25)!,
+        Color.lerp(c, n, 0.55)!,
+      ],
+    );
+  }
+
   @override
   KawaiiPalette copyWith() => this;
 
+  /// Mistura dois temas: é o que faz a troca de tema deslizar suavemente.
   @override
-  KawaiiPalette lerp(covariant KawaiiPalette? other, double t) => (other == null || t < 0.5) ? this : other;
+  KawaiiPalette lerp(covariant KawaiiPalette? other, double t) {
+    if (other == null) return this;
+    Color c(Color a, Color b) => Color.lerp(a, b, t)!;
+    List<Color> l(List<Color> a, List<Color> b) => [
+      for (var i = 0; i < a.length; i++) c(a[i], b[i % b.length]),
+    ];
+    final o = t < 0.5 ? this : other;
+    return KawaiiPalette(
+      id: o.id,
+      name: o.name,
+      tagline: o.tagline,
+      isDark: o.isDark,
+      bg: c(bg, other.bg),
+      surface: c(surface, other.surface),
+      soft: c(soft, other.soft),
+      soft2: c(soft2, other.soft2),
+      accent: c(accent, other.accent),
+      onAccent: c(onAccent, other.onAccent),
+      text: c(text, other.text),
+      muted: c(muted, other.muted),
+      line: c(line, other.line),
+      covers: l(covers, other.covers),
+      motif: c(motif, other.motif),
+      face: c(face, other.face),
+      accent2: c(accent2, other.accent2),
+      blobs: l(blobs, other.blobs),
+    );
+  }
 }
 
 class KawaiiThemes {
@@ -72,6 +138,8 @@ class KawaiiThemes {
     isDark: false,
     bg: Color(0xFFFFF4F6),
     surface: Color(0xFFFFFFFF),
+    accent2: Color(0xFFF0609A),
+    blobs: [Color(0xFFFFB3C9), Color(0xFFFFD9B0), Color(0xFFE7D4FF)],
     soft: Color(0xFFFFE1EA),
     soft2: Color(0xFFFFF0D9),
     accent: Color(0xFFD6336C),
@@ -79,7 +147,12 @@ class KawaiiThemes {
     text: Color(0xFF4A2433),
     muted: Color(0xFF8C4F66),
     line: Color(0xFFF6CAD8),
-    covers: [Color(0xFFFF9EBB), Color(0xFFFFC99A), Color(0xFFC8B6FF), Color(0xFF9FDFC4)],
+    covers: [
+      Color(0xFFFF9EBB),
+      Color(0xFFFFC99A),
+      Color(0xFFC8B6FF),
+      Color(0xFF9FDFC4),
+    ],
     motif: Color(0xFFFFFFFF),
     face: Color(0xFFFFFFFF),
   );
@@ -91,6 +164,8 @@ class KawaiiThemes {
     isDark: false,
     bg: Color(0xFFF6F3FF),
     surface: Color(0xFFFFFFFF),
+    accent2: Color(0xFF9B7BFF),
+    blobs: [Color(0xFFC9B8FF), Color(0xFFFFC9E6), Color(0xFFB5E0FF)],
     soft: Color(0xFFE8E0FF),
     soft2: Color(0xFFDDF1FF),
     accent: Color(0xFF6A4BD1),
@@ -98,7 +173,12 @@ class KawaiiThemes {
     text: Color(0xFF2B2152),
     muted: Color(0xFF5F5390),
     line: Color(0xFFD9CEFB),
-    covers: [Color(0xFFB9A5FF), Color(0xFFFFC2E2), Color(0xFFA9D8FF), Color(0xFFFFE3A3)],
+    covers: [
+      Color(0xFFB9A5FF),
+      Color(0xFFFFC2E2),
+      Color(0xFFA9D8FF),
+      Color(0xFFFFE3A3),
+    ],
     motif: Color(0xFFFFFFFF),
     face: Color(0xFFFFFFFF),
   );
@@ -110,6 +190,8 @@ class KawaiiThemes {
     isDark: false,
     bg: Color(0xFFF1FAF5),
     surface: Color(0xFFFFFFFF),
+    accent2: Color(0xFF2FB58A),
+    blobs: [Color(0xFFA8EBCB), Color(0xFFFFD0B8), Color(0xFFC2E6FF)],
     soft: Color(0xFFD4F2E3),
     soft2: Color(0xFFFFE4D6),
     accent: Color(0xFF157A5C),
@@ -117,7 +199,12 @@ class KawaiiThemes {
     text: Color(0xFF173A30),
     muted: Color(0xFF4B6E63),
     line: Color(0xFFBFE7D3),
-    covers: [Color(0xFF8FDDBA), Color(0xFFFFBFA3), Color(0xFFB8E1FF), Color(0xFFFFE08A)],
+    covers: [
+      Color(0xFF8FDDBA),
+      Color(0xFFFFBFA3),
+      Color(0xFFB8E1FF),
+      Color(0xFFFFE08A),
+    ],
     motif: Color(0xFFFFFFFF),
     face: Color(0xFFFFFFFF),
   );
@@ -129,6 +216,8 @@ class KawaiiThemes {
     isDark: false,
     bg: Color(0xFFFFFAEC),
     surface: Color(0xFFFFFFFF),
+    accent2: Color(0xFFE08A2E),
+    blobs: [Color(0xFFFFE08A), Color(0xFFFFC2A8), Color(0xFFD4EDB5)],
     soft: Color(0xFFFFEDB8),
     soft2: Color(0xFFFFE0D0),
     accent: Color(0xFFA0521A),
@@ -136,7 +225,12 @@ class KawaiiThemes {
     text: Color(0xFF43300E),
     muted: Color(0xFF7A5A26),
     line: Color(0xFFF2DB98),
-    covers: [Color(0xFFFFD166), Color(0xFFFFA98F), Color(0xFFBDE3A8), Color(0xFFF7B8D4)],
+    covers: [
+      Color(0xFFFFD166),
+      Color(0xFFFFA98F),
+      Color(0xFFBDE3A8),
+      Color(0xFFF7B8D4),
+    ],
     motif: Color(0xFFFFFFFF),
     face: Color(0xFFFFFFFF),
   );
@@ -148,6 +242,8 @@ class KawaiiThemes {
     isDark: true,
     bg: Color(0xFF17142B),
     surface: Color(0xFF221D3D),
+    accent2: Color(0xFFB79CFF),
+    blobs: [Color(0xFF5B3FA8), Color(0xFFB0408A), Color(0xFF2D5BA8)],
     soft: Color(0xFF2E2752),
     soft2: Color(0xFF2A2F55),
     accent: Color(0xFFFF8BC6),
@@ -155,14 +251,20 @@ class KawaiiThemes {
     text: Color(0xFFF6F0FF),
     muted: Color(0xFFBCB2DE),
     line: Color(0xFF3B3366),
-    covers: [Color(0xFFFF8BC6), Color(0xFF9F8CFF), Color(0xFF7CD6FF), Color(0xFFFFD47A)],
+    covers: [
+      Color(0xFFFF8BC6),
+      Color(0xFF9F8CFF),
+      Color(0xFF7CD6FF),
+      Color(0xFFFFD47A),
+    ],
     motif: Color(0xFF17142B),
     face: Color(0xFFF6F0FF),
   );
 
   static const all = [morango, lavanda, menta, mel, meiaNoite];
 
-  static KawaiiPalette byId(String? id) => all.firstWhere((p) => p.id == id, orElse: () => morango);
+  static KawaiiPalette byId(String? id) =>
+      all.firstWhere((p) => p.id == id, orElse: () => morango);
 }
 
 /// Estilo de texto com as fontes fofas embutidas (fontes variáveis).
@@ -177,7 +279,11 @@ TextStyle kStyle(
   return TextStyle(
     fontFamily: display ? 'Fredoka' : 'Nunito',
     fontSize: size,
-    fontWeight: FontWeight.lerp(FontWeight.w100, FontWeight.w900, (weight - 100) / 800),
+    fontWeight: FontWeight.lerp(
+      FontWeight.w100,
+      FontWeight.w900,
+      (weight - 100) / 800,
+    ),
     fontVariations: [FontVariation('wght', weight)],
     color: color,
     height: height,
@@ -203,7 +309,8 @@ ThemeData buildKawaiiTheme(KawaiiPalette p) {
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: p.bg,
+    scaffoldBackgroundColor: Colors.transparent,
+    canvasColor: p.surface,
     fontFamily: 'Nunito',
     extensions: [p],
   );
@@ -219,7 +326,9 @@ ThemeData buildKawaiiTheme(KawaiiPalette p) {
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: p.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: p.surface,

@@ -2,21 +2,37 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/main.dart';
 import 'package:kawaii_songs/screens/player_page.dart';
 import 'package:kawaii_songs/services/library_service.dart';
+import 'package:kawaii_songs/services/player_service.dart';
 import 'package:kawaii_songs/services/settings_service.dart';
+import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/theme/kawaii_theme.dart';
+import 'package:kawaii_songs/widgets/common.dart';
+import 'package:kawaii_songs/widgets/glass.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
 
-Future<void> pumpApp(WidgetTester tester, Size size, {Map<String, Object> prefs = const {}}) async {
+Future<void> pumpApp(
+  WidgetTester tester,
+  Size size, {
+  Map<String, Object> prefs = const {},
+  FakeOnline? online,
+}) async {
+  kawaiiMotion = false;
   SharedPreferences.setMockInitialValues(prefs);
   final p = await SharedPreferences.getInstance();
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(KawaiiSongsApp(prefs: p, audio: FakeAudio()));
+  await tester.pumpWidget(
+    KawaiiSongsApp(
+      prefs: p,
+      audio: FakeAudio(),
+      online: online ?? FakeOnline(),
+    ),
+  );
   await tester.pump();
 }
 
@@ -24,17 +40,24 @@ const phone = Size(400, 860);
 const desktop = Size(1366, 860);
 
 void main() {
-  testWidgets('biblioteca vazia mostra a coelhinha e o botão de adicionar', (tester) async {
+  testWidgets('biblioteca vazia mostra a coelhinha e o botão de adicionar', (
+    tester,
+  ) async {
     await pumpApp(tester, phone);
     expect(find.text('Sua biblioteca está vazia'), findsOneWidget);
-    expect(find.text('Adicionar músicas'), findsOneWidget);
+    expect(find.text('Descobrir no YouTube Music'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
-  testWidgets('tocar uma música abre o mini player e o player cheio', (tester) async {
+  testWidgets('tocar uma música abre o mini player e o player cheio', (
+    tester,
+  ) async {
     await pumpApp(tester, phone);
     final ctx = tester.element(find.byType(NavigationBar));
-    ctx.read<LibraryService>().addPaths(['/m/Pipoca Lunar - Nuvem de Algodão.mp3', '/m/Mochi - Chá das Cinco.mp3']);
+    ctx.read<LibraryService>().addPaths([
+      '/m/Pipoca Lunar - Nuvem de Algodão.mp3',
+      '/m/Mochi - Chá das Cinco.mp3',
+    ]);
     await tester.pump();
     await tester.tap(find.text('Nuvem de Algodão').first);
     await tester.pump();
@@ -57,7 +80,7 @@ void main() {
     await tester.pumpAndSettle();
     final ctx = tester.element(find.byType(NavigationBar));
     expect(ctx.read<SettingsService>().palette.id, KawaiiThemes.meiaNoite.id);
-    expect(Theme.of(ctx).scaffoldBackgroundColor, KawaiiThemes.meiaNoite.bg);
+    expect(ctx.kp.bg, KawaiiThemes.meiaNoite.bg);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('settings.theme'), 'meianoite');
   });
@@ -69,7 +92,9 @@ void main() {
     expect(find.text('Biblioteca'), findsOneWidget);
   });
 
-  testWidgets('todos os temas desenham sem erro nos dois layouts', (tester) async {
+  testWidgets('todos os temas desenham sem erro nos dois layouts', (
+    tester,
+  ) async {
     for (final t in KawaiiThemes.all) {
       for (final size in [phone, desktop]) {
         await pumpApp(
@@ -83,5 +108,53 @@ void main() {
         expect(tester.takeException(), isNull);
       }
     }
+  });
+
+  testWidgets('o botão de tema troca para o próximo tema', (tester) async {
+    await pumpApp(tester, phone);
+    await tester.tap(find.byType(ThemeSwitchButton));
+    await tester.pumpAndSettle();
+    final ctx = tester.element(find.byType(NavigationBar));
+    expect(ctx.read<SettingsService>().palette.id, KawaiiThemes.lavanda.id);
+    expect(find.text('Tema: Lavanda Sonhadora'), findsOneWidget);
+  });
+
+  testWidgets('clima do Início abre a busca no YouTube Music e toca', (
+    tester,
+  ) async {
+    final online = FakeOnline(
+      results: [
+        Song.online(
+          videoId: 'abc',
+          title: 'Chuva de Pétalas',
+          artist: 'Mochi Band',
+          duration: const Duration(minutes: 3),
+        ),
+      ],
+    );
+    await pumpApp(tester, phone, online: online);
+    await tester.tap(find.text('Lo-fi fofinho'));
+    await tester.pumpAndSettle();
+    expect(online.searches, ['lofi cute']);
+    expect(find.text('YouTube Music'), findsOneWidget);
+    await tester.tap(find.text('Chuva de Pétalas'));
+    await tester.pumpAndSettle();
+    expect(online.resolved, ['abc']);
+    final ctx = tester.element(find.byType(NavigationBar));
+    expect(ctx.read<PlayerService>().current?.videoId, 'abc');
+  });
+
+  testWidgets('sem internet a busca mostra um aviso fofo', (tester) async {
+    final online = FakeOnline()..fail = true;
+    await pumpApp(tester, phone, online: online);
+    await tester.tap(find.text('Buscar'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'city pop');
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Não consegui falar com o YouTube Music'),
+      findsOneWidget,
+    );
   });
 }

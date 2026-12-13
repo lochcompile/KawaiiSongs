@@ -2,12 +2,14 @@
 //   KAWAII_SCREENSHOTS=1 flutter test test/screenshots --update-goldens
 import 'dart:io';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/main.dart';
 import 'package:kawaii_songs/services/library_service.dart';
 import 'package:kawaii_songs/services/player_service.dart';
 import 'package:kawaii_songs/theme/kawaii_theme.dart';
+import 'package:kawaii_songs/widgets/glass.dart';
 import 'package:kawaii_songs/widgets/player_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -42,13 +44,24 @@ Future<void> shoot(
   String name, {
   bool openPlayerPage = false,
 }) async {
+  kawaiiMotion = false;
+  // O modo de teste desenha sombras sem desfoque; nas capturas queremos o brilho de verdade.
+  debugDisableShadows = false;
+  addTearDown(() => debugDisableShadows = true);
   SharedPreferences.setMockInitialValues({'settings.theme': t.id});
   final prefs = await SharedPreferences.getInstance();
   tester.view.physicalSize = size * dpr;
   tester.view.devicePixelRatio = dpr;
   addTearDown(tester.view.reset);
   final audio = FakeAudio();
-  await tester.pumpWidget(KawaiiSongsApp(key: UniqueKey(), prefs: prefs, audio: audio));
+  await tester.pumpWidget(
+    KawaiiSongsApp(
+      key: UniqueKey(),
+      prefs: prefs,
+      audio: audio,
+      online: FakeOnline(),
+    ),
+  );
   await tester.pump();
   final ctx = tester.element(find.byType(Scaffold).first);
   final lib = ctx.read<LibraryService>()..addPaths(demo);
@@ -61,7 +74,10 @@ Future<void> shoot(
     ..createPlaylist('Lo-fi de pelúcia')
     ..createPlaylist('Pulinhos!');
   for (final (i, s) in songs.indexed) {
-    lib.addToPlaylist(['Sonecas fofas', 'Lo-fi de pelúcia', 'Pulinhos!'][i % 3], s);
+    lib.addToPlaylist(
+      ['Sonecas fofas', 'Lo-fi de pelúcia', 'Pulinhos!'][i % 3],
+      s,
+    );
   }
   final player = ctx.read<PlayerService>();
   await player.playQueue(songs, start: 2);
@@ -76,7 +92,10 @@ Future<void> shoot(
   for (var i = 0; i < 4; i++) {
     await tester.pump(const Duration(milliseconds: 250));
   }
-  await expectLater(find.byType(MaterialApp), matchesGoldenFile('../../docs/screenshots/$name.png'));
+  await expectLater(
+    find.byType(MaterialApp),
+    matchesGoldenFile('../../docs/screenshots/$name.png'),
+  );
 }
 
 void main() {
@@ -86,7 +105,14 @@ void main() {
   for (final t in KawaiiThemes.all) {
     testWidgets('captura ${t.id}', (tester) async {
       await shoot(tester, t, const Size(412, 892), 2, 'android-${t.id}-home');
-      await shoot(tester, t, const Size(412, 892), 2, 'android-${t.id}-player', openPlayerPage: true);
+      await shoot(
+        tester,
+        t,
+        const Size(412, 892),
+        2,
+        'android-${t.id}-player',
+        openPlayerPage: true,
+      );
       await shoot(tester, t, const Size(1366, 820), 1.25, 'windows-${t.id}');
     }, skip: !enabled);
   }
