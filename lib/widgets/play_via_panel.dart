@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/l10n.dart';
 import '../services/remote_player.dart';
 import '../services/settings_service.dart';
+import '../services/spotify_remote.dart';
 import '../services/ytmusic_app_remote.dart';
 import '../theme/kawaii_theme.dart';
 import 'common.dart';
@@ -151,6 +152,8 @@ class _PlayViaPanelState extends State<PlayViaPanel>
                   'do app.',
                 ),
               ),
+              const SizedBox(height: 12),
+              const SpotifyLoginButton(),
             ],
           ),
           PlayVia.youtubeMusic => Column(
@@ -196,6 +199,94 @@ class _PlayViaPanelState extends State<PlayViaPanel>
             ],
           ),
         },
+      ],
+    );
+  }
+}
+
+/// "Entrar com Spotify": faz o login pelo app do Spotify e mostra a conta.
+/// Se não der, mostra o motivo (para achar o problema no cadastro).
+class SpotifyLoginButton extends StatefulWidget {
+  const SpotifyLoginButton({super.key});
+
+  @override
+  State<SpotifyLoginButton> createState() => _SpotifyLoginButtonState();
+}
+
+class _SpotifyLoginButtonState extends State<SpotifyLoginButton> {
+  bool _busy = false;
+  Msg? _error;
+  String? _detail;
+
+  SpotifyRemote? get _spotify {
+    final r = context.read<Map<PlayVia, RemotePlayer>>()[PlayVia.spotify];
+    return r is SpotifyRemote ? r : null;
+  }
+
+  Future<void> _login() async {
+    final s = _spotify;
+    if (s == null) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+      _detail = null;
+    });
+    try {
+      await s.login();
+    } on RemoteUnavailable catch (e) {
+      _error = e.message;
+      _detail = e.detail;
+    } catch (e) {
+      _error = const Msg('O Spotify não respondeu. Tente de novo.');
+      _detail = e.toString().split('\n').first;
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    final account = _spotify?.accountName;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (account != null && _error == null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              children: [
+                Icon(Icons.check_circle_rounded, color: p.accent),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.tr('Conectado ao Spotify: {name}', {
+                      'name': account,
+                    }),
+                    style: kStyle(14, weight: 800, color: p.text),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        PillButton(
+          icon: _busy ? Icons.hourglass_top_rounded : Icons.login_rounded,
+          label: account == null
+              ? context.tr('Entrar com Spotify')
+              : context.tr('Entrar de novo'),
+          onPressed: _busy ? null : _login,
+        ),
+        if (_error != null) ...[
+          const SizedBox(height: 10),
+          Text(
+            _error!.of(context),
+            style: kStyle(14, weight: 800, color: p.ink),
+          ),
+          if (_detail != null)
+            SelectableText(
+              context.tr('Detalhe: {d}', {'d': _detail}),
+              style: kStyle(11, weight: 600, color: p.muted),
+            ),
+        ],
       ],
     );
   }

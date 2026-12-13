@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
+import '../services/remote_player.dart';
+import '../services/settings_service.dart';
 import '../models/song.dart';
 import '../services/history_service.dart';
 import '../services/library_service.dart';
@@ -314,6 +316,8 @@ class _SearchPageState extends State<SearchPage> {
           SectionTitle(
             lyricsMode
                 ? context.tr('Aparece na letra')
+                : _fromSpotify(context)
+                ? 'Spotify'
                 : context.tr('YouTube Music'),
             trailing: _searching
                 ? SizedBox(
@@ -363,6 +367,13 @@ class _SearchPageState extends State<SearchPage> {
       ],
       for (final sec in _music.sections) ..._section(context, sec),
     ];
+  }
+
+  /// No modo Spotify (Android), a busca vem do Spotify.
+  bool _fromSpotify(BuildContext context) {
+    final remotes = context.read<Map<PlayVia, RemotePlayer>>();
+    return remotes.containsKey(PlayVia.spotify) &&
+        context.watch<SettingsService>().playVia == PlayVia.spotify;
   }
 
   List<Widget> _section(BuildContext context, MusicSection sec) {

@@ -21,6 +21,7 @@ import 'services/media_handler.dart';
 import 'services/online_music.dart';
 import 'services/player_service.dart';
 import 'services/remote_player.dart';
+import 'services/spotify_catalog.dart';
 import 'services/spotify_remote.dart';
 import 'services/ytmusic_app_remote.dart';
 import 'services/settings_service.dart';
@@ -43,23 +44,36 @@ Future<void> main() async {
     media = await startMediaHandler();
   }
 
+  // Músicas online: busca do YouTube Music; no modo Spotify, busca e toca
+  // pelo Spotify (só no Android, onde existem os apps oficiais).
+  final youtube = YouTubeMusicSource();
+  OnlineMusic online = youtube;
+  var remotes = const <PlayVia, RemotePlayer>{};
+  if (Platform.isAndroid) {
+    final spotify = SpotifyRemote(
+      clientId: () {
+        final id = SettingsService.spotifyClientIdIn(prefs);
+        return id.isNotEmpty ? id : spotifyDefaultClientId;
+      },
+    );
+    remotes = {
+      PlayVia.spotify: spotify,
+      PlayVia.youtubeMusic: YtMusicAppRemote(),
+    };
+    online = RoutedOnline(
+      youtube,
+      SpotifyCatalog(spotify),
+      useSpotify: () => SettingsService.playViaIn(prefs) == PlayVia.spotify,
+    );
+  }
+
   runApp(
     KawaiiSongsApp(
       prefs: prefs,
       audio: audio,
       mediaHandler: media,
-      online: YouTubeMusicSource(),
-      remotes: Platform.isAndroid
-          ? {
-              PlayVia.spotify: SpotifyRemote(
-                clientId: () {
-                  final id = SettingsService.spotifyClientIdIn(prefs);
-                  return id.isNotEmpty ? id : spotifyDefaultClientId;
-                },
-              ),
-              PlayVia.youtubeMusic: YtMusicAppRemote(),
-            }
-          : const {},
+      online: online,
+      remotes: remotes,
       lyricsSources: [const LocalLrcSource(), LrcLibSource()],
       googleLogin: platformGoogleLogin(),
     ),

@@ -215,7 +215,7 @@ const jaStrings = <String, String>{
   'Não achei "{title}" no Spotify.': 'Spotify で「{title}」が見つかりませんでした。',
   'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
       'Spotify で再生できませんでした。曲を選んで再生するには Spotify Premium が必要です。',
-  'A busca do Spotify falhou. Tente de novo.': 'Spotify の検索に失敗しました。もう一度どうぞ。',
+  'O Spotify não respondeu. Tente de novo.': 'Spotify から応答がありません。もう一度どうぞ。',
   'O limite diário de importação do YouTube acabou. Tente de novo amanhã.':
       'YouTubeの1日の読みこみ上限に達しました。また明日ためしてね。',
   'A API do YouTube não está ligada no Google Cloud deste app.':
@@ -286,6 +286,9 @@ const jaStrings = <String, String>{
   'Permissão dada': '許可済み',
   'Para o KawaiiSongs ver o que está tocando e pausar/pular, o Android pede a permissão "Acesso às notificações". Nenhuma notificação é lida.': 'KawaiiSongs が再生中の曲を表示して一時停止・スキップするには、Android の「通知へのアクセス」の許可が必要です。通知は読みません。',
   'Dar permissão': '許可する',
+  'Conectado ao Spotify: {name}': 'Spotify に接続済み：{name}',
+  'Entrar com Spotify': 'Spotify でログイン',
+  'Entrar de novo': 'もう一度ログイン',
   'Pausar': '一時停止',
   '{a} de {b}': '{a} / {b}',
   'Repetir: desligado': 'リピート：オフ',

@@ -212,8 +212,8 @@ const enStrings = <String, String>{
   'Não achei "{title}" no Spotify.': 'I couldn\'t find "{title}" on Spotify.',
   'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
       'Spotify did not play. Choosing a specific song needs Spotify Premium.',
-  'A busca do Spotify falhou. Tente de novo.':
-      'The Spotify search failed. Try again.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify did not answer. Try again.',
   'O limite diário de importação do YouTube acabou. Tente de novo amanhã.':
       'YouTube\'s daily import limit ran out. Try again tomorrow.',
   'A API do YouTube não está ligada no Google Cloud deste app.':
@@ -285,6 +285,9 @@ const enStrings = <String, String>{
   'Permissão dada': 'Permission given',
   'Para o KawaiiSongs ver o que está tocando e pausar/pular, o Android pede a permissão "Acesso às notificações". Nenhuma notificação é lida.': 'For KawaiiSongs to see what is playing and pause/skip, Android asks for "Notification access". No notification is read.',
   'Dar permissão': 'Give permission',
+  'Conectado ao Spotify: {name}': 'Connected to Spotify: {name}',
+  'Entrar com Spotify': 'Sign in with Spotify',
+  'Entrar de novo': 'Sign in again',
   'Pausar': 'Pause',
   '{a} de {b}': '{a} of {b}',
   'Repetir: desligado': 'Repeat: off',

@@ -172,9 +172,70 @@ class SpotifyRemote extends TrackingRemote {
     }
   }
 
+  /// Entrou no Spotify nesta abertura do app.
+  bool get loggedIn => _token != null;
+
+  /// Nome da conta conectada (depois do [login]).
+  String? get accountName => _account;
+  String? _account;
+
+  /// "Entrar com Spotify": pede o login (pelo app do Spotify) e diz de quem
+  /// é a conta. Lança [RemoteUnavailable] com o motivo se não der.
+  Future<String> login() async {
+    final id = _id();
+    if (!await _bridge.isInstalled()) {
+      throw RemoteUnavailable(
+        const Msg('O app do Spotify não está instalado neste celular.'),
+      );
+    }
+    _token = await _getToken(id);
+    final me = await webGet('/v1/me');
+    _account = (me['display_name'] as String?)?.trim().isNotEmpty == true
+        ? me['display_name'] as String
+        : (me['id'] as String? ?? 'Spotify');
+    return _account!;
+  }
+
+  /// Pergunta à API oficial do Spotify (com o login da pessoa).
+  Future<Map<String, dynamic>> webGet(
+    String path, [
+    Map<String, String>? query,
+  ]) async {
+    final id = _id();
+    for (var attempt = 0; attempt < 2; attempt++) {
+      final token = _token ??= await _getToken(id);
+      final res = await _http
+          .get(
+            Uri.https('api.spotify.com', path, query),
+            headers: {'Authorization': 'Bearer $token'},
+          )
+          .timeout(const Duration(seconds: 12));
+      if (res.statusCode == 401) {
+        _token = null; // venceu (dura 1 hora): pede outro
+        continue;
+      }
+      if (res.statusCode != 200) {
+        final body = utf8.decode(res.bodyBytes);
+        throw RemoteUnavailable(
+          const Msg('O Spotify não respondeu. Tente de novo.'),
+          '$path ${res.statusCode} '
+          '${body.length > 160 ? body.substring(0, 160) : body}',
+        );
+      }
+      return jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+    }
+    throw RemoteUnavailable(
+      const Msg('O Spotify não respondeu. Tente de novo.'),
+      '$path 401',
+    );
+  }
+
   /// O endereço da mesma música no Spotify (pela busca oficial dele).
   @visibleForTesting
   Future<String?> find(Song song, String clientId) async {
+    // Música que já veio do Spotify (busca no modo Spotify).
+    final vid = song.videoId;
+    if (vid != null && vid.startsWith('spotify:track:')) return vid;
     final cacheKey = '${artistKey(song.artist)}|${titleKey(song.title)}';
     final cached = _found[cacheKey];
     if (cached != null) return cached;
@@ -184,43 +245,16 @@ class SpotifyRemote extends TrackingRemote {
       [song.title, if (hasArtist) song.artist].join(' '),
     ];
     for (final q in queries) {
-      final items = await _search(q, clientId);
-      final best = pickSpotifyTrack(items, song);
+      final json = await webGet('/v1/search', {
+        'q': q,
+        'type': 'track',
+        'limit': '8',
+        'market': 'from_token',
+      });
+      final best = pickSpotifyTrack(parseSpotifyTracks(json), song);
       if (best != null) return _found[cacheKey] = best;
     }
     return null;
-  }
-
-  Future<List<SpotifyTrack>> _search(String q, String clientId) async {
-    for (var attempt = 0; attempt < 2; attempt++) {
-      final token = _token ??= await _getToken(clientId);
-      final res = await _http
-          .get(
-            Uri.https('api.spotify.com', '/v1/search', {
-              'q': q,
-              'type': 'track',
-              'limit': '8',
-              'market': 'from_token',
-            }),
-            headers: {'Authorization': 'Bearer $token'},
-          )
-          .timeout(const Duration(seconds: 12));
-      if (res.statusCode == 401) {
-        _token = null; // venceu (dura 1 hora): pede outro
-        continue;
-      }
-      if (res.statusCode != 200) {
-        throw RemoteUnavailable(
-          const Msg('A busca do Spotify falhou. Tente de novo.'),
-          'search ${res.statusCode}',
-        );
-      }
-      return parseSpotifyTracks(jsonDecode(utf8.decode(res.bodyBytes)));
-    }
-    throw RemoteUnavailable(
-      const Msg('A busca do Spotify falhou. Tente de novo.'),
-      'search 401',
-    );
   }
 
   Future<String> _getToken(String clientId) async {

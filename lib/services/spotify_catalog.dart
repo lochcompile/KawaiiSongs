@@ -1,0 +1,271 @@
+import 'package:flutter/foundation.dart';
+
+import '../models/song.dart';
+import 'online_music.dart';
+import 'spotify_remote.dart';
+
+typedef SpotifyJson = Map<String, dynamic>;
+
+/// O catálogo do Spotify (busca, álbuns, artistas, playlists) no formato das
+/// telas do app. As músicas guardam o endereço do Spotify ("spotify:track:...")
+/// e tocam pelo app do Spotify.
+class SpotifyCatalog {
+  SpotifyCatalog(this._remote);
+  final SpotifyRemote _remote;
+
+  Future<MusicSearch> search(String query, {MusicFilter? filter}) async {
+    final type = switch (filter) {
+      null => 'track,artist,album,playlist',
+      MusicFilter.songs || MusicFilter.videos => 'track',
+      MusicFilter.albums => 'album',
+      MusicFilter.artists => 'artist',
+      MusicFilter.playlists => 'playlist',
+    };
+    final json = await _remote.webGet('/v1/search', {
+      'q': query,
+      'type': type,
+      'limit': '10',
+      'market': 'from_token',
+    });
+    return parseSpotifySearch(json, query);
+  }
+
+  Future<MusicPage> browse(String uri) async {
+    final parts = uri.split(':');
+    if (parts.length != 3) throw ArgumentError(uri);
+    final (kind, id) = (parts[1], parts[2]);
+    switch (kind) {
+      case 'album':
+        return parseSpotifyAlbum(
+          await _remote.webGet('/v1/albums/$id', {'market': 'from_token'}),
+        );
+      case 'playlist':
+        return parseSpotifyPlaylist(
+          await _remote.webGet('/v1/playlists/$id', {'market': 'from_token'}),
+        );
+      case 'artist':
+        final artist = await _remote.webGet('/v1/artists/$id');
+        final top = await _remote.webGet('/v1/artists/$id/top-tracks', {
+          'market': 'from_token',
+        });
+        SpotifyJson? albums;
+        try {
+          albums = await _remote.webGet('/v1/artists/$id/albums', {
+            'include_groups': 'album,single',
+            'limit': '20',
+            'market': 'from_token',
+          });
+        } catch (e) {
+          debugPrint('KawaiiSongs: álbuns do artista no Spotify: $e');
+        }
+        return parseSpotifyArtist(artist, top, albums);
+    }
+    throw ArgumentError(uri);
+  }
+}
+
+String? _image(Object? images) {
+  if (images is! List || images.isEmpty) return null;
+  final first = images.first;
+  return first is Map ? first['url'] as String? : null;
+}
+
+String _artists(Object? list) => [
+  for (final a in (list as List? ?? const []))
+    if (a is Map && a['name'] is String) a['name'] as String,
+].join(', ');
+
+Song? spotifySong(Object? t, {String? albumImage}) {
+  if (t is! Map) return null;
+  final uri = t['uri'] as String?;
+  final name = t['name'] as String?;
+  if (uri == null || name == null || !uri.startsWith('spotify:track:')) {
+    return null;
+  }
+  final artist = _artists(t['artists']);
+  return Song.online(
+    videoId: uri,
+    title: name,
+    artist: artist.isEmpty ? Song.unknownArtist : artist,
+    thumbnail: _image((t['album'] as Map?)?['images']) ?? albumImage,
+    duration: t['duration_ms'] is num
+        ? Duration(milliseconds: (t['duration_ms'] as num).toInt())
+        : null,
+  );
+}
+
+MusicItem? _songItem(Object? t) {
+  final s = spotifySong(t);
+  if (s == null) return null;
+  final album = ((t as Map)['album'] as Map?)?['name'] as String?;
+  return MusicItem(
+    kind: MusicKind.song,
+    title: s.title,
+    subtitle: [s.artist, ?album].join(' • '),
+    thumbnail: s.thumbnail,
+    song: s,
+  );
+}
+
+MusicItem? _albumItem(Object? a) {
+  if (a is! Map || a['uri'] is! String) return null;
+  final year = (a['release_date'] as String?)?.split('-').first;
+  return MusicItem(
+    kind: MusicKind.album,
+    title: a['name'] as String? ?? '',
+    subtitle: [
+      _artists(a['artists']),
+      ?year,
+    ].where((x) => x.isNotEmpty).join(' • '),
+    thumbnail: _image(a['images']),
+    browseId: a['uri'] as String,
+  );
+}
+
+MusicItem? _artistItem(Object? a) {
+  if (a is! Map || a['uri'] is! String) return null;
+  return MusicItem(
+    kind: MusicKind.artist,
+    title: a['name'] as String? ?? '',
+    thumbnail: _image(a['images']),
+    browseId: a['uri'] as String,
+  );
+}
+
+MusicItem? _playlistItem(Object? p) {
+  if (p is! Map || p['uri'] is! String) return null;
+  return MusicItem(
+    kind: MusicKind.playlist,
+    title: p['name'] as String? ?? '',
+    subtitle: ((p['owner'] as Map?)?['display_name'] as String?) ?? '',
+    thumbnail: _image(p['images']),
+    browseId: p['uri'] as String,
+  );
+}
+
+List<MusicItem> _items(
+  Object? json,
+  String key,
+  MusicItem? Function(Object?) f,
+) => [
+  for (final x
+      in (((json as Map?)?[key] as Map?)?['items'] as List? ?? const []))
+    ?f(x),
+];
+
+/// A busca do Spotify no formato da tela de busca (prateleiras por tipo).
+MusicSearch parseSpotifySearch(Object? json, String query) {
+  final songs = _items(json, 'tracks', _songItem);
+  final artists = _items(json, 'artists', _artistItem);
+  final albums = _items(json, 'albums', _albumItem);
+  final playlists = _items(json, 'playlists', _playlistItem);
+  // Melhor resultado: a artista com o nome buscado, senão a primeira música.
+  final q = query.trim().toLowerCase();
+  final top =
+      artists.where((a) => a.title.toLowerCase() == q).firstOrNull ??
+      songs.firstOrNull;
+  return MusicSearch(
+    top: top,
+    sections: [
+      for (final list in [songs, artists, albums, playlists])
+        if (list.isNotEmpty) MusicSection('', list),
+    ],
+  );
+}
+
+MusicPage parseSpotifyAlbum(SpotifyJson a) {
+  final cover = _image(a['images']);
+  final year = (a['release_date'] as String?)?.split('-').first;
+  return MusicPage(
+    title: a['name'] as String? ?? '',
+    subtitle: [
+      _artists(a['artists']),
+      ?year,
+    ].where((x) => x.isNotEmpty).join(' • '),
+    thumbnail: cover,
+    songs: [
+      for (final t in ((a['tracks'] as Map?)?['items'] as List? ?? const []))
+        ?spotifySong(t, albumImage: cover),
+    ],
+  );
+}
+
+MusicPage parseSpotifyPlaylist(SpotifyJson p) {
+  // As faixas vêm em "tracks" (ou "items", nas respostas mais novas).
+  final list =
+      ((p['tracks'] ?? p['items']) as Map?)?['items'] as List? ?? const [];
+  return MusicPage(
+    title: p['name'] as String? ?? '',
+    subtitle: ((p['owner'] as Map?)?['display_name'] as String?) ?? '',
+    thumbnail: _image(p['images']),
+    songs: [
+      for (final it in list)
+        if (it is Map) ?spotifySong(it['track'] ?? it['item']),
+    ],
+  );
+}
+
+MusicPage parseSpotifyArtist(
+  SpotifyJson artist,
+  SpotifyJson top,
+  SpotifyJson? albums,
+) {
+  final albumItems = _items({'albums': albums}, 'albums', _albumItem);
+  return MusicPage(
+    title: artist['name'] as String? ?? '',
+    thumbnail: _image(artist['images']),
+    songs: [
+      for (final t in (top['tracks'] as List? ?? const [])) ?spotifySong(t),
+    ],
+    sections: [if (albumItems.isNotEmpty) MusicSection('', albumItems)],
+  );
+}
+
+/// Busca no Spotify quando é por ele que o app toca (e o resto no YouTube
+/// Music). Se o Spotify falhar, cai no YouTube Music.
+class RoutedOnline implements OnlineMusic {
+  RoutedOnline(this._youtube, this._spotify, {required this.useSpotify});
+  final OnlineMusic _youtube;
+  final SpotifyCatalog _spotify;
+  final bool Function() useSpotify;
+
+  @override
+  Future<MusicSearch> searchMusic(String query, {MusicFilter? filter}) async {
+    if (useSpotify()) {
+      try {
+        return await _spotify.search(query, filter: filter);
+      } catch (e) {
+        debugPrint('KawaiiSongs: busca do Spotify falhou ($e)');
+      }
+    }
+    return _youtube.searchMusic(query, filter: filter);
+  }
+
+  @override
+  Future<MusicPage> browse(String browseId, {String? playlistId}) =>
+      browseId.startsWith('spotify:')
+      ? _spotify.browse(browseId)
+      : _youtube.browse(browseId, playlistId: playlistId);
+
+  @override
+  Future<List<Song>> search(String query) => _youtube.search(query);
+
+  @override
+  Future<SongVersions?> versions(Song song) async =>
+      (song.videoId?.startsWith('spotify:') ?? false)
+      ? null
+      : _youtube.versions(song);
+
+  @override
+  set language(String code) => _youtube.language = code;
+
+  @override
+  Future<String> audioUrl(String videoId) => _youtube.audioUrl(videoId);
+
+  @override
+  Future<List<Song>> related(String videoId) async =>
+      videoId.startsWith('spotify:') ? const [] : _youtube.related(videoId);
+
+  @override
+  void dispose() => _youtube.dispose();
+}

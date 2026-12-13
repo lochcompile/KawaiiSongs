@@ -8,6 +8,8 @@ import 'package:http/testing.dart';
 import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/services/player_service.dart';
 import 'package:kawaii_songs/services/remote_player.dart';
+import 'package:kawaii_songs/services/online_music.dart';
+import 'package:kawaii_songs/services/spotify_catalog.dart';
 import 'package:kawaii_songs/services/spotify_remote.dart';
 import 'package:kawaii_songs/services/ytmusic_app_remote.dart';
 import 'package:kawaii_songs/l10n/l10n.dart';
@@ -421,5 +423,198 @@ void main() {
       expect(player.lastError.toString(), contains('não está instalado'));
       expect(player.errorDetail, 'detalhe');
     });
+  });
+
+  group('Spotify: login e busca', () {
+    late FakeBridge bridge;
+    late List<Uri> asked;
+    late Map<String, Object> replies;
+
+    SpotifyRemote make() => SpotifyRemote(
+      clientId: () => 'cid',
+      bridge: bridge,
+      client: MockClient((req) async {
+        asked.add(req.url);
+        final r = replies[req.url.path];
+        if (r == null) return http.Response('{"error":"nope"}', 403);
+        return http.Response.bytes(utf8.encode(jsonEncode(r)), 200);
+      }),
+    );
+
+    Map<String, Object> track(String id, String name) => {
+      'uri': 'spotify:track:$id',
+      'name': name,
+      'duration_ms': 231000,
+      'artists': [
+        {'name': 'Taylor Swift'},
+      ],
+      'album': {
+        'name': '1989',
+        'images': [
+          {'url': 'https://i.scdn.co/image/$id'},
+        ],
+      },
+    };
+
+    setUp(() {
+      bridge = FakeBridge();
+      asked = [];
+      replies = {
+        '/v1/me': {'display_name': 'Irmã', 'id': 'irma'},
+        '/v1/search': {
+          'tracks': {
+            'items': [track('blank', 'Blank Space'), track('style', 'Style')],
+          },
+          'artists': {
+            'items': [
+              {
+                'uri': 'spotify:artist:ts',
+                'name': 'Taylor Swift',
+                'images': [
+                  {'url': 'https://i.scdn.co/image/ts'},
+                ],
+              },
+            ],
+          },
+          'albums': {
+            'items': [
+              {
+                'uri': 'spotify:album:1989',
+                'name': '1989',
+                'release_date': '2014-10-27',
+                'artists': [
+                  {'name': 'Taylor Swift'},
+                ],
+                'images': const [],
+              },
+            ],
+          },
+          'playlists': {
+            'items': [
+              null, // o Spotify às vezes manda vazio
+              {
+                'uri': 'spotify:playlist:pl',
+                'name': 'Swiftie',
+                'owner': {'display_name': 'Irmã'},
+              },
+            ],
+          },
+        },
+        '/v1/albums/1989': {
+          'name': '1989',
+          'release_date': '2014',
+          'artists': [
+            {'name': 'Taylor Swift'},
+          ],
+          'images': [
+            {'url': 'https://i.scdn.co/image/1989'},
+          ],
+          'tracks': {
+            'items': [
+              {
+                'uri': 'spotify:track:blank',
+                'name': 'Blank Space',
+                'duration_ms': 231000,
+                'artists': [
+                  {'name': 'Taylor Swift'},
+                ],
+              },
+            ],
+          },
+        },
+        '/v1/playlists/pl': {
+          'name': 'Swiftie',
+          'owner': {'display_name': 'Irmã'},
+          'items': {
+            'items': [
+              {'item': track('style', 'Style')},
+            ],
+          },
+        },
+      };
+    });
+
+    test('entrar mostra o nome da conta', () async {
+      final r = make();
+      expect(await r.login(), 'Irmã');
+      expect(r.accountName, 'Irmã');
+      expect(r.loggedIn, isTrue);
+    });
+
+    test('entrar com o cadastro errado mostra o motivo', () async {
+      replies.remove('/v1/me');
+      await expectLater(
+        make().login(),
+        throwsA(
+          isA<RemoteUnavailable>().having(
+            (e) => e.detail,
+            'detail',
+            contains('/v1/me 403'),
+          ),
+        ),
+      );
+    });
+
+    test(
+      'busca do Spotify vira prateleiras e as músicas tocam direto',
+      () async {
+        final r = make();
+        final res = await SpotifyCatalog(r).search('taylor swift');
+        expect(res.top!.kind, MusicKind.artist);
+        expect(res.sections.map((s) => s.items.first.kind), [
+          MusicKind.song,
+          MusicKind.artist,
+          MusicKind.album,
+          MusicKind.playlist,
+        ]);
+        final song = res.sections.first.items.first;
+        expect(song.subtitle, 'Taylor Swift • 1989');
+        expect(song.song!.videoId, 'spotify:track:blank');
+        expect(song.song!.duration, const Duration(seconds: 231));
+        expect(res.sections[2].items.single.subtitle, 'Taylor Swift • 2014');
+        // Já é do Spotify: toca sem buscar de novo.
+        asked.clear();
+        await r.play(song.song!);
+        expect(bridge.log.last, 'play spotify:track:blank');
+        expect(asked.where((u) => u.path == '/v1/search'), isEmpty);
+      },
+    );
+
+    test('álbum e playlist do Spotify', () async {
+      final c = SpotifyCatalog(make());
+      final album = await c.browse('spotify:album:1989');
+      expect(album.title, '1989');
+      expect(album.songs.single.thumbnail, 'https://i.scdn.co/image/1989');
+      final pl = await c.browse('spotify:playlist:pl');
+      expect(pl.songs.single.title, 'Style');
+    });
+
+    test(
+      'no modo Spotify a busca vem dele; se falhar, do YouTube Music',
+      () async {
+        var useSpotify = true;
+        final yt = FakeOnline()
+          ..musicFor = {
+            'oi': const MusicSearch(
+              sections: [
+                MusicSection('YT', [
+                  MusicItem(kind: MusicKind.artist, title: 'YT'),
+                ]),
+              ],
+            ),
+          };
+        final routed = RoutedOnline(
+          yt,
+          SpotifyCatalog(make()),
+          useSpotify: () => useSpotify,
+        );
+        expect((await routed.searchMusic('oi')).top!.title, 'Blank Space');
+        replies.remove('/v1/search');
+        expect((await routed.searchMusic('oi')).sections.single.title, 'YT');
+        useSpotify = false;
+        expect((await routed.searchMusic('oi')).sections.single.title, 'YT');
+        expect(await routed.related('spotify:track:x'), isEmpty);
+      },
+    );
   });
 }

@@ -35,6 +35,10 @@ class SettingsService extends ChangeNotifier {
 
   PlayVia get playVia => _playVia;
 
+  /// Por onde tocar, lido direto do aparelho.
+  static PlayVia playViaIn(SharedPreferences prefs) =>
+      PlayVia.byName(prefs.getString(_kPlayVia));
+
   /// O Client ID guardado (para quem não tem o SettingsService por perto).
   static String spotifyClientIdIn(SharedPreferences prefs) =>
       prefs.getString(_kSpotifyId) ?? '';

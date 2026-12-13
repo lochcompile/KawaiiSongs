@@ -56,12 +56,18 @@ faz o cadastro é você (dono do app); depois é só pôr quem vai usar numa lis
      `SPOTIFY_CLIENT_ID`, valor = o Client ID. O próximo app montado já vem
      com ele. (O Client ID não é senha; ele só identifica o app.)
 
-Na primeira música, o Spotify pede para permitir o KawaiiSongs. Toque em
-**Concordo / Agree**.
+7. Toque em **Entrar com Spotify** (logo abaixo, em Ajustes). O Spotify pede
+   para permitir o KawaiiSongs: toque em **Concordo / Agree**. Deu certo quando
+   aparece **Conectado ao Spotify: (seu nome)**. Se der erro, o **Detalhe**
+   embaixo do botão diz o motivo (veja a tabela abaixo).
+
+Com o Spotify escolhido, a **busca, os álbuns, os artistas e as playlists vêm
+do Spotify** (o título da busca mostra "Spotify"). Se o Spotify não responder,
+a busca volta a usar o YouTube Music.
 
 ## Se der errado
 
-O aviso do player mostra um **Detalhe** pequenininho embaixo. Ele ajuda a achar o problema:
+O aviso do player (e o botão Entrar com Spotify) mostra um **Detalhe** pequenininho embaixo. Ele ajuda a achar o problema:
 
 | O que aparece | O que fazer |
 |---|---|
@@ -69,5 +75,6 @@ O aviso do player mostra um **Detalhe** pequenininho embaixo. Ele ajuda a achar 
 | "O app do Spotify não está instalado" | Instale o Spotify e entre na conta. |
 | "O Spotify não deixou conectar" com `AUTHENTICATION` ou `INVALID_CLIENT` | Confira o Client ID, o Redirect URI `spotify-sdk://auth`, o nome do pacote e a SHA-1 (passos 2 e 3), e se a conta está em **User Management** (passo 5). |
 | "O Spotify não tocou… Premium" | No Spotify Grátis não dá para escolher a música exata. |
+| "O Spotify não respondeu" com `/v1/me 403` | A conta não está em **User Management** (passo 5). |
 | "Não achei … no Spotify" | Essa música não está no Spotify (ou tem outro nome lá). |
 | "Falta a permissão para o KawaiiSongs acompanhar o YouTube Music" | Veja "YouTube Music: dar a permissão". |
