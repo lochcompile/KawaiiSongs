@@ -85,6 +85,9 @@ class FakeOnline implements OnlineMusic {
   final List<String> resolved = [];
   bool fail = false;
 
+  /// Erro ao pedir o áudio (ex.: o YouTube recusou).
+  Exception? audioError;
+
   @override
   Future<List<Song>> search(String query) async {
     searches.add(query);
@@ -98,6 +101,7 @@ class FakeOnline implements OnlineMusic {
     resolved.add(videoId);
     await Future<void>.delayed(delay);
     if (fail) throw Exception('sem internet');
+    if (audioError != null) throw audioError!;
     return 'https://audio.example/$videoId.m4a';
   }
 

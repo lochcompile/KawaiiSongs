@@ -92,6 +92,10 @@ class PlayerService extends ChangeNotifier {
   DateTime? get sleepAt => _sleepAt;
   Msg? get lastError => _error;
 
+  /// O motivo técnico do último erro (pequenininho, para achar o problema).
+  String? get errorDetail => _errorDetail;
+  String? _errorDetail;
+
   /// true enquanto buscamos o áudio de uma música online.
   bool get isLoading => _loading;
 
@@ -319,6 +323,7 @@ class PlayerService extends ChangeNotifier {
     _position = Duration.zero;
     _duration = s.duration ?? Duration.zero;
     _error = null;
+    _errorDetail = null;
     _playing = true;
     _loading = s.isOnline;
     notifyListeners();
@@ -364,11 +369,16 @@ class PlayerService extends ChangeNotifier {
       _playing = false;
       _loading = false;
       _error = Msg(
-        s.isOnline
+        e is AudioUnavailable
+            ? 'O YouTube não deixou tocar "{title}" agora. Tente outra música ou de novo daqui a pouco.'
+            : s.isOnline
             ? 'Não consegui tocar "{title}". Confira a internet e tente de novo.'
             : 'Não consegui tocar "{title}". O arquivo ainda existe?',
         {'title': s.title},
       );
+      _errorDetail = e is AudioUnavailable
+          ? e.detail
+          : e.toString().split('\n').first;
       debugPrint('KawaiiSongs: $e');
       notifyListeners();
     }

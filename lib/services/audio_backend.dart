@@ -109,7 +109,8 @@ class JustAudioBackend implements AudioBackend {
 
   @override
   Future<void> playUrl(String url) async {
-    await _p.setUrl(url);
+    // Se o áudio não abrir, avisamos em vez de ficar carregando para sempre.
+    await _p.setUrl(url).timeout(const Duration(seconds: 25));
     unawaited(_p.play());
   }
 

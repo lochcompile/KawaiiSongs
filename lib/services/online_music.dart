@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:youtube_explode_dart/youtube_explode_dart.dart';
 
 import '../models/song.dart';
@@ -15,6 +18,15 @@ export 'ytmusic.dart'
         MusicSearch,
         MusicSection,
         SongVersions;
+
+/// O YouTube não deu o áudio de uma música; [detail] diz o que cada
+/// "app" respondeu (aparece pequenininho no player, para achar o problema).
+class AudioUnavailable implements Exception {
+  AudioUnavailable(this.detail);
+  final String detail;
+  @override
+  String toString() => detail;
+}
 
 /// Músicas online. Separado em interface para que os testes não usem a internet.
 abstract class OnlineMusic {
@@ -59,6 +71,7 @@ class YouTubeMusicSource implements OnlineMusic {
 
   final YoutubeExplode _yt;
   final YtMusicApi _music;
+  final http.Client _http = http.Client();
 
   @override
   set language(String code) => _music.hl = code;
@@ -172,33 +185,79 @@ class YouTubeMusicSource implements OnlineMusic {
       d >= const Duration(seconds: 45) &&
       d <= const Duration(minutes: 15);
 
+  /// "Apps" do YouTube que costumam entregar o áudio direto. Pedimos a todos
+  /// ao mesmo tempo e ficamos com o primeiro que funcionar de verdade.
+  static final List<(String, YoutubeApiClient)> _clients = [
+    ('androidVr', YoutubeApiClient.androidVr),
+    ('ios', YoutubeApiClient.ios),
+    ('tv', YoutubeApiClient.tv),
+    ('safari', YoutubeApiClient.safari),
+    ('android', YoutubeApiClient.android),
+  ];
+
   @override
   Future<String> audioUrl(String videoId) async {
-    // Clientes que costumam entregar áudio sem precisar resolver desafios em JavaScript.
+    final errors = <String>[];
+    final done = Completer<String>();
+    var pending = _clients.length;
+    for (final (name, client) in _clients) {
+      _tryClient(videoId, client)
+          .timeout(const Duration(seconds: 15))
+          .then(
+            (url) {
+              if (!done.isCompleted) {
+                debugPrint('KawaiiSongs: $videoId tocando pelo $name');
+                done.complete(url);
+              }
+            },
+            onError: (Object e) {
+              errors.add('$name: ${_short(e)}');
+              if (--pending == 0 && !done.isCompleted) {
+                done.completeError(AudioUnavailable(errors.join('\n')));
+              }
+            },
+          );
+    }
+    return done.future.timeout(
+      const Duration(seconds: 20),
+      onTimeout: () => throw AudioUnavailable(
+        errors.isEmpty ? 'o YouTube não respondeu' : errors.join('\n'),
+      ),
+    );
+  }
+
+  /// Um "app" só: pega a lista de áudios e confere se o endereço abre mesmo
+  /// (às vezes o YouTube dá o endereço e depois recusa com 403).
+  Future<String> _tryClient(String videoId, YoutubeApiClient client) async {
     final manifest = await _yt.videos.streams.getManifest(
       videoId,
-      ytClients: [
-        YoutubeApiClient.androidVr,
-        YoutubeApiClient.android,
-        YoutubeApiClient.safari,
-      ],
+      ytClients: [client],
+      requireWatchPage: false,
     );
     final audio = manifest.audioOnly;
-    if (audio.isEmpty) {
-      throw StateError('o YouTube não mandou nenhum áudio para $videoId');
-    }
+    if (audio.isEmpty) throw StateError('sem áudio');
     // M4A (AAC) toca no Android e no Windows; o WebM/Opus não toca no Windows.
     final m4a = audio.where((s) => s.container == StreamContainer.mp4);
     final best = (m4a.isNotEmpty ? m4a : audio).withHighestBitrate();
-    debugPrint(
-      'KawaiiSongs: $videoId → ${best.container.name} ${best.bitrate}',
-    );
-    return best.url.toString();
+    final url = best.url;
+    final res = await _http
+        .get(url, headers: {'Range': 'bytes=0-1'})
+        .timeout(const Duration(seconds: 8));
+    if (res.statusCode != 200 && res.statusCode != 206) {
+      throw StateError('o áudio respondeu ${res.statusCode}');
+    }
+    return url.toString();
+  }
+
+  static String _short(Object e) {
+    final t = e.toString().split('\n').first.trim();
+    return t.length > 140 ? '${t.substring(0, 140)}…' : t;
   }
 
   @override
   void dispose() {
     _yt.close();
     _music.close();
+    _http.close();
   }
 }

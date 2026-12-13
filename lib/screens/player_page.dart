@@ -225,6 +225,18 @@ class PlayerPage extends StatelessWidget {
                                           color: p.ink,
                                         ),
                                       ),
+                                      if (player.errorDetail != null)
+                                        SelectableText(
+                                          context.tr('Detalhe: {d}', {
+                                            'd': player.errorDetail,
+                                          }),
+                                          textAlign: TextAlign.center,
+                                          style: kStyle(
+                                            11,
+                                            weight: 600,
+                                            color: p.muted,
+                                          ),
+                                        ),
                                     ],
                                     if (player.sleepAt != null) ...[
                                       const SizedBox(height: 12),

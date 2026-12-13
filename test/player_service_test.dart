@@ -222,6 +222,18 @@ void main() {
       });
     });
 
+    test('YouTube recusando o áudio: aviso e o motivo de cada app', () async {
+      online.audioError = AudioUnavailable('ios: LOGIN_REQUIRED\ntv: 403');
+      await player.playQueue([song]);
+      expect(player.isPlaying, isFalse);
+      expect(player.isLoading, isFalse);
+      expect(player.lastError.toString(), contains('O YouTube não deixou'));
+      expect(player.errorDetail, 'ios: LOGIN_REQUIRED\ntv: 403');
+      online.audioError = null;
+      await player.playQueue([song]);
+      expect(player.errorDetail, isNull);
+    });
+
     test('sem internet vira mensagem amigável', () async {
       online.fail = true;
       await player.playQueue([song]);

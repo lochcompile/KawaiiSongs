@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kawaii_songs/services/online_music.dart';
 import 'package:kawaii_songs/services/ytmusic.dart';
 
 /// Os nomes dos blocos (...Renderer) de uma resposta, com quantas vezes.
@@ -133,5 +134,23 @@ void main() {
           'áudio ${v?.audio?.videoId} ${v?.audio?.title}',
     );
     expect(v, isNotNull);
+  }, skip: !enabled);
+
+  // Só mostra: servidores na nuvem costumam receber "prove que não é robô",
+  // e o celular de verdade não.
+  test('áudio: o que cada app do YouTube responde', () async {
+    final source = YouTubeMusicSource();
+    addTearDown(source.dispose);
+    final watch = Stopwatch()..start();
+    try {
+      final url = await source.audioUrl('e-ORhEE9VVg');
+      show(
+        'áudio',
+        'ok em ${watch.elapsed.inSeconds}s: ${Uri.parse(url).host}',
+      );
+    } on AudioUnavailable catch (e) {
+      show('áudio', 'recusado em ${watch.elapsed.inSeconds}s:\n${e.detail}');
+    }
+    expect(watch.elapsed, lessThan(const Duration(seconds: 25)));
   }, skip: !enabled);
 }
