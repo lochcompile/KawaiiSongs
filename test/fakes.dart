@@ -165,7 +165,7 @@ class FakeOnline implements OnlineMusic {
   final List<String> browsed = [];
 
   @override
-  Future<MusicPage> browse(String browseId) async {
+  Future<MusicPage> browse(String browseId, {String? playlistId}) async {
     browsed.add(browseId);
     await Future<void>.delayed(delay);
     if (fail) throw Exception('sem internet');

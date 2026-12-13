@@ -41,7 +41,7 @@ class _MusicPageScreenState extends State<MusicPageScreen> {
     }
     setState(() => _failed = false);
     try {
-      final page = await online.browse(id);
+      final page = await online.browse(id, playlistId: widget.item.playlistId);
       if (mounted) setState(() => _page = page);
     } catch (e) {
       debugPrint('KawaiiSongs: não abriu $id: $e');

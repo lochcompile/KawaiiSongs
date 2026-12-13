@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../models/song.dart';
 
@@ -16,6 +17,7 @@ class MusicItem {
     this.thumbnail,
     this.browseId,
     this.song,
+    this.playlistId,
   });
 
   final MusicKind kind;
@@ -30,6 +32,9 @@ class MusicItem {
 
   /// Para tocar (músicas e clipes).
   final Song? song;
+
+  /// A playlist com as faixas (de um álbum), para o plano B ao abrir.
+  final String? playlistId;
 
   bool get playable => song != null;
 }
@@ -170,8 +175,35 @@ class YtMusicApi {
   ];
 
   /// Álbum, playlist ou artista.
-  Future<MusicPage> browse(String browseId) async =>
-      parsePage(await _post('browse', {'browseId': browseId}));
+  ///
+  /// Se um álbum vier sem faixas, abrimos a playlist dele ([playlistId], ou a
+  /// que aparecer na resposta): todo álbum tem uma (OLAK5uy_...).
+  Future<MusicPage> browse(String browseId, {String? playlistId}) async {
+    final json = await _post('browse', {'browseId': browseId});
+    final page = parsePage(json);
+    if (page.songs.isNotEmpty) return page;
+    final pid = playlistId ?? albumPlaylistId(json);
+    if (pid == null) return page;
+    final list = parsePage(
+      await _post('browse', {
+        'browseId': pid.startsWith('VL') ? pid : 'VL$pid',
+      }),
+    );
+    return MusicPage(
+      title: page.title.isNotEmpty ? page.title : list.title,
+      subtitle: page.subtitle.isNotEmpty ? page.subtitle : list.subtitle,
+      thumbnail: page.thumbnail ?? list.thumbnail,
+      songs: list.songs,
+      sections: page.sections,
+    );
+  }
+
+  /// A resposta crua (para o teste ao vivo mostrar o formato).
+  @visibleForTesting
+  Future<Map<String, dynamic>> raw(
+    String endpoint,
+    Map<String, Object?> body,
+  ) => _post(endpoint, body);
 
   /// O "rádio" de uma música: as próximas que o YouTube Music tocaria.
   Future<List<Song>> radio(String videoId) async {
@@ -418,6 +450,7 @@ MusicItem? _item({
   Duration? duration,
   String? fallbackArtist,
   String? fallbackThumbnail,
+  String? playlistId,
 }) {
   if (title.isEmpty || info.podcast) return null;
   final browseId = _at(navigation, ['browseEndpoint', 'browseId']) as String?;
@@ -430,6 +463,7 @@ MusicItem? _item({
       subtitle: info.subtitle,
       thumbnail: thumbnail,
       browseId: browseId,
+      playlistId: playlistId,
     );
   }
   if (videoId == null) return null;
@@ -502,7 +536,22 @@ MusicItem? parseListItem(
     duration: parseDuration(_join(fixed)),
     fallbackArtist: fallbackArtist,
     fallbackThumbnail: fallbackThumbnail,
+    playlistId: _playlistOf(play),
   );
+}
+
+String? _playlistOf(Object? endpoint) =>
+    _at(endpoint, ['watchPlaylistEndpoint', 'playlistId']) as String?;
+
+/// A playlist de um álbum que aparece em qualquer lugar da resposta.
+String? albumPlaylistId(Object? json) {
+  String? out;
+  _walk(json, (m) {
+    final id = _playlistOf(m) ?? m['audioPlaylistId'];
+    if (out == null && id is String && id.startsWith('OLAK')) out = id;
+    return out != null;
+  });
+  return out;
 }
 
 /// Um cartão com foto grande (álbuns e singles do artista, sugestões).
@@ -528,6 +577,15 @@ MusicItem? parseCard(JsonMap r) {
     videoType: _videoType(nav),
     info: info,
     thumbnail: _thumbOf(r['thumbnailRenderer']),
+    playlistId: _playlistOf(
+      _at(r, [
+        'thumbnailOverlay',
+        'musicItemThumbnailOverlayRenderer',
+        'content',
+        'musicPlayButtonRenderer',
+        'playNavigationEndpoint',
+      ]),
+    ),
   );
 }
 

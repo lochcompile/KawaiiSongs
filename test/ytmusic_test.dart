@@ -737,6 +737,62 @@ void main() {
       expect(body['playlistId'], 'RDAMVMseed');
     });
 
+    test('álbum sem faixas: abre a playlist do álbum', () async {
+      final empty = {
+        'microformat': {
+          'microformatDataRenderer': {'noindex': true},
+        },
+      };
+      final replies = [empty, albumResponse];
+      final api2 = YtMusicApi(
+        client: MockClient((req) async {
+          sent.add(req);
+          return http.Response.bytes(
+            utf8.encode(jsonEncode(replies.removeAt(0))),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+      final page = await api2.browse('MPREb_folk', playlistId: 'OLAK5uy_folk');
+      expect(page.songs, hasLength(3));
+      expect(page.title, 'Lover');
+      expect(
+        [for (final r in sent) jsonDecode(r.body)['browseId']],
+        ['MPREb_folk', 'VLOLAK5uy_folk'],
+      );
+    });
+
+    test('a playlist do álbum vem do botão de tocar do cartão', () {
+      final it = parseCard({
+        'title': {
+          'runs': [run('folklore')],
+        },
+        'navigationEndpoint': browseNav('MPREb_folk', 'ALBUM'),
+        'thumbnailOverlay': {
+          'musicItemThumbnailOverlayRenderer': {
+            'content': {
+              'musicPlayButtonRenderer': {
+                'playNavigationEndpoint': {
+                  'watchPlaylistEndpoint': {'playlistId': 'OLAK5uy_folk'},
+                },
+              },
+            },
+          },
+        },
+      })!;
+      expect(it.kind, MusicKind.album);
+      expect(it.playlistId, 'OLAK5uy_folk');
+      expect(
+        albumPlaylistId({
+          'x': [
+            {'audioPlaylistId': 'OLAK5uy_y'},
+          ],
+        }),
+        'OLAK5uy_y',
+      );
+    });
+
     test('erro do servidor vira exceção', () async {
       final bad = YtMusicApi(
         client: MockClient((_) async => http.Response('nope', 403)),

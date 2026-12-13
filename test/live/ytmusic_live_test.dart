@@ -6,6 +6,26 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/services/ytmusic.dart';
 
+/// Os nomes dos blocos (...Renderer) de uma resposta, com quantas vezes.
+String renderers(Object? json) {
+  final count = <String, int>{};
+  void walk(Object? j) {
+    if (j is Map) {
+      for (final e in j.entries) {
+        if (e.key is String && (e.key as String).endsWith('Renderer')) {
+          count.update(e.key as String, (n) => n + 1, ifAbsent: () => 1);
+        }
+        walk(e.value);
+      }
+    } else if (j is List) {
+      j.forEach(walk);
+    }
+  }
+
+  walk(json);
+  return count.entries.map((e) => '${e.key}×${e.value}').join(', ');
+}
+
 void main() {
   final enabled = Platform.environment.containsKey('KAWAII_LIVE');
   final api = YtMusicApi();
@@ -68,7 +88,17 @@ void main() {
     final albums = await api.search('Taylor Swift', filter: MusicFilter.albums);
     final album = albums.items.firstWhere((i) => i.kind == MusicKind.album);
     show('álbum', '${album.title} ${album.browseId}');
-    final page = await api.browse(album.browseId!);
+    show('playlist do álbum', album.playlistId ?? '(nenhuma)');
+    final page = await api.browse(
+      album.browseId!,
+      playlistId: album.playlistId,
+    );
+    if (page.songs.isEmpty) {
+      // Para entender o formato novo: os blocos que vieram na resposta.
+      final raw = await api.raw('browse', {'browseId': album.browseId});
+      show('álbum cru', raw.keys.toList());
+      show('blocos', renderers(raw));
+    }
     show('faixas', page.songs.take(5).map((s) => '${s.title} – ${s.artist}'));
     expect(page.title, isNotEmpty);
     expect(page.songs, isNotEmpty);

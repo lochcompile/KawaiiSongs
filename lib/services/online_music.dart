@@ -26,7 +26,8 @@ abstract class OnlineMusic {
   Future<MusicSearch> searchMusic(String query, {MusicFilter? filter});
 
   /// Abre um álbum, artista ou playlist.
-  Future<MusicPage> browse(String browseId);
+  /// [playlistId]: a playlist das faixas, se o álbum vier vazio.
+  Future<MusicPage> browse(String browseId, {String? playlistId});
 
   /// A versão em áudio e a do clipe desta música (null se não souber).
   Future<SongVersions?> versions(Song song);
@@ -67,7 +68,8 @@ class YouTubeMusicSource implements OnlineMusic {
       _music.search(query, filter: filter);
 
   @override
-  Future<MusicPage> browse(String browseId) => _music.browse(browseId);
+  Future<MusicPage> browse(String browseId, {String? playlistId}) =>
+      _music.browse(browseId, playlistId: playlistId);
 
   /// O YouTube Music já diz o par (áudio ↔ clipe) de quase toda música.
   /// Quando não diz, procuramos o outro pelo nome e pelo artista.
