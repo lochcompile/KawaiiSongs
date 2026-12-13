@@ -80,8 +80,11 @@ redistribui nada: a música vem do YouTube na hora, como num navegador. Mesmo as
 apps deles, então use por sua conta, para uso pessoal. Se o YouTube mudar algo por dentro, a busca pode
 parar até o app ser atualizado: a leitura da busca fica em
 [`lib/services/ytmusic.dart`](lib/services/ytmusic.dart), e o teste `KAWAII_LIVE=1 flutter test test/live`
-confere com o YouTube Music de verdade (o GitHub roda esse teste a cada envio). Se a busca do YouTube
-Music falhar, o app cai na busca de vídeos do YouTube.
+confere com o YouTube Music de verdade (o GitHub roda esse teste a cada envio). Servidores na nuvem,
+como o do GitHub, recebem um YouTube Music sem músicas licenciadas (só clipes comuns, playlists e
+podcasts): aí o teste confere só a busca e avisa que músicas e álbuns não puderam ser conferidos. Se a
+busca de músicas vier vazia, o app mostra os clipes do YouTube Music; se a busca do YouTube Music falhar,
+cai na busca de vídeos do YouTube.
 
 ## Os 5 temas
 
@@ -126,7 +129,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 121 testes
+flutter test                  # 123 testes
 KAWAII_LIVE=1 flutter test test/live   # confere com o YouTube Music de verdade
 ```
 

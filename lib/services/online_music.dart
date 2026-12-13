@@ -109,6 +109,15 @@ class YouTubeMusicSource implements OnlineMusic {
     try {
       final songs = await _music.searchSongs(q);
       if (songs.isNotEmpty) return songs;
+      // Sem músicas (acontece em alguns lugares): os clipes do YouTube Music.
+      final clips = [
+        for (final i in (await _music.search(
+          q,
+          filter: MusicFilter.videos,
+        )).items)
+          if (i.kind == MusicKind.video && i.song != null) i.song!,
+      ];
+      if (clips.isNotEmpty) return clips;
     } catch (e) {
       debugPrint('KawaiiSongs: busca do YouTube Music falhou ($e)');
     }

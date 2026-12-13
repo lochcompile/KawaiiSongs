@@ -375,12 +375,16 @@ class _SearchPageState extends State<SearchPage> {
     final more = SearchMode.forKind(kind);
     final asList = kind == MusicKind.song;
     final songs = sec.songs;
+    // Prateleira sem título: o nome do tipo ("Clipes", "Artistas"...).
+    final title = sec.title.isNotEmpty
+        ? sec.title
+        : (more == null ? '' : context.tr(more.label));
     return [
-      if (sec.title.isNotEmpty)
+      if (title.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 6, bottom: 4),
           child: SectionTitle(
-            sec.title,
+            title,
             trailing: more == null
                 ? null
                 : SectionLink(

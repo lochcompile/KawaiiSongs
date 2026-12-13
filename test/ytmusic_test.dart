@@ -484,6 +484,97 @@ void main() {
     });
   });
 
+  test('busca em linhas soltas: junta as vizinhas do mesmo tipo', () {
+    Map<String, Object> loose(Map<String, Object> row) => {
+      'itemSectionRenderer': {
+        'contents': [row],
+      },
+    };
+    final r = parseSearch({
+      'contents': {
+        'sectionListRenderer': {
+          'contents': [
+            loose(
+              songRow(
+                'blank',
+                'Blank Space',
+                type: 'UGC',
+                info: [
+                  run('Vídeo'),
+                  dot,
+                  run('Taylor Swift', taylor),
+                  dot,
+                  run('3,8 bi de visualizações'),
+                ],
+              ),
+            ),
+            loose(
+              songRow(
+                'style',
+                'Style',
+                type: 'UGC',
+                info: [run('Vídeo'), dot, run('Taylor Swift', taylor)],
+              ),
+            ),
+            loose(
+              browseRow('UCsabrina', 'Sabrina Carpenter', 'ARTIST', [
+                run('Artista'),
+                dot,
+                run('154 mi ouvintes mensais'),
+              ]),
+            ),
+            {
+              'itemSectionRenderer': {
+                'contents': [
+                  {
+                    'messageRenderer': {
+                      'text': {
+                        'runs': [run('Nenhum resultado')],
+                      },
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+    });
+    expect(r.sections.map((s) => s.title), ['', '']);
+    expect(r.sections[0].items.map((i) => i.title), ['Blank Space', 'Style']);
+    expect(r.sections[0].items.first.kind, MusicKind.video);
+    expect(r.sections[0].items.first.subtitle, startsWith('Taylor Swift'));
+    expect(r.sections[1].items.single.kind, MusicKind.artist);
+    expect(r.sections[1].items.single.subtitle, '154 mi ouvintes mensais');
+  });
+
+  test('playlist: artista e álbum em colunas separadas', () {
+    final row = <String, Object>{
+      'flexColumns': [
+        flex([run('22 (Taylor\'s Version)')]),
+        flex([run('Taylor Swift')]),
+        flex([run('Red (Taylor\'s Version)')]),
+      ],
+      'fixedColumns': [
+        {
+          'musicResponsiveListItemFixedColumnRenderer': {
+            'text': {
+              'runs': [run('3:51')],
+            },
+          },
+        },
+      ],
+      'playlistItemData': {'videoId': 'red22'},
+    };
+    final s = parseListItem(row)!.song!;
+    expect(s.artist, 'Taylor Swift');
+    expect(s.duration, const Duration(minutes: 3, seconds: 51));
+    expect(
+      parseListItem(row)!.subtitle,
+      'Taylor Swift • Red (Taylor\'s Version)',
+    );
+  });
+
   test('página de álbum: faixas com o artista e a capa do álbum', () {
     final page = parsePage(albumResponse);
     expect(page.title, 'Lover');

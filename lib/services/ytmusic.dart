@@ -312,6 +312,9 @@ const _labels = {
   'álbum',
   'artista',
   'episódio',
+  'perfil',
+  'profile',
+  'podcast',
   '曲',
   '動画',
   'アルバム',
@@ -474,7 +477,15 @@ MusicItem? parseListItem(
               _at(play, ['watchEndpoint', 'videoId']) ??
               _at(nav, ['watchEndpoint', 'videoId']))
           as String?;
-  final info = _Info([for (final t in flex.skip(1)) ..._runs(t)]);
+  // Cada coluna é uma informação (artista, álbum...); em playlists elas vêm
+  // separadas, sem o "•" no meio, então colocamos um entre elas.
+  final info = _Info([
+    for (final (i, t)
+        in flex.skip(1).where((t) => _runs(t).isNotEmpty).indexed) ...[
+      if (i > 0) const {'text': ' • '},
+      ..._runs(t),
+    ],
+  ]);
   final fixed = _at(r, [
     'fixedColumns',
     0,
@@ -600,7 +611,35 @@ void _walk(Object? j, bool Function(JsonMap m) visit) {
     return out;
   }
 
+  // Linhas soltas (cada uma no seu itemSectionRenderer, como a busca às vezes
+  // vem): juntamos as vizinhas do mesmo tipo numa prateleira sem título.
+  List<MusicItem>? loose;
+  MusicKind? looseKind;
+
   _walk(json, (m) {
+    final itemSection = m['itemSectionRenderer'];
+    if (itemSection is Map<String, dynamic>) {
+      final contents = itemSection['contents'];
+      if (contents is! List ||
+          !contents.any(
+            (c) => c is Map && c.containsKey('musicResponsiveListItemRenderer'),
+          )) {
+        return false;
+      }
+      for (final it in items(contents)) {
+        final current = loose;
+        if (current != null &&
+            looseKind == it.kind &&
+            identical(sections.last.items, current)) {
+          current.add(it);
+        } else {
+          final list = loose = [it];
+          looseKind = it.kind;
+          sections.add(MusicSection('', list));
+        }
+      }
+      return true;
+    }
     final shelf =
         m['musicShelfRenderer'] ??
         m['musicPlaylistShelfRenderer'] ??

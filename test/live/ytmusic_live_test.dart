@@ -15,7 +15,38 @@ void main() {
       // ignore: avoid_print
       print('[ao vivo] $label: $what');
 
+  // Alguns lugares (servidores na nuvem, como o do GitHub) recebem um YouTube
+  // Music sem nenhuma música licenciada: só clipes comuns, podcasts e perfis.
+  // Aí não dá para conferir músicas e álbuns; avisamos e conferimos o resto.
+  Future<bool> licensed() async {
+    final songs = await api.searchSongs('Taylor Swift');
+    if (songs.isNotEmpty) return true;
+    show(
+      'aviso',
+      'este lugar não recebe músicas licenciadas do YouTube Music; '
+          'músicas, álbuns e versões não podem ser conferidos aqui',
+    );
+    return false;
+  }
+
+  test('a busca "Tudo" sempre mostra alguma coisa', () async {
+    final all = await api.search('Taylor Swift');
+    show(
+      'prateleiras',
+      all.sections.map(
+        (s) =>
+            '${s.title.isEmpty ? s.items.first.kind.name : s.title}'
+            '(${s.items.length})',
+      ),
+    );
+    expect(all.items, isNotEmpty);
+    final videos = await api.search('Taylor Swift', filter: MusicFilter.videos);
+    show('clipes', videos.items.take(3).map((i) => i.title));
+    expect(videos.items.where((i) => i.kind == MusicKind.video), isNotEmpty);
+  }, skip: !enabled);
+
   test('busca músicas de verdade', () async {
+    if (!await licensed()) return;
     final songs = await api.searchSongs('Taylor Swift');
     show('músicas', songs.take(5).map((s) => '${s.title} – ${s.artist}'));
     expect(songs.length, greaterThan(5));
@@ -25,6 +56,7 @@ void main() {
   }, skip: !enabled);
 
   test('busca sem filtro, álbum, artista e rádio', () async {
+    if (!await licensed()) return;
     final all = await api.search('Taylor Swift');
     show('melhor', '${all.top?.kind} ${all.top?.title}');
     show(
