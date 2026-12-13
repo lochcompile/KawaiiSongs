@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import '../l10n/l10n.dart';
 import '../models/song.dart';
 import 'audio_backend.dart';
 import 'online_music.dart';
@@ -11,8 +12,13 @@ enum LoopMode { off, all, one }
 
 /// Fila, play/pause, aleatório, repetir e timer de soneca.
 class PlayerService extends ChangeNotifier {
-  PlayerService(this._audio, {this.online, this.onSongStarted, Random? random})
-    : _random = random ?? Random() {
+  PlayerService(
+    this._audio, {
+    this.online,
+    this.onSongStarted,
+    this.onSongEnded,
+    Random? random,
+  }) : _random = random ?? Random() {
     _subs.add(
       _audio.position.listen((d) {
         _position = d;
@@ -26,6 +32,14 @@ class PlayerService extends ChangeNotifier {
       }),
     );
     _subs.add(_audio.completed.listen((_) => _onCompleted()));
+    // O tocador pausou ou voltou sozinho (ligação, fone desconectado...).
+    _subs.add(
+      _audio.playingChanges.listen((on) {
+        if (_loading || current == null || on == _playing) return;
+        _playing = on;
+        notifyListeners();
+      }),
+    );
   }
 
   final AudioBackend _audio;
@@ -34,6 +48,12 @@ class PlayerService extends ChangeNotifier {
   final OnlineMusic? online;
   final Random _random;
   final void Function(Song song)? onSongStarted;
+
+  /// Saiu de uma música: até onde ouviu e quanto ela tem (para o histórico
+  /// saber se foi ouvida inteira ou pulada).
+  final void Function(Song song, Duration listened, Duration total)?
+  onSongEnded;
+  Song? _started;
   final List<StreamSubscription<dynamic>> _subs = [];
 
   List<Song> _original = [];
@@ -47,7 +67,7 @@ class PlayerService extends ChangeNotifier {
   double _volume = 1;
   Timer? _sleepTimer;
   DateTime? _sleepAt;
-  String? _error;
+  Msg? _error;
   bool _loading = false;
 
   /// Cada pedido de tocar ganha um número; respostas atrasadas de músicas puladas são ignoradas.
@@ -64,7 +84,7 @@ class PlayerService extends ChangeNotifier {
   Duration get duration => _duration;
   double get volume => _volume;
   DateTime? get sleepAt => _sleepAt;
-  String? get lastError => _error;
+  Msg? get lastError => _error;
 
   /// true enquanto buscamos o áudio de uma música online.
   bool get isLoading => _loading;
@@ -210,7 +230,18 @@ class PlayerService extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _reportEnd({bool finished = false}) {
+    final s = _started;
+    if (s == null) return;
+    _started = null;
+    final total = _duration > Duration.zero
+        ? _duration
+        : (s.duration ?? Duration.zero);
+    onSongEnded?.call(s, finished ? total : _position, total);
+  }
+
   Future<void> _onCompleted() async {
+    _reportEnd(finished: true);
     if (_repeat == LoopMode.one) {
       await _playCurrent();
     } else {
@@ -222,6 +253,7 @@ class PlayerService extends ChangeNotifier {
     final s = current;
     if (s == null) return;
     final request = ++_request;
+    _reportEnd();
     _position = Duration.zero;
     _duration = s.duration ?? Duration.zero;
     _error = null;
@@ -241,14 +273,18 @@ class PlayerService extends ChangeNotifier {
       if (request != _request) return;
       _loading = false;
       notifyListeners();
+      _started = s;
       onSongStarted?.call(s);
     } catch (e) {
       if (request != _request) return;
       _playing = false;
       _loading = false;
-      _error = s.isOnline
-          ? 'Não consegui tocar "${s.title}". Confira a internet e tente de novo.'
-          : 'Não consegui tocar "${s.title}". O arquivo ainda existe?';
+      _error = Msg(
+        s.isOnline
+            ? 'Não consegui tocar "{title}". Confira a internet e tente de novo.'
+            : 'Não consegui tocar "{title}". O arquivo ainda existe?',
+        {'title': s.title},
+      );
       debugPrint('KawaiiSongs: $e');
       notifyListeners();
     }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/l10n.dart';
 import '../services/account_service.dart';
 import '../services/youtube_library.dart';
 import '../theme/kawaii_theme.dart';
@@ -49,20 +50,20 @@ class _AccountPageState extends State<AccountPage> {
                     children: [
                       InkIconButton(
                         icon: Icons.arrow_back_rounded,
-                        label: 'Voltar',
+                        label: context.tr('Voltar'),
                         onPressed: () => Navigator.pop(context),
                       ),
                     ],
                   ),
                   const SizedBox(height: 40),
-                  const PageBanner(
-                    title: 'Trazer do YouTube Music',
-                    subtitle: 'suas playlists e curtidas',
+                  PageBanner(
+                    title: context.tr('Trazer do YouTube Music'),
+                    subtitle: context.tr('suas playlists e curtidas'),
                     critter: CritterKind.bunny,
                   ),
                   const SizedBox(height: 16),
                   if (account.error != null) ...[
-                    _ErrorNote(account.error!),
+                    _ErrorNote(account.error!.of(context)),
                     const SizedBox(height: 12),
                   ],
                   switch (account.state) {
@@ -73,10 +74,12 @@ class _AccountPageState extends State<AccountPage> {
                   },
                   const SizedBox(height: 18),
                   Text(
-                    'O KawaiiSongs só pede para ver suas playlists e curtidas '
-                    '(não muda nada na sua conta) e guarda as músicas só neste '
-                    'aparelho. Você pode tirar o acesso quando quiser em '
-                    'myaccount.google.com, em "Segurança".',
+                    context.tr(
+                      'O KawaiiSongs só pede para ver suas playlists e curtidas '
+                      '(não muda nada na sua conta) e guarda as músicas só neste '
+                      'aparelho. Você pode tirar o acesso quando quiser em '
+                      'myaccount.google.com, em "Segurança".',
+                    ),
                     textAlign: TextAlign.center,
                     style: kStyle(12.5, weight: 700, color: p.muted),
                   ),
@@ -120,7 +123,7 @@ class _Unavailable extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.kp;
     return WindowPanel(
-      title: 'login desligado',
+      title: context.tr('login desligado'),
       icon: Doodle.spark,
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -129,16 +132,20 @@ class _Unavailable extends StatelessWidget {
             const Critter(CritterKind.panda, size: 64),
             const SizedBox(height: 10),
             Text(
-              'Esta versão do app foi montada sem as chaves do Google, então '
-              'ainda não dá para entrar.',
+              context.tr(
+                'Esta versão do app foi montada sem as chaves do Google, então '
+                'ainda não dá para entrar.',
+              ),
               textAlign: TextAlign.center,
               style: kStyle(15, weight: 800, color: p.text),
             ),
             const SizedBox(height: 6),
             Text(
-              'Quem monta o app liga o login seguindo o guia '
-              'docs/LOGIN-GOOGLE.md do projeto. Enquanto isso, a busca do '
-              'YouTube Music funciona normalmente.',
+              context.tr(
+                'Quem monta o app liga o login seguindo o guia '
+                'docs/LOGIN-GOOGLE.md do projeto. Enquanto isso, a busca do '
+                'YouTube Music funciona normalmente.',
+              ),
               textAlign: TextAlign.center,
               style: kStyle(13.5, weight: 700, color: p.muted),
             ),
@@ -156,7 +163,7 @@ class _SignedOut extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.kp;
     return WindowPanel(
-      title: 'entrar',
+      title: context.tr('entrar'),
       icon: Doodle.heart,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
@@ -169,15 +176,17 @@ class _SignedOut extends StatelessWidget {
             ], size: 52),
             const SizedBox(height: 12),
             Text(
-              'Entre com a sua conta Google para trazer as playlists e as '
-              'músicas curtidas do YouTube Music.',
+              context.tr(
+                'Entre com a sua conta Google para trazer as playlists e as '
+                'músicas curtidas do YouTube Music.',
+              ),
               textAlign: TextAlign.center,
               style: kStyle(15.5, weight: 800, color: p.text),
             ),
             const SizedBox(height: 16),
             PillButton(
               icon: Icons.login_rounded,
-              label: 'Entrar com Google',
+              label: context.tr('Entrar com Google'),
               onPressed: () => context.read<AccountService>().signIn(),
             ),
           ],
@@ -198,7 +207,7 @@ class _SigningIn extends StatelessWidget {
         Theme.of(context).platform == TargetPlatform.linux ||
         Theme.of(context).platform == TargetPlatform.macOS;
     return WindowPanel(
-      title: 'entrando…',
+      title: context.tr('entrando…'),
       icon: Doodle.spark,
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -208,16 +217,18 @@ class _SigningIn extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               desktop
-                  ? 'Abri a página do Google no navegador. Entre lá e depois '
-                        'volte para cá.'
-                  : 'Escolha a sua conta na janelinha do Google.',
+                  ? context.tr(
+                      'Abri a página do Google no navegador. Entre lá e depois '
+                      'volte para cá.',
+                    )
+                  : context.tr('Escolha a sua conta na janelinha do Google.'),
               textAlign: TextAlign.center,
               style: kStyle(15, weight: 800, color: p.text),
             ),
             const SizedBox(height: 14),
             PillButton(
               icon: Icons.close_rounded,
-              label: 'Cancelar',
+              label: context.tr('Cancelar'),
               filled: false,
               onPressed: () => context.read<AccountService>().cancelSignIn(),
             ),
@@ -274,11 +285,11 @@ class _SignedIn extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Conectada como',
+                      context.tr('Conectada como'),
                       style: kStyle(12, weight: 800, color: p.muted),
                     ),
                     Text(
-                      user?.name ?? 'Conta Google',
+                      user?.name ?? context.tr('Conta Google'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: kStyle(
@@ -293,7 +304,7 @@ class _SignedIn extends StatelessWidget {
               ),
               PillButton(
                 icon: Icons.logout_rounded,
-                label: 'Sair',
+                label: context.tr('Sair'),
                 filled: false,
                 onPressed: account.importing ? null : account.signOut,
               ),
@@ -309,7 +320,7 @@ class _SignedIn extends StatelessWidget {
                 const Critter(CritterKind.cat, size: 56, bounce: true),
                 const SizedBox(height: 8),
                 Text(
-                  'Procurando suas playlists…',
+                  context.tr('Procurando suas playlists…'),
                   style: kStyle(14.5, weight: 800, color: p.muted),
                 ),
               ],
@@ -321,14 +332,14 @@ class _SignedIn extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  'Não achei nenhuma playlist nesta conta.',
+                  context.tr('Não achei nenhuma playlist nesta conta.'),
                   textAlign: TextAlign.center,
                   style: kStyle(14.5, weight: 800, color: p.muted),
                 ),
                 const SizedBox(height: 10),
                 PillButton(
                   icon: Icons.refresh_rounded,
-                  label: 'Procurar de novo',
+                  label: context.tr('Procurar de novo'),
                   filled: false,
                   onPressed: account.loadPlaylists,
                 ),
@@ -341,13 +352,15 @@ class _SignedIn extends StatelessWidget {
               Expanded(
                 child: SectionTitle(
                   account.playlists.length == 1
-                      ? '1 coisinha para trazer'
-                      : '${account.playlists.length} coisinhas para trazer',
+                      ? context.tr('1 coisinha para trazer')
+                      : context.tr('{n} coisinhas para trazer', {
+                          'n': account.playlists.length,
+                        }),
                 ),
               ),
               PillButton(
                 icon: Icons.download_rounded,
-                label: 'Trazer tudo',
+                label: context.tr('Trazer tudo'),
                 onPressed: account.importing
                     ? null
                     : () async {
@@ -356,8 +369,8 @@ class _SignedIn extends StatelessWidget {
                           showCuteSnack(
                             context,
                             n == 1
-                                ? 'Uma música nova chegou!'
-                                : '$n músicas chegaram!',
+                                ? context.tr('Uma música nova chegou!')
+                                : context.tr('{n} músicas chegaram!', {'n': n}),
                           );
                         }
                       },
@@ -387,18 +400,21 @@ class _PlaylistRow extends StatelessWidget {
     final pr = account.progressFor(playlist);
     final thumb = playlist.thumbnail;
     final detail = pr.running
-        ? (pr.found == 0 ? 'Lendo…' : 'Lendo… ${pr.found} músicas')
+        ? (pr.found == 0
+              ? context.tr('Lendo…')
+              : context.tr('Lendo… {n} músicas', {'n': pr.found}))
         : pr.added != null
         ? (pr.added == 0
-              ? 'Já estava tudo aqui ♡'
+              ? context.tr('Já estava tudo aqui ♡')
               : pr.added == 1
-              ? '1 música nova'
-              : '${pr.added} músicas novas')
+              ? context.tr('1 música nova')
+              : context.tr('{n} músicas novas', {'n': pr.added}))
         : playlist.isLikes
-        ? 'vira as suas curtidas'
-        : playlist.count == 1
-        ? '1 música'
-        : '${playlist.count} músicas';
+        ? context.tr('vira as suas curtidas')
+        : context.songs(playlist.count);
+    final title = playlist.isLikes
+        ? context.tr(playlist.title)
+        : playlist.title;
     return Panel(
       radius: 16,
       fill: pr.added != null ? p.soft : null,
@@ -441,7 +457,7 @@ class _PlaylistRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  playlist.title,
+                  title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: kStyle(14.5, weight: 900, color: p.text),
@@ -460,8 +476,8 @@ class _PlaylistRow extends StatelessWidget {
           else
             InkButton(
               label: pr.added != null
-                  ? 'Trazer "${playlist.title}" de novo'
-                  : 'Trazer "${playlist.title}"',
+                  ? context.tr('Trazer "{title}" de novo', {'title': title})
+                  : context.tr('Trazer "{title}"', {'title': title}),
               fill: pr.added != null ? p.paper : p.accent,
               borderWidth: 2,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -478,7 +494,9 @@ class _PlaylistRow extends StatelessWidget {
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    pr.added != null ? 'De novo' : 'Trazer',
+                    pr.added != null
+                        ? context.tr('De novo')
+                        : context.tr('Trazer'),
                     style: kStyle(
                       13,
                       weight: 900,

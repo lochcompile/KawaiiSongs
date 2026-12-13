@@ -1,14 +1,23 @@
+import 'dart:io';
+
+import 'package:audio_session/audio_session.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'l10n/l10n.dart';
 import 'screens/shell.dart';
 import 'services/account_service.dart';
 import 'services/audio_backend.dart';
+import 'services/discover_service.dart';
+import 'services/equalizer_service.dart';
 import 'services/google_account.dart';
+import 'services/history_service.dart';
 import 'services/library_service.dart';
 import 'services/lyrics_service.dart';
+import 'services/media_handler.dart';
 import 'services/online_music.dart';
 import 'services/player_service.dart';
 import 'services/settings_service.dart';
@@ -17,10 +26,25 @@ import 'theme/kawaii_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
+
+  // Android: ExoPlayer com equalizador + notificação/tela de bloqueio, para
+  // tocar com a tela apagada. Windows: audioplayers.
+  final android = !kIsWeb && Platform.isAndroid;
+  final AudioBackend audio = android
+      ? JustAudioBackend()
+      : AudioplayersBackend();
+  KawaiiMediaHandler? media;
+  if (android) {
+    final session = await AudioSession.instance;
+    await session.configure(const AudioSessionConfiguration.music());
+    media = await startMediaHandler();
+  }
+
   runApp(
     KawaiiSongsApp(
       prefs: prefs,
-      audio: AudioplayersBackend(),
+      audio: audio,
+      mediaHandler: media,
       online: YouTubeMusicSource(),
       lyricsSources: [const LocalLrcSource(), LrcLibSource()],
       googleLogin: platformGoogleLogin(),
@@ -37,6 +61,7 @@ class KawaiiSongsApp extends StatelessWidget {
     this.lyricsSources = const [],
     this.googleLogin = const NoGoogleLogin(),
     this.googleHttp,
+    this.mediaHandler,
   });
 
   final SharedPreferences prefs;
@@ -52,6 +77,9 @@ class KawaiiSongsApp extends StatelessWidget {
   /// Cliente HTTP da API do YouTube (os testes passam um falso).
   final http.Client? googleHttp;
 
+  /// Controles fora do app (notificação, tela de bloqueio). Só no Android.
+  final KawaiiMediaHandler? mediaHandler;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -59,6 +87,15 @@ class KawaiiSongsApp extends StatelessWidget {
         Provider<OnlineMusic?>.value(value: online),
         ChangeNotifierProvider(create: (_) => SettingsService(prefs)),
         ChangeNotifierProvider(create: (_) => LibraryService(prefs)),
+        ChangeNotifierProvider(create: (_) => HistoryService(prefs)),
+        ChangeNotifierProvider(
+          create: (ctx) => DiscoverService(
+            prefs,
+            history: ctx.read<HistoryService>(),
+            library: ctx.read<LibraryService>(),
+            online: online,
+          ),
+        ),
         ChangeNotifierProvider(create: (_) => LyricsService(lyricsSources)),
         ChangeNotifierProvider(
           create: (ctx) => AccountService(
@@ -68,11 +105,24 @@ class KawaiiSongsApp extends StatelessWidget {
           ),
         ),
         ChangeNotifierProvider(
-          create: (ctx) => PlayerService(
-            audio,
-            online: online,
-            onSongStarted: ctx.read<LibraryService>().markPlayed,
-          ),
+          create: (_) => EqualizerService(prefs, audio.equalizer),
+        ),
+        ChangeNotifierProvider(
+          create: (ctx) {
+            final library = ctx.read<LibraryService>();
+            final history = ctx.read<HistoryService>();
+            final player = PlayerService(
+              audio,
+              online: online,
+              onSongStarted: (s) {
+                library.markPlayed(s);
+                history.recordStart(s);
+              },
+              onSongEnded: history.recordEnd,
+            );
+            mediaHandler?.attach(player);
+            return player;
+          },
         ),
       ],
       child: Consumer<SettingsService>(
@@ -82,6 +132,19 @@ class KawaiiSongsApp extends StatelessWidget {
           theme: buildKawaiiTheme(settings.palette),
           themeAnimationDuration: const Duration(milliseconds: 650),
           themeAnimationCurve: Curves.easeInOutCubic,
+          // "Do aparelho": null deixa o Flutter escolher pelo celular.
+          locale: settings.language == AppLanguage.system
+              ? null
+              : Locale(settings.language.code),
+          supportedLocales: [for (final c in supportedLanguageCodes) Locale(c)],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          builder: (context, child) => LangScope(
+            code: resolveLanguage(
+              settings.language,
+              Localizations.maybeLocaleOf(context),
+            ),
+            child: child!,
+          ),
           home: const Shell(),
         ),
       ),

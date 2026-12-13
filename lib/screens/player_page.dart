@@ -3,12 +3,15 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/l10n.dart';
 import '../services/library_service.dart';
+import '../services/equalizer_service.dart';
 import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
+import '../widgets/equalizer_panel.dart';
 import '../widgets/lyrics_view.dart';
 import '../widgets/player_widgets.dart';
 
@@ -31,11 +34,11 @@ class PlayerPage extends StatelessWidget {
         body: SafeArea(
           child: s == null
               ? EmptyBunny(
-                  title: 'Nada tocando',
-                  message: 'Escolha uma música na biblioteca.',
+                  title: context.tr('Nada tocando'),
+                  message: context.tr('Escolha uma música na biblioteca.'),
                   action: PillButton(
                     icon: Icons.keyboard_arrow_down_rounded,
-                    label: 'Voltar',
+                    label: context.tr('Voltar'),
                     onPressed: () => Navigator.pop(context),
                   ),
                 )
@@ -56,14 +59,14 @@ class PlayerPage extends StatelessWidget {
                                 children: [
                                   InkIconButton(
                                     icon: Icons.keyboard_arrow_down_rounded,
-                                    label: 'Minimizar player',
+                                    label: context.tr('Minimizar player'),
                                     onPressed: () => Navigator.pop(context),
                                   ),
                                   Expanded(
                                     child: Column(
                                       children: [
                                         Text(
-                                          'TOCANDO AGORA',
+                                          context.tr('TOCANDO AGORA'),
                                           style: kStyle(
                                             11,
                                             weight: 900,
@@ -72,7 +75,10 @@ class PlayerPage extends StatelessWidget {
                                           ),
                                         ),
                                         Text(
-                                          '${player.index + 1} de ${player.queue.length}',
+                                          context.tr('{i} de {n}', {
+                                            'i': player.index + 1,
+                                            'n': player.queue.length,
+                                          }),
                                           style: kStyle(
                                             15,
                                             weight: 600,
@@ -157,7 +163,7 @@ class PlayerPage extends StatelessWidget {
                                                 ),
                                               ),
                                               Text(
-                                                s.artist,
+                                                s.artistIn(context),
                                                 style: kStyle(
                                                   14.5,
                                                   weight: 800,
@@ -172,8 +178,8 @@ class PlayerPage extends StatelessWidget {
                                               ? Icons.favorite_rounded
                                               : Icons.favorite_border_rounded,
                                           label: lib.isLiked(s)
-                                              ? 'Descurtir'
-                                              : 'Curtir',
+                                              ? context.tr('Descurtir')
+                                              : context.tr('Curtir'),
                                           color: lib.isLiked(s)
                                               ? p.accent
                                               : p.muted,
@@ -184,8 +190,8 @@ class PlayerPage extends StatelessWidget {
                                       ],
                                     ),
                                     const SizedBox(height: 10),
-                                    const WindowPanel(
-                                      title: 'tocando',
+                                    WindowPanel(
+                                      title: context.tr('tocando'),
                                       icon: Doodle.note,
                                       child: Padding(
                                         padding: EdgeInsets.fromLTRB(
@@ -207,7 +213,7 @@ class PlayerPage extends StatelessWidget {
                                     if (player.lastError != null) ...[
                                       const SizedBox(height: 12),
                                       Text(
-                                        player.lastError!,
+                                        player.lastError!.of(context),
                                         textAlign: TextAlign.center,
                                         style: kStyle(
                                           14,
@@ -243,7 +249,11 @@ class PlayerPage extends StatelessWidget {
                                             ),
                                             const SizedBox(width: 8),
                                             Text(
-                                              'Soneca às ${TimeOfDay.fromDateTime(player.sleepAt!).format(context)}',
+                                              context.tr('Soneca às {time}', {
+                                                'time': TimeOfDay.fromDateTime(
+                                                  player.sleepAt!,
+                                                ).format(context),
+                                              }),
                                               style: kStyle(
                                                 13.5,
                                                 weight: 800,
@@ -266,17 +276,29 @@ class PlayerPage extends StatelessWidget {
                                 children: [
                                   InkIconButton(
                                     icon: Icons.queue_music_rounded,
-                                    label: 'Fila',
+                                    label: context.tr('Fila'),
                                     onPressed: () => _showQueue(context),
                                   ),
                                   InkIconButton(
                                     icon: Icons.lyrics_rounded,
-                                    label: 'Letra',
+                                    label: context.tr('Letra'),
                                     onPressed: () => openLyrics(context),
                                   ),
                                   InkIconButton(
+                                    icon: Icons.equalizer_rounded,
+                                    label: context.tr('Equalizador'),
+                                    fill:
+                                        context
+                                            .watch<EqualizerService>()
+                                            .enabled
+                                        ? p.soft
+                                        : null,
+                                    onPressed: () =>
+                                        showEqualizerSheet(context),
+                                  ),
+                                  InkIconButton(
                                     icon: Icons.bedtime_rounded,
-                                    label: 'Timer de soneca',
+                                    label: context.tr('Timer de soneca'),
                                     fill: player.sleepAt != null
                                         ? p.soft
                                         : null,
@@ -284,7 +306,7 @@ class PlayerPage extends StatelessWidget {
                                   ),
                                   InkIconButton(
                                     icon: Icons.playlist_add_rounded,
-                                    label: 'Pôr numa playlist',
+                                    label: context.tr('Pôr numa playlist'),
                                     onPressed: () =>
                                         showAddToPlaylist(context, s),
                                   ),
@@ -316,7 +338,7 @@ class PlayerPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
             children: [
               Text(
-                'Fila',
+                context.tr('Fila'),
                 style: kStyle(22, weight: 600, display: true, color: p.text),
               ),
               const SizedBox(height: 8),
@@ -334,7 +356,7 @@ class PlayerPage extends StatelessWidget {
                     ),
                   ),
                   subtitle: Text(
-                    s.artist,
+                    s.artistIn(context),
                     style: kStyle(12.5, weight: 600, color: p.muted),
                   ),
                   onTap: () => player.jumpTo(i),

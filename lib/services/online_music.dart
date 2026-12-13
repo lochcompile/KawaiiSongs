@@ -12,6 +12,10 @@ abstract class OnlineMusic {
   /// Os endereços do YouTube expiram em algumas horas, então pedimos um novo a cada vez.
   Future<String> audioUrl(String videoId);
 
+  /// Músicas parecidas com esta (os "vídeos relacionados" do YouTube).
+  /// É daqui que o Descobrir tira as sugestões.
+  Future<List<Song>> related(String videoId);
+
   void dispose() {}
 }
 
@@ -33,6 +37,23 @@ class YouTubeMusicSource implements OnlineMusic {
     final results = await _yt.search.search(q);
     return [
       for (final v in results)
+        if (_looksLikeASong(v.duration))
+          Song.online(
+            videoId: v.id.value,
+            title: cleanVideoTitle(v.title, v.author),
+            artist: cleanArtist(v.author),
+            thumbnail: v.thumbnails.highResUrl,
+            duration: v.duration,
+          ),
+    ];
+  }
+
+  @override
+  Future<List<Song>> related(String videoId) async {
+    final video = await _yt.videos.get(videoId);
+    final list = await _yt.videos.getRelatedVideos(video);
+    return [
+      for (final v in list ?? const <Video>[])
         if (_looksLikeASong(v.duration))
           Song.online(
             videoId: v.id.value,

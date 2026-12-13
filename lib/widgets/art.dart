@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import '../models/song.dart';
 import '../theme/kawaii_theme.dart';
 import 'doodle.dart';
@@ -346,8 +347,8 @@ class Bunny extends StatelessWidget {
     size: size,
     bounce: bounce,
     semanticLabel: bounce && motionOn(context)
-        ? 'Coelhinha dançando'
-        : 'Coelhinha do KawaiiSongs',
+        ? context.tr('Coelhinha dançando')
+        : context.tr('Coelhinha do KawaiiSongs'),
   );
 }
 

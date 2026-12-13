@@ -4,6 +4,7 @@ import 'package:kawaii_songs/screens/player_page.dart';
 import 'package:kawaii_songs/screens/shell.dart';
 import 'package:kawaii_songs/models/lyrics.dart';
 import 'package:kawaii_songs/screens/lyrics_page.dart';
+import 'package:kawaii_songs/services/history_service.dart';
 import 'package:kawaii_songs/services/library_service.dart';
 import 'package:kawaii_songs/services/lyrics_service.dart';
 import 'package:kawaii_songs/services/player_service.dart';
@@ -27,7 +28,7 @@ Future<void> pumpApp(
   List<LyricsSource> lyrics = const [],
 }) async {
   kawaiiMotion = false;
-  SharedPreferences.setMockInitialValues(prefs);
+  SharedPreferences.setMockInitialValues({'settings.language': 'pt', ...prefs});
   final p = await SharedPreferences.getInstance();
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -79,7 +80,7 @@ void main() {
 
   testWidgets('trocar de tema muda as cores e fica salvo', (tester) async {
     await pumpApp(tester, phone);
-    await tester.tap(find.text('Temas'));
+    await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Coelhinho da Meia-Noite'));
     await tester.pumpAndSettle();
@@ -228,5 +229,99 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Lá lá lá'), findsOneWidget);
     expect(source.asked, hasLength(2));
+  });
+
+  testWidgets('dá para trocar o idioma para inglês e japonês', (tester) async {
+    await pumpApp(tester, phone);
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(find.text('Settings'), findsWidgets);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Discover'), findsOneWidget);
+
+    await tester.tap(find.text('日本語'));
+    await tester.pumpAndSettle();
+    expect(find.text('ホーム'), findsOneWidget);
+    expect(find.text('みつける'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('settings.language'), 'ja');
+  });
+
+  testWidgets('Descobrir mostra sugestões com o porquê', (tester) async {
+    final online = FakeOnline()
+      ..relatedTo['s1'] = [
+        Song.online(videoId: 'r1', title: 'Nuvenzinha', artist: 'Mochi'),
+        Song.online(videoId: 'r2', title: 'Chá de Morango', artist: 'Pipoca'),
+      ];
+    await pumpApp(tester, phone, online: online);
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    final seed = Song.online(videoId: 's1', title: 'Semente', artist: 'Lua');
+    ctx.read<HistoryService>()
+      ..recordStart(seed)
+      ..recordStart(seed);
+
+    await tester.tap(find.text('Descobrir').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Feito pra você'), findsOneWidget);
+    expect(find.text('Nuvenzinha'), findsOneWidget);
+    expect(find.textContaining('Porque você ouviu "Semente"'), findsWidgets);
+    expect(find.text('Ouvidas recentemente'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Não curti, tirar das sugestões').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Nuvenzinha'), findsNothing);
+  });
+
+  testWidgets('busca pela letra mostra onde aparece', (tester) async {
+    final hit = Song.online(videoId: 'v1', title: 'Gatinho', artist: 'Mochi');
+    final online = FakeOnline(results: [hit]);
+    final source = FakeLyricsSource(
+      lyrics: Lyrics.plain(
+        'Era uma vez\no gatinho dormia no sol',
+        source: 'teste',
+      ),
+    );
+    await pumpApp(tester, phone, online: online, lyrics: [source]);
+    await tester.tap(find.text('Buscar').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pela letra'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'gatinho dormia');
+    await tester.pump(const Duration(milliseconds: 1200));
+    await tester.pumpAndSettle();
+    expect(online.searches, ['gatinho dormia lyrics']);
+    expect(find.text('Aparece na letra'), findsOneWidget);
+    expect(find.text('Gatinho'), findsOneWidget);
+    expect(find.textContaining('o gatinho dormia no sol'), findsOneWidget);
+  });
+
+  testWidgets('equalizador: escolher um jeito pronto liga e aplica', (
+    tester,
+  ) async {
+    final audio = FakeAudio()..eq = FakeEqualizer();
+    audio.eq!.ready.complete();
+    await pumpApp(tester, phone, audio: audio);
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Grave fofinho'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Grave fofinho'));
+    await tester.pumpAndSettle();
+    expect(audio.eq!.enabled, isTrue);
+    expect(audio.eq!.gains[0], 6);
+  });
+
+  testWidgets('no Windows o equalizador explica que usa o do sistema', (
+    tester,
+  ) async {
+    await pumpApp(tester, desktop);
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Por enquanto o equalizador funciona no Android'),
+      findsOneWidget,
+    );
   });
 }

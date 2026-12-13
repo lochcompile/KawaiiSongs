@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../l10n/l10n.dart';
 import '../models/song.dart';
 
 /// Uma playlist da conta (ou as músicas curtidas).
@@ -31,11 +32,17 @@ class YouTubeChannel {
 
 /// Erro da API do YouTube, já com uma mensagem para mostrar na tela.
 class YouTubeApiException implements Exception {
-  YouTubeApiException(this.message, {this.reason});
+  YouTubeApiException(this.message, {this.reason, this.args});
+
+  /// Em português; também é a chave da tradução (veja [msg]).
   final String message;
   final String? reason;
+  final Map<String, Object?>? args;
+
+  Msg get msg => Msg(message, args);
+
   @override
-  String toString() => message;
+  String toString() => msg.toString();
 }
 
 typedef TokenProvider = Future<String> Function({bool forceRefresh});
@@ -81,16 +88,20 @@ class YouTubeLibraryApi {
       if (first is Map) reason = first['reason'] as String?;
     }
     debugPrint('KawaiiSongs: YouTube $path -> ${r.statusCode} $reason');
-    throw YouTubeApiException(switch (reason) {
-      'quotaExceeded' || 'dailyLimitExceeded' || 'rateLimitExceeded' => 'O limite diário de importação do YouTube acabou. Tente de novo amanhã.',
-      'youtubeSignupRequired' || 'channelNotFound' => 'Esta conta ainda não tem um canal no YouTube, então não tem playlists para trazer.',
-      'accessNotConfigured' =>
-        'A API do YouTube não está ligada no Google Cloud deste app.',
-      'playlistNotFound' => 'Não achei esta playlist (ela foi apagada?).',
-      _ when r.statusCode == 401 || r.statusCode == 403 =>
-        'O Google não deixou ler esta conta. Tente sair e entrar de novo.',
-      _ => 'O YouTube não respondeu direito (erro ${r.statusCode}).',
-    }, reason: reason);
+    throw YouTubeApiException(
+      switch (reason) {
+        'quotaExceeded' || 'dailyLimitExceeded' || 'rateLimitExceeded' => 'O limite diário de importação do YouTube acabou. Tente de novo amanhã.',
+        'youtubeSignupRequired' || 'channelNotFound' => 'Esta conta ainda não tem um canal no YouTube, então não tem playlists para trazer.',
+        'accessNotConfigured' =>
+          'A API do YouTube não está ligada no Google Cloud deste app.',
+        'playlistNotFound' => 'Não achei esta playlist (ela foi apagada?).',
+        _ when r.statusCode == 401 || r.statusCode == 403 =>
+          'O Google não deixou ler esta conta. Tente sair e entrar de novo.',
+        _ => 'O YouTube não respondeu direito (erro {code}).',
+      },
+      reason: reason,
+      args: {'code': r.statusCode},
+    );
   }
 
   static String? _thumb(Map? snippet) {

@@ -50,7 +50,7 @@ class LrcLibSource implements LyricsSource {
   Future<Lyrics?> find(Song song, {Duration? duration}) async {
     final title = song.title.trim();
     final artist = cleanArtist(song.artist);
-    final knownArtist = artist.isNotEmpty && artist != 'Artista desconhecido';
+    final knownArtist = artist.isNotEmpty && artist != Song.unknownArtist;
     final secs = (song.duration ?? duration)?.inSeconds;
 
     // 1) Busca exata (título + artista + duração).

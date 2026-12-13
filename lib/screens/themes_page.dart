@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/l10n.dart';
 import '../services/settings_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
+import '../widgets/equalizer_panel.dart';
 
-/// Escolha entre os 5 temas fofos, com uma miniatura de cada.
+/// Ajustes: os 5 temas fofos (com miniatura), o idioma e o equalizador.
 class ThemesPage extends StatelessWidget {
   const ThemesPage({super.key});
 
@@ -17,12 +19,38 @@ class ThemesPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(14, 30, 14, 24),
       children: [
-        const PageBanner(
-          title: 'Temas',
-          subtitle: 'roupinhas do app',
+        PageBanner(
+          title: context.tr('Ajustes'),
+          subtitle: context.tr('temas, idioma e som'),
           critter: CritterKind.chick,
         ),
         const SizedBox(height: 18),
+        SectionTitle(context.tr('Idioma')),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final l in AppLanguage.values)
+              KawaiiChip(
+                label: l == AppLanguage.system
+                    ? context.tr('Do aparelho')
+                    : l.nativeName,
+                icon: l == AppLanguage.system
+                    ? Icons.phone_android_rounded
+                    : null,
+                selected: settings.language == l,
+                onTap: () => settings.setLanguage(l),
+              ),
+          ],
+        ),
+        const SizedBox(height: 22),
+        SectionTitle(context.tr('Equalizador')),
+        const SizedBox(height: 8),
+        const EqualizerPanel(),
+        const SizedBox(height: 22),
+        SectionTitle(context.tr('Temas')),
+        const SizedBox(height: 14),
         LayoutBuilder(
           builder: (context, c) {
             final cols = c.maxWidth > 900 ? 3 : (c.maxWidth > 560 ? 2 : 1);
@@ -70,7 +98,7 @@ class _ThemeCard extends StatelessWidget {
     return Semantics(
       selected: selected,
       button: true,
-      label: 'Tema ${t.name}',
+      label: context.tr('Tema {name}', {'name': context.tr(t.name)}),
       excludeSemantics: true,
       child: Theme(
         data: buildKawaiiTheme(t),
@@ -99,7 +127,9 @@ class _ThemeCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   WindowBar(
-                    title: selected ? 'vestindo agora' : 'toque para vestir',
+                    title: selected
+                        ? context.tr('vestindo agora')
+                        : context.tr('toque para vestir'),
                     icon: selected ? Doodle.heart : Doodle.spark,
                     buttons: const [WinGlyph.minimize, WinGlyph.close],
                   ),
@@ -217,7 +247,7 @@ class _ThemeCard extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                t.name,
+                                context.tr(t.name),
                                 style: kStyle(
                                   18,
                                   weight: 600,
@@ -230,13 +260,13 @@ class _ThemeCard extends StatelessWidget {
                               Icon(
                                 Icons.check_circle_rounded,
                                 color: t.ink,
-                                semanticLabel: 'Tema atual',
+                                semanticLabel: context.tr('Tema atual'),
                               ),
                           ],
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          t.tagline,
+                          context.tr(t.tagline),
                           style: kStyle(13, weight: 700, color: t.muted),
                         ),
                       ],

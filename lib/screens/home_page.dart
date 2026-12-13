@@ -8,6 +8,7 @@ import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
+import '../l10n/l10n.dart';
 import 'account_page.dart';
 import 'playlist_page.dart';
 
@@ -33,12 +34,12 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   HomeMood _mood = HomeMood.forYou;
 
-  static String greeting(DateTime now) {
+  static String greeting(BuildContext context, DateTime now) {
     final h = now.hour;
-    if (h < 5) return 'Boa madrugada!';
-    if (h < 12) return 'Bom dia!';
-    if (h < 18) return 'Boa tarde!';
-    return 'Boa noite!';
+    if (h < 5) return context.tr('Boa madrugada!');
+    if (h < 12) return context.tr('Bom dia!');
+    if (h < 18) return context.tr('Boa tarde!');
+    return context.tr('Boa noite!');
   }
 
   List<Song> _songsFor(LibraryService lib) => switch (_mood) {
@@ -70,10 +71,10 @@ class _HomePageState extends State<HomePage> {
       child: Row(
         children: [
           for (final (m, label) in [
-            (HomeMood.forYou, 'Para você'),
-            (HomeMood.liked, 'Curtidas'),
-            (HomeMood.recent, 'Recentes'),
-            (HomeMood.newest, 'Novidades'),
+            (HomeMood.forYou, context.tr('Para você')),
+            (HomeMood.liked, context.tr('Curtidas')),
+            (HomeMood.recent, context.tr('Recentes')),
+            (HomeMood.newest, context.tr('Novidades')),
           ])
             Padding(
               padding: const EdgeInsets.only(right: 7),
@@ -105,15 +106,19 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(height: 12),
               if (!empty) ...[chips, const SizedBox(height: 14)],
               SectionTitle(
-                desktop ? 'Descobrir no YouTube Music' : 'Descobrir',
+                desktop
+                    ? context.tr('Climas no YouTube Music')
+                    : context.tr('Climas'),
                 trailing: desktop ? null : const SectionLink('YouTube Music'),
               ),
               _Discover(onExplore: widget.onExplore, grid: desktop),
               const SizedBox(height: 10),
               if (empty)
                 EmptyBunny(
-                  title: 'Sua biblioteca está vazia',
-                  message: 'Toque num clima acima para ouvir do YouTube Music,\ntraga suas playlists de lá ou as músicas do aparelho.',
+                  title: context.tr('Sua biblioteca está vazia'),
+                  message: context.tr(
+                    'Toque num clima acima para ouvir do YouTube Music,\ntraga suas playlists de lá ou as músicas do aparelho.',
+                  ),
                   action: Wrap(
                     spacing: 10,
                     runSpacing: 10,
@@ -121,19 +126,19 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       PillButton(
                         icon: Icons.cloud_download_rounded,
-                        label: 'Trazer do YouTube Music',
+                        label: context.tr('Trazer do YouTube Music'),
                         onPressed: () => openAccount(context),
                       ),
                       PillButton(
                         icon: Icons.library_add_rounded,
-                        label: 'Adicionar músicas',
+                        label: context.tr('Adicionar músicas'),
                         filled: false,
                         onPressed: () => importMusic(context),
                       ),
                       if (LibraryService.canImportFolder)
                         PillButton(
                           icon: Icons.create_new_folder_rounded,
-                          label: 'Adicionar pasta',
+                          label: context.tr('Adicionar pasta'),
                           filled: false,
                           onPressed: () => importMusic(context, folder: true),
                         ),
@@ -142,11 +147,11 @@ class _HomePageState extends State<HomePage> {
                 )
               else ...[
                 SectionTitle(
-                  'Escolhas rápidas',
+                  context.tr('Escolhas rápidas'),
                   trailing: songs.isEmpty
                       ? null
                       : SectionLink(
-                          'Misturar tudo',
+                          context.tr('Misturar tudo'),
                           onTap: () {
                             if (!player.shuffle) player.toggleShuffle();
                             player.playQueue(songs);
@@ -159,8 +164,12 @@ class _HomePageState extends State<HomePage> {
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     child: Text(
                       _mood == HomeMood.liked
-                          ? 'Toque no coração de uma música para ela aparecer aqui.'
-                          : 'Toque uma musiquinha e ela aparece aqui.',
+                          ? context.tr(
+                              'Toque no coração de uma música para ela aparecer aqui.',
+                            )
+                          : context.tr(
+                              'Toque uma musiquinha e ela aparece aqui.',
+                            ),
                       style: kStyle(14, weight: 600, color: p.muted),
                     ),
                   )
@@ -187,10 +196,12 @@ class _HomePageState extends State<HomePage> {
                     },
                   ),
                 const SizedBox(height: 22),
-                SectionTitle('Suas playlists'),
+                SectionTitle(context.tr('Suas playlists')),
                 if (playlists.isEmpty)
                   Text(
-                    'Crie playlists na Biblioteca ou pelo menu de cada música.',
+                    context.tr(
+                      'Crie playlists na Biblioteca ou pelo menu de cada música.',
+                    ),
                     style: kStyle(14, weight: 600, color: p.muted),
                   )
                 else
@@ -223,7 +234,7 @@ class _Banner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    final hello = _HomePageState.greeting(DateTime.now());
+    final hello = _HomePageState.greeting(context, DateTime.now());
     final Widget content;
     if (desktop) {
       content = Panel(
@@ -244,7 +255,7 @@ class _Banner extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'O que vamos ouvir hoje?',
+                    context.tr('O que vamos ouvir hoje?'),
                     style: kStyle(13.5, weight: 800, color: p.muted),
                   ),
                 ],
@@ -268,7 +279,7 @@ class _Banner extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          'Oi, coelhinho',
+                          context.tr('Oi, coelhinho'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: kStyle(
@@ -291,7 +302,7 @@ class _Banner extends StatelessWidget {
             const SizedBox(width: 8),
             InkIconButton(
               icon: Icons.add_rounded,
-              label: 'Adicionar músicas do aparelho',
+              label: context.tr('Adicionar músicas do aparelho'),
               onPressed: () => importMusic(context),
             ),
           ],
@@ -342,7 +353,7 @@ class _Discover extends StatelessWidget {
       width: width,
       photoHeight: width * 0.71,
       angle: i.isEven ? -0.044 : 0.035,
-      caption: label,
+      caption: context.tr(label),
       onTap: () => onExplore(query),
       photo: ColoredBox(
         color: p.cover(c),
@@ -424,7 +435,7 @@ class PlaylistCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            count == 1 ? '1 música' : '$count músicas',
+            context.songs(count),
             style: kStyle(12, weight: 800, color: p.muted),
           ),
         ],

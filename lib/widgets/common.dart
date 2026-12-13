@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/l10n.dart';
 import '../models/song.dart';
 import '../services/library_service.dart';
 import '../services/player_service.dart';
@@ -219,10 +220,18 @@ class SongTile extends StatelessWidget {
     required this.onTap,
     this.playlist,
     this.coverSize = 48,
+    this.note,
+    this.onDismiss,
   });
 
   final Song song;
   final VoidCallback onTap;
+
+  /// Uma linha a mais embaixo (ex.: por que foi sugerida).
+  final String? note;
+
+  /// Mostra um "x" para tirar a música das sugestões.
+  final VoidCallback? onDismiss;
 
   /// Se a linha está dentro de uma playlist (mostra "tirar da playlist").
   final String? playlist;
@@ -272,7 +281,7 @@ class SongTile extends StatelessWidget {
                               Icons.cloud_outlined,
                               size: 15,
                               color: p.ink,
-                              semanticLabel: 'Online',
+                              semanticLabel: context.tr('Online'),
                             ),
                             const SizedBox(width: 4),
                           ],
@@ -281,13 +290,13 @@ class SongTile extends StatelessWidget {
                               Icons.favorite_rounded,
                               size: 13,
                               color: p.accent,
-                              semanticLabel: 'Curtida',
+                              semanticLabel: context.tr('Curtida'),
                             ),
                             const SizedBox(width: 4),
                           ],
                           Flexible(
                             child: Text(
-                              song.artist,
+                              song.artistIn(context),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: kStyle(13, weight: 600, color: p.muted),
@@ -295,6 +304,28 @@ class SongTile extends StatelessWidget {
                           ),
                         ],
                       ),
+                      if (note != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Row(
+                            children: [
+                              const DoodleIcon(Doodle.spark, size: 12),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  note!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: kStyle(
+                                    11.5,
+                                    weight: 800,
+                                    color: p.ink,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -314,6 +345,13 @@ class SongTile extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: 6),
                     child: DurationPill(formatDuration(song.duration!)),
+                  ),
+                if (onDismiss != null)
+                  IconButton(
+                    tooltip: context.tr('Não curti, tirar das sugestões'),
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(Icons.close_rounded, size: 19, color: p.muted),
+                    onPressed: onDismiss,
                   ),
                 SongMenuButton(song: song, playlist: playlist),
               ],
@@ -337,7 +375,7 @@ class SongMenuButton extends StatelessWidget {
     final liked = lib.isLiked(song);
     final inLibrary = !song.isOnline && lib.byId(song.id) != null;
     return PopupMenuButton<String>(
-      tooltip: 'Mais opções',
+      tooltip: context.tr('Mais opções'),
       iconSize: 22,
       padding: EdgeInsets.zero,
       constraints: const BoxConstraints(minWidth: 180),
@@ -353,11 +391,13 @@ class SongMenuButton extends StatelessWidget {
             lib.toggleLike(song);
             showCuteSnack(
               context,
-              lib.isLiked(song) ? 'Curtida ♡' : 'Tirada das curtidas',
+              lib.isLiked(song)
+                  ? context.tr('Curtida ♡')
+                  : context.tr('Tirada das curtidas'),
             );
           case 'queue':
             player.addToQueue(song);
-            showCuteSnack(context, 'Adicionada à fila!');
+            showCuteSnack(context, context.tr('Adicionada à fila!'));
           case 'playlist':
             await showAddToPlaylist(context, song);
           case 'unlist':
@@ -368,7 +408,9 @@ class SongMenuButton extends StatelessWidget {
             if (context.mounted) {
               showCuteSnack(
                 context,
-                'Tirada da biblioteca (o arquivo continua no lugar).',
+                context.tr(
+                  'Tirada da biblioteca (o arquivo continua no lugar).',
+                ),
               );
             }
         }
@@ -376,22 +418,22 @@ class SongMenuButton extends StatelessWidget {
       itemBuilder: (_) => [
         PopupMenuItem(
           value: 'like',
-          child: Text(liked ? 'Descurtir' : 'Curtir'),
+          child: Text(liked ? context.tr('Descurtir') : context.tr('Curtir')),
         ),
-        const PopupMenuItem(value: 'queue', child: Text('Tocar depois')),
-        const PopupMenuItem(
+        PopupMenuItem(value: 'queue', child: Text(context.tr('Tocar depois'))),
+        PopupMenuItem(
           value: 'playlist',
-          child: Text('Pôr numa playlist'),
+          child: Text(context.tr('Pôr numa playlist')),
         ),
         if (playlist != null)
-          const PopupMenuItem(
+          PopupMenuItem(
             value: 'unlist',
-            child: Text('Tirar desta playlist'),
+            child: Text(context.tr('Tirar desta playlist')),
           ),
         if (inLibrary)
-          const PopupMenuItem(
+          PopupMenuItem(
             value: 'remove',
-            child: Text('Tirar da biblioteca'),
+            child: Text(context.tr('Tirar da biblioteca')),
           ),
       ],
     );
@@ -409,7 +451,10 @@ CritterKind themeCritter(int i) => const [
 
 void _cycleTheme(BuildContext context) {
   final t = context.read<SettingsService>().nextTheme();
-  showCuteSnack(context, 'Tema: ${t.name}');
+  showCuteSnack(
+    context,
+    context.tr('Tema: {name}', {'name': context.tr(t.name)}),
+  );
 }
 
 /// Botão de trocar de tema: toque troca para o próximo, segure para escolher.
@@ -423,8 +468,9 @@ class ThemeSwitchButton extends StatelessWidget {
     return InkIconButton(
       icon: Icons.palette_rounded,
       size: size,
-      label:
-          'Trocar tema (agora: ${settings.palette.name}). Segure para escolher',
+      label: context.tr('Trocar tema (agora: {name}). Segure para escolher', {
+        'name': context.tr(settings.palette.name),
+      }),
       onPressed: () => _cycleTheme(context),
       onLongPress: () => showThemePicker(context),
     );
@@ -440,7 +486,9 @@ class ThemeSwitchCard extends StatelessWidget {
     final p = context.kp;
     final settings = context.watch<SettingsService>();
     return Tooltip(
-      message: 'Trocar tema (clique com o botão direito para escolher)',
+      message: context.tr(
+        'Trocar tema (clique com o botão direito para escolher)',
+      ),
       child: Panel(
         radius: 14,
         child: Material(
@@ -474,11 +522,11 @@ class ThemeSwitchCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Tema',
+                          context.tr('Tema'),
                           style: kStyle(11, weight: 700, color: p.muted),
                         ),
                         Text(
-                          settings.palette.name,
+                          context.tr(settings.palette.name),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: kStyle(12.5, weight: 800, color: p.text),
@@ -513,7 +561,7 @@ Future<void> showThemePicker(BuildContext context) {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Escolha o tema',
+                  context.tr('Escolha o tema'),
                   style: kStyle(
                     20,
                     weight: 600,
@@ -541,18 +589,18 @@ Future<void> showThemePicker(BuildContext context) {
                       child: Critter(themeCritter(i), size: 34),
                     ),
                     title: Text(
-                      t.name,
+                      context.tr(t.name),
                       style: kStyle(15, weight: 800, color: ctx.kp.text),
                     ),
                     subtitle: Text(
-                      t.tagline,
+                      context.tr(t.tagline),
                       style: kStyle(12.5, weight: 600, color: ctx.kp.muted),
                     ),
                     trailing: s.palette.id == t.id
                         ? Icon(
                             Icons.check_circle_rounded,
                             color: ctx.kp.ink,
-                            semanticLabel: 'Tema atual',
+                            semanticLabel: context.tr('Tema atual'),
                           )
                         : null,
                     onTap: () => settings.setTheme(t),
@@ -590,23 +638,23 @@ Future<String?> askPlaylistName(BuildContext context) {
     context: context,
     builder: (ctx) => AlertDialog(
       title: Text(
-        'Nova playlist',
+        context.tr('Nova playlist'),
         style: kStyle(22, weight: 600, display: true, color: p.text),
       ),
       content: TextField(
         controller: controller,
         autofocus: true,
-        decoration: const InputDecoration(hintText: 'Ex.: Sonecas fofas'),
+        decoration: InputDecoration(hintText: context.tr('Ex.: Sonecas fofas')),
         onSubmitted: (v) => Navigator.pop(ctx, v),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancelar'),
+          child: Text(context.tr('Cancelar')),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, controller.text),
-          child: const Text('Criar'),
+          child: Text(context.tr('Criar')),
         ),
       ],
     ),
@@ -626,7 +674,7 @@ Future<void> showAddToPlaylist(BuildContext context, Song song) async {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Pôr em qual playlist?',
+              context.tr('Pôr em qual playlist?'),
               style: kStyle(20, weight: 600, display: true, color: p.text),
             ),
             const SizedBox(height: 8),
@@ -642,7 +690,7 @@ Future<void> showAddToPlaylist(BuildContext context, Song song) async {
             ListTile(
               leading: Icon(Icons.add_rounded, color: p.ink),
               title: Text(
-                'Criar nova playlist',
+                context.tr('Criar nova playlist'),
                 style: kStyle(15, weight: 700, color: p.text),
               ),
               onTap: () => Navigator.pop(ctx, '\u0000new'),
@@ -661,7 +709,9 @@ Future<void> showAddToPlaylist(BuildContext context, Song song) async {
     lib.createPlaylist(name);
   }
   lib.addToPlaylist(name, song);
-  if (context.mounted) showCuteSnack(context, 'Guardada em "$name"!');
+  if (context.mounted) {
+    showCuteSnack(context, context.tr('Guardada em "{name}"!', {'name': name}));
+  }
 }
 
 /// Estado vazio fofo, com a coelhinha.
@@ -715,12 +765,17 @@ Future<void> importMusic(BuildContext context, {bool folder = false}) async {
     if (n > 0) {
       showCuteSnack(
         context,
-        n == 1 ? 'Uma música nova chegou!' : '$n músicas novas chegaram!',
+        n == 1
+            ? context.tr('Uma música nova chegou!')
+            : context.tr('{n} músicas novas chegaram!', {'n': n}),
       );
     }
   } catch (e) {
     if (context.mounted) {
-      showCuteSnack(context, 'Ops! Não consegui importar: $e');
+      showCuteSnack(
+        context,
+        context.tr('Ops! Não consegui importar: {error}', {'error': e}),
+      );
     }
   }
 }

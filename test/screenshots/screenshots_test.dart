@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/main.dart';
 import 'package:kawaii_songs/models/lyrics.dart';
+import 'package:kawaii_songs/models/song.dart';
+import 'package:kawaii_songs/services/history_service.dart';
 import 'package:kawaii_songs/services/library_service.dart';
 import 'package:kawaii_songs/services/player_service.dart';
 import 'package:kawaii_songs/theme/kawaii_theme.dart';
@@ -35,6 +37,26 @@ final demoLyrics = parseLrc('''
 [01:42.00]Pulinho, pulinho, lá vou eu
 ''', source: 'exemplo');
 
+/// Sugestões de exemplo (inventadas) para a captura do Descobrir.
+final suggestions = [
+  for (final (i, (t, a)) in [
+    ('Algodão-doce ao Luar', 'Nuvem Rosa'),
+    ('Café com Chuvinha', 'Gatinho Lo-fi'),
+    ('Pôr do Sol em Shibuya', 'Neon Pêssego'),
+    ('Travesseiro de Nuvem', 'Soninho Bom'),
+    ('Bicicleta de Verão', 'Mochi & Amigos'),
+    ('Pirulito Estelar', 'Cometa Fofo'),
+    ('Janela Aberta', 'Nuvem Rosa'),
+    ('Manhã de Panqueca', 'Bolinho & Cia'),
+  ].indexed)
+    Song.online(
+      videoId: 'demo$i',
+      title: t,
+      artist: a,
+      duration: Duration(minutes: 3, seconds: 10 * i),
+    ),
+];
+
 Future<void> loadFonts() async {
   for (final (family, asset) in [
     ('Fredoka', 'assets/fonts/Fredoka.ttf'),
@@ -52,9 +74,13 @@ Future<void> shoot(
   double dpr,
   String name, {
   bool openPlayerPage = false,
+  String? tab,
 }) async {
   kawaiiMotion = false;
-  SharedPreferences.setMockInitialValues({'settings.theme': t.id});
+  SharedPreferences.setMockInitialValues({
+    'settings.theme': t.id,
+    'settings.language': 'pt',
+  });
   final prefs = await SharedPreferences.getInstance();
   tester.view.physicalSize = size * dpr;
   tester.view.devicePixelRatio = dpr;
@@ -65,7 +91,7 @@ Future<void> shoot(
       key: UniqueKey(),
       prefs: prefs,
       audio: audio,
-      online: FakeOnline(),
+      online: FakeOnline(results: suggestions),
       lyricsSources: [FakeLyricsSource(lyrics: demoLyrics)],
     ),
   );
@@ -87,11 +113,26 @@ Future<void> shoot(
     );
   }
   final player = ctx.read<PlayerService>();
+  if (tab != null) {
+    // Um pouco de histórico para o Descobrir ter o que mostrar.
+    await player.playQueue(songs, start: 4);
+    await player.next();
+    await player.next();
+    ctx.read<HistoryService>()
+      ..recordSearch('lofi fofinho')
+      ..recordSearch('city pop');
+  }
   await player.playQueue(songs, start: 2);
   audio
     ..emitDuration(const Duration(minutes: 3, seconds: 35))
     ..emitPosition(const Duration(minutes: 1, seconds: 30));
   await tester.pump();
+  if (tab != null) {
+    await tester.tap(find.text(tab).last);
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
   if (openPlayerPage) {
     openPlayer(tester.element(find.byType(Scaffold).first));
   }
@@ -121,6 +162,16 @@ void main() {
         openPlayerPage: true,
       );
       await shoot(tester, t, const Size(1366, 820), 1.25, 'windows-${t.id}');
+      if (t == KawaiiThemes.morango) {
+        await shoot(
+          tester,
+          t,
+          const Size(412, 892),
+          2,
+          'android-${t.id}-descobrir',
+          tab: 'Descobrir',
+        );
+      }
     }, skip: !enabled);
   }
 }

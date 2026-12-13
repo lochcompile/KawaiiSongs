@@ -16,6 +16,13 @@ class FakeAudio implements AudioBackend {
   final _pos = StreamController<Duration>.broadcast();
   final _dur = StreamController<Duration>.broadcast();
   final _done = StreamController<void>.broadcast();
+  final _playingCtl = StreamController<bool>.broadcast();
+
+  /// Equalizador de mentirinha (null = como no Windows).
+  FakeEqualizer? eq;
+
+  /// Simula o sistema pausando/voltando (ligação, fone desconectado).
+  void systemSetPlaying(bool on) => _playingCtl.add(on);
   final List<String> played = [];
   bool paused = false;
   bool failNext = false;
@@ -30,6 +37,10 @@ class FakeAudio implements AudioBackend {
   Stream<Duration> get duration => _dur.stream;
   @override
   Stream<void> get completed => _done.stream;
+  @override
+  Stream<bool> get playingChanges => _playingCtl.stream;
+  @override
+  EqualizerControl? get equalizer => eq;
 
   @override
   Future<void> playFile(String path) async {
@@ -79,7 +90,7 @@ class FakeOnline implements OnlineMusic {
     searches.add(query);
     await Future<void>.delayed(delay);
     if (fail) throw Exception('sem internet');
-    return results;
+    return searchFor[query] ?? results;
   }
 
   @override
@@ -88,6 +99,21 @@ class FakeOnline implements OnlineMusic {
     await Future<void>.delayed(delay);
     if (fail) throw Exception('sem internet');
     return 'https://audio.example/$videoId.m4a';
+  }
+
+  /// Relacionadas por vídeo (as que não estiverem aqui voltam vazias).
+  Map<String, List<Song>> relatedTo = {};
+
+  /// Resultados de busca por termo (senão, [results]).
+  Map<String, List<Song>> searchFor = {};
+  final List<String> relatedAsked = [];
+
+  @override
+  Future<List<Song>> related(String videoId) async {
+    relatedAsked.add(videoId);
+    await Future<void>.delayed(delay);
+    if (fail) throw Exception('sem internet');
+    return relatedTo[videoId] ?? const [];
   }
 
   @override
@@ -234,3 +260,31 @@ MockClient fakeYouTube({List<String>? log, bool quota = false}) =>
       }
       return json({}, 404);
     });
+
+class FakeEqualizer implements EqualizerControl {
+  final ready = Completer<void>();
+  bool enabled = false;
+  final Map<int, double> gains = {};
+  final List<EqBand> bands;
+  FakeEqualizer([
+    this.bands = const [
+      EqBand(60),
+      EqBand(230),
+      EqBand(910),
+      EqBand(3600),
+      EqBand(14000),
+    ],
+  ]);
+
+  @override
+  Future<({List<EqBand> bands, double minDb, double maxDb})> describe() async {
+    await ready.future;
+    return (bands: bands, minDb: -15.0, maxDb: 15.0);
+  }
+
+  @override
+  Future<void> setEnabled(bool on) async => enabled = on;
+
+  @override
+  Future<void> setGain(int band, double db) async => gains[band] = db;
+}

@@ -107,7 +107,7 @@ void main() {
     audio.failNext = true;
     await player.playQueue(songs(1));
     expect(player.isPlaying, isFalse);
-    expect(player.lastError, contains('Não consegui tocar'));
+    expect(player.lastError.toString(), contains('Não consegui tocar'));
   });
 
   test('tirar a música atual da biblioteca para de tocar', () async {
@@ -176,7 +176,42 @@ void main() {
       online.fail = true;
       await player.playQueue([song]);
       expect(player.isPlaying, isFalse);
-      expect(player.lastError, contains('internet'));
+      expect(player.lastError.toString(), contains('internet'));
     });
+  });
+
+  test('avisa quanto foi ouvido quando a música acaba ou é trocada', () async {
+    final ended = <(Song, Duration, Duration)>[];
+    final p = PlayerService(
+      audio,
+      onSongEnded: (s, l, t) => ended.add((s, l, t)),
+    );
+    final s = songs(3);
+    await p.playQueue(s);
+    audio
+      ..emitDuration(const Duration(minutes: 3))
+      ..emitPosition(const Duration(seconds: 7));
+    await Future<void>.delayed(Duration.zero);
+    await p.next(); // pulou
+    expect(ended.single.$1, s[0]);
+    expect(ended.single.$2, const Duration(seconds: 7));
+
+    audio.emitDuration(const Duration(minutes: 2));
+    await Future<void>.delayed(Duration.zero);
+    audio.finishSong(); // ouviu tudo
+    await Future<void>.delayed(Duration.zero);
+    expect(ended[1].$1, s[1]);
+    expect(ended[1].$2, const Duration(minutes: 2));
+  });
+
+  test('pausa do sistema (fone, ligação) aparece no app', () async {
+    await player.playQueue(songs(1));
+    expect(player.isPlaying, isTrue);
+    audio.systemSetPlaying(false);
+    await Future<void>.delayed(Duration.zero);
+    expect(player.isPlaying, isFalse);
+    audio.systemSetPlaying(true);
+    await Future<void>.delayed(Duration.zero);
+    expect(player.isPlaying, isTrue);
   });
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/l10n.dart';
 import '../models/lyrics.dart';
 import '../services/lyrics_service.dart';
 import '../services/player_service.dart';
@@ -156,10 +157,14 @@ class _LyricsPageState extends State<LyricsPage> {
               Text(
                 switch (state) {
                   LyricsState.idle ||
-                  LyricsState.loading => 'Procurando a letra…',
-                  LyricsState.error => 'Não consegui buscar a letra agora.',
-                  _ when l?.instrumental == true => '♪  Música instrumental  ♪',
-                  _ => 'Ainda não achei a letra desta música.',
+                  LyricsState.loading => context.tr('Procurando a letra…'),
+                  LyricsState.error => context.tr(
+                    'Não consegui buscar a letra agora.',
+                  ),
+                  _ when l?.instrumental == true => context.tr(
+                    '♪  Música instrumental  ♪',
+                  ),
+                  _ => context.tr('Ainda não achei a letra desta música.'),
                 },
                 textAlign: TextAlign.center,
                 style: kStyle(20, weight: 600, display: true, color: p.text),
@@ -168,12 +173,14 @@ class _LyricsPageState extends State<LyricsPage> {
               if (state == LyricsState.error && s != null)
                 PillButton(
                   icon: Icons.refresh_rounded,
-                  label: 'Tentar de novo',
+                  label: context.tr('Tentar de novo'),
                   onPressed: () => service.retry(s, duration: player.duration),
                 )
               else if (state == LyricsState.notFound && !(s?.isOnline ?? true))
                 Text(
-                  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.',
+                  context.tr(
+                    'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.',
+                  ),
                   textAlign: TextAlign.center,
                   style: kStyle(14, weight: 600, color: p.muted),
                 ),
@@ -199,7 +206,7 @@ class _LyricsPageState extends State<LyricsPage> {
                       children: [
                         InkIconButton(
                           icon: Icons.keyboard_arrow_down_rounded,
-                          label: 'Fechar letra',
+                          label: context.tr('Fechar letra'),
                           onPressed: () => Navigator.pop(context),
                         ),
                         if (s != null) ...[
@@ -222,7 +229,7 @@ class _LyricsPageState extends State<LyricsPage> {
                                   ),
                                 ),
                                 Text(
-                                  s.artist,
+                                  s.artistIn(context),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: kStyle(
@@ -252,7 +259,9 @@ class _LyricsPageState extends State<LyricsPage> {
                             if (l != null) ...[
                               const SizedBox(height: 4),
                               Text(
-                                'Letra: ${l.source}',
+                                context.tr('Letra: {source}', {
+                                  'source': l.source,
+                                }),
                                 style: kStyle(
                                   11.5,
                                   weight: 700,

@@ -16,6 +16,7 @@ com músicas do YouTube Music e das suas pastas.**
 <div align="center">
 
 <img src="docs/screenshots/android-morango-home.png" width="200" alt="Início no tema Morango com Leite" />
+<img src="docs/screenshots/android-morango-descobrir.png" width="200" alt="Aba Descobrir com sugestões no tema Morango com Leite" />
 <img src="docs/screenshots/android-lavanda-player.png" width="200" alt="Player no tema Lavanda Sonhadora" />
 <img src="docs/screenshots/android-meianoite-home.png" width="200" alt="Início no tema Coelhinho da Meia-Noite" />
 
@@ -26,21 +27,47 @@ com músicas do YouTube Music e das suas pastas.**
 ## O que ele faz
 
 - **Busca e toca do YouTube Music**: só o áudio, sem anúncios, direto no app (veja o aviso abaixo)
-- **Descobrir**: cartões de clima (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
+- **Descobrir, com sugestões do seu gosto**: o app lembra o que você ouviu, até onde ouviu, o que pulou e o que pesquisou, e monta um mix "Feito pra você" com músicas novas parecidas, cada uma dizendo o porquê ("Porque você ouviu…"). Tem prateleiras por música, "Ouvidas recentemente", "Suas buscas" e um **✕ Não curti** que ensina o algoritmo. Tudo fica só no aparelho (veja [Como o Descobrir escolhe](#como-o-descobrir-escolhe))
+- **Climas**: cartões (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
+- **Busca pela letra ("Aparece na letra")**: lembra só de um pedaço? Escolha **Pela letra**, digite o trecho e o app procura, confere nas letras e mostra a linha onde ele aparece
+- **Toca com a tela apagada no Android**: continua em segundo plano, com controles na notificação, na tela de bloqueio e no fone Bluetooth; pausa sozinho numa ligação ou se o fone desconectar
+- **Equalizador** (Android): 6 jeitos prontos (Normal, Grave fofinho, Voz clarinha, Pop, Lo-fi quentinho, Brilhinho) ou "Do meu jeito", faixa por faixa. Fica em **Ajustes** e no player. No Windows, use o equalizador do sistema
+- **Português, inglês e japonês**: em **Ajustes › Idioma** (ou segue o idioma do aparelho)
 - **Toca suas músicas**: MP3, M4A, AAC, FLAC, OGG, OPUS e WAV (e WMA no Windows)
 - **Letras sincronizadas**: a linha que está tocando aparece num balãozinho de conversa, falada pelo bichinho da música, e a letra inteira rola sozinha (toque numa linha para pular até ela). Vêm do [LRCLIB](https://lrclib.net), um banco aberto e gratuito, ou de um arquivo `.lrc` com o mesmo nome ao lado da música
 - **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma
 - **Curtidas, recentes e novidades** na tela inicial
 - **Playlists**: criar, apagar, pôr e tirar músicas
 - **Entrar com Google e trazer do YouTube Music**: pelo login oficial do Google (só leitura), traz as músicas curtidas e as playlists da conta para o app, com um toque. No Android usa a conta do celular; no Windows abre o navegador. Precisa configurar uma vez: veja [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md)
-- **Busca** na sua biblioteca e no YouTube Music ao mesmo tempo
+- **Busca** na sua biblioteca e no YouTube Music ao mesmo tempo, com as buscas recentes à mão
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
 - **5 temas fofos** com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
 - **Visual kawaii com traço (*lineart*)**: caixas contornadas com sombra carimbada, fundo de bolinhas que desliza, rabisquinhos flutuando, polaroides com fita adesiva e janelinhas com barra de título; no player, o fundo puxa para a cor da capinha
 - **Capinhas**: a do YouTube quando a música é online; nas locais, uma cor pastel e um desenho (coração, estrela, nuvem, lua ou cereja)
 - **Bichinhos em traço** (coelhinha, gatinho, ursinho, pandinha e pintinho, desenhos originais) que piscam, mexem as orelhas e pulam enquanto a música toca; cada música ganha o seu, e o botão de tocar tem orelhinhas de coelho
 - **Dois layouts**: navegação embaixo no celular; barra lateral, painel *Tocando agora* e barra de player no computador
-- Sem anúncios e sem rastreio: biblioteca, curtidas e playlists ficam no aparelho. Entrar com Google é opcional e só lê a lista de músicas; o app não guarda a senha nem muda nada na conta
+- Sem anúncios e sem rastreio: biblioteca, curtidas, playlists e histórico ficam no aparelho (dá para apagar o histórico no Descobrir). Entrar com Google é opcional e só lê a lista de músicas; o app não guarda a senha nem muda nada na conta
+
+## Como o Descobrir escolhe
+
+Não tem servidor nem conta: o "algoritmo" roda no próprio aparelho, em
+[`lib/services/discover_service.dart`](lib/services/discover_service.dart).
+
+1. **Seu gosto.** Cada música ganha um peso: tocar várias vezes e ouvir até o fim somam, pular nos
+   primeiros segundos tira, e o que você ouviu há muito tempo vale menos (meia-vida de umas semanas).
+   Curtidas valem bastante, músicas em playlists um pouco. As buscas viram palavras do gosto (lofi,
+   anime…). Os pesos das músicas somam nos artistas; cada "Não curti" desconta do artista.
+2. **Sementes.** Sorteia, com mais chance para as de peso maior, até 5 músicas, 2 artistas e 2 buscas.
+   O sorteio faz o mix variar a cada atualização.
+3. **Candidatas.** Para cada música-semente pega as "relacionadas" do YouTube; para artistas e buscas,
+   uma busca. Tira o que você já conhece (mesmo com outro nome, como "(Lyric Video)"), o que você
+   dispensou e o que não é música (react, tutorial, podcast…).
+4. **Nota.** Quanto mais no topo das relacionadas e quanto mais forte a semente, maior a nota. Quem
+   aparece por várias sementes ganha bônus, artistas que você curte sobem, os dispensados descem, e
+   uma sugestão que já apareceu muitas vezes sem você tocar vai cedendo o lugar.
+5. **Variedade.** No máximo 2 músicas por artista e 6 por semente, num mix de até 30.
+
+As sugestões se atualizam sozinhas depois de 6 horas ou de 8 músicas novas, ou no botão de atualizar.
 
 ## Sobre o YouTube Music
 
@@ -82,9 +109,9 @@ e o GitHub publica em **Releases**:
 - `KawaiiSongs-android.apk`: instale no celular (permita "instalar apps desconhecidos")
 - `KawaiiSongs-windows.zip`: descompacte e abra `kawaii_songs.exe`
 
-> O APK sai assinado com a chave de debug, o que basta para instalar por fora da loja.
-> Para publicar na Play Store, configure uma chave própria
-> ([guia do Flutter](https://docs.flutter.dev/deployment/android#sign-the-app)).
+> O APK sai assinado com a chave do projeto, guardada nos *Secrets* do GitHub
+> (`ANDROID_KEYSTORE_BASE64` e `ANDROID_KEYSTORE_PASSWORD`; veja [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md)).
+> Assim as atualizações instalam por cima, sem desinstalar. Sem esses Secrets, sai com a chave de debug.
 
 ## Rodar no seu computador
 
@@ -94,7 +121,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 61 testes
+flutter test                  # 96 testes
 ```
 
 Para atualizar as capturas do README:
@@ -110,7 +137,11 @@ KAWAII_SCREENSHOTS=1 flutter test test/screenshots --update-goldens
 2. Para as suas músicas, toque em **Adicionar músicas** (no Windows também dá para **Adicionar pasta**).
 3. Nomes no formato `Artista - Título.mp3` viram artista e título automaticamente.
 4. Toque no coração para curtir e no **…** para tocar depois, pôr numa playlist ou tirar da biblioteca.
-5. Toque no botão de paleta para trocar de tema, segure para escolher na lista, ou abra a aba **Temas**.
+5. Toque no botão de paleta para trocar de tema, segure para escolher na lista, ou abra a aba **Ajustes**,
+   que também tem o idioma e o equalizador.
+6. Ouça à vontade: a aba **Descobrir** vai aprendendo e sugerindo músicas novas. Não gostou de uma?
+   Toque no **✕** e ela some (e o app sugere menos daquele jeito).
+7. Não lembra o nome da música? Em **Buscar**, escolha **Pela letra** e digite o pedacinho que lembra.
 
 No Android, o seletor do sistema não dá um caminho fixo para os arquivos, então as músicas escolhidas
 são **copiadas** para a pasta do app. No Windows elas são tocadas de onde estão.
@@ -125,13 +156,19 @@ lib/
   services/
     library_service.dart       # biblioteca, curtidas, playlists, importar (salvo no aparelho)
     player_service.dart        # fila, aleatório, repetir, timer de soneca
-    online_music.dart          # busca e áudio do YouTube Music
-    audio_backend.dart         # tocador (audioplayers); trocável nos testes
-    settings_service.dart      # tema escolhido
+    online_music.dart          # busca, relacionadas e áudio do YouTube Music
+    audio_backend.dart         # tocador: just_audio no Android (com equalizador), audioplayers no Windows
+    media_handler.dart         # segundo plano, notificação e tela de bloqueio (audio_service)
+    equalizer_service.dart     # jeitos prontos e "Do meu jeito"
+    history_service.dart       # o que foi ouvido, pulado e pesquisado (no aparelho)
+    discover_service.dart      # o algoritmo do Descobrir
+    lyrics_search.dart         # "Aparece na letra"
+    settings_service.dart      # tema e idioma
     google_account.dart        # login oficial do Google (Android e Windows)
     youtube_library.dart       # YouTube Data API: curtidas e playlists da conta
     account_service.dart       # entrar, listar e trazer para a biblioteca
-  screens/                     # início, buscar, biblioteca, temas, playlist, player, conta
+  l10n/                        # traduções: o texto em português é a chave (en.dart, ja.dart)
+  screens/                     # início, descobrir, buscar, biblioteca, ajustes, playlist, player, conta
   widgets/                     # bichinhos (art.dart), caixas com traço (doodle.dart), mini player, barra do Windows
 ```
 
@@ -143,10 +180,12 @@ A ideia vem do [Blazify](https://github.com/rajendra7169/blazify), um player abe
 
 Ideias para as próximas versões:
 
-- [ ] Controles na notificação e tocar com a tela apagada no Android (`audio_service`)
+- [x] Controles na notificação e tocar com a tela apagada no Android (`audio_service`)
 - [ ] Ler título, artista e capa de dentro do arquivo (tags ID3/Vorbis)
 - [ ] Achar sozinho as músicas do celular (MediaStore) em vez de copiar
-- [ ] Equalizador
+- [x] Equalizador (Android)
+- [x] Descobrir com sugestões do seu gosto, busca pela letra, inglês e japonês
+- [ ] Equalizador no Windows
 - [ ] Mais orelhinhas: um player em formato de rádio, de fita cassete...
 
 ## Licença

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/l10n.dart';
 import '../screens/player_page.dart';
 import '../services/library_service.dart';
 import '../services/player_service.dart';
@@ -56,7 +57,7 @@ class _PlayPauseButtonState extends State<PlayPauseButton>
   Widget build(BuildContext context) {
     final p = context.kp;
     final player = context.watch<PlayerService>();
-    final label = player.isPlaying ? 'Pausar' : 'Tocar';
+    final label = player.isPlaying ? context.tr('Pausar') : context.tr('Tocar');
     if (player.isPlaying && motionOn(context)) {
       if (!_ears.isAnimating) _ears.repeat();
     } else if (_ears.isAnimating) {
@@ -203,7 +204,7 @@ class MiniPlayer extends StatelessWidget {
                               style: kStyle(14, weight: 900, color: p.text),
                             ),
                             Text(
-                              s.artist,
+                              s.artistIn(context),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: kStyle(12, weight: 700, color: p.muted),
@@ -289,7 +290,10 @@ class _SeekBarState extends State<SeekBar> {
       value: value,
       bob: player.isPlaying,
       thumbSize: widget.compact ? 26 : 30,
-      semanticValue: '${formatDuration(shown)} de ${formatDuration(total)}',
+      semanticValue: context.tr('{a} de {b}', {
+        'a': formatDuration(shown),
+        'b': formatDuration(total),
+      }),
       onChanged: total == Duration.zero
           ? null
           : (v) => setState(() => _dragging = v),
@@ -393,9 +397,9 @@ class TransportControls extends StatelessWidget {
         ? Icons.repeat_one_rounded
         : Icons.repeat_rounded;
     final repeatLabel = switch (player.repeat) {
-      LoopMode.off => 'Repetir: desligado',
-      LoopMode.all => 'Repetir: tudo',
-      LoopMode.one => 'Repetir: esta música',
+      LoopMode.off => context.tr('Repetir: desligado'),
+      LoopMode.all => context.tr('Repetir: tudo'),
+      LoopMode.one => context.tr('Repetir: esta música'),
     };
     final small = compact ? 36.0 : 42.0;
     final gap = SizedBox(width: compact ? 10 : 0);
@@ -411,8 +415,8 @@ class TransportControls extends StatelessWidget {
           ToggleCircle(
             icon: Icons.shuffle_rounded,
             label: player.shuffle
-                ? 'Aleatório: ligado'
-                : 'Aleatório: desligado',
+                ? context.tr('Aleatório: ligado')
+                : context.tr('Aleatório: desligado'),
             active: player.shuffle,
             size: small,
             iconSize: compact ? 19 : 22,
@@ -421,7 +425,7 @@ class TransportControls extends StatelessWidget {
           gap,
           ToggleCircle(
             icon: Icons.skip_previous_rounded,
-            label: 'Anterior',
+            label: context.tr('Anterior'),
             size: small,
             iconSize: compact ? 24 : 28,
             onPressed: player.previous,
@@ -433,7 +437,7 @@ class TransportControls extends StatelessWidget {
           gap,
           ToggleCircle(
             icon: Icons.skip_next_rounded,
-            label: 'Próxima',
+            label: context.tr('Próxima'),
             size: small,
             iconSize: compact ? 24 : 28,
             onPressed: player.next,
@@ -470,7 +474,7 @@ Future<void> showSleepTimer(BuildContext context) async {
                 const Bunny(size: 40),
                 const SizedBox(width: 10),
                 Text(
-                  'Timer de soneca',
+                  context.tr('Timer de soneca'),
                   style: kStyle(20, weight: 600, display: true, color: p.text),
                 ),
               ],
@@ -480,7 +484,7 @@ Future<void> showSleepTimer(BuildContext context) async {
               ListTile(
                 leading: Icon(Icons.bedtime_rounded, color: p.ink),
                 title: Text(
-                  '$m minutos',
+                  context.tr('{n} minutos', {'n': m}),
                   style: kStyle(15, weight: 700, color: p.text),
                 ),
                 onTap: () {
@@ -492,7 +496,7 @@ Future<void> showSleepTimer(BuildContext context) async {
               ListTile(
                 leading: Icon(Icons.alarm_off_rounded, color: p.ink),
                 title: Text(
-                  'Desligar timer',
+                  context.tr('Desligar timer'),
                   style: kStyle(15, weight: 700, color: p.text),
                 ),
                 onTap: () {
@@ -533,7 +537,7 @@ class DesktopPlayerBar extends StatelessWidget {
                         const SizedBox(width: 10),
                         Flexible(
                           child: Text(
-                            'Escolha uma música fofa!',
+                            context.tr('Escolha uma música fofa!'),
                             style: kStyle(14, weight: 800, color: p.muted),
                           ),
                         ),
@@ -563,7 +567,7 @@ class DesktopPlayerBar extends StatelessWidget {
                                   style: kStyle(14, weight: 900, color: p.text),
                                 ),
                                 Text(
-                                  s.artist,
+                                  s.artistIn(context),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: kStyle(
@@ -579,7 +583,9 @@ class DesktopPlayerBar extends StatelessWidget {
                             icon: lib.isLiked(s)
                                 ? Icons.favorite_rounded
                                 : Icons.favorite_border_rounded,
-                            label: lib.isLiked(s) ? 'Descurtir' : 'Curtir',
+                            label: lib.isLiked(s)
+                                ? context.tr('Descurtir')
+                                : context.tr('Curtir'),
                             color: lib.isLiked(s) ? p.accent : p.muted,
                             iconSize: 22,
                             onPressed: () => lib.toggleLike(s),
@@ -608,13 +614,13 @@ class DesktopPlayerBar extends StatelessWidget {
                   if (s != null)
                     RoundIconButton(
                       icon: Icons.lyrics_rounded,
-                      label: 'Letra',
+                      label: context.tr('Letra'),
                       iconSize: 20,
                       onPressed: () => openLyrics(context),
                     ),
                   ToggleCircle(
                     icon: Icons.bedtime_rounded,
-                    label: 'Timer de soneca',
+                    label: context.tr('Timer de soneca'),
                     active: player.sleepAt != null,
                     size: 38,
                     iconSize: 20,
@@ -625,14 +631,16 @@ class DesktopPlayerBar extends StatelessWidget {
                     Icons.volume_up_rounded,
                     color: p.ink,
                     size: 22,
-                    semanticLabel: 'Volume',
+                    semanticLabel: context.tr('Volume'),
                   ),
                   const SizedBox(width: 8),
                   SizedBox(
                     width: 110,
                     child: InkLevelBar(
                       value: player.volume,
-                      semanticValue: 'Volume ${(player.volume * 100).round()}%',
+                      semanticValue: context.tr('Volume {n}%', {
+                        'n': (player.volume * 100).round(),
+                      }),
                       onChanged: player.setVolume,
                     ),
                   ),
@@ -665,8 +673,8 @@ class NowPlayingPanel extends StatelessWidget {
         child: Panel(
           child: Column(
             children: [
-              const WindowBar(
-                title: 'tocando agora',
+              WindowBar(
+                title: context.tr('tocando agora'),
                 icon: Doodle.note,
                 buttons: [WinGlyph.minimize, WinGlyph.close],
               ),
@@ -681,7 +689,9 @@ class NowPlayingPanel extends StatelessWidget {
                               const Critter(CritterKind.cat, size: 64),
                               const SizedBox(height: 10),
                               Text(
-                                'Nada tocando ainda.\nQue tal buscar algo no YouTube Music?',
+                                context.tr(
+                                  'Nada tocando ainda.\nQue tal buscar algo no YouTube Music?',
+                                ),
                                 textAlign: TextAlign.center,
                                 style: kStyle(14, weight: 800, color: p.muted),
                               ),
@@ -721,7 +731,7 @@ class NowPlayingPanel extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            s.artist,
+                            s.artistIn(context),
                             style: kStyle(13, weight: 800, color: p.muted),
                           ),
                           const DashedDivider(),
@@ -729,7 +739,7 @@ class NowPlayingPanel extends StatelessWidget {
                           if (upNext.isNotEmpty) ...[
                             const DashedDivider(height: 22),
                             Text(
-                              'A seguir',
+                              context.tr('A seguir'),
                               style: kStyle(
                                 14,
                                 weight: 600,

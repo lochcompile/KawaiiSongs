@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/l10n.dart';
 import '../services/library_service.dart';
 import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
@@ -32,24 +33,24 @@ class PlaylistPage extends StatelessWidget {
           ),
           actions: [
             IconButton(
-              tooltip: 'Apagar playlist',
+              tooltip: context.tr('Apagar playlist'),
               icon: Icon(Icons.delete_outline_rounded, color: p.ink),
               onPressed: () async {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
-                    title: Text('Apagar "$name"?'),
-                    content: const Text(
-                      'As músicas continuam na sua biblioteca.',
+                    title: Text(context.tr('Apagar "{name}"?', {'name': name})),
+                    content: Text(
+                      context.tr('As músicas continuam na sua biblioteca.'),
                     ),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx, false),
-                        child: const Text('Cancelar'),
+                        child: Text(context.tr('Cancelar')),
                       ),
                       FilledButton(
                         onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('Apagar'),
+                        child: Text(context.tr('Apagar')),
                       ),
                     ],
                   ),
@@ -66,9 +67,11 @@ class PlaylistPage extends StatelessWidget {
           children: [
             Expanded(
               child: songs.isEmpty
-                  ? const EmptyBunny(
-                      title: 'Playlist vazinha',
-                      message: 'Use o menu "…" de uma música e escolha "Pôr numa playlist".',
+                  ? EmptyBunny(
+                      title: context.tr('Playlist vazinha'),
+                      message: context.tr(
+                        'Use o menu "…" de uma música e escolha "Pôr numa playlist".',
+                      ),
                     )
                   : ListView(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -77,13 +80,13 @@ class PlaylistPage extends StatelessWidget {
                           children: [
                             PillButton(
                               icon: Icons.play_arrow_rounded,
-                              label: 'Tocar',
+                              label: context.tr('Tocar'),
                               onPressed: () => player.playQueue(songs),
                             ),
                             const SizedBox(width: 10),
                             PillButton(
                               icon: Icons.shuffle_rounded,
-                              label: 'Misturar',
+                              label: context.tr('Misturar'),
                               filled: false,
                               onPressed: () {
                                 if (!player.shuffle) player.toggleShuffle();

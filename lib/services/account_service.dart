@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../l10n/l10n.dart';
+
 import 'google_account.dart';
 import 'library_service.dart';
 import 'youtube_library.dart';
@@ -35,7 +37,7 @@ class AccountService extends ChangeNotifier {
 
   AccountState _state;
   GoogleUser? _user;
-  String? _error;
+  Msg? _error;
   YouTubeLibraryApi? _api;
   List<RemotePlaylist> _playlists = const [];
   bool _loading = false;
@@ -44,7 +46,7 @@ class AccountService extends ChangeNotifier {
 
   AccountState get state => _state;
   GoogleUser? get user => _user;
-  String? get error => _error;
+  Msg? get error => _error;
   List<RemotePlaylist> get playlists => _playlists;
   bool get loadingPlaylists => _loading;
   ImportProgress progressFor(RemotePlaylist p) =>
@@ -86,7 +88,9 @@ class AccountService extends ChangeNotifier {
       if (attempt != _attempt) return;
       debugPrint('KawaiiSongs: login falhou: $e');
       _state = AccountState.signedOut;
-      _error = 'Não consegui entrar com o Google agora. Confira a internet e tente de novo.';
+      _error = const Msg(
+        'Não consegui entrar com o Google agora. Confira a internet e tente de novo.',
+      );
       notifyListeners();
     }
   }
@@ -148,14 +152,20 @@ class AccountService extends ChangeNotifier {
         ...lists,
       ];
       if (channel == null) {
-        _error = 'Esta conta ainda não tem um canal no YouTube, então não tem playlists para trazer.';
+        _error = const Msg(
+          'Esta conta ainda não tem um canal no YouTube, então não tem playlists para trazer.',
+        );
       }
     } on LoginNeeded {
       _user = null;
       _state = AccountState.signedOut;
-      _error = 'O login expirou. Entre de novo, por favor.';
+      _error = const Msg('O login expirou. Entre de novo, por favor.');
     } catch (e) {
-      _error = e is YouTubeApiException ? e.message : 'Não consegui falar com o YouTube agora. Confira a internet e tente de novo.';
+      _error = e is YouTubeApiException
+          ? e.msg
+          : const Msg(
+              'Não consegui falar com o YouTube agora. Confira a internet e tente de novo.',
+            );
     } finally {
       _loading = false;
       notifyListeners();
@@ -187,10 +197,14 @@ class AccountService extends ChangeNotifier {
     } catch (e) {
       _progress.remove(p.id);
       _error = switch (e) {
-        YouTubeApiException() => e.message,
-        LoginNeeded() => 'O login expirou. Saia e entre de novo, por favor.',
-        _ =>
-          'Não consegui trazer "${p.title}" agora. Confira a internet e tente de novo.',
+        YouTubeApiException() => e.msg,
+        LoginNeeded() => const Msg(
+          'O login expirou. Saia e entre de novo, por favor.',
+        ),
+        _ => Msg(
+          'Não consegui trazer "{title}" agora. Confira a internet e tente de novo.',
+          {'title': p.title},
+        ),
       };
       notifyListeners();
       return null;

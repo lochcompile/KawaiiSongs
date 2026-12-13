@@ -5,6 +5,9 @@ enum Motif { heart, star, cloud, moon, cherry }
 
 /// Uma música: um arquivo do aparelho ou uma faixa do YouTube Music.
 class Song {
+  /// Guardado assim no aparelho; a tela traduz (veja `artistIn`).
+  static const unknownArtist = 'Artista desconhecido';
+
   const Song({
     required this.path,
     required this.title,
@@ -41,7 +44,7 @@ class Song {
     final hasArtist = parts.length >= 2 && parts.first.trim().isNotEmpty;
     return Song(
       path: path,
-      artist: hasArtist ? parts.first.trim() : 'Artista desconhecido',
+      artist: hasArtist ? parts.first.trim() : unknownArtist,
       title: hasArtist ? parts.sublist(1).join(' - ').trim() : name,
       addedAt: addedAt ?? DateTime.now(),
     );

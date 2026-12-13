@@ -198,14 +198,14 @@ void main() {
       );
       await a.signIn();
       expect(a.state, AccountState.signedIn);
-      expect(a.error, contains('limite diário'));
+      expect(a.error.toString(), contains('limite diário'));
       expect(a.loadingPlaylists, isFalse);
     });
   });
 
   testWidgets('trazer do YouTube Music pela biblioteca', (tester) async {
     kawaiiMotion = false;
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'settings.language': 'pt'});
     final prefs = await SharedPreferences.getInstance();
     tester.view.physicalSize = const Size(400, 860);
     tester.view.devicePixelRatio = 1;
@@ -245,7 +245,7 @@ void main() {
     tester,
   ) async {
     kawaiiMotion = false;
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'settings.language': 'pt'});
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       KawaiiSongsApp(prefs: prefs, audio: FakeAudio(), online: FakeOnline()),

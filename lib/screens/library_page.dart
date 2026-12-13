@@ -7,6 +7,7 @@ import '../services/player_service.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
+import '../l10n/l10n.dart';
 import 'account_page.dart';
 import 'home_page.dart';
 
@@ -34,24 +35,24 @@ class _LibraryPageState extends State<LibraryPage> {
       padding: const EdgeInsets.fromLTRB(14, 30, 14, 24),
       children: [
         PageBanner(
-          title: 'Biblioteca',
-          subtitle: 'suas coisinhas',
+          title: context.tr('Biblioteca'),
+          subtitle: context.tr('suas coisinhas'),
           critter: CritterKind.bear,
           actions: [
             InkIconButton(
               icon: Icons.cloud_download_rounded,
-              label: 'Trazer do YouTube Music',
+              label: context.tr('Trazer do YouTube Music'),
               onPressed: () => openAccount(context),
             ),
             InkIconButton(
               icon: Icons.library_add_rounded,
-              label: 'Adicionar músicas',
+              label: context.tr('Adicionar músicas'),
               onPressed: () => importMusic(context),
             ),
             if (LibraryService.canImportFolder)
               InkIconButton(
                 icon: Icons.create_new_folder_rounded,
-                label: 'Adicionar pasta',
+                label: context.tr('Adicionar pasta'),
                 onPressed: () => importMusic(context, folder: true),
               ),
           ],
@@ -62,17 +63,19 @@ class _LibraryPageState extends State<LibraryPage> {
           runSpacing: 8,
           children: [
             KawaiiChip(
-              label: 'Músicas (${lib.songs.length})',
+              label: context.tr('Músicas ({n})', {'n': lib.songs.length}),
               selected: _tab == 0,
               onTap: () => setState(() => _tab = 0),
             ),
             KawaiiChip(
-              label: 'Curtidas (${lib.likedSongs.length})',
+              label: context.tr('Curtidas ({n})', {'n': lib.likedSongs.length}),
               selected: _tab == 1,
               onTap: () => setState(() => _tab = 1),
             ),
             KawaiiChip(
-              label: 'Playlists (${lib.playlistNames.length})',
+              label: context.tr('Playlists ({n})', {
+                'n': lib.playlistNames.length,
+              }),
               selected: _tab == 2,
               onTap: () => setState(() => _tab = 2),
             ),
@@ -84,23 +87,26 @@ class _LibraryPageState extends State<LibraryPage> {
             alignment: Alignment.centerLeft,
             child: PillButton(
               icon: Icons.add_rounded,
-              label: 'Nova playlist',
+              label: context.tr('Nova playlist'),
               filled: false,
               onPressed: () async {
                 final name = await askPlaylistName(context);
                 if (name != null &&
                     !lib.createPlaylist(name) &&
                     context.mounted) {
-                  showCuteSnack(context, 'Esse nome está vazio ou já existe.');
+                  showCuteSnack(
+                    context,
+                    context.tr('Esse nome está vazio ou já existe.'),
+                  );
                 }
               },
             ),
           ),
           const SizedBox(height: 16),
           if (lib.playlistNames.isEmpty)
-            const EmptyBunny(
-              title: 'Nenhuma playlist',
-              message: 'Crie a primeira e encha de músicas fofas!',
+            EmptyBunny(
+              title: context.tr('Nenhuma playlist'),
+              message: context.tr('Crie a primeira e encha de músicas fofas!'),
             )
           else
             Wrap(
@@ -113,14 +119,18 @@ class _LibraryPageState extends State<LibraryPage> {
             ),
         ] else if (songs.isEmpty)
           EmptyBunny(
-            title: _tab == 0 ? 'Nenhuma música ainda' : 'Nenhuma curtida ainda',
+            title: _tab == 0
+                ? context.tr('Nenhuma música ainda')
+                : context.tr('Nenhuma curtida ainda'),
             message: _tab == 0
-                ? 'Toque em "Adicionar músicas" para começar.'
-                : 'Toque no coraçãozinho de uma música para guardar aqui.',
+                ? context.tr('Toque em "Adicionar músicas" para começar.')
+                : context.tr(
+                    'Toque no coraçãozinho de uma música para guardar aqui.',
+                  ),
             action: _tab == 0
                 ? PillButton(
                     icon: Icons.library_add_rounded,
-                    label: 'Adicionar músicas',
+                    label: context.tr('Adicionar músicas'),
                     onPressed: () => importMusic(context),
                   )
                 : null,
@@ -130,7 +140,7 @@ class _LibraryPageState extends State<LibraryPage> {
             children: [
               PillButton(
                 icon: Icons.play_arrow_rounded,
-                label: 'Tocar tudo',
+                label: context.tr('Tocar tudo'),
                 onPressed: () => player.playQueue(songs),
               ),
             ],

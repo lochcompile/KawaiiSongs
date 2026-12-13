@@ -8,6 +8,8 @@ import '../widgets/common.dart';
 import '../widgets/doodle.dart';
 import '../widgets/player_widgets.dart';
 import '../services/library_service.dart';
+import '../l10n/l10n.dart';
+import 'discover_page.dart';
 import 'home_page.dart';
 import 'library_page.dart';
 import 'playlist_page.dart';
@@ -20,12 +22,13 @@ class _Dest {
   final String label;
 }
 
-/// Cada aba tem um bichinho: coelhinha, gatinho, ursinho e pintinho.
+/// Cada aba tem um bichinho: coelhinha, pandinha, gatinho, ursinho e pintinho.
 const _dests = [
   _Dest(CritterKind.bunny, 'Início'),
+  _Dest(CritterKind.panda, 'Descobrir'),
   _Dest(CritterKind.cat, 'Buscar'),
   _Dest(CritterKind.bear, 'Biblioteca'),
-  _Dest(CritterKind.chick, 'Temas'),
+  _Dest(CritterKind.chick, 'Ajustes'),
 ];
 
 /// Celular (Android): barra de navegação com bichinhos + mini player.
@@ -48,22 +51,23 @@ class _ShellState extends State<Shell> {
   void _openExplore(String query) => setState(() {
     _explore = query;
     _exploreCount++;
-    _tab = 1;
+    _tab = 2;
   });
 
   Widget _page(bool desktop) => switch (_tab) {
     0 => HomePage(showHeader: !desktop, onExplore: _openExplore),
-    1 => SearchPage(
+    1 => DiscoverPage(onSearch: _openExplore),
+    2 => SearchPage(
       key: ValueKey('search$_exploreCount'),
       initialQuery: _explore,
     ),
-    2 => const LibraryPage(),
+    3 => const LibraryPage(),
     _ => const ThemesPage(),
   };
 
   void _select(int i) => setState(() {
     _tab = i;
-    if (i != 1) _explore = null;
+    if (i != 2) _explore = null;
   });
 
   @override
@@ -146,7 +150,7 @@ class KawaiiNavBar extends StatelessWidget {
                 child: Semantics(
                   selected: i == selected,
                   button: true,
-                  label: d.label,
+                  label: context.tr(d.label),
                   excludeSemantics: true,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(18),
@@ -176,7 +180,7 @@ class KawaiiNavBar extends StatelessWidget {
                         ),
                         const SizedBox(height: 1),
                         Text(
-                          d.label,
+                          context.tr(d.label),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: kStyle(
@@ -254,7 +258,7 @@ class _Sidebar extends StatelessWidget {
                   child: Semantics(
                     selected: i == selected,
                     button: true,
-                    label: d.label,
+                    label: context.tr(d.label),
                     excludeSemantics: true,
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 250),
@@ -286,7 +290,7 @@ class _Sidebar extends StatelessWidget {
                                 const SizedBox(width: 9),
                                 Flexible(
                                   child: Text(
-                                    d.label,
+                                    context.tr(d.label),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: kStyle(

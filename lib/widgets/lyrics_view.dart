@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/l10n.dart';
 import '../models/lyrics.dart';
 import '../models/song.dart';
 import '../screens/lyrics_page.dart';
@@ -64,22 +65,22 @@ class LyricsCard extends StatelessWidget {
 
     final Widget body = switch (state) {
       LyricsState.idle || LyricsState.loading => _Note(
-        text: 'Procurando a letra…',
+        text: context.tr('Procurando a letra…'),
         loading: true,
         compact: compact,
       ),
       LyricsState.error => _Note(
-        text: 'Não consegui buscar a letra agora.',
-        action: 'Tentar de novo',
+        text: context.tr('Não consegui buscar a letra agora.'),
+        action: context.tr('Tentar de novo'),
         onAction: () => service.retry(s, duration: player.duration),
         compact: compact,
       ),
       LyricsState.notFound => _Note(
-        text: 'Ainda não achei a letra desta música.',
+        text: context.tr('Ainda não achei a letra desta música.'),
         compact: compact,
       ),
       LyricsState.found when l!.instrumental => _Note(
-        text: '♪  Música instrumental  ♪',
+        text: context.tr('♪  Música instrumental  ♪'),
         compact: compact,
       ),
       LyricsState.found when l!.synced => _SyncedPreview(
@@ -96,7 +97,7 @@ class LyricsCard extends StatelessWidget {
       Icons.open_in_full_rounded,
       size: compact ? 16 : 15,
       color: p.ink,
-      semanticLabel: 'Abrir letra inteira',
+      semanticLabel: context.tr('Abrir letra inteira'),
     );
 
     if (compact) {
@@ -113,7 +114,9 @@ class LyricsCard extends StatelessWidget {
                   DoodleIcon(Doodle.pencil, size: 15, color: p.ink),
                   const SizedBox(width: 5),
                   Text(
-                    live ? 'letrinha · ao vivo' : 'letrinha',
+                    live
+                        ? context.tr('letrinha · ao vivo')
+                        : context.tr('letrinha'),
                     style: kStyle(14, weight: 600, display: true, color: p.ink),
                   ),
                   const Spacer(),
@@ -138,7 +141,9 @@ class LyricsCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               WindowBar(
-                title: live ? 'letrinha · ao vivo' : 'letrinha',
+                title: live
+                    ? context.tr('letrinha · ao vivo')
+                    : context.tr('letrinha'),
                 icon: Doodle.pencil,
                 buttons: const [WinGlyph.heart, WinGlyph.close],
                 trailing: Padding(
@@ -375,7 +380,7 @@ class _PlainPreview extends StatelessWidget {
         LyricBubble(text: shown, compact: compact, maxLines: compact ? 2 : 3),
         const SizedBox(height: 6),
         Text(
-          'Letra sem tempos · toque para ver inteira',
+          context.tr('Letra sem tempos · toque para ver inteira'),
           style: kStyle(12, weight: 800, color: p.muted),
         ),
       ],
