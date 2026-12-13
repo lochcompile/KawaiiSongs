@@ -67,6 +67,15 @@ a busca volta a usar o YouTube Music.
 
 ## Se der errado
 
+Em **Ajustes › Tocar músicas online por › Ver registro (log)** aparece o que o
+app fez: o que buscou no Spotify, a faixa que escolheu, o que o Spotify
+realmente tocou e o tipo de conta (Premium ou Grátis). O botão **Copiar** copia
+tudo para mandar a quem estiver ajudando.
+
+Se tocar uma música aleatória: o app do Spotify no celular está numa conta
+**Grátis** (o botão Entrar com Spotify mostra "(Grátis)"). Entre no app do
+Spotify com a conta Premium e toque em **Entrar de novo**.
+
 O aviso do player (e o botão Entrar com Spotify) mostra um **Detalhe** pequenininho embaixo. Ele ajuda a achar o problema:
 
 | O que aparece | O que fazer |

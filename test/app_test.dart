@@ -4,6 +4,7 @@ import 'package:kawaii_songs/screens/player_page.dart';
 import 'package:kawaii_songs/screens/shell.dart';
 import 'package:kawaii_songs/models/lyrics.dart';
 import 'package:kawaii_songs/screens/lyrics_page.dart';
+import 'package:kawaii_songs/services/app_log.dart';
 import 'package:kawaii_songs/services/history_service.dart';
 import 'package:kawaii_songs/services/library_service.dart';
 import 'package:kawaii_songs/services/online_music.dart';
@@ -362,6 +363,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(spotify.played, ['v']);
     expect(online.resolved, isEmpty);
+  });
+
+  testWidgets('Ajustes: ver o registro (log) e copiar', (tester) async {
+    appLog
+      ..clear()
+      ..add('Spotify', 'mandei tocar spotify:track:abc');
+    await pumpApp(tester, phone, remotes: {PlayVia.spotify: FakeRemote()});
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Spotify'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Ver registro (log)'));
+    await tester.tap(find.text('Ver registro (log)'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('mandei tocar spotify:track:abc'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Limpar'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Nada ainda. Toque uma música e volte aqui.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('equalizador: escolher um jeito pronto liga e aplica', (

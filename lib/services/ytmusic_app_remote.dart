@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import '../models/song.dart';
 import 'discover_service.dart' show artistKey, titleKey;
+import 'app_log.dart';
 import 'remote_player.dart';
 
 /// Toca pelo app oficial do YouTube Music (com a conta Premium da pessoa: sem
@@ -43,11 +44,23 @@ class YtMusicAppRemote extends TrackingRemote {
           .where((s) => s != null)
           .cast<RemoteState>();
 
+  String? _lastSeen;
+
   Future<RemoteState?> _read() async {
     try {
       final m = await _channel.invokeMapMethod<String, Object?>('state');
       if (m == null) return null;
       final title = m['title'] as String?;
+      final seen = '$title|${m['artist']}|${m['playing']}';
+      if (seen != _lastSeen) {
+        _lastSeen = seen;
+        appLog.add(
+          'YT Music',
+          title == null
+              ? 'nada tocando'
+              : '${m['playing'] == true ? 'tocando' : 'pausado'}: $title — ${m['artist']}',
+        );
+      }
       return RemoteState(
         key: title == null
             ? null
@@ -89,6 +102,7 @@ class YtMusicAppRemote extends TrackingRemote {
       );
     }
     startTracking();
+    appLog.add('YT Music', 'mandei tocar ${song.title} — ${song.artist} ($id)');
     final ok = await _channel.invokeMethod<bool>('play', {'videoId': id});
     if (ok != true) {
       stopTracking();

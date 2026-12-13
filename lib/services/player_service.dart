@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../models/song.dart';
 import 'audio_backend.dart';
 import 'online_music.dart';
+import 'app_log.dart';
 import 'remote_player.dart';
 
 enum LoopMode { off, all, one }
@@ -419,7 +420,7 @@ class PlayerService extends ChangeNotifier {
       if (e is RemoteUnavailable) {
         _error = e.message;
         _errorDetail = e.detail;
-        debugPrint('KawaiiSongs: $e');
+        appLog.add('Player', 'erro: ${e.message.key} ${e.detail ?? ''}');
         notifyListeners();
         return;
       }
@@ -434,7 +435,7 @@ class PlayerService extends ChangeNotifier {
       _errorDetail = e is AudioUnavailable
           ? e.detail
           : e.toString().split('\n').first;
-      debugPrint('KawaiiSongs: $e');
+      appLog.add('Player', 'não tocou "${s.title}": $_errorDetail');
       notifyListeners();
     }
   }

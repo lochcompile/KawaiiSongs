@@ -8,6 +8,7 @@ import 'package:spotify_sdk/spotify_sdk.dart';
 import '../l10n/l10n.dart';
 import '../models/song.dart';
 import 'discover_service.dart' show artistKey, titleKey;
+import 'app_log.dart';
 import 'remote_player.dart';
 
 /// O endereço de volta cadastrado no painel do Spotify (igual ao do
@@ -18,6 +19,10 @@ const spotifyRedirectUrl = 'spotify-sdk://auth';
 /// --dart-define=SPOTIFY_CLIENT_ID=...). Não é segredo: o Spotify trata o
 /// app do celular como "público".
 const spotifyDefaultClientId = String.fromEnvironment('SPOTIFY_CLIENT_ID');
+
+/// O que o KawaiiSongs pede ao Spotify: controlar o app dele e ver o tipo de
+/// conta (Premium ou Grátis).
+const spotifyScopes = 'app-remote-control,user-read-private';
 
 /// O que o KawaiiSongs usa do kit oficial do Spotify. Separado para os testes.
 abstract class SpotifyBridge {
@@ -41,7 +46,7 @@ class SdkSpotifyBridge implements SpotifyBridge {
     final ok = await SpotifySdk.connectToSpotifyRemote(
       clientId: clientId,
       redirectUrl: spotifyRedirectUrl,
-      scope: 'app-remote-control',
+      scope: spotifyScopes,
       playerName: 'KawaiiSongs',
     );
     if (!ok) throw StateError('o Spotify recusou a conexão');
@@ -51,8 +56,10 @@ class SdkSpotifyBridge implements SpotifyBridge {
   Future<String> token(String clientId) => SpotifySdk.getAccessToken(
     clientId: clientId,
     redirectUrl: spotifyRedirectUrl,
-    scope: 'app-remote-control',
+    scope: spotifyScopes,
   );
+
+  String? _lastSeen;
 
   @override
   Future<void> play(String uri) => SpotifySdk.play(spotifyUri: uri);
@@ -67,6 +74,18 @@ class SdkSpotifyBridge implements SpotifyBridge {
   @override
   Stream<RemoteState> states() => SpotifySdk.subscribePlayerState().map((p) {
     final t = p.track;
+    final seen = '${t?.uri}|${p.isPaused}';
+    if (seen != _lastSeen) {
+      _lastSeen = seen;
+      appLog.add(
+        'Spotify',
+        t == null
+            ? 'nada tocando'
+            : '${p.isPaused ? 'pausado' : 'tocando'}: ${t.name} — '
+                  '${t.artist.name} (${t.uri}'
+                  '${t.linkedFromUri == null ? '' : ', pedida ${t.linkedFromUri}'})',
+      );
+    }
     return RemoteState(
       // O Spotify às vezes troca a faixa por outra igual do seu país; o
       // linkedFromUri é a que pedimos.
@@ -120,6 +139,10 @@ class SpotifyRemote extends TrackingRemote {
   Future<void> _connect(String id) async {
     if (_connected) return;
     if (!await _bridge.isInstalled()) {
+      appLog.add(
+        'Spotify',
+        'o kit diz que o app do Spotify não está instalado',
+      );
       throw RemoteUnavailable(
         const Msg('O app do Spotify não está instalado neste celular.'),
       );
@@ -127,7 +150,9 @@ class SpotifyRemote extends TrackingRemote {
     try {
       await _bridge.connect(id);
       _connected = true;
+      appLog.add('Spotify', 'conectado ao app do Spotify');
     } catch (e) {
+      appLog.add('Spotify', 'não conectou: ${_short(e)}');
       throw RemoteUnavailable(
         const Msg(
           'O Spotify não deixou conectar. Abra o Spotify e entre na conta; '
@@ -143,16 +168,20 @@ class SpotifyRemote extends TrackingRemote {
   Future<void> play(Song song) async {
     final id = _id();
     await _connect(id);
+    appLog.add('Spotify', 'pedido: ${song.title} — ${song.artist}');
     final uri = await find(song, id);
     if (uri == null) {
+      appLog.add('Spotify', 'não achei uma faixa igual; não toquei nada');
       throw RemoteUnavailable(
         Msg('Não achei "{title}" no Spotify.', {'title': song.title}),
       );
     }
     startTracking(expectedKey: uri);
+    appLog.add('Spotify', 'mandei tocar $uri');
     try {
       await _bridge.play(uri);
     } catch (e) {
+      appLog.add('Spotify', 'erro ao tocar: ${_short(e)}; tentando de novo');
       // A conexão pode ter caído (o Spotify foi fechado): tenta mais uma vez.
       _connected = false;
       try {
@@ -161,6 +190,7 @@ class SpotifyRemote extends TrackingRemote {
       } on RemoteUnavailable {
         rethrow;
       } catch (e) {
+        appLog.add('Spotify', 'não tocou: ${_short(e)}');
         throw RemoteUnavailable(
           const Msg(
             'O Spotify não tocou. Para escolher a música é preciso ter o '
@@ -179,6 +209,13 @@ class SpotifyRemote extends TrackingRemote {
   String? get accountName => _account;
   String? _account;
 
+  /// Tipo de conta: 'premium', 'free'… (null se o Spotify não disse).
+  String? get accountProduct => _product;
+  String? _product;
+
+  /// A conta conectada é Spotify Grátis: o Spotify escolhe as músicas.
+  bool get isFree => _product != null && _product != 'premium';
+
   /// "Entrar com Spotify": pede o login (pelo app do Spotify) e diz de quem
   /// é a conta. Lança [RemoteUnavailable] com o motivo se não der.
   Future<String> login() async {
@@ -193,6 +230,12 @@ class SpotifyRemote extends TrackingRemote {
     _account = (me['display_name'] as String?)?.trim().isNotEmpty == true
         ? me['display_name'] as String
         : (me['id'] as String? ?? 'Spotify');
+    _product = me['product'] as String?;
+    appLog.add(
+      'Spotify',
+      'entrou: $_account, conta ${_product ?? 'desconhecida'}'
+          '${me['country'] == null ? '' : ', país ${me['country']}'}',
+    );
     return _account!;
   }
 
@@ -216,6 +259,7 @@ class SpotifyRemote extends TrackingRemote {
       }
       if (res.statusCode != 200) {
         final body = utf8.decode(res.bodyBytes);
+        appLog.add('Spotify', 'API $path: ${res.statusCode}');
         throw RemoteUnavailable(
           const Msg('O Spotify não respondeu. Tente de novo.'),
           '$path ${res.statusCode} '
@@ -235,10 +279,16 @@ class SpotifyRemote extends TrackingRemote {
   Future<String?> find(Song song, String clientId) async {
     // Música que já veio do Spotify (busca no modo Spotify).
     final vid = song.videoId;
-    if (vid != null && vid.startsWith('spotify:track:')) return vid;
+    if (vid != null && vid.startsWith('spotify:track:')) {
+      appLog.add('Spotify', 'já é do Spotify: $vid');
+      return vid;
+    }
     final cacheKey = '${artistKey(song.artist)}|${titleKey(song.title)}';
     final cached = _found[cacheKey];
-    if (cached != null) return cached;
+    if (cached != null) {
+      appLog.add('Spotify', 'já achada antes: $cached');
+      return cached;
+    }
     final hasArtist = song.artist != Song.unknownArtist;
     final queries = [
       if (hasArtist) 'track:"${song.title}" artist:"${song.artist}"',
@@ -251,8 +301,19 @@ class SpotifyRemote extends TrackingRemote {
         'limit': '8',
         'market': 'from_token',
       });
-      final best = pickSpotifyTrack(parseSpotifyTracks(json), song);
-      if (best != null) return _found[cacheKey] = best;
+      final items = parseSpotifyTracks(json);
+      appLog.add(
+        'Spotify',
+        'busca "$q": ${items.isEmpty ? 'nada' : items.take(3).map((t) => '${t.name} — ${t.artists.join(', ')}').join(' | ')}',
+      );
+      final best = _best(items, song);
+      if (best != null) {
+        appLog.add(
+          'Spotify',
+          'escolhi: ${best.name} — ${best.artists.join(', ')} (${best.uri})',
+        );
+        return _found[cacheKey] = best.uri;
+      }
     }
     return null;
   }
@@ -318,17 +379,28 @@ SpotifyTrack? _best(List<SpotifyTrack> items, Song song) {
   if (items.isEmpty) return null;
   final t = titleKey(song.title);
   final a = artistKey(song.artist);
-  bool sameArtist(SpotifyTrack x) =>
-      x.artists.any((n) => artistKey(n) == a || a.contains(artistKey(n)));
-  return items.firstWhere(
+  final hasArtist = song.artist != Song.unknownArtist && a.isNotEmpty;
+  bool sameArtist(SpotifyTrack x) => x.artists.any((n) {
+    final k = artistKey(n);
+    return k.isNotEmpty && (k == a || a.contains(k) || k.contains(a));
+  });
+  bool similarTitle(SpotifyTrack x) {
+    final k = titleKey(x.name);
+    return k.isNotEmpty && t.isNotEmpty && (k.contains(t) || t.contains(k));
+  }
+
+  // Nunca "a primeira que vier": melhor avisar que não achou do que tocar
+  // outra música.
+  for (final ok in <bool Function(SpotifyTrack)>[
     (x) => titleKey(x.name) == t && sameArtist(x),
-    orElse: () => items.firstWhere(
-      (x) =>
-          sameArtist(x) &&
-          (titleKey(x.name).contains(t) || t.contains(titleKey(x.name))),
-      orElse: () => items.firstWhere(sameArtist, orElse: () => items.first),
-    ),
-  );
+    (x) => similarTitle(x) && sameArtist(x),
+    if (!hasArtist) (x) => titleKey(x.name) == t,
+  ]) {
+    for (final x in items) {
+      if (ok(x)) return x;
+    }
+  }
+  return null;
 }
 
 String? pickSpotifyTrack(List<SpotifyTrack> items, Song song) =>

@@ -112,6 +112,13 @@ const jaStrings = <String, String>{
   'Toque no coraçãozinho de uma música para guardar aqui.':
       '曲のハートをタップすると、ここにしまえるよ。',
   'Tocar tudo': 'ぜんぶ再生',
+  'Registro': 'ログ',
+  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.':
+      'アプリが今したこと（新しい順）。問題を伝えるには「コピー」を押してチャットに貼り付けてね。',
+  'Copiar': 'コピー',
+  'Copiado!': 'コピーしました！',
+  'Limpar': 'クリア',
+  'Nada ainda. Toque uma música e volte aqui.': 'まだ何もありません。曲を再生してから戻ってきてね。',
   'Procurando a letra…': '歌詞を探しています…',
   'Não consegui buscar a letra agora.': 'いまは歌詞を取ってこられませんでした。',
   '♪  Música instrumental  ♪': '♪  インストゥルメンタル  ♪',
@@ -160,7 +167,6 @@ const jaStrings = <String, String>{
   'no YouTube Music e nas suas músicas': 'YouTube Musicとあなたの曲から',
   'Um pedacinho da letra…': '歌詞のひとかけら…',
   'Músicas, álbuns, artistas…': '曲、アルバム、アーティスト…',
-  'Limpar': 'クリア',
   'Lembra só de um pedaço?': 'ちょっとしか覚えてない？',
   'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.':
       '覚えている歌詞を、歌うときのまま入力してね。探して、歌詞のどこに出てくるか見せるよ。',
@@ -286,7 +292,11 @@ const jaStrings = <String, String>{
   'Permissão dada': '許可済み',
   'Para o KawaiiSongs ver o que está tocando e pausar/pular, o Android pede a permissão "Acesso às notificações". Nenhuma notificação é lida.': 'KawaiiSongs が再生中の曲を表示して一時停止・スキップするには、Android の「通知へのアクセス」の許可が必要です。通知は読みません。',
   'Dar permissão': '許可する',
+  'Ver registro (log)': 'ログを見る',
   'Conectado ao Spotify: {name}': 'Spotify に接続済み：{name}',
+  'Conectado ao Spotify: {name} ({plan})': 'Spotifyに接続中：{name}（{plan}）',
+  'Grátis': '無料',
+  'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'このSpotifyアカウントは無料プランです：曲はSpotifyが選びます（シャッフル）。選んだ曲を再生するには、SpotifyアプリにPremiumアカウントでログインして「もう一度ログイン」を押してね。',
   'Entrar com Spotify': 'Spotify でログイン',
   'Entrar de novo': 'もう一度ログイン',
   'Pausar': '一時停止',

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
+import '../screens/log_page.dart';
 import '../services/remote_player.dart';
 import '../services/settings_service.dart';
 import '../services/spotify_remote.dart';
@@ -199,6 +200,14 @@ class _PlayViaPanelState extends State<PlayViaPanel>
             ],
           ),
         },
+        if (via != PlayVia.direct) ...[
+          const SizedBox(height: 12),
+          PillButton(
+            icon: Icons.receipt_long_rounded,
+            label: context.tr('Ver registro (log)'),
+            onPressed: () => openLog(context),
+          ),
+        ],
       ],
     );
   }
@@ -246,7 +255,9 @@ class _SpotifyLoginButtonState extends State<SpotifyLoginButton> {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    final account = _spotify?.accountName;
+    final spotify = _spotify;
+    final account = spotify?.accountName;
+    final product = spotify?.accountProduct;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -259,13 +270,32 @@ class _SpotifyLoginButtonState extends State<SpotifyLoginButton> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    context.tr('Conectado ao Spotify: {name}', {
-                      'name': account,
-                    }),
+                    product == null
+                        ? context.tr('Conectado ao Spotify: {name}', {
+                            'name': account,
+                          })
+                        : context.tr('Conectado ao Spotify: {name} ({plan})', {
+                            'name': account,
+                            'plan': product == 'premium'
+                                ? 'Premium'
+                                : context.tr('Grátis'),
+                          }),
                     style: kStyle(14, weight: 800, color: p.text),
                   ),
                 ),
               ],
+            ),
+          ),
+        if (spotify != null && spotify.isFree && _error == null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+              context.tr(
+                'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas '
+                '(modo aleatório). Para tocar a música certa, entre no app do '
+                'Spotify com a conta Premium e toque em Entrar de novo.',
+              ),
+              style: kStyle(14, weight: 800, color: p.ink),
             ),
           ),
         PillButton(

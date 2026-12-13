@@ -8,6 +8,7 @@ import 'package:http/testing.dart';
 import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/services/player_service.dart';
 import 'package:kawaii_songs/services/remote_player.dart';
+import 'package:kawaii_songs/services/app_log.dart';
 import 'package:kawaii_songs/services/online_music.dart';
 import 'package:kawaii_songs/services/spotify_catalog.dart';
 import 'package:kawaii_songs/services/spotify_remote.dart';
@@ -271,6 +272,21 @@ void main() {
         'b',
       );
       expect(pickSpotifyTrack(const [], song), isNull);
+      // Outra música do mesmo artista, ou o mesmo nome de outro artista: não
+      // toca uma qualquer.
+      final others = parseSpotifyTracks(
+        searchJson([
+          ('c', 'Style', 'Taylor Swift'),
+          ('d', 'Anti-Hero', 'Outra Banda'),
+        ]),
+      );
+      expect(
+        pickSpotifyTrack(
+          others,
+          Song.online(videoId: 'x', title: 'Anti-Hero', artist: 'Taylor Swift'),
+        ),
+        isNull,
+      );
     });
   });
 
@@ -460,7 +476,7 @@ void main() {
       bridge = FakeBridge();
       asked = [];
       replies = {
-        '/v1/me': {'display_name': 'Irmã', 'id': 'irma'},
+        '/v1/me': {'display_name': 'Irmã', 'id': 'irma', 'product': 'premium'},
         '/v1/search': {
           'tracks': {
             'items': [track('blank', 'Blank Space'), track('style', 'Style')],
@@ -539,6 +555,16 @@ void main() {
       expect(await r.login(), 'Irmã');
       expect(r.accountName, 'Irmã');
       expect(r.loggedIn, isTrue);
+      expect(r.accountProduct, 'premium');
+      expect(r.isFree, isFalse);
+      expect(appLog.text, contains('entrou: Irmã, conta premium'));
+    });
+
+    test('conta Grátis é avisada', () async {
+      replies['/v1/me'] = {'display_name': 'Eu', 'product': 'free'};
+      final r = make();
+      await r.login();
+      expect(r.isFree, isTrue);
     });
 
     test('entrar com o cadastro errado mostra o motivo', () async {
