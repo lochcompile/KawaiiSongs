@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:kawaii_songs/models/lyrics.dart';
 import 'package:kawaii_songs/models/song.dart';
+import 'package:kawaii_songs/services/lyrics_service.dart';
 import 'package:kawaii_songs/services/audio_backend.dart';
 import 'package:kawaii_songs/services/online_music.dart';
 
@@ -85,4 +87,19 @@ class FakeOnline implements OnlineMusic {
 
   @override
   void dispose() {}
+}
+
+/// Fonte de letras de mentirinha.
+class FakeLyricsSource implements LyricsSource {
+  FakeLyricsSource({this.lyrics, this.fail = false});
+  Lyrics? lyrics;
+  bool fail;
+  final List<String> asked = [];
+
+  @override
+  Future<Lyrics?> find(Song song, {Duration? duration}) async {
+    asked.add(song.title);
+    if (fail) throw Exception('sem internet');
+    return lyrics;
+  }
 }

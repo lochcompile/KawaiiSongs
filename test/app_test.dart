@@ -2,7 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/main.dart';
 import 'package:kawaii_songs/screens/player_page.dart';
 import 'package:kawaii_songs/screens/shell.dart';
+import 'package:kawaii_songs/models/lyrics.dart';
+import 'package:kawaii_songs/screens/lyrics_page.dart';
 import 'package:kawaii_songs/services/library_service.dart';
+import 'package:kawaii_songs/services/lyrics_service.dart';
 import 'package:kawaii_songs/services/player_service.dart';
 import 'package:kawaii_songs/services/settings_service.dart';
 import 'package:kawaii_songs/models/song.dart';
@@ -20,6 +23,8 @@ Future<void> pumpApp(
   Size size, {
   Map<String, Object> prefs = const {},
   FakeOnline? online,
+  FakeAudio? audio,
+  List<LyricsSource> lyrics = const [],
 }) async {
   kawaiiMotion = false;
   SharedPreferences.setMockInitialValues(prefs);
@@ -30,8 +35,9 @@ Future<void> pumpApp(
   await tester.pumpWidget(
     KawaiiSongsApp(
       prefs: p,
-      audio: FakeAudio(),
+      audio: audio ?? FakeAudio(),
       online: online ?? FakeOnline(),
+      lyricsSources: lyrics,
     ),
   );
   await tester.pump();
@@ -157,5 +163,70 @@ void main() {
       find.textContaining('Não consegui falar com o YouTube Music'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('letra sincronizada acompanha a música e abre em tela cheia', (
+    tester,
+  ) async {
+    final audio = FakeAudio();
+    final source = FakeLyricsSource(
+      lyrics: parseLrc(
+        '[00:01.00]Primeira linha fofa\n'
+        '[00:05.00]Segunda linha fofa\n'
+        '[00:09.00]Terceira linha fofa',
+        source: 'teste',
+      ),
+    );
+    await pumpApp(tester, phone, audio: audio, lyrics: [source]);
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    ctx.read<LibraryService>().addPaths([
+      '/m/Pipoca Lunar - Nuvem de Algodão.mp3',
+    ]);
+    await tester.pump();
+    await tester.tap(find.text('Nuvem de Algodão').first);
+    await tester.pump();
+    await tester.tap(find.text('Nuvem de Algodão').last);
+    await tester.pumpAndSettle();
+    expect(source.asked, ['Nuvem de Algodão']);
+
+    audio.emitDuration(const Duration(seconds: 30));
+    audio.emitPosition(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+    expect(find.text('Segunda linha fofa'), findsOneWidget);
+    expect(find.text('Terceira linha fofa'), findsOneWidget);
+    expect(find.text('Primeira linha fofa'), findsNothing);
+
+    await tester.tap(find.text('Segunda linha fofa'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LyricsPage), findsOneWidget);
+    expect(find.text('Primeira linha fofa'), findsOneWidget);
+    expect(find.text('Letra: teste'), findsOneWidget);
+    // Só procura a letra uma vez.
+    expect(source.asked, hasLength(1));
+  });
+
+  testWidgets('sem internet a letra mostra um aviso e deixa tentar de novo', (
+    tester,
+  ) async {
+    final source = FakeLyricsSource(fail: true);
+    await pumpApp(tester, phone, lyrics: [source]);
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    ctx.read<LibraryService>().addPaths([
+      '/m/Pipoca Lunar - Nuvem de Algodão.mp3',
+    ]);
+    await tester.pump();
+    await tester.tap(find.text('Nuvem de Algodão').first);
+    await tester.pump();
+    await tester.tap(find.text('Nuvem de Algodão').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Não consegui buscar a letra agora.'), findsOneWidget);
+    source
+      ..fail = false
+      ..lyrics = Lyrics.plain('Lá lá lá', source: 'teste');
+    await tester.ensureVisible(find.text('Tentar de novo'));
+    await tester.tap(find.text('Tentar de novo'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Lá lá lá'), findsOneWidget);
+    expect(source.asked, hasLength(2));
   });
 }

@@ -28,6 +28,7 @@ com músicas do YouTube Music e das suas pastas.**
 - **Busca e toca do YouTube Music**: só o áudio, sem anúncios, direto no app (veja o aviso abaixo)
 - **Descobrir**: cartões de clima (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
 - **Toca suas músicas**: MP3, M4A, AAC, FLAC, OGG, OPUS e WAV (e WMA no Windows)
+- **Letras sincronizadas**: a linha que está tocando aparece no player e a letra inteira rola sozinha (toque numa linha para pular até ela). Vêm do [LRCLIB](https://lrclib.net), um banco aberto e gratuito, ou de um arquivo `.lrc` com o mesmo nome ao lado da música
 - **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma
 - **Curtidas, recentes e novidades** na tela inicial
 - **Playlists**: criar, apagar, pôr e tirar músicas
@@ -92,7 +93,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 36 testes
+flutter test                  # 48 testes
 ```
 
 Para atualizar as capturas do README:
@@ -141,7 +142,6 @@ Ideias para as próximas versões:
 - [ ] Controles na notificação e tocar com a tela apagada no Android (`audio_service`)
 - [ ] Ler título, artista e capa de dentro do arquivo (tags ID3/Vorbis)
 - [ ] Achar sozinho as músicas do celular (MediaStore) em vez de copiar
-- [ ] Letras sincronizadas (.lrc)
 - [ ] Equalizador
 - [ ] Mais orelhinhas: um player em formato de rádio, de fita cassete...
 

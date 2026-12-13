@@ -1,0 +1,340 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../models/lyrics.dart';
+import '../services/lyrics_service.dart';
+import '../services/player_service.dart';
+import '../theme/kawaii_theme.dart';
+import '../widgets/art.dart';
+import '../widgets/common.dart';
+import '../widgets/glass.dart';
+import '../widgets/lyrics_view.dart';
+import '../widgets/player_widgets.dart';
+
+/// Letra em tela cheia: a linha que está tocando fica grande e a tela
+/// rola sozinha. Toque numa linha para pular para aquele trecho.
+class LyricsPage extends StatefulWidget {
+  const LyricsPage({super.key});
+
+  @override
+  State<LyricsPage> createState() => _LyricsPageState();
+}
+
+class _LyricsPageState extends State<LyricsPage> {
+  final _scroll = ScrollController();
+  List<GlobalKey> _keys = const [];
+  Lyrics? _keysFor;
+  int _shown = -2;
+  DateTime _userScrolled = DateTime.fromMillisecondsSinceEpoch(0);
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _follow(int index, {required bool animate}) {
+    if (index == _shown) return;
+    // Se a pessoa rolou a letra com o dedo, espera um pouquinho antes de seguir.
+    if (DateTime.now().difference(_userScrolled) < const Duration(seconds: 4)) {
+      return;
+    }
+    _shown = index;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (index < 0) {
+        if (_scroll.hasClients) {
+          animate
+              ? _scroll.animateTo(
+                  0,
+                  duration: const Duration(milliseconds: 450),
+                  curve: Curves.easeOutCubic,
+                )
+              : _scroll.jumpTo(0);
+        }
+        return;
+      }
+      final ctx = _keys[index].currentContext;
+      if (ctx == null) return;
+      Scrollable.ensureVisible(
+        ctx,
+        alignment: 0.38,
+        duration: animate ? const Duration(milliseconds: 450) : Duration.zero,
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    final player = context.watch<PlayerService>();
+    final service = context.watch<LyricsService>();
+    final s = player.current;
+    final blobs = s == null
+        ? null
+        : [
+            p.covers[s.coverColorIndex],
+            p.covers[(s.coverColorIndex + 1) % 4],
+            p.accent2.withValues(alpha: 0.7),
+          ];
+    if (s != null) requestLyrics(context, s, player.duration);
+    final l = s == null ? null : service.lyricsFor(s);
+    final state = s == null ? LyricsState.notFound : service.stateFor(s);
+
+    Widget content;
+    if (l != null && l.synced) {
+      if (!identical(_keysFor, l)) {
+        _keysFor = l;
+        _keys = List.generate(l.lines.length, (_) => GlobalKey());
+        _shown = -2;
+      }
+      final index = l.indexAt(player.position);
+      _follow(index, animate: _shown != -2);
+      content = LayoutBuilder(
+        builder: (context, c) => NotificationListener<UserScrollNotification>(
+          onNotification: (_) {
+            _userScrolled = DateTime.now();
+            return false;
+          },
+          child: ShaderMask(
+            // Some as bordas de cima e de baixo, como um vidro embaçado.
+            shaderCallback: (r) => const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0, 0.12, 0.85, 1],
+              colors: [
+                Colors.transparent,
+                Colors.white,
+                Colors.white,
+                Colors.transparent,
+              ],
+            ).createShader(r),
+            blendMode: BlendMode.dstIn,
+            child: SingleChildScrollView(
+              controller: _scroll,
+              padding: EdgeInsets.fromLTRB(
+                24,
+                c.maxHeight * 0.3,
+                24,
+                c.maxHeight * 0.55,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final (i, line) in l.lines.indexed)
+                    _Line(
+                      key: _keys[i],
+                      text: lyricText(line),
+                      active: i == index,
+                      past: i < index,
+                      onTap: () {
+                        _userScrolled = DateTime.fromMillisecondsSinceEpoch(0);
+                        player.seek(line.time);
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    } else if (l != null && !l.instrumental) {
+      content = SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
+        child: Text(
+          l.lines.map((e) => e.text).join('\n'),
+          style: kStyle(19, weight: 700, color: p.text, height: 1.6),
+        ),
+      );
+    } else {
+      content = Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Bunny(size: 84),
+              const SizedBox(height: 14),
+              Text(
+                switch (state) {
+                  LyricsState.idle ||
+                  LyricsState.loading => 'Procurando a letra…',
+                  LyricsState.error => 'Não consegui buscar a letra agora.',
+                  _ when l?.instrumental == true => '♪  Música instrumental  ♪',
+                  _ => 'Ainda não achei a letra desta música.',
+                },
+                textAlign: TextAlign.center,
+                style: kStyle(20, weight: 600, display: true, color: p.text),
+              ),
+              const SizedBox(height: 6),
+              if (state == LyricsState.error && s != null)
+                PillButton(
+                  icon: Icons.refresh_rounded,
+                  label: 'Tentar de novo',
+                  onPressed: () => service.retry(s, duration: player.duration),
+                )
+              else if (state == LyricsState.notFound && !(s?.isOnline ?? true))
+                Text(
+                  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.',
+                  textAlign: TextAlign.center,
+                  style: kStyle(14, weight: 600, color: p.muted),
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return KawaiiBackdrop(
+      colors: blobs,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                    child: Row(
+                      children: [
+                        RoundIconButton(
+                          icon: Icons.keyboard_arrow_down_rounded,
+                          label: 'Fechar letra',
+                          iconSize: 30,
+                          onPressed: () => Navigator.pop(context),
+                        ),
+                        if (s != null) ...[
+                          const SizedBox(width: 6),
+                          SongCover.forSong(s, size: 44, radius: 13),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  s.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: kStyle(
+                                    17,
+                                    weight: 600,
+                                    display: true,
+                                    color: p.text,
+                                  ),
+                                ),
+                                Text(
+                                  s.artist,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: kStyle(
+                                    13,
+                                    weight: 700,
+                                    color: p.muted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ] else
+                          const Spacer(),
+                      ],
+                    ),
+                  ),
+                  Expanded(child: content),
+                  if (s != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                      child: Glass(
+                        radius: 28,
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+                        child: Column(
+                          children: [
+                            const SeekBar(compact: true),
+                            const TransportControls(compact: true),
+                            if (l != null) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                'Letra: ${l.source}',
+                                style: kStyle(
+                                  11.5,
+                                  weight: 700,
+                                  color: p.muted,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Line extends StatelessWidget {
+  const _Line({
+    super.key,
+    required this.text,
+    required this.active,
+    required this.past,
+    required this.onTap,
+  });
+  final String text;
+  final bool active;
+  final bool past;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    return Semantics(
+      button: true,
+      label: text,
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
+          child: AnimatedScale(
+            scale: active ? 1 : 0.92,
+            alignment: Alignment.centerLeft,
+            duration: const Duration(milliseconds: 320),
+            curve: Curves.easeOutCubic,
+            child: AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 320),
+              style: kStyle(
+                27,
+                weight: 600,
+                display: true,
+                height: 1.25,
+                color: active
+                    ? p.text
+                    : p.muted.withValues(alpha: past ? 0.45 : 0.7),
+              ),
+              child: active
+                  ? ShaderMask(
+                      // Um brilho em degradê passando pela linha atual.
+                      shaderCallback: (r) => LinearGradient(
+                        colors: [p.text, p.text, p.accent],
+                        stops: const [0, 0.55, 1],
+                      ).createShader(r),
+                      blendMode: BlendMode.srcIn,
+                      child: Text(text),
+                    )
+                  : Text(text),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

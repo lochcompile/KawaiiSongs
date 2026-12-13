@@ -9,6 +9,7 @@ import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/glass.dart';
+import '../widgets/lyrics_view.dart';
 import '../widgets/player_widgets.dart';
 
 /// Player em tela cheia, com orelhinhas de coelho espiando a capa.
@@ -200,6 +201,8 @@ class PlayerPage extends StatelessWidget {
                                         ],
                                       ),
                                     ),
+                                    const SizedBox(height: 14),
+                                    const LyricsCard(),
                                     if (player.lastError != null) ...[
                                       const SizedBox(height: 12),
                                       Text(
@@ -261,6 +264,12 @@ class PlayerPage extends StatelessWidget {
                                     label: 'Fila',
                                     color: p.muted,
                                     onPressed: () => _showQueue(context),
+                                  ),
+                                  RoundIconButton(
+                                    icon: Icons.lyrics_rounded,
+                                    label: 'Letra',
+                                    color: p.muted,
+                                    onPressed: () => openLyrics(context),
                                   ),
                                   RoundIconButton(
                                     icon: Icons.bedtime_rounded,

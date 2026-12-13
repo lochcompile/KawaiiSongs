@@ -8,6 +8,7 @@ import '../theme/kawaii_theme.dart';
 import 'art.dart';
 import 'common.dart';
 import 'glass.dart';
+import 'lyrics_view.dart';
 
 void openPlayer(BuildContext context) {
   Navigator.of(context).push(
@@ -436,6 +437,14 @@ class DesktopPlayerBar extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
+                  if (s != null)
+                    RoundIconButton(
+                      icon: Icons.lyrics_rounded,
+                      label: 'Letra',
+                      color: p.muted,
+                      iconSize: 20,
+                      onPressed: () => openLyrics(context),
+                    ),
                   RoundIconButton(
                     icon: Icons.bedtime_rounded,
                     label: 'Timer de soneca',
@@ -540,7 +549,9 @@ class NowPlayingPanel extends StatelessWidget {
                       s.artist,
                       style: kStyle(14, weight: 600, color: p.muted),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 14),
+                    const LyricsCard(compact: true),
+                    const SizedBox(height: 16),
                     if (upNext.isNotEmpty) ...[
                       Text(
                         'A seguir',
