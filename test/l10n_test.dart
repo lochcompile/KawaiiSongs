@@ -12,7 +12,7 @@ Set<String> keysInCode() {
   final keys = <String>{};
   const str = r"'(?:[^'\\]|\\.)*'";
   final call = RegExp(
-    r'(?:\btr|\bMsg|EqPreset\([^,]+,|tagline:|name:)\s*\(?\s*'
+    r'(?:\btr|\bMsg|EqPreset\([^,]+,|\((?:null|MusicFilter\.\w+),|tagline:|name:)\s*\(?\s*'
     '($str(?:\\s*$str)*)',
   );
   final piece = RegExp(str);

@@ -116,6 +116,66 @@ class FakeOnline implements OnlineMusic {
     return relatedTo[videoId] ?? const [];
   }
 
+  /// Busca do YouTube Music: por termo, ou as [results] como músicas.
+  Map<String, MusicSearch> musicFor = {};
+  final List<(String, MusicFilter?)> musicSearches = [];
+
+  @override
+  Future<MusicSearch> searchMusic(String query, {MusicFilter? filter}) async {
+    musicSearches.add((query, filter));
+    await Future<void>.delayed(delay);
+    if (fail) throw Exception('sem internet');
+    final found = musicFor[query];
+    if (found != null) {
+      if (filter == null) return found;
+      final kind = switch (filter) {
+        MusicFilter.songs => MusicKind.song,
+        MusicFilter.videos => MusicKind.video,
+        MusicFilter.albums => MusicKind.album,
+        MusicFilter.artists => MusicKind.artist,
+        MusicFilter.playlists => MusicKind.playlist,
+      };
+      return MusicSearch(
+        sections: [
+          MusicSection('', [
+            for (final i in found.items)
+              if (i.kind == kind) i,
+          ]),
+        ],
+      );
+    }
+    final songs = searchFor[query] ?? results;
+    return MusicSearch(
+      sections: [
+        MusicSection('Músicas', [
+          for (final s in songs)
+            MusicItem(
+              kind: MusicKind.song,
+              title: s.title,
+              subtitle: s.artist,
+              song: s,
+            ),
+        ]),
+      ],
+    );
+  }
+
+  /// Páginas de álbum/artista/playlist.
+  Map<String, MusicPage> pages = {};
+  final List<String> browsed = [];
+
+  @override
+  Future<MusicPage> browse(String browseId) async {
+    browsed.add(browseId);
+    await Future<void>.delayed(delay);
+    if (fail) throw Exception('sem internet');
+    final page = pages[browseId];
+    if (page == null) throw Exception('não existe');
+    return page;
+  }
+
+  String language = 'pt';
+
   @override
   void dispose() {}
 }

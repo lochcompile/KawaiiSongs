@@ -121,8 +121,11 @@ Future<KawaiiMediaHandler?> startMediaHandler() async {
         androidNotificationChannelDescription:
             'Controles da música na notificação e na tela de bloqueio',
         androidNotificationIcon: 'drawable/ic_stat_kawaii',
-        androidNotificationOngoing: true,
-        androidStopForegroundOnPause: true,
+        // Fica em primeiro plano também pausado: no Android 12+ voltar a
+        // tocar pela tela de bloqueio depois de sair do primeiro plano
+        // fecha o app (ForegroundServiceStartNotAllowedException).
+        androidNotificationOngoing: false,
+        androidStopForegroundOnPause: false,
       ),
     );
   } catch (e) {

@@ -63,7 +63,7 @@ void main() {
       online: online,
       lyrics: lyrics,
     );
-    expect(online.searches, ['gatinho dormia no sol lyrics']);
+    expect(online.searches, ['gatinho dormia no sol']);
     expect(hits.length, 3, reason: 'repetida aparece uma vez só');
     expect(hits.first.song, right);
     expect(hits.first.verified, isTrue);

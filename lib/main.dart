@@ -138,13 +138,15 @@ class KawaiiSongsApp extends StatelessWidget {
               : Locale(settings.language.code),
           supportedLocales: [for (final c in supportedLanguageCodes) Locale(c)],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          builder: (context, child) => LangScope(
-            code: resolveLanguage(
+          builder: (context, child) {
+            final code = resolveLanguage(
               settings.language,
               Localizations.maybeLocaleOf(context),
-            ),
-            child: child!,
-          ),
+            );
+            // Os títulos do YouTube Music ("Álbuns") vêm no mesmo idioma.
+            online?.language = code;
+            return LangScope(code: code, child: child!);
+          },
           home: const Shell(),
         ),
       ),

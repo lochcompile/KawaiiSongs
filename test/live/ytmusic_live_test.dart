@@ -1,0 +1,61 @@
+// Conversa com o YouTube Music de verdade. Só roda quando pedido:
+//   KAWAII_LIVE=1 flutter test test/live
+// (no GitHub Actions roda sozinho, sem travar o build se o YouTube mudar).
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kawaii_songs/services/ytmusic.dart';
+
+void main() {
+  final enabled = Platform.environment.containsKey('KAWAII_LIVE');
+  final api = YtMusicApi();
+  tearDownAll(api.close);
+
+  void show(String label, Object what) =>
+      // ignore: avoid_print
+      print('[ao vivo] $label: $what');
+
+  test('busca músicas de verdade', () async {
+    final songs = await api.searchSongs('Taylor Swift');
+    show('músicas', songs.take(5).map((s) => '${s.title} – ${s.artist}'));
+    expect(songs.length, greaterThan(5));
+    expect(songs.where((s) => s.artist.contains('Taylor')), isNotEmpty);
+    expect(songs.every((s) => s.videoId != null), isTrue);
+    expect(songs.where((s) => s.duration != null), isNotEmpty);
+  }, skip: !enabled);
+
+  test('busca sem filtro, álbum, artista e rádio', () async {
+    final all = await api.search('Taylor Swift');
+    show('melhor', '${all.top?.kind} ${all.top?.title}');
+    show(
+      'prateleiras',
+      all.sections.map((s) => '${s.title}(${s.items.length})'),
+    );
+    expect(all.items, isNotEmpty);
+
+    final albums = await api.search('Taylor Swift', filter: MusicFilter.albums);
+    final album = albums.items.firstWhere((i) => i.kind == MusicKind.album);
+    show('álbum', '${album.title} ${album.browseId}');
+    final page = await api.browse(album.browseId!);
+    show('faixas', page.songs.take(5).map((s) => '${s.title} – ${s.artist}'));
+    expect(page.title, isNotEmpty);
+    expect(page.songs, isNotEmpty);
+
+    final artists = await api.search(
+      'Taylor Swift',
+      filter: MusicFilter.artists,
+    );
+    final artist = artists.items.firstWhere((i) => i.kind == MusicKind.artist);
+    final ap = await api.browse(artist.browseId!);
+    show(
+      'artista',
+      '${ap.title}: ${ap.songs.length} músicas, '
+          '${ap.sections.map((s) => '${s.title}(${s.items.length})')}',
+    );
+    expect(ap.songs, isNotEmpty);
+
+    final radio = await api.radio(page.songs.first.videoId!);
+    show('rádio', radio.take(5).map((s) => '${s.title} – ${s.artist}'));
+    expect(radio, isNotEmpty);
+  }, skip: !enabled);
+}

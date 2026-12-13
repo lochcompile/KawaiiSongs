@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/services/audio_backend.dart';
 import 'package:kawaii_songs/services/equalizer_service.dart';
@@ -6,11 +9,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fakes.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late SharedPreferences prefs;
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
+    _prefs = prefs;
   });
+  group('Android', nativeTests);
 
   Future<void> settle() => Future<void>.delayed(Duration.zero);
 
@@ -77,6 +83,82 @@ void main() {
     expect(eq.gains[1], greaterThan(2.5));
   });
 }
+
+void nativeTests() {
+  const channel = MethodChannel('app.kawaiisongs/equalizer');
+  late List<MethodCall> calls;
+  late bool refuse;
+
+  setUp(() {
+    calls = [];
+    refuse = false;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+          calls.add(call);
+          if (refuse) {
+            throw PlatformException(code: 'equalizer', message: 'Error -3');
+          }
+          if (call.method == 'attach') {
+            return {
+              'bands': [60.0, 230.0, 910.0, 3600.0, 14000.0],
+              'minDb': -15.0,
+              'maxDb': 15.0,
+            };
+          }
+          return null;
+        });
+  });
+  tearDown(
+    () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null),
+  );
+
+  test('equalizador do Android espera a sessão de áudio e aplica', () async {
+    final sessions = StreamController<int?>();
+    final eq = EqualizerService(prefs(), NativeEqualizer(sessions.stream));
+    eq.usePreset('bass');
+    await Future<void>.delayed(Duration.zero);
+    expect(calls, isEmpty, reason: 'ainda sem sessão de áudio');
+
+    sessions
+      ..add(null)
+      ..add(42);
+    for (var i = 0; i < 5; i++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    expect(eq.ready, isTrue);
+    expect(calls.first.method, 'attach');
+    expect(calls.first.arguments, {'session': 42});
+    expect(calls.where((c) => c.method == 'setGain').first.arguments, {
+      'band': 0,
+      'db': 6.0,
+    });
+    expect(calls.where((c) => c.method == 'setEnabled').last.arguments, {
+      'enabled': true,
+    });
+
+    // Sessão nova: liga de novo nela.
+    sessions.add(77);
+    await Future<void>.delayed(Duration.zero);
+    expect(calls.last.method, 'attach');
+    expect(calls.last.arguments, {'session': 77});
+    await sessions.close();
+  });
+
+  test('celular que não deixa: mostra que não tem e não quebra', () async {
+    refuse = true;
+    final eq = EqualizerService(prefs(), NativeEqualizer(Stream.value(42)));
+    for (var i = 0; i < 5; i++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    expect(eq.failed, isTrue);
+    expect(eq.supported, isFalse);
+    eq.usePreset('pop'); // não quebra
+  });
+}
+
+late SharedPreferences _prefs;
+SharedPreferences prefs() => _prefs;
 
 double sqrtOf(double x) {
   var r = x;

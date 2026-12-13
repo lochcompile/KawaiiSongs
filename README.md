@@ -26,7 +26,7 @@ com músicas do YouTube Music e das suas pastas.**
 
 ## O que ele faz
 
-- **Busca e toca do YouTube Music**: só o áudio, sem anúncios, direto no app (veja o aviso abaixo)
+- **Busca e toca do YouTube Music**: só o áudio, sem anúncios, direto no app (veja o aviso abaixo). A busca é a do próprio YouTube Music, com abas **Tudo, Músicas, Álbuns, Artistas, Playlists e Clipes**: o "melhor resultado" em destaque, as faixas oficiais (não os clipes) e páginas de **álbum** e de **artista** (mais tocadas, álbuns, singles, parecidos). Um álbum ou playlist vira playlist sua com **Salvar como playlist**
 - **Descobrir, com sugestões do seu gosto**: o app lembra o que você ouviu, até onde ouviu, o que pulou e o que pesquisou, e monta um mix "Feito pra você" com músicas novas parecidas, cada uma dizendo o porquê ("Porque você ouviu…"). Tem prateleiras por música, "Ouvidas recentemente", "Suas buscas" e um **✕ Não curti** que ensina o algoritmo. Tudo fica só no aparelho (veja [Como o Descobrir escolhe](#como-o-descobrir-escolhe))
 - **Climas**: cartões (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
 - **Busca pela letra ("Aparece na letra")**: lembra só de um pedaço? Escolha **Pela letra**, digite o trecho e o app procura, confere nas letras e mostra a linha onde ele aparece
@@ -39,7 +39,7 @@ com músicas do YouTube Music e das suas pastas.**
 - **Curtidas, recentes e novidades** na tela inicial
 - **Playlists**: criar, apagar, pôr e tirar músicas
 - **Entrar com Google e trazer do YouTube Music**: pelo login oficial do Google (só leitura), traz as músicas curtidas e as playlists da conta para o app, com um toque. No Android usa a conta do celular; no Windows abre o navegador. Precisa configurar uma vez: veja [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md)
-- **Busca** na sua biblioteca e no YouTube Music ao mesmo tempo, com as buscas recentes à mão
+- **Busca** na sua biblioteca e no YouTube Music ao mesmo tempo, com as buscas recentes à mão. O Descobrir usa o "rádio" do YouTube Music de cada música para achar parecidas
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
 - **5 temas fofos** com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
 - **Visual kawaii com traço (*lineart*)**: caixas contornadas com sombra carimbada, fundo de bolinhas que desliza, rabisquinhos flutuando, polaroides com fita adesiva e janelinhas com barra de título; no player, o fundo puxa para a cor da capinha
@@ -71,12 +71,16 @@ As sugestões se atualizam sozinhas depois de 6 horas ou de 8 músicas novas, ou
 
 ## Sobre o YouTube Music
 
-Como o Blazify, o KawaiiSongs lê os dados públicos do YouTube (com a biblioteca
-[youtube_explode_dart](https://pub.dev/packages/youtube_explode_dart)) e toca só o áudio. Não baixa nem
+Como o Blazify, o KawaiiSongs conversa com o YouTube Music do mesmo jeito que o site
+music.youtube.com (a API interna dele, sem conta) para buscar músicas, álbuns e artistas, e usa a
+biblioteca [youtube_explode_dart](https://pub.dev/packages/youtube_explode_dart) para pegar só o áudio. Não baixa nem
 redistribui nada: a música vem do YouTube na hora, como num navegador. Mesmo assim, os
 [Termos de Serviço do YouTube](https://www.youtube.com/t/terms) não permitem tocar o conteúdo fora dos
 apps deles, então use por sua conta, para uso pessoal. Se o YouTube mudar algo por dentro, a busca pode
-parar até a biblioteca ser atualizada (`flutter pub upgrade youtube_explode_dart`).
+parar até o app ser atualizado: a leitura da busca fica em
+[`lib/services/ytmusic.dart`](lib/services/ytmusic.dart), e o teste `KAWAII_LIVE=1 flutter test test/live`
+confere com o YouTube Music de verdade (o GitHub roda esse teste a cada envio). Se a busca do YouTube
+Music falhar, o app cai na busca de vídeos do YouTube.
 
 ## Os 5 temas
 
@@ -121,7 +125,8 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 96 testes
+flutter test                  # 112 testes
+KAWAII_LIVE=1 flutter test test/live   # confere com o YouTube Music de verdade
 ```
 
 Para atualizar as capturas do README:
@@ -132,8 +137,10 @@ KAWAII_SCREENSHOTS=1 flutter test test/screenshots --update-goldens
 
 ## Como usar
 
-1. Na aba **Buscar**, procure uma música ou artista: os resultados do YouTube Music têm uma nuvenzinha.
-   Toque para ouvir; curtir ou pôr numa playlist guarda a música na sua biblioteca.
+1. Na aba **Buscar**, procure uma música, álbum ou artista. Em **Tudo** aparecem o melhor resultado e
+   uma prateleira de cada tipo; as outras abas mostram só músicas, só álbuns etc. Toque numa música para
+   ouvir, ou num álbum/artista para abrir a página dele. Curtir ou pôr numa playlist guarda a música na
+   sua biblioteca.
 2. Para as suas músicas, toque em **Adicionar músicas** (no Windows também dá para **Adicionar pasta**).
 3. Nomes no formato `Artista - Título.mp3` viram artista e título automaticamente.
 4. Toque no coração para curtir e no **…** para tocar depois, pôr numa playlist ou tirar da biblioteca.
@@ -156,8 +163,9 @@ lib/
   services/
     library_service.dart       # biblioteca, curtidas, playlists, importar (salvo no aparelho)
     player_service.dart        # fila, aleatório, repetir, timer de soneca
-    online_music.dart          # busca, relacionadas e áudio do YouTube Music
-    audio_backend.dart         # tocador: just_audio no Android (com equalizador), audioplayers no Windows
+    online_music.dart          # busca, rádio e áudio do YouTube Music (com plano B)
+    ytmusic.dart               # leitura do YouTube Music: busca, álbum, artista, rádio
+    audio_backend.dart         # tocador: just_audio no Android, audioplayers no Windows
     media_handler.dart         # segundo plano, notificação e tela de bloqueio (audio_service)
     equalizer_service.dart     # jeitos prontos e "Do meu jeito"
     history_service.dart       # o que foi ouvido, pulado e pesquisado (no aparelho)
@@ -168,7 +176,8 @@ lib/
     youtube_library.dart       # YouTube Data API: curtidas e playlists da conta
     account_service.dart       # entrar, listar e trazer para a biblioteca
   l10n/                        # traduções: o texto em português é a chave (en.dart, ja.dart)
-  screens/                     # início, descobrir, buscar, biblioteca, ajustes, playlist, player, conta
+  screens/                     # início, descobrir, buscar, biblioteca, ajustes, playlist, player, conta,
+                               # álbum/artista do YouTube Music (music_page.dart)
   widgets/                     # bichinhos (art.dart), caixas com traço (doodle.dart), mini player, barra do Windows
 ```
 

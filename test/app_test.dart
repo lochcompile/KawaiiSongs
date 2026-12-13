@@ -6,6 +6,8 @@ import 'package:kawaii_songs/models/lyrics.dart';
 import 'package:kawaii_songs/screens/lyrics_page.dart';
 import 'package:kawaii_songs/services/history_service.dart';
 import 'package:kawaii_songs/services/library_service.dart';
+import 'package:kawaii_songs/services/online_music.dart';
+import 'package:kawaii_songs/screens/music_page.dart';
 import 'package:kawaii_songs/services/lyrics_service.dart';
 import 'package:kawaii_songs/services/player_service.dart';
 import 'package:kawaii_songs/services/settings_service.dart';
@@ -143,7 +145,7 @@ void main() {
     await pumpApp(tester, phone, online: online);
     await tester.tap(find.text('Lo-fi fofinho'));
     await tester.pumpAndSettle();
-    expect(online.searches, ['lofi cute']);
+    expect(online.musicSearches, [('lofi cute', null)]);
     expect(find.text('YouTube Music'), findsOneWidget);
     await tester.tap(find.text('Chuva de Pétalas'));
     await tester.pumpAndSettle();
@@ -291,7 +293,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'gatinho dormia');
     await tester.pump(const Duration(milliseconds: 1200));
     await tester.pumpAndSettle();
-    expect(online.searches, ['gatinho dormia lyrics']);
+    expect(online.searches, ['gatinho dormia']);
     expect(find.text('Aparece na letra'), findsOneWidget);
     expect(find.text('Gatinho'), findsOneWidget);
     expect(find.textContaining('o gatinho dormia no sol'), findsOneWidget);
@@ -323,5 +325,91 @@ void main() {
       find.textContaining('Por enquanto o equalizador funciona no Android'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('busca do YouTube Music: melhor resultado, músicas e álbuns', (
+    tester,
+  ) async {
+    final hero = Song.online(
+      videoId: 'v1',
+      title: 'Anti-Hero',
+      artist: 'Taylor Swift',
+    );
+    final album = MusicItem(
+      kind: MusicKind.album,
+      title: 'Lover',
+      subtitle: 'Taylor Swift • 2019',
+      browseId: 'MPREb_lover',
+    );
+    final online = FakeOnline()
+      ..musicFor['taylor'] = MusicSearch(
+        top: const MusicItem(
+          kind: MusicKind.artist,
+          title: 'Taylor Swift',
+          subtitle: 'Artista',
+          browseId: 'UCtaylor',
+        ),
+        sections: [
+          MusicSection('Músicas', [
+            MusicItem(
+              kind: MusicKind.song,
+              title: hero.title,
+              subtitle: hero.artist,
+              song: hero,
+            ),
+          ]),
+          MusicSection('Álbuns', [album]),
+        ],
+      )
+      ..pages['MPREb_lover'] = MusicPage(
+        title: 'Lover',
+        subtitle: 'Taylor Swift • 2019',
+        songs: [
+          Song.online(videoId: 't1', title: 'Cruel Summer', artist: 'Taylor'),
+          Song.online(videoId: 't2', title: 'Paper Rings', artist: 'Taylor'),
+        ],
+      );
+    final audio = FakeAudio();
+    await pumpApp(tester, phone, online: online, audio: audio);
+    await tester.tap(find.text('Buscar').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'taylor');
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pumpAndSettle();
+
+    expect(online.musicSearches.last, ('taylor', null));
+    expect(find.text('Melhor resultado'), findsOneWidget);
+    expect(find.text('Taylor Swift'), findsWidgets);
+    expect(find.text('Anti-Hero'), findsOneWidget);
+
+    await tester.tap(find.text('Anti-Hero'));
+    await tester.pumpAndSettle();
+    expect(audio.played, ['https://audio.example/v1.m4a']);
+
+    // Abre o álbum e toca.
+    await tester.ensureVisible(find.text('Lover').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lover').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(MusicPageScreen), findsOneWidget);
+    expect(find.text('Paper Rings'), findsOneWidget);
+    await tester.tap(find.text('Tocar'));
+    await tester.pumpAndSettle();
+    expect(audio.played.last, 'https://audio.example/t1.m4a');
+
+    // Salvar como playlist.
+    await tester.tap(find.text('Salvar como playlist'));
+    await tester.pumpAndSettle();
+    final ctx = tester.element(find.byType(MusicPageScreen));
+    expect(ctx.read<LibraryService>().playlist('Lover'), hasLength(2));
+
+    // Volta e filtra só álbuns.
+    Navigator.of(ctx).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Álbuns').first);
+    await tester.pumpAndSettle();
+    expect(online.musicSearches.last, ('taylor', MusicFilter.albums));
+    expect(find.text('Anti-Hero'), findsNothing);
+    expect(find.text('Lover'), findsOneWidget);
   });
 }

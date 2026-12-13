@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Não deixa a montagem do APK apagar o ícone da notificação (o
+     audio_service procura ele pelo nome; sem ele o app fecha ao tocar). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+  tools:keep="@drawable/ic_stat_kawaii" />

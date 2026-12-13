@@ -105,8 +105,7 @@ double lyricMatch(String snippet, String text) {
 
 /// "Aparece na letra": para quando a pessoa lembra só de um pedaço.
 ///
-/// O YouTube acha vídeos com a frase (vídeos de letra costumam ter a letra
-/// no título ou na descrição). Depois conferimos com a letra do LRCLIB e
+/// O YouTube Music acha músicas pela letra. Depois conferimos com a letra do LRCLIB e
 /// mostramos a linha que bateu, com as conferidas primeiro.
 Future<List<LyricHit>> searchByLyrics(
   String snippet, {
@@ -117,7 +116,8 @@ Future<List<LyricHit>> searchByLyrics(
 }) async {
   final q = snippet.trim();
   if (q.isEmpty) return [];
-  final found = await online.search('$q lyrics');
+  // A busca do YouTube Music também procura nas letras.
+  final found = await online.search(q);
   final seen = <String>{};
   final candidates = [
     for (final s in found)

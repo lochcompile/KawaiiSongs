@@ -40,10 +40,15 @@ class EqualizerPanel extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  context.tr(
-                    'Por enquanto o equalizador funciona no Android. No '
-                    'Windows, dá para usar o do sistema (Configurações → Som).',
-                  ),
+                  eq.failed
+                      ? context.tr(
+                          'Este celular não deixou usar o equalizador. A '
+                          'música continua tocando normalmente.',
+                        )
+                      : context.tr(
+                          'Por enquanto o equalizador funciona no Android. No '
+                          'Windows, dá para usar o do sistema (Configurações → Som).',
+                        ),
                   style: kStyle(13.5, weight: 700, color: p.muted),
                 ),
               ),

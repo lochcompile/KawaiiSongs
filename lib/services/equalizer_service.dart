@@ -104,9 +104,14 @@ class EqualizerService extends ChangeNotifier {
   double _maxDb = 15;
   List<double> _gains = List.filled(defaultEqBands.length, 0);
   bool _ready = false;
+  bool _failed = false;
 
-  /// false no Windows (o tocador de lá não tem equalizador).
-  bool get supported => _control != null;
+  /// false no Windows (o tocador de lá não tem equalizador) e nos celulares
+  /// que não deixam criar um.
+  bool get supported => _control != null && !_failed;
+
+  /// O celular não deixou usar o equalizador.
+  bool get failed => _failed;
   bool get enabled => _enabled;
   String get preset => _preset;
   List<EqBand> get bands => _bands;
@@ -135,6 +140,8 @@ class EqualizerService extends ChangeNotifier {
       await _apply();
     } catch (e) {
       debugPrint('KawaiiSongs: equalizador indisponível: $e');
+      _failed = true;
+      notifyListeners();
     }
   }
 

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
+
 import 'package:audioplayers/audioplayers.dart' as ap;
 import 'package:just_audio/just_audio.dart' as ja;
 
@@ -79,14 +81,9 @@ class AudioplayersBackend implements AudioBackend {
 /// Android: just_audio (ExoPlayer), com o equalizador do sistema.
 /// O controle da tela de bloqueio e da notificação fica em media_handler.dart.
 class JustAudioBackend implements AudioBackend {
-  JustAudioBackend() {
-    _p = ja.AudioPlayer(
-      audioPipeline: ja.AudioPipeline(androidAudioEffects: [_eq]),
-    );
-  }
-
-  final _eq = ja.AndroidEqualizer();
-  late final ja.AudioPlayer _p;
+  // Sem os efeitos do just_audio: em alguns celulares criar o equalizador
+  // dá erro no Android e fecha o app. O nosso (KawaiiEqualizer.kt) trata o erro.
+  final _p = ja.AudioPlayer();
 
   @override
   Stream<Duration> get position => _p.positionStream;
@@ -99,7 +96,9 @@ class JustAudioBackend implements AudioBackend {
   @override
   Stream<bool> get playingChanges => _p.playingStream.distinct();
   @override
-  late final EqualizerControl equalizer = _AndroidEq(_eq);
+  late final EqualizerControl equalizer = NativeEqualizer(
+    _p.androidAudioSessionIdStream,
+  );
 
   // play() só termina quando a música para, então não esperamos por ele.
   @override
@@ -128,26 +127,50 @@ class JustAudioBackend implements AudioBackend {
   Future<void> dispose() => _p.dispose();
 }
 
-class _AndroidEq implements EqualizerControl {
-  _AndroidEq(this._eq);
-  final ja.AndroidEqualizer _eq;
+/// Equalizador do Android (android/.../KawaiiEqualizer.kt), preso à sessão
+/// de áudio do tocador. Se o celular não deixar, [describe] dá erro e a tela
+/// mostra que não tem equalizador; a música continua tocando.
+class NativeEqualizer implements EqualizerControl {
+  NativeEqualizer(Stream<int?> sessions, {MethodChannel? channel})
+    : _ch = channel ?? const MethodChannel('app.kawaiisongs/equalizer') {
+    sessions.where((s) => s != null && s != 0).distinct().listen((s) {
+      _session = s;
+      final first = _first;
+      if (!first.isCompleted) {
+        first.complete(s);
+      } else {
+        // O tocador trocou de sessão: o Kotlin recria e reaplica sozinho.
+        unawaited(_attach(s!).then((_) {}, onError: (_) {}));
+      }
+    });
+  }
+
+  final MethodChannel _ch;
+  final _first = Completer<int?>();
+  int? _session;
+
+  Future<Map<Object?, Object?>> _attach(int session) async => (await _ch
+      .invokeMapMethod<Object?, Object?>('attach', {'session': session}))!;
 
   @override
   Future<({List<EqBand> bands, double minDb, double maxDb})> describe() async {
-    final p = await _eq.parameters;
+    final session = _session ?? await _first.future;
+    final d = await _attach(session!);
     return (
-      bands: [for (final b in p.bands) EqBand(b.centerFrequency)],
-      minDb: p.minDecibels,
-      maxDb: p.maxDecibels,
+      bands: [
+        for (final hz in (d['bands'] as List? ?? const []))
+          EqBand((hz as num).toDouble()),
+      ],
+      minDb: (d['minDb'] as num).toDouble(),
+      maxDb: (d['maxDb'] as num).toDouble(),
     );
   }
 
   @override
-  Future<void> setEnabled(bool on) => _eq.setEnabled(on);
+  Future<void> setEnabled(bool on) =>
+      _ch.invokeMethod('setEnabled', {'enabled': on});
 
   @override
-  Future<void> setGain(int band, double db) async {
-    final p = await _eq.parameters;
-    if (band < p.bands.length) await p.bands[band].setGain(db);
-  }
+  Future<void> setGain(int band, double db) =>
+      _ch.invokeMethod('setGain', {'band': band, 'db': db});
 }
