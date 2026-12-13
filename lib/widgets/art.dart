@@ -210,6 +210,20 @@ class SongCover extends StatelessWidget {
   }
 }
 
+/// Um desenhinho (coração, estrela, nuvem, lua ou cereja) usado como ícone.
+class MotifIcon extends StatelessWidget {
+  const MotifIcon(this.motif, {super.key, this.size = 26, this.color});
+  final Motif motif;
+  final double size;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: _MotifPainter(motif, color ?? Colors.white),
+  );
+}
+
 class _MotifPainter extends CustomPainter {
   _MotifPainter(this.motif, this.color);
   final Motif motif;

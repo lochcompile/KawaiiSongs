@@ -29,9 +29,9 @@ void openPlayer(BuildContext context) {
 class PlayPauseButton extends StatelessWidget {
   const PlayPauseButton({
     super.key,
-    this.size = 80,
-    this.radius = 30,
-    this.iconSize = 38,
+    this.size = 68,
+    this.radius = 24,
+    this.iconSize = 34,
   });
   final double size;
   final double radius;
@@ -81,26 +81,23 @@ class MiniPlayer extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.kp;
     final player = context.watch<PlayerService>();
-    final lib = context.watch<LibraryService>();
     final s = player.current;
     if (s == null) return const SizedBox.shrink();
-    final liked = lib.isLiked(s);
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
       child: Glass(
-        radius: 26,
+        radius: 22,
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
             onTap: () => openPlayer(context),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+            child: Stack(
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
                   child: Row(
                     children: [
-                      SongCover.forSong(s, size: 44, radius: 14),
+                      SongCover.forSong(s, size: 48, radius: 14),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -116,25 +113,21 @@ class MiniPlayer extends StatelessWidget {
                               s.artist,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: kStyle(12, weight: 600, color: p.muted),
+                              style: kStyle(12.5, weight: 600, color: p.muted),
                             ),
                           ],
                         ),
                       ),
-                      RoundIconButton(
-                        icon: liked
-                            ? Icons.favorite_rounded
-                            : Icons.favorite_border_rounded,
-                        label: liked ? 'Descurtir' : 'Curtir',
-                        color: liked ? p.accent : p.muted,
-                        iconSize: 20,
-                        onPressed: () => lib.toggleLike(s),
-                      ),
-                      const PlayPauseButton(size: 44, radius: 44, iconSize: 24),
+                      const PlayPauseButton(size: 46, radius: 46, iconSize: 24),
                     ],
                   ),
                 ),
-                _GradientProgress(value: player.progress),
+                Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: 5,
+                  child: _GradientProgress(value: player.progress),
+                ),
               ],
             ),
           ),
@@ -151,14 +144,19 @@ class _GradientProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    return SizedBox(
-      height: 3,
-      child: Align(
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(3),
+      child: Container(
+        height: 3,
+        color: p.text.withValues(alpha: 0.12),
         alignment: Alignment.centerLeft,
         child: FractionallySizedBox(
           widthFactor: value.clamp(0.0, 1.0),
+          heightFactor: 1,
           child: DecoratedBox(
-            decoration: BoxDecoration(gradient: p.accentGradient),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [p.accent2, p.accent]),
+            ),
           ),
         ),
       ),
@@ -185,32 +183,26 @@ class _SeekBarState extends State<SeekBar> {
     final value = _dragging ?? player.progress;
     final shown = _dragging != null ? total * _dragging! : player.position;
     final times = kStyle(12, weight: 700, color: p.muted);
-    final slider = SliderTheme(
-      data: SliderTheme.of(context).copyWith(
-        trackHeight: widget.compact ? 6 : 8,
-        thumbShape: RoundSliderThumbShape(
-          enabledThumbRadius: widget.compact ? 7 : 10,
-        ),
-        inactiveTrackColor: p.glass,
-      ),
-      child: Slider(
-        value: value,
-        semanticFormatterCallback: (_) =>
-            '${formatDuration(shown)} de ${formatDuration(total)}',
-        onChanged: total == Duration.zero
-            ? null
-            : (v) => setState(() => _dragging = v),
-        onChangeEnd: (v) {
-          player.seek(total * v);
-          setState(() => _dragging = null);
-        },
-      ),
+    final slider = GradientSeekBar(
+      value: value,
+      trackHeight: widget.compact ? 6 : 8,
+      thumbSize: widget.compact ? 14 : 18,
+      semanticValue: '${formatDuration(shown)} de ${formatDuration(total)}',
+      onChanged: total == Duration.zero
+          ? null
+          : (v) => setState(() => _dragging = v),
+      onChangeEnd: (v) {
+        player.seek(total * v);
+        setState(() => _dragging = null);
+      },
     );
     if (widget.compact) {
       return Row(
         children: [
           Text(formatDuration(shown), style: times),
+          const SizedBox(width: 10),
           Expanded(child: slider),
+          const SizedBox(width: 10),
           Text(formatDuration(total), style: times),
         ],
       );
@@ -219,7 +211,7 @@ class _SeekBarState extends State<SeekBar> {
       children: [
         slider,
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -249,8 +241,8 @@ class TransportControls extends StatelessWidget {
       LoopMode.all => 'Repetir: tudo',
       LoopMode.one => 'Repetir: esta música',
     };
-    final big = compact ? 44.0 : 56.0;
-    final gap = SizedBox(width: compact ? 6 : 0);
+    final small = compact ? 38.0 : 44.0;
+    final gap = SizedBox(width: compact ? 8 : 0);
     return Row(
       mainAxisAlignment: compact
           ? MainAxisAlignment.center
@@ -260,34 +252,38 @@ class TransportControls extends StatelessWidget {
         RoundIconButton(
           icon: Icons.shuffle_rounded,
           label: player.shuffle ? 'Aleatório: ligado' : 'Aleatório: desligado',
-          color: player.shuffle ? p.accent : p.muted,
+          color: player.shuffle ? p.accent : p.text,
+          size: small,
+          iconSize: compact ? 20 : 24,
           onPressed: player.toggleShuffle,
         ),
         gap,
         RoundIconButton(
           icon: Icons.skip_previous_rounded,
           label: 'Anterior',
-          size: big,
-          iconSize: compact ? 26 : 32,
+          size: small,
+          iconSize: compact ? 24 : 30,
           onPressed: player.previous,
         ),
         gap,
         compact
-            ? const PlayPauseButton(size: 52, radius: 20, iconSize: 28)
+            ? const PlayPauseButton(size: 46, radius: 16, iconSize: 26)
             : const PlayPauseButton(),
         gap,
         RoundIconButton(
           icon: Icons.skip_next_rounded,
           label: 'Próxima',
-          size: big,
-          iconSize: compact ? 26 : 32,
+          size: small,
+          iconSize: compact ? 24 : 30,
           onPressed: player.next,
         ),
         gap,
         RoundIconButton(
           icon: repeatIcon,
           label: repeatLabel,
-          color: player.repeat == LoopMode.off ? p.muted : p.accent,
+          color: player.repeat == LoopMode.off ? p.text : p.accent,
+          size: small,
+          iconSize: compact ? 20 : 24,
           onPressed: player.cycleRepeat,
         ),
       ],
@@ -362,7 +358,7 @@ class DesktopPlayerBar extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
       child: Glass(
-        radius: 28,
+        radius: 22,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Row(
           children: [
@@ -386,7 +382,7 @@ class DesktopPlayerBar extends StatelessWidget {
                       onTap: () => openPlayer(context),
                       child: Row(
                         children: [
-                          SongCover.forSong(s, size: 52, radius: 16),
+                          SongCover.forSong(s, size: 48, radius: 14),
                           const SizedBox(width: 12),
                           Flexible(
                             child: Column(
@@ -453,20 +449,15 @@ class DesktopPlayerBar extends StatelessWidget {
                     size: 20,
                     semanticLabel: 'Volume',
                   ),
+                  const SizedBox(width: 8),
                   SizedBox(
                     width: 120,
-                    child: SliderTheme(
-                      data: SliderTheme.of(context).copyWith(
-                        trackHeight: 6,
-                        inactiveTrackColor: p.glass,
-                        thumbShape: const RoundSliderThumbShape(
-                          enabledThumbRadius: 7,
-                        ),
-                      ),
-                      child: Slider(
-                        value: player.volume,
-                        onChanged: player.setVolume,
-                      ),
+                    child: GradientSeekBar(
+                      value: player.volume,
+                      trackHeight: 6,
+                      thumbSize: 14,
+                      semanticValue: 'Volume ${(player.volume * 100).round()}%',
+                      onChanged: player.setVolume,
                     ),
                   ),
                 ],
@@ -494,10 +485,10 @@ class NowPlayingPanel extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0, 12, 12, 12),
       child: SizedBox(
-        width: 300,
+        width: 290,
         child: Glass(
-          radius: 30,
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
+          radius: 22,
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
           child: s == null
               ? Center(
                   child: Text(
@@ -516,29 +507,30 @@ class NowPlayingPanel extends StatelessWidget {
                     LayoutBuilder(
                       builder: (_, c) => DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(40),
+                          borderRadius: BorderRadius.circular(28),
                           boxShadow: [
                             BoxShadow(
-                              color: p.covers[s.coverColorIndex].withValues(
-                                alpha: 0.55,
-                              ),
-                              blurRadius: 30,
-                              offset: const Offset(0, 12),
+                              color: p.accent.withValues(alpha: 0.5),
+                              blurRadius: 40,
+                              spreadRadius: -16,
+                              offset: const Offset(0, 20),
                             ),
                           ],
                         ),
                         child: SongCover.forSong(
                           s,
                           size: c.maxWidth,
-                          radius: 40,
+                          radius: 28,
                         ),
                       ),
                     ),
                     const SizedBox(height: 14),
                     Text(
                       s.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: kStyle(
-                        20,
+                        19,
                         weight: 600,
                         display: true,
                         color: p.text,
@@ -563,7 +555,7 @@ class NowPlayingPanel extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(vertical: 5),
                             child: Row(
                               children: [
-                                SongCover.forSong(n, size: 36, radius: 10),
+                                SongCover.forSong(n, size: 36, radius: 11),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Text(

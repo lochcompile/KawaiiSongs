@@ -137,15 +137,17 @@ bool listEquals(List<Color> a, List<Color> b) {
   return true;
 }
 
-/// Painel de vidro: borra o que está atrás, tem brilho no topo e borda clarinha.
+/// Painel de vidro (liquid glass): borra o que está atrás, tem um degradê
+/// translúcido, reflexo de luz na metade de cima, borda clarinha e sombra macia.
 class Glass extends StatelessWidget {
   const Glass({
     super.key,
     required this.child,
-    this.radius = 26,
+    this.radius = 22,
     this.padding = EdgeInsets.zero,
     this.blur = 22,
     this.tint,
+    this.shadow = true,
   });
 
   final Widget child;
@@ -155,6 +157,7 @@ class Glass extends StatelessWidget {
   /// 0 = sem desfoque (mais leve, para itens de lista).
   final double blur;
   final Color? tint;
+  final bool shadow;
 
   @override
   Widget build(BuildContext context) {
@@ -164,40 +167,30 @@ class Glass extends StatelessWidget {
     Widget box = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: shape,
-        border: Border.all(color: p.glassEdge, width: 1.2),
+        border: Border.all(color: p.glassEdge),
         gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: const Alignment(-0.35, -1),
+          end: const Alignment(0.35, 1),
           colors: [
-            Color.lerp(
-              base,
-              Colors.white,
-              p.isDark ? 0.06 : 0.35,
-            )!.withValues(alpha: base.a + 0.12),
             base,
+            base.withValues(alpha: base.a * 0.55),
           ],
         ),
       ),
       child: Stack(
         children: [
-          // Reflexo de luz no topo do vidro.
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            height: 28,
+          Positioned.fill(
             child: IgnorePointer(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(radius),
-                  ),
+                  borderRadius: shape,
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
+                    stops: const [0, 0.45],
                     colors: [
-                      Colors.white.withValues(alpha: p.isDark ? 0.10 : 0.45),
-                      Colors.white.withValues(alpha: 0),
+                      p.glassHighlight,
+                      p.glassHighlight.withValues(alpha: 0),
                     ],
                   ),
                 ),
@@ -210,15 +203,63 @@ class Glass extends StatelessWidget {
     );
     if (blur > 0) {
       box = BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+        filter: ui.ImageFilter.blur(sigmaX: blur / 2, sigmaY: blur / 2),
         child: box,
       );
     }
-    return ClipRRect(borderRadius: shape, child: box);
+    box = ClipRRect(borderRadius: shape, child: box);
+    if (!shadow) return box;
+    return CustomPaint(
+      painter: OuterShadowPainter(radius: radius, color: p.shade),
+      child: box,
+    );
   }
 }
 
-/// Botão principal em degradê com brilho (play, "Tocar tudo").
+/// Sombra só do lado de fora (como o box-shadow do CSS), para não
+/// escurecer o vidro translúcido por dentro.
+class OuterShadowPainter extends CustomPainter {
+  OuterShadowPainter({
+    required this.radius,
+    required this.color,
+    this.offset = 12,
+    this.spread = -12,
+    this.blur = 32,
+  });
+  final double radius;
+  final Color color;
+  final double offset;
+  final double spread;
+  final double blur;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rr = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(radius),
+    );
+    canvas.save();
+    canvas.clipPath(
+      Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRect((Offset.zero & size).inflate(blur * 2 + offset))
+        ..addRRect(rr),
+    );
+    canvas.drawRRect(
+      rr.shift(Offset(0, offset)).inflate(spread),
+      Paint()
+        ..color = color
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur / 2),
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(OuterShadowPainter old) =>
+      old.radius != radius || old.color != color;
+}
+
+/// Botão principal em degradê com brilho colorido (play, "Tocar tudo").
 class GradientButton extends StatelessWidget {
   const GradientButton({
     super.key,
@@ -228,6 +269,7 @@ class GradientButton extends StatelessWidget {
     this.size,
     this.radius = 999,
     this.padding = EdgeInsets.zero,
+    this.glow = true,
   });
 
   final VoidCallback? onPressed;
@@ -236,6 +278,7 @@ class GradientButton extends StatelessWidget {
   final Size? size;
   final double radius;
   final EdgeInsetsGeometry padding;
+  final bool glow;
 
   @override
   Widget build(BuildContext context) {
@@ -252,13 +295,16 @@ class GradientButton extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: p.accentGradient,
             borderRadius: BorderRadius.circular(radius),
-            boxShadow: [
-              BoxShadow(
-                color: p.accent.withValues(alpha: 0.38),
-                blurRadius: 22,
-                offset: const Offset(0, 8),
-              ),
-            ],
+            boxShadow: glow
+                ? [
+                    BoxShadow(
+                      color: p.accent.withValues(alpha: 0.6),
+                      blurRadius: 24,
+                      spreadRadius: -8,
+                      offset: const Offset(0, 10),
+                    ),
+                  ]
+                : null,
           ),
           child: Material(
             type: MaterialType.transparency,
@@ -272,6 +318,159 @@ class GradientButton extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Botão redondo de vidro só com ícone (tema, adicionar...).
+class GlassIconButton extends StatelessWidget {
+  const GlassIconButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.onLongPress,
+    this.size = 44,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+  final VoidCallback? onLongPress;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        button: true,
+        label: label,
+        child: SizedBox.square(
+          dimension: size,
+          child: Glass(
+            radius: size / 2,
+            blur: 16,
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: onPressed,
+                onLongPress: onLongPress,
+                child: SizedBox.square(
+                  dimension: size - 2,
+                  child: Icon(icon, size: size * 0.5, color: p.text),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Barra de progresso arrastável: trilho translúcido, preenchimento em
+/// degradê e bolinha branca.
+class GradientSeekBar extends StatefulWidget {
+  const GradientSeekBar({
+    super.key,
+    required this.value,
+    required this.semanticValue,
+    this.onChanged,
+    this.onChangeEnd,
+    this.trackHeight = 8,
+    this.thumbSize = 18,
+  });
+
+  final double value;
+  final String semanticValue;
+  final ValueChanged<double>? onChanged;
+  final ValueChanged<double>? onChangeEnd;
+  final double trackHeight;
+  final double thumbSize;
+
+  @override
+  State<GradientSeekBar> createState() => _GradientSeekBarState();
+}
+
+class _GradientSeekBarState extends State<GradientSeekBar> {
+  double _at(Offset local, double width) => (local.dx / width).clamp(0.0, 1.0);
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    final enabled = widget.onChanged != null;
+    final v = widget.value.clamp(0.0, 1.0);
+    final t = widget.thumbSize;
+    return Semantics(
+      slider: true,
+      value: widget.semanticValue,
+      enabled: enabled,
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final w = c.maxWidth;
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onHorizontalDragUpdate: enabled
+                ? (d) => widget.onChanged!(_at(d.localPosition, w))
+                : null,
+            onHorizontalDragEnd: enabled
+                ? (_) => widget.onChangeEnd?.call(widget.value)
+                : null,
+            onTapUp: enabled
+                ? (d) {
+                    final x = _at(d.localPosition, w);
+                    widget.onChanged!(x);
+                    widget.onChangeEnd?.call(x);
+                  }
+                : null,
+            child: SizedBox(
+              height: t + 14,
+              child: Stack(
+                alignment: Alignment.centerLeft,
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    height: widget.trackHeight,
+                    decoration: BoxDecoration(
+                      color: p.text.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(widget.trackHeight),
+                    ),
+                  ),
+                  Container(
+                    width: w * v,
+                    height: widget.trackHeight,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: [p.accent2, p.accent]),
+                      borderRadius: BorderRadius.circular(widget.trackHeight),
+                    ),
+                  ),
+                  Positioned(
+                    left: (w * v - t / 2).clamp(-t / 2, w - t / 2),
+                    child: Container(
+                      width: t,
+                      height: t,
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0x40000000),
+                            blurRadius: 6,
+                            offset: Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

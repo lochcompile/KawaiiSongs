@@ -73,10 +73,20 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
       ? Colors.white.withValues(alpha: 0.14)
       : Colors.white.withValues(alpha: 0.85);
 
+  /// Reflexo de luz no topo do vidro.
+  Color get glassHighlight => isDark
+      ? Colors.white.withValues(alpha: 0.16)
+      : Colors.white.withValues(alpha: 0.7);
+
+  /// Sombra suave dos painéis.
+  Color get shade =>
+      isDark ? Colors.black.withValues(alpha: 0.4) : const Color(0x24501E3C);
+
+  /// Degradê dos botões principais (da cor 2 para a cor de destaque).
   LinearGradient get accentGradient => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [accent, accent2],
+    colors: [accent2, accent],
   );
 
   /// Degradê de uma capinha: a cor pastel e uma vizinha mais clara.
@@ -319,10 +329,15 @@ ThemeData buildKawaiiTheme(KawaiiPalette p) {
     iconTheme: IconThemeData(color: p.text),
     dividerColor: p.line,
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: p.text,
-      contentTextStyle: kStyle(14, weight: 700, color: p.bg),
+      backgroundColor: Color.lerp(
+        p.surface,
+        p.soft,
+        0.4,
+      )!.withValues(alpha: 0.96),
+      contentTextStyle: kStyle(14, weight: 800, color: p.text),
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      elevation: 6,
+      shape: StadiumBorder(side: BorderSide(color: p.glassEdge)),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: p.surface,

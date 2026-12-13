@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/main.dart';
 import 'package:kawaii_songs/screens/player_page.dart';
+import 'package:kawaii_songs/screens/shell.dart';
 import 'package:kawaii_songs/services/library_service.dart';
 import 'package:kawaii_songs/services/player_service.dart';
 import 'package:kawaii_songs/services/settings_service.dart';
@@ -45,15 +46,15 @@ void main() {
   ) async {
     await pumpApp(tester, phone);
     expect(find.text('Sua biblioteca está vazia'), findsOneWidget);
-    expect(find.text('Descobrir no YouTube Music'), findsOneWidget);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('Descobrir'), findsOneWidget);
+    expect(find.byType(KawaiiNavBar), findsOneWidget);
   });
 
   testWidgets('tocar uma música abre o mini player e o player cheio', (
     tester,
   ) async {
     await pumpApp(tester, phone);
-    final ctx = tester.element(find.byType(NavigationBar));
+    final ctx = tester.element(find.byType(KawaiiNavBar));
     ctx.read<LibraryService>().addPaths([
       '/m/Pipoca Lunar - Nuvem de Algodão.mp3',
       '/m/Mochi - Chá das Cinco.mp3',
@@ -78,7 +79,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Coelhinho da Meia-Noite'));
     await tester.pumpAndSettle();
-    final ctx = tester.element(find.byType(NavigationBar));
+    final ctx = tester.element(find.byType(KawaiiNavBar));
     expect(ctx.read<SettingsService>().palette.id, KawaiiThemes.meiaNoite.id);
     expect(ctx.kp.bg, KawaiiThemes.meiaNoite.bg);
     final prefs = await SharedPreferences.getInstance();
@@ -87,7 +88,7 @@ void main() {
 
   testWidgets('tela larga usa o layout de computador', (tester) async {
     await pumpApp(tester, desktop);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(KawaiiNavBar), findsNothing);
     expect(find.text('Escolha uma música fofa!'), findsOneWidget);
     expect(find.text('Biblioteca'), findsOneWidget);
   });
@@ -114,7 +115,7 @@ void main() {
     await pumpApp(tester, phone);
     await tester.tap(find.byType(ThemeSwitchButton));
     await tester.pumpAndSettle();
-    final ctx = tester.element(find.byType(NavigationBar));
+    final ctx = tester.element(find.byType(KawaiiNavBar));
     expect(ctx.read<SettingsService>().palette.id, KawaiiThemes.lavanda.id);
     expect(find.text('Tema: Lavanda Sonhadora'), findsOneWidget);
   });
@@ -140,7 +141,7 @@ void main() {
     await tester.tap(find.text('Chuva de Pétalas'));
     await tester.pumpAndSettle();
     expect(online.resolved, ['abc']);
-    final ctx = tester.element(find.byType(NavigationBar));
+    final ctx = tester.element(find.byType(KawaiiNavBar));
     expect(ctx.read<PlayerService>().current?.videoId, 'abc');
   });
 

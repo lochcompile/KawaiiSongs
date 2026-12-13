@@ -120,11 +120,12 @@ class PlayerPage extends StatelessWidget {
                                             ),
                                             boxShadow: [
                                               BoxShadow(
-                                                color: p
-                                                    .covers[s.coverColorIndex]
-                                                    .withValues(alpha: 0.6),
-                                                blurRadius: 40,
-                                                offset: const Offset(0, 18),
+                                                color: p.accent.withValues(
+                                                  alpha: 0.55,
+                                                ),
+                                                blurRadius: 50,
+                                                spreadRadius: -16,
+                                                offset: const Offset(0, 26),
                                               ),
                                             ],
                                           ),
@@ -149,7 +150,7 @@ class PlayerPage extends StatelessWidget {
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: kStyle(
-                                                  24,
+                                                  23,
                                                   weight: 600,
                                                   display: true,
                                                   color: p.text,
@@ -173,26 +174,28 @@ class PlayerPage extends StatelessWidget {
                                           label: lib.isLiked(s)
                                               ? 'Descurtir'
                                               : 'Curtir',
-                                          color: p.accent,
+                                          color: lib.isLiked(s)
+                                              ? p.accent
+                                              : p.muted,
                                           size: 48,
                                           iconSize: 28,
                                           onPressed: () => lib.toggleLike(s),
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 8),
+                                    const SizedBox(height: 10),
                                     Glass(
-                                      radius: 30,
+                                      radius: 28,
                                       padding: const EdgeInsets.fromLTRB(
-                                        8,
-                                        4,
-                                        8,
+                                        14,
+                                        6,
+                                        14,
                                         12,
                                       ),
                                       child: const Column(
                                         children: [
                                           SeekBar(),
-                                          SizedBox(height: 4),
+                                          SizedBox(height: 6),
                                           TransportControls(),
                                         ],
                                       ),

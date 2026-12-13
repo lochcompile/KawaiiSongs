@@ -9,6 +9,7 @@ import '../services/online_music.dart';
 import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/common.dart';
+import '../widgets/glass.dart';
 
 /// Busca na biblioteca e no YouTube Music ao mesmo tempo.
 class SearchPage extends StatefulWidget {
@@ -100,33 +101,41 @@ class _SearchPageState extends State<SearchPage> {
     final local = lib.search(_query);
     final hasQuery = _query.trim().isNotEmpty;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
       children: [
         Text(
           'Buscar',
           style: kStyle(28, weight: 600, display: true, color: p.text),
         ),
         const SizedBox(height: 12),
-        TextField(
-          controller: _controller,
-          onChanged: _onChanged,
-          onSubmitted: (v) {
-            _debounce?.cancel();
-            _searchOnline(v);
-          },
-          textInputAction: TextInputAction.search,
-          style: kStyle(15, weight: 700, color: p.text),
-          decoration: InputDecoration(
-            hintText: 'Músicas, artistas, climas…',
-            fillColor: p.glass,
-            prefixIcon: Icon(Icons.search_rounded, color: p.muted),
-            suffixIcon: !hasQuery
-                ? null
-                : IconButton(
-                    tooltip: 'Limpar',
-                    icon: Icon(Icons.close_rounded, color: p.muted),
-                    onPressed: () => _setQuery(''),
-                  ),
+        Glass(
+          radius: 999,
+          blur: 16,
+          child: TextField(
+            controller: _controller,
+            onChanged: _onChanged,
+            onSubmitted: (v) {
+              _debounce?.cancel();
+              _searchOnline(v);
+            },
+            textInputAction: TextInputAction.search,
+            style: kStyle(16, weight: 700, color: p.text),
+            decoration: InputDecoration(
+              hintText: 'Músicas, artistas, climas…',
+              filled: false,
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              contentPadding: const EdgeInsets.symmetric(vertical: 15),
+              prefixIcon: Icon(Icons.search_rounded, color: p.text),
+              suffixIcon: !hasQuery
+                  ? null
+                  : IconButton(
+                      tooltip: 'Limpar',
+                      icon: Icon(Icons.close_rounded, color: p.muted),
+                      onPressed: () => _setQuery(''),
+                    ),
+            ),
           ),
         ),
         const SizedBox(height: 14),
