@@ -2,6 +2,11 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        // Só para uma peça do pacote do Spotify (spotify_sdk) que fica no JitPack.
+        maven {
+            url = uri("https://jitpack.io")
+            content { includeGroup("com.github.stuhlmeier") }
+        }
     }
 }
 
