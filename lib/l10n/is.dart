@@ -5,8 +5,7 @@ const isStrings = <String, String>{
   '{n} músicas': '{n} lög',
   '1 música': '1 lag',
   'Ops!': 'Úps!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.':
-      'Gat ekki opnað núna. Athugaðu netið og reyndu aftur.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Gat ekki opnað núna. Athugaðu netið og reyndu aftur.',
   'Tentar de novo': 'Reyna aftur',
   'Populares': 'Vinsælt',
   'Ver menos': 'Sjá minna',
@@ -14,16 +13,14 @@ const isStrings = <String, String>{
   'Discografia': 'Útgáfur',
   'Aparece em': 'Kemur fram á',
   'Nada por aqui': 'Ekkert hér',
-  'O Spotify não mostrou músicas nesta página.':
-      'Spotify sýndi engin lög á þessari síðu.',
+  'O Spotify não mostrou músicas nesta página.': 'Spotify sýndi engin lög á þessari síðu.',
   'Álbuns': 'Plötur',
   'Singles e EPs': 'Smáskífur og EP',
   'Coletâneas': 'Safnplötur',
   '{n} seguidores': '{n} fylgjendur',
   'Seguindo': 'Fylgir',
   'Seguir': 'Fylgja',
-  'Seguindo {name}! Fica na Biblioteca.':
-      'Þú fylgir {name}! Finnst í Safninu þínu.',
+  'Seguindo {name}! Fica na Biblioteca.': 'Þú fylgir {name}! Finnst í Safninu þínu.',
   'Misturar': 'Stokka',
   'Tocar': 'Spila',
   'Músicas que você curtiu': 'Lög sem þér líkaði',
@@ -39,15 +36,13 @@ const isStrings = <String, String>{
   'Feito pra você': 'Gert fyrir þig',
   'Tocar mix': 'Spila blönduna',
   'Procurando músicas com a sua cara…': 'Leita að lögum sem passa þér…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
-      'Engar tillögur enn. Hlustaðu á nokkur lög í viðbót og ýttu á uppfæra.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Engar tillögur enn. Hlustaðu á nokkur lög í viðbót og ýttu á uppfæra.',
   'Entendido! Vou sugerir menos assim.': 'Skilið! Ég sting upp á færri svona.',
   'Ouvidas recentemente': 'Nýlega spilað',
   'tocou 1 vez': 'spilað 1 sinni',
   'tocou {n} vezes': 'spilað {n} sinnum',
   'Suas buscas': 'Leitirnar þínar',
-  'O histórico e o seu gosto ficam só neste aparelho.':
-      'Ferillinn og smekkurinn þinn eru bara í þessu tæki.',
+  'O histórico e o seu gosto ficam só neste aparelho.': 'Ferillinn og smekkurinn þinn eru bara í þessu tæki.',
   'Apagar histórico': 'Hreinsa feril',
   'Apagar histórico?': 'Hreinsa feril?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Uppgötva gleymir því sem þú hlustaðir á og leitaðir að. Líkuð lög og spilunarlistar haldast.',
@@ -59,8 +54,7 @@ const isStrings = <String, String>{
   'seu gosto': 'smekkurinn þinn',
   'Artistas que você mais ouve': 'Flytjendur sem þú hlustar mest á',
   'Você procura muito': 'Þú leitar oft að',
-  'Continue ouvindo que eu vou aprendendo ♡':
-      'Haltu áfram að hlusta, ég læri á meðan ♡',
+  'Continue ouvindo que eu vou aprendendo ♡': 'Haltu áfram að hlusta, ég læri á meðan ♡',
   'Boa madrugada!': 'Vakandi enn?',
   'Bom dia!': 'Góðan daginn!',
   'Boa tarde!': 'Góðan dag!',
@@ -77,13 +71,10 @@ const isStrings = <String, String>{
   'Adicionar pasta': 'Bæta við möppu',
   'Escolhas rápidas': 'Fljótlegt val',
   'Misturar tudo': 'Stokka allt',
-  'Toque no coração de uma música para ela aparecer aqui.':
-      'Ýttu á hjarta lags til að sjá það hér.',
-  'Toque uma musiquinha e ela aparece aqui.':
-      'Spilaðu lítið lag og það birtist hér.',
+  'Toque no coração de uma música para ela aparecer aqui.': 'Ýttu á hjarta lags til að sjá það hér.',
+  'Toque uma musiquinha e ela aparece aqui.': 'Spilaðu lítið lag og það birtist hér.',
   'Suas playlists': 'Spilunarlistarnir þínir',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.':
-      'Búðu til spilunarlista í Safninu eða úr valmynd hvers lags.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Búðu til spilunarlista í Safninu eða úr valmynd hvers lags.',
   'O que vamos ouvir hoje?': 'Á hvað hlustum við í dag?',
   'Oi, coelhinho': 'Hæ, litla kanína',
   'Adicionar músicas do aparelho': 'Bæta við lögum úr tækinu',
@@ -94,18 +85,14 @@ const isStrings = <String, String>{
   'Playlists ({n})': 'Spilunarlistar ({n})',
   'Artistas ({n})': 'Flytjendur ({n})',
   'Nenhum artista ainda': 'Engir flytjendur enn',
-  'Na página de um artista, toque em Seguir para guardar aqui.':
-      'Á síðu flytjanda, ýttu á Fylgja til að geyma hann hér.',
+  'Na página de um artista, toque em Seguir para guardar aqui.': 'Á síðu flytjanda, ýttu á Fylgja til að geyma hann hér.',
   'Nova playlist': 'Nýr spilunarlisti',
   'Nenhuma playlist': 'Engir spilunarlistar',
-  'Crie a primeira e encha de músicas fofas!':
-      'Búðu til þann fyrsta og fylltu hann af krúttlegum lögum!',
+  'Crie a primeira e encha de músicas fofas!': 'Búðu til þann fyrsta og fylltu hann af krúttlegum lögum!',
   'Nenhuma música ainda': 'Engin lög enn',
   'Nenhuma curtida ainda': 'Ekkert líkað enn',
-  'Toque em "Adicionar músicas" para começar.':
-      'Ýttu á „Bæta við lögum“ til að byrja.',
-  'Toque no coraçãozinho de uma música para guardar aqui.':
-      'Ýttu á litla hjarta lags til að geyma það hér.',
+  'Toque em "Adicionar músicas" para começar.': 'Ýttu á „Bæta við lögum“ til að byrja.',
+  'Toque no coraçãozinho de uma música para guardar aqui.': 'Ýttu á litla hjarta lags til að geyma það hér.',
   'Tocar tudo': 'Spila allt',
   'Voltar': 'Til baka',
   'Registro': 'Skrá',
@@ -113,15 +100,12 @@ const isStrings = <String, String>{
   'Copiar': 'Afrita',
   'Copiado!': 'Afritað!',
   'Limpar': 'Hreinsa',
-  'Nada ainda. Toque uma música e volte aqui.':
-      'Ekkert enn. Spilaðu lag og komdu aftur hingað.',
+  'Nada ainda. Toque uma música e volte aqui.': 'Ekkert enn. Spilaðu lag og komdu aftur hingað.',
   'Procurando a letra…': 'Leita að textanum…',
   'Não consegui buscar a letra agora.': 'Gat ekki sótt textann núna.',
   '♪  Música instrumental  ♪': '♪  Án söngs  ♪',
-  'Ainda não achei a letra desta música.':
-      'Ég hef ekki fundið textann við þetta lag enn.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
-      'Ábending: settu .lrc-skrá með sama nafni við hliðina á laginu.',
+  'Ainda não achei a letra desta música.': 'Ég hef ekki fundið textann við þetta lag enn.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Ábending: settu .lrc-skrá með sama nafni við hliðina á laginu.',
   'Fechar letra': 'Loka texta',
   'Letra: {source}': 'Texti: {source}',
   'Guardada em "{name}"!': 'Vistað í „{name}“!',
@@ -144,16 +128,14 @@ const isStrings = <String, String>{
   'Timer de soneca': 'Svefntímastillir',
   'Pôr numa playlist': 'Setja á spilunarlista',
   'Apagar "{name}"?': 'Eyða „{name}“?',
-  'As músicas continuam na sua biblioteca.':
-      'Lögin verða áfram í safninu þínu.',
+  'As músicas continuam na sua biblioteca.': 'Lögin verða áfram í safninu þínu.',
   'Tirada de "{name}".': 'Tekið úr „{name}“.',
   'Desfazer': 'Afturkalla',
   'Renomear playlist': 'Endurnefna spilunarlista',
   'Apagar playlist': 'Eyða spilunarlista',
   'Playlist vazinha': 'Tómur lítill listi',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Leitaðu að lögum á Spotify eða í safninu og ýttu á + til að setja þau hér.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.':
-      'Ýttu á + til að setja lög úr safninu hér.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Ýttu á + til að setja lög úr safninu hér.',
   'Arrastar para mudar a ordem': 'Dragðu til að breyta röðinni',
   '{m} min': '{m} mín.',
   '{h} h {m} min': '{h} klst. {m} mín.',
@@ -161,8 +143,7 @@ const isStrings = <String, String>{
   'Sugestões para esta playlist': 'Tillögur fyrir þennan lista',
   'Outras sugestões': 'Aðrar tillögur',
   'Parecidas com o que já está aqui.': 'Líkt því sem er þegar hér.',
-  'Nada por agora. Toque em ↻ para tentar de novo.':
-      'Ekkert í bili. Ýttu á ↻ til að reyna aftur.',
+  'Nada por agora. Toque em ↻ para tentar de novo.': 'Ekkert í bili. Ýttu á ↻ til að reyna aftur.',
   'Tirar da playlist': 'Taka af listanum',
   'Pôr na playlist': 'Setja á listann',
   'Suas curtidas': 'Það sem þér líkar',
@@ -174,13 +155,10 @@ const isStrings = <String, String>{
   'Pronto': 'Búið',
   'Procurar na biblioteca': 'Leita í safninu',
   'Procurar música ou artista': 'Leita að lagi eða flytjanda',
-  'A busca no Spotify não respondeu. Tente de novo.':
-      'Leit Spotify svaraði ekki. Reyndu aftur.',
-  'Digite o nome de uma música ou artista.':
-      'Sláðu inn nafn lags eða flytjanda.',
+  'A busca no Spotify não respondeu. Tente de novo.': 'Leit Spotify svaraði ekki. Reyndu aftur.',
+  'Digite o nome de uma música ou artista.': 'Sláðu inn nafn lags eða flytjanda.',
   'Nada encontrado.': 'Ekkert fannst.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
-      'Náði ekki sambandi við Spotify. Athugaðu netið og reyndu aftur.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Náði ekki sambandi við Spotify. Athugaðu netið og reyndu aftur.',
   'Buscar': 'Leita',
   'no Spotify e nas suas músicas': 'á Spotify og í lögunum þínum',
   'Um pedacinho da letra…': 'Smábútur úr textanum…',
@@ -198,8 +176,7 @@ const isStrings = <String, String>{
   'Digite um pouquinho mais da letra…': 'Sláðu inn aðeins meira af textanum…',
   'Procurando e conferindo as letras…': 'Leita og fara yfir textana…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Ég fann ekki þennan texta. Prófaðu annan bút, eða eins og lagið syngur hann.',
-  'Não consegui conferir nas letras, mas a busca achou estas:':
-      'Gat ekki farið yfir textana, en leitin fann þessi:',
+  'Não consegui conferir nas letras, mas a busca achou estas:': 'Gat ekki farið yfir textana, en leitin fann þessi:',
   'Talvez seja uma destas': 'Kannski er það eitt af þessum',
   'Ajustes': 'Stillingar',
   'temas, idioma e som': 'þemu, tungumál og hljóð',
@@ -216,19 +193,14 @@ const isStrings = <String, String>{
   'Porque você curte {artist}': 'Af því að þér líkar {artist}',
   'Parecida com a sua busca "{q}"': 'Líkt leitinni „{q}“',
   'Combina com várias que você ouve': 'Passar við margt sem þú hlustar á',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
-      'Spotify-lög spilast bara á Android, með Spotify-appinu uppsettu.',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
-      'Spotify Client ID vantar. Settu það í Stillingar (sjá docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.':
-      'Spotify-appið er ekki uppsett í þessum síma.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify-lög spilast bara á Android, með Spotify-appinu uppsettu.',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Spotify Client ID vantar. Settu það í Stillingar (sjá docs/SPOTIFY.md).',
+  'O app do Spotify não está instalado neste celular.': 'Spotify-appið er ekki uppsett í þessum síma.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify leyfði ekki tengingu. Opnaðu Spotify og skráðu þig inn; athugaðu líka Client ID og að netfangið þitt sé undir „Users“ á stjórnborði Spotify (sjá docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Ég fann ekki „{title}“ á Spotify.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
-      'Spotify spilaði ekki. Til að velja lagið þarf Spotify Premium.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify spilaði ekki. Til að velja lagið þarf Spotify Premium.',
   'O login do Spotify foi cancelado.': 'Hætt var við innskráningu á Spotify.',
-  'O Spotify não respondeu. Tente de novo.':
-      'Spotify svaraði ekki. Reyndu aftur.',
+  'O Spotify não respondeu. Tente de novo.': 'Spotify svaraði ekki. Reyndu aftur.',
   'Coelhinha dançando': 'Dansandi kanína',
   'Coelhinha do KawaiiSongs': 'Kanína KawaiiSongs',
   'Online': 'Á netinu',
@@ -237,16 +209,13 @@ const isStrings = <String, String>{
   'Curtida ♡': 'Líkað ♡',
   'Tirada das curtidas': 'Tekið úr líkuðu',
   'Adicionada à fila!': 'Bætt í röðina!',
-  'Tirada da biblioteca (o arquivo continua no lugar).':
-      'Tekið úr safninu (skráin er enn á sínum stað).',
+  'Tirada da biblioteca (o arquivo continua no lugar).': 'Tekið úr safninu (skráin er enn á sínum stað).',
   'Tocar depois': 'Spila næst',
   'Tirar desta playlist': 'Taka af þessum lista',
   'Tirar da biblioteca': 'Taka úr safninu',
   'Tema: {name}': 'Þema: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher':
-      'Skipta um þema (núna: {name}). Haltu inni til að velja',
-  'Trocar tema (clique com o botão direito para escolher)':
-      'Skipta um þema (hægrismelltu til að velja)',
+  'Trocar tema (agora: {name}). Segure para escolher': 'Skipta um þema (núna: {name}). Haltu inni til að velja',
+  'Trocar tema (clique com o botão direito para escolher)': 'Skipta um þema (hægrismelltu til að velja)',
   'Tema': 'Þema',
   'Escolha o tema': 'Veldu þema',
   'Sonecas fofas': 'Notalegir lúrar',
@@ -255,8 +224,7 @@ const isStrings = <String, String>{
   'Estudando': 'Að læra',
   'Favoritas da semana': 'Uppáhald vikunnar',
   'Dê um nome para a playlist.': 'Gefðu listanum nafn.',
-  'Já existe uma playlist com esse nome.':
-      'Það er þegar til listi með þessu nafni.',
+  'Já existe uma playlist com esse nome.': 'Það er þegar til listi með þessu nafni.',
   'Ex.: Sonecas fofas': 'T.d.: Notalegir lúrar',
   'Ideias:': 'Hugmyndir:',
   'Criar': 'Búa til',
@@ -274,13 +242,11 @@ const isStrings = <String, String>{
   'Ligado': 'Kveikt',
   'Desligado (som original)': 'Slökkt (upprunalegt hljóð)',
   'Do meu jeito': 'Eftir mínu höfði',
-  'As faixas do seu celular aparecem quando a primeira música tocar.':
-      'Tíðnisvið símans birtast þegar fyrsta lagið spilast.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Tíðnisvið símans birtast þegar fyrsta lagið spilast.',
   'Abrir letra inteira': 'Opna allan textann',
   'letrinha · ao vivo': 'texti · í beinni',
   'letrinha': 'texti',
-  'Letra sem tempos · toque para ver inteira':
-      'Texti án tíma · ýttu til að sjá allt',
+  'Letra sem tempos · toque para ver inteira': 'Texti án tíma · ýttu til að sjá allt',
   'Ver artista': 'Sjá flytjanda',
   'Melhor resultado': 'Besta niðurstaða',
   'Abrir': 'Opna',
@@ -299,15 +265,12 @@ const isStrings = <String, String>{
   'Volume': 'Hljóðstyrkur',
   'Volume {n}%': 'Hljóðstyrkur {n}%',
   'tocando agora': 'í spilun núna',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
-      'Ekkert í spilun enn.\nHvernig væri að leita á Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Ekkert í spilun enn.\nHvernig væri að leita á Spotify?',
   'A seguir': 'Næst',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Lögin spilast í Spotify-appinu, með reikningi þess. Með Premium: engar auglýsingar og hvaða lag sem er. Í Spotify Free gilda reglur þess (auglýsingar og stokkun).',
   'Client ID do Spotify': 'Spotify Client ID',
-  'do painel do Spotify (veja o guia)':
-      'af stjórnborði Spotify (sjá leiðbeiningar)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
-      'Skráning bara einu sinni, ókeypis: docs/SPOTIFY.md á GitHub appsins.',
+  'do painel do Spotify (veja o guia)': 'af stjórnborði Spotify (sjá leiðbeiningar)',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Skráning bara einu sinni, ókeypis: docs/SPOTIFY.md á GitHub appsins.',
   'Ver registro (log)': 'Sjá skrá (log)',
   'Conectado ao Spotify: {name}': 'Tengt við Spotify: {name}',
   'Conectado ao Spotify: {name} ({plan})': 'Tengt við Spotify: {name} ({plan})',
@@ -324,18 +287,15 @@ const isStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Brasilískt popp',
   'Morango com Leite': 'Jarðarberjamjólk',
-  'Rosa pastel, creme e bochechas coradas.':
-      'Pastelbleikt, rjómi og rjóðar kinnar.',
+  'Rosa pastel, creme e bochechas coradas.': 'Pastelbleikt, rjómi og rjóðar kinnar.',
   'Lavanda Sonhadora': 'Dreymandi Lofnarblóm',
   'Lilás, azul-bebê e nuvens.': 'Lilla, ljósblátt og ský.',
   'Menta & Pêssego': 'Mynta og Ferskja',
-  'Verde-menta fresquinho com toques de pêssego.':
-      'Ferskt myntugrænt með keim af ferskju.',
+  'Verde-menta fresquinho com toques de pêssego.': 'Ferskt myntugrænt með keim af ferskju.',
   'Bolinho de Mel': 'Hunangskaka',
   'Amarelo-manteiga, mel e pêssego.': 'Smjörgult, hunang og ferskja.',
   'Coelhinho da Meia-Noite': 'Miðnæturkanína',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
-      'Dökk stilling: fjólublár himinn, litlar stjörnur og neonbleikt.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Dökk stilling: fjólublár himinn, litlar stjörnur og neonbleikt.',
   'Normal': 'Venjulegt',
   'Grave fofinho': 'Mjúkur bassi',
   'Voz clarinha': 'Skýr rödd',
@@ -383,30 +343,32 @@ const isStrings = <String, String>{
   'alto valiriano': 'háválýríska',
   'armênio': 'armenska',
   'estoniano': 'eistneska',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
-      'Gat ekki spilað „{title}“. Athugaðu netið og reyndu aftur.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?':
-      'Gat ekki spilað „{title}“. Er skráin enn til?',
+  'africâner': 'afríkanska',
+  'niueano': 'niueska',
+  'ladino': 'ladínó',
+  'klingon': 'klingonska',
+  'na\'vi': 'na\'vi',
+  'quenya': 'quenya',
+  'sindarin': 'sindarin',
+  'mandaloriano': 'mandalóríska',
+  'simlish': 'simlish',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Gat ekki spilað „{title}“. Athugaðu netið og reyndu aftur.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Gat ekki spilað „{title}“. Er skráin enn til?',
   'Repetir ou seguir?': 'Endurtaka eða halda áfram?',
   'Seguir com parecidas': 'Halda áfram með svipuðum',
-  'Quando a fila acabar, continua com músicas parecidas.':
-      'Þegar röðin klárast heldur það áfram með svipuðum lögum.',
+  'Quando a fila acabar, continua com músicas parecidas.': 'Þegar röðin klárast heldur það áfram með svipuðum lögum.',
   'Parar no fim': 'Stoppa í lokin',
   'Toca a fila uma vez e para.': 'Spilar röðina einu sinni og stoppar.',
   'Repetir a fila': 'Endurtaka röðina',
-  'Quando a fila acabar, volta para a primeira.':
-      'Þegar röðin klárast byrjar hún aftur á fyrsta laginu.',
+  'Quando a fila acabar, volta para a primeira.': 'Þegar röðin klárast byrjar hún aftur á fyrsta laginu.',
   'Repetir esta música': 'Endurtaka þetta lag',
   'A mesma música, de novo e de novo.': 'Sama lagið, aftur og aftur.',
   'Marshmallow de Unicórnio': 'Einhyrningasykurpúði',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.':
-      'Pastelregnbogi, lítil ský og mikið glitur.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Pastelregnbogi, lítil ský og mikið glitur.',
   'Céu de Algodão': 'Bómullarhiminn',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
-      'Ljósblátt, mjúk ský og feimin lítil sól.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Ljósblátt, mjúk ský og feimin lítil sól.',
   'Conchinha de Sereia': 'Hafmeyjarskel',
-  'Água-marinha, conchinhas e pérolas.':
-      'Vatnsblátt, litlar skeljar og perlur.',
+  'Água-marinha, conchinhas e pérolas.': 'Vatnsblátt, litlar skeljar og perlur.',
   'Algodão-Doce': 'Kandífloss',
   'Rosa e azul, como no parquinho.': 'Bleikt og blátt, eins og í tívolíinu.',
   'Chuva de Sakura': 'Sakuraregn',
@@ -416,14 +378,11 @@ const isStrings = <String, String>{
   'Limonada Rosa': 'Bleikt límonaði',
   'Limão-siciliano com morango.': 'Sítróna með jarðarberjum.',
   'Galáxia de Bolso': 'Vasavetrarbraut',
-  'Modo escuro: azul-noite, planetinhas e ciano.':
-      'Dökk stilling: næturblátt, litlar plánetur og blágrænt.',
+  'Modo escuro: azul-noite, planetinhas e ciano.': 'Dökk stilling: næturblátt, litlar plánetur og blágrænt.',
   'Matcha Latte': 'Matcha latte',
-  'Verde matcha, leitinho e doce de feijão.':
-      'Matcha-grænt, mjólk og sætar rauðar baunir.',
+  'Verde matcha, leitinho e doce de feijão.': 'Matcha-grænt, mjólk og sætar rauðar baunir.',
   'Morceguinho Fofo': 'Krúttleg lítil leðurblaka',
-  'Modo escuro: roxo, abóbora e muita fofura.':
-      'Dökk stilling: fjólublátt, grasker og mikið krútt.',
+  'Modo escuro: roxo, abóbora e muita fofura.': 'Dökk stilling: fjólublátt, grasker og mikið krútt.',
   '{n} temas': '{n} þemu',
   'Toque para ver os temas': 'Ýttu til að sjá þemun',
   'Ver álbum': 'Sjá plötu',

@@ -536,7 +536,7 @@ void main() {
 
     await tester.tap(find.text('Toque para ver os idiomas'));
     await tester.pumpAndSettle();
-    expect(find.text('34 idiomas'), findsOneWidget);
+    expect(find.text('43 idiomas'), findsOneWidget);
     expect(find.text('한국어 · coreano'), findsOneWidget);
     expect(find.text('ייִדיש · iídiche'), findsOneWidget);
     expect(find.text('Avañe\'ẽ · guarani'), findsOneWidget);

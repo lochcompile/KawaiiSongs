@@ -35,6 +35,15 @@ import 'fa.dart';
 import 'nds.dart';
 import 'hrx.dart';
 import 'qhv.dart';
+import 'af.dart';
+import 'niu.dart';
+import 'lad.dart';
+import 'tlh.dart';
+import 'qna.dart';
+import 'qya.dart';
+import 'sjn.dart';
+import 'qmd.dart';
+import 'qsm.dart';
 
 /// Idiomas do app. O texto em português é a própria chave: no código fica
 /// `context.tr('Início')`, e os outros idiomas são tabelas de tradução.
@@ -49,6 +58,7 @@ enum AppLanguage {
   ro('ro', 'Română', 'romeno', Locale('ro')),
   de('de', 'Deutsch', 'alemão', Locale('de')),
   nl('nl', 'Nederlands', 'holandês', Locale('nl')),
+  af('af', 'Afrikaans', 'africâner', Locale('af')),
   sv('sv', 'Svenska', 'sueco', Locale('sv')),
   is_('is', 'Íslenska', 'islandês', Locale('is')),
   ga('ga', 'Gaeilge', 'irlandês', Locale('ga')),
@@ -63,6 +73,7 @@ enum AppLanguage {
   hy('hy', 'Հայերեն', 'armênio', Locale('hy')),
   he('he', 'עברית', 'hebraico', Locale('he')),
   yi('yi', 'ייִדיש', 'iídiche', Locale('he')),
+  lad('lad', 'Djudeo-espanyol', 'ladino', Locale('es')),
   ar('ar', 'العربية', 'árabe', Locale('ar')),
   fa('fa', 'فارسی', 'farsi', Locale('fa')),
   ko('ko', '한국어', 'coreano', Locale('ko')),
@@ -82,15 +93,32 @@ enum AppLanguage {
       countryCode: 'HK',
     ),
   ),
+  niu('niu', 'Vagahau Niuē', 'niueano', Locale('en')),
   gn('gn', 'Avañe\'ẽ', 'guarani', Locale('es')),
   yrl('yrl', 'Nheengatu', 'nheengatu', Locale('pt')),
   nds('nds', 'Pomerisch', 'pomerano', Locale('pt')),
   hrx('hrx', 'Hunsrik', 'hunsrik', Locale('pt')),
   tok('tok', 'toki pona', 'toki pona', Locale('en')),
 
-  /// Alto Valiriano, só de brincadeira: o texto fica em português com uns
-  /// cumprimentos em valiriano (o vocabulário da língua é pequeno).
-  qhv('qhv', 'Valyrio Ēngos', 'alto valiriano', Locale('pt'));
+  /// Alto Valiriano, com palavras do dicionário aberto (MIT) das palavras
+  /// que o criador da língua publicou.
+  qhv('qhv', 'Valyrio Ēngos', 'alto valiriano', Locale('pt')),
+
+  /// Klingon (Star Trek).
+  tlh('tlh', 'tlhIngan Hol', 'klingon', Locale('pt')),
+
+  /// Na'vi (Avatar). O código é de uso privado.
+  qna('qna', "Lì'fya leNa'vi", "na'vi", Locale('pt')),
+
+  /// As duas línguas élficas do Tolkien.
+  qya('qya', 'Quenya', 'quenya', Locale('pt')),
+  sjn('sjn', 'Sindarin', 'sindarin', Locale('pt')),
+
+  /// Mandaloriano (Star Wars). O código é de uso privado.
+  qmd('qmd', "Mando'a", 'mandaloriano', Locale('pt')),
+
+  /// Simlish: é de brincadeira mesmo, a língua não tem sentido de propósito.
+  qsm('qsm', 'Simlish', 'simlish', Locale('pt'));
 
   const AppLanguage(this.code, this.nativeName, this.ptName, this.material);
 
@@ -178,6 +206,15 @@ const translationTables = <String, Map<String, String>>{
   'nds': ndsStrings,
   'hrx': hrxStrings,
   'qhv': qhvStrings,
+  'af': afStrings,
+  'niu': niuStrings,
+  'lad': ladStrings,
+  'tlh': tlhStrings,
+  'qna': qnaStrings,
+  'qya': qyaStrings,
+  'sjn': sjnStrings,
+  'qmd': qmdStrings,
+  'qsm': qsmStrings,
 };
 
 /// Traduz [key] (o texto em português) e troca `{nome}` pelos [args].
