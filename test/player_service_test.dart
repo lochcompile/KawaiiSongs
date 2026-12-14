@@ -47,6 +47,45 @@ void main() {
     expect(player.current, s[0]);
   });
 
+  test('próxima no fim da fila põe o rádio (parecidas) e segue', () async {
+    final now = Song.online(
+      videoId: 'spotify:track:a',
+      title: 'A',
+      artist: 'Mochi',
+    );
+    final b = Song.online(
+      videoId: 'spotify:track:b',
+      title: 'B',
+      artist: 'Mochi',
+    );
+    final c = Song.online(
+      videoId: 'spotify:track:c',
+      title: 'C',
+      artist: 'Mochi',
+    );
+    final online = FakeOnline()
+      ..relatedTo = {
+        'spotify:track:a': [now, b, c],
+      };
+    final remote = FakeRemote();
+    final p = PlayerService(audio, online: online, random: Random(1))
+      ..remote = remote;
+    await p.playQueue([now]);
+    await p.next();
+    expect(p.queue.length, 3); // a atual não entra de novo
+    expect(p.index, 1);
+    expect(p.isPlaying, isTrue);
+    expect(remote.played, ['spotify:track:a', p.current!.videoId]);
+    expect({b, c}, contains(p.current));
+    // Música do celular: o rádio busca pelo artista.
+    online.searchFor = {
+      'Artista': [b],
+    };
+    await p.playQueue([Song.fromPath('/m/Artista - Local.mp3')]);
+    await p.next();
+    expect(p.current, b);
+  });
+
   test('repetir uma toca a mesma música quando acaba', () async {
     final s = songs(2);
     await player.playQueue(s);

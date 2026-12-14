@@ -174,6 +174,9 @@ class PlayerService extends ChangeNotifier {
       _index++;
     } else if (_repeat == LoopMode.all) {
       _index = 0;
+    } else if (await _addRadio()) {
+      // Fim da fila: entrou o "rádio" (músicas parecidas).
+      _index++;
     } else {
       // Fim da fila. No app oficial, para também a música que ele puxou sozinho.
       await (_onRemote ? _remote!.pause() : _audio.stop());
@@ -184,6 +187,55 @@ class PlayerService extends ChangeNotifier {
     }
     await _playCurrent();
   }
+
+  bool _fetchingRadio = false;
+
+  /// Rádio: no fim da fila, põe músicas parecidas com a atual (do mesmo
+  /// artista, pelo Spotify). Devolve se entrou alguma.
+  Future<bool> _addRadio() async {
+    final source = online;
+    final s = current;
+    if (source == null || s == null || _fetchingRadio) return false;
+    _fetchingRadio = true;
+    _loading = true;
+    notifyListeners();
+    try {
+      final id = s.videoId;
+      var found = id != null && id.startsWith('spotify:')
+          ? await source.related(id).timeout(const Duration(seconds: 10))
+          : const <Song>[];
+      if (found.isEmpty && s.artist != Song.unknownArtist) {
+        found = await source
+            .search(s.artist)
+            .timeout(const Duration(seconds: 10));
+      }
+      final have = {for (final q in _queue) _key(q)};
+      final fresh = <Song>[
+        for (final x in found)
+          if (have.add(_key(x))) x,
+      ]..shuffle(_random);
+      final add = fresh.take(10).toList();
+      appLog.add(
+        'Rádio',
+        add.isEmpty
+            ? 'nada parecido com ${s.title}'
+            : '+${add.length} parecidas com ${s.title} — ${s.artist}',
+      );
+      if (add.isEmpty) return false;
+      _queue.addAll(add);
+      _original.addAll(add);
+      return true;
+    } catch (e) {
+      appLog.add('Rádio', 'falhou: $e');
+      return false;
+    } finally {
+      _fetchingRadio = false;
+      _loading = false;
+    }
+  }
+
+  static String _key(Song s) =>
+      '${s.artist.toLowerCase().trim()}|${s.title.toLowerCase().trim()}';
 
   Future<void> previous() async {
     if (_queue.isEmpty) return;

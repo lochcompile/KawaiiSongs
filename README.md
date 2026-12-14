@@ -37,7 +37,7 @@ com músicas do Spotify e das suas pastas.**
 - **Português, inglês e japonês**: em **Ajustes › Idioma** (ou segue o idioma do aparelho)
 - **Toca suas músicas**: MP3, M4A, AAC, FLAC, OGG, OPUS e WAV (e WMA no Windows)
 - **Letras sincronizadas** (também nas músicas do Spotify): a linha que está tocando aparece num balãozinho de conversa, falada pelo bichinho da música, e a letra inteira rola sozinha (toque numa linha para pular até ela). Vêm do [LRCLIB](https://lrclib.net), um banco aberto e gratuito, ou de um arquivo `.lrc` com o mesmo nome ao lado da música
-- **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma
+- **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma. O **|◀** volta ao começo da música (ou para a anterior, nos 3 primeiros segundos); no fim da fila, o **▶|** e o fim da música ligam o **rádio**: músicas parecidas (do mesmo artista, pelo Spotify) entram na fila e a música continua
 - **Curtidas, recentes e novidades** na tela inicial
 - **Playlists**: criar, apagar, pôr e tirar músicas
 - **Busca** na sua biblioteca e no Spotify ao mesmo tempo, com as buscas recentes à mão
@@ -125,7 +125,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 105 testes
+flutter test                  # 106 testes
 ```
 
 Para atualizar as capturas do README:
