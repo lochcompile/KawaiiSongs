@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../l10n/l10n.dart';
 import '../models/song.dart';
 import 'audio_backend.dart';
+import 'discover_service.dart' show artistKey, titleKey;
 import 'online_music.dart';
 import 'app_log.dart';
 import 'remote_player.dart';
@@ -209,12 +210,19 @@ class PlayerService extends ChangeNotifier {
             .search(s.artist)
             .timeout(const Duration(seconds: 10));
       }
+      // Nada que já está na fila nem que tocou há pouco: o rádio segue
+      // com músicas novas em vez de voltar nas mesmas.
       final have = {for (final q in _queue) _key(q)};
-      final fresh = <Song>[
-        for (final x in found)
-          if (have.add(_key(x))) x,
-      ]..shuffle(_random);
-      final add = fresh.take(10).toList();
+      final fresh = <Song>[], heard = <Song>[];
+      for (final x in found) {
+        if (!have.add(_key(x))) continue;
+        (_recent.contains(_key(x)) ? heard : fresh).add(x);
+      }
+      fresh.shuffle(_random);
+      // Se só sobrou o que já tocou, melhor isso do que parar.
+      final add = (fresh.isNotEmpty ? fresh : (heard..shuffle(_random)))
+          .take(10)
+          .toList();
       appLog.add(
         'Rádio',
         add.isEmpty
@@ -234,8 +242,21 @@ class PlayerService extends ChangeNotifier {
     }
   }
 
+  /// A mesma música, mesmo em versões com outro nome ("Música - Remastered",
+  /// "Música (Live)", "Artista, Convidado").
   static String _key(Song s) =>
-      '${s.artist.toLowerCase().trim()}|${s.title.toLowerCase().trim()}';
+      '${artistKey(s.artist.split(',').first)}|'
+      '${titleKey(s.title.replaceFirst(RegExp(r'\s+-\s+.*$'), ''))}';
+
+  /// As últimas músicas que tocaram (para o rádio não repetir).
+  final _recent = <String>{};
+
+  void _remember(Song s) {
+    _recent
+      ..remove(_key(s))
+      ..add(_key(s));
+    if (_recent.length > 150) _recent.remove(_recent.first);
+  }
 
   Future<void> previous() async {
     if (_queue.isEmpty) return;
@@ -380,6 +401,7 @@ class PlayerService extends ChangeNotifier {
       _loading = false;
       notifyListeners();
       _started = s;
+      _remember(s);
       onSongStarted?.call(s);
     } catch (e) {
       if (request != _request) return;

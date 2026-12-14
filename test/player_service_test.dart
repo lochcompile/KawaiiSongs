@@ -86,6 +86,32 @@ void main() {
     expect(p.current, b);
   });
 
+  test('o rádio não volta nas músicas que acabaram de tocar', () async {
+    Song sp(String id, String title, [String artist = 'Mochi']) =>
+        Song.online(videoId: 'spotify:track:$id', title: title, artist: artist);
+    final a = sp('a', 'Algodão'), b = sp('b', 'Bolinho'), c = sp('c', 'Cereja');
+    final online = FakeOnline()
+      ..relatedTo = {
+        // A mesma música com outro nome, outra que já tocou e uma nova.
+        'spotify:track:c': [
+          sp('a2', 'Algodão - Remastered 2020'),
+          sp('b2', 'Bolinho (Ao Vivo)', 'Mochi, Pipoca'),
+          b,
+          sp('d', 'Doce Nova'),
+        ],
+      };
+    final remote = FakeRemote();
+    final p = PlayerService(audio, online: online, random: Random(1))
+      ..remote = remote;
+    await p.playQueue([a, b]);
+    await p.next();
+    await p.playQueue([c]); // outra fila (ex.: a página de outro artista)
+    await p.next();
+    expect(p.current!.title, 'Doce Nova');
+    expect(p.queue.map((s) => s.title), ['Cereja', 'Doce Nova']);
+    expect(remote.played.where((id) => id == 'spotify:track:a'), hasLength(1));
+  });
+
   test('repetir uma toca a mesma música quando acaba', () async {
     final s = songs(2);
     await player.playQueue(s);

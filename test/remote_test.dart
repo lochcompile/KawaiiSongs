@@ -40,16 +40,25 @@ class Tracked extends TrackingRemote {
   @override
   Future<void> resume() async {}
   @override
-  Future<void> seek(Duration to) async {}
+  Future<void> seek(Duration to) async => noteSeek();
+  int repeatingSeen = 0;
+  @override
+  void onRemoteRepeating() => repeatingSeen++;
 }
 
-RemoteState st(String? key, int pos, {int dur = 200, bool playing = true}) =>
-    RemoteState(
-      key: key,
-      playing: playing,
-      position: Duration(seconds: pos),
-      duration: Duration(seconds: dur),
-    );
+RemoteState st(
+  String? key,
+  int pos, {
+  int dur = 200,
+  bool playing = true,
+  bool repeating = false,
+}) => RemoteState(
+  key: key,
+  playing: playing,
+  position: Duration(seconds: pos),
+  duration: Duration(seconds: dur),
+  repeating: repeating,
+);
 
 class FakeBridge implements SpotifyBridge {
   bool installed = true;
@@ -88,6 +97,8 @@ class FakeBridge implements SpotifyBridge {
   Future<void> resume() async => log.add('resume');
   @override
   Future<void> seek(Duration to) async => log.add('seek');
+  @override
+  Future<void> repeatOff() async => log.add('repeat off');
   @override
   Stream<RemoteState> states() => ctl.stream;
 }
@@ -153,6 +164,45 @@ void main() {
       r.ctl.add(st('nossa', 199, playing: false)); // parou no fim
       await settle();
       expect(out.map((p) => p.ended), [false, true]);
+    });
+
+    test('o "repetir" do Spotify recomeçou a mesma: conta como fim', () async {
+      r.startTracking(expectedKey: 'nossa');
+      r.ctl.add(st('nossa', 0, repeating: true));
+      await settle();
+      expect(r.repeatingSeen, 1);
+      // Nenhuma notícia até o fim; aí ela volta pro começo sozinha.
+      clock.tick(201);
+      r.ctl.add(st('nossa', 1, repeating: true));
+      r.ctl.add(st('nossa', 2, repeating: true));
+      await settle();
+      expect(out.map((p) => p.ended), [false, true]);
+    });
+
+    test('parou no começo depois de acabar: conta como fim', () async {
+      r.startTracking(expectedKey: 'nossa');
+      r.ctl.add(st('nossa', 0));
+      await settle();
+      clock.tick(199);
+      r.ctl.add(st('nossa', 0, playing: false));
+      await settle();
+      expect(out.map((p) => p.ended), [false, true]);
+    });
+
+    test('voltar pro começo de propósito não pula a música', () async {
+      r.startTracking(expectedKey: 'nossa');
+      r.ctl.add(st('nossa', 0));
+      await settle();
+      clock.tick(198);
+      await r.seek(Duration.zero);
+      r.ctl.add(st('nossa', 0));
+      await settle();
+      expect(out.map((p) => p.ended), [false, false]);
+      // No meio da música, voltar também não é o fim.
+      clock.tick(60);
+      r.ctl.add(st('nossa', 2));
+      await settle();
+      expect(out.last.ended, isFalse);
     });
 
     test(
@@ -225,6 +275,34 @@ void main() {
       // Da segunda vez já sabe o endereço (não busca de novo).
       await r.play(song);
       expect(sent, hasLength(1));
+    });
+
+    test('o "repetir" ligado no Spotify é desligado (uma vez)', () async {
+      reply = searchJson([
+        ('spotify:track:real', 'Blank Space', 'Taylor Swift'),
+      ]);
+      final r = make();
+      await r.play(song);
+      bridge.ctl.add(
+        const RemoteState(
+          key: 'spotify:track:real',
+          playing: true,
+          position: Duration.zero,
+          duration: Duration(minutes: 3),
+          repeating: true,
+        ),
+      );
+      bridge.ctl.add(
+        const RemoteState(
+          key: 'spotify:track:real',
+          playing: true,
+          position: Duration(seconds: 1),
+          duration: Duration(minutes: 3),
+          repeating: true,
+        ),
+      );
+      await settle();
+      expect(bridge.log.where((l) => l == 'repeat off'), hasLength(1));
     });
 
     test('a chave (token) venceu: pede outra e tenta de novo', () async {

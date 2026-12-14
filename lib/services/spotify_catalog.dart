@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../models/song.dart';
 import 'app_log.dart';
 import 'online_music.dart';
@@ -9,8 +11,9 @@ typedef SpotifyJson = Map<String, dynamic>;
 /// telas do app. As músicas guardam o endereço do Spotify ("spotify:track:...")
 /// e tocam pelo app do Spotify.
 class SpotifyCatalog implements OnlineMusic {
-  SpotifyCatalog(this._remote);
+  SpotifyCatalog(this._remote, {Random? random}) : _random = random ?? Random();
   final SpotifyRemote _remote;
+  final Random _random;
 
   @override
   Future<MusicSearch> searchMusic(String query, {MusicFilter? filter}) async {
@@ -31,10 +34,14 @@ class SpotifyCatalog implements OnlineMusic {
     return _tracks(await _searchJson(q, 'track'));
   }
 
-  Future<SpotifyJson> _searchJson(String q, String type) => _remote.webGet(
-    '/v1/search',
-    {'q': q, 'type': type, 'limit': '10', 'market': 'from_token'},
-  );
+  Future<SpotifyJson> _searchJson(String q, String type, {int offset = 0}) =>
+      _remote.webGet('/v1/search', {
+        'q': q,
+        'type': type,
+        'limit': '10',
+        if (offset > 0) 'offset': '$offset',
+        'market': 'from_token',
+      });
 
   static List<Song> _tracks(SpotifyJson json) => [
     for (final t in ((json['tracks'] as Map?)?['items'] as List? ?? const []))
@@ -61,18 +68,55 @@ class SpotifyCatalog implements OnlineMusic {
 
   /// Músicas do mesmo artista (o Spotify não deixa apps novos usarem as
   /// recomendações dele).
+  /// Parecidas com [songId], para o rádio e o Descobrir. Mistura o artista
+  /// (de uma página diferente a cada vez), quem canta junto e os estilos do
+  /// artista, para não ficar sempre nas mesmas 10 músicas.
   @override
   Future<List<Song>> related(String songId) async {
     if (!songId.startsWith('spotify:track:')) return const [];
     final track = await _remote.webGet('/v1/tracks/${songId.split(':').last}', {
       'market': 'from_token',
     });
-    final artist = ((track['artists'] as List?)?.firstOrNull as Map?)?['name'];
-    if (artist is! String) return const [];
-    return [
-      for (final s in _tracks(await _searchJson('artist:"$artist"', 'track')))
-        if (s.videoId != songId) s,
+    final artists = [
+      for (final a in (track['artists'] as List? ?? const []))
+        if (a is Map && a['name'] is String)
+          (id: a['id'] as String?, name: a['name'] as String),
     ];
+    if (artists.isEmpty) return const [];
+    final main = artists.first;
+    final searches = <(String, int)>[
+      ('artist:"${main.name}"', 0),
+      ('artist:"${main.name}"', 10 + _random.nextInt(4) * 10),
+      for (final a in artists.skip(1).take(2)) ('artist:"${a.name}"', 0),
+    ];
+    // Os estilos do artista (o Spotify nem sempre conta).
+    if (main.id != null) {
+      try {
+        final info = await _remote.webGet('/v1/artists/${main.id}');
+        final genres = [...?(info['genres'] as List?)?.whereType<String>()]
+          ..shuffle(_random);
+        for (final g in genres.take(2)) {
+          searches.add(('genre:"$g"', _random.nextInt(5) * 10));
+        }
+      } catch (_) {}
+    }
+    final pages = await Future.wait([
+      for (final (q, offset) in searches)
+        _searchJson(
+          q,
+          'track',
+          offset: offset,
+        ).then(_tracks).catchError((Object _) => const <Song>[]),
+    ]);
+    // Intercala as listas: um pouco de cada, sem repetir.
+    final seen = <String>{songId};
+    final out = <Song>[];
+    for (var i = 0; pages.any((p) => i < p.length); i++) {
+      for (final p in pages) {
+        if (i < p.length && seen.add(p[i].videoId!)) out.add(p[i]);
+      }
+    }
+    return out;
   }
 
   @override

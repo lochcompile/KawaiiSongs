@@ -40,6 +40,9 @@ abstract class SpotifyBridge {
   Future<void> pause();
   Future<void> resume();
   Future<void> seek(Duration to);
+
+  /// Desliga o "repetir" do app do Spotify (a fila é do KawaiiSongs).
+  Future<void> repeatOff();
   Stream<RemoteState> states();
 }
 
@@ -124,6 +127,10 @@ class SdkSpotifyBridge implements SpotifyBridge {
       SpotifySdk.seekTo(positionedMilliseconds: to.inMilliseconds);
 
   @override
+  Future<void> repeatOff() =>
+      SpotifySdk.setRepeatMode(repeatMode: SpotifyRepeatMode.off);
+
+  @override
   Stream<RemoteState> states() => SpotifySdk.subscribePlayerState().map((p) {
     final t = p.track;
     final seen = '${t?.uri}|${p.isPaused}';
@@ -145,6 +152,7 @@ class SdkSpotifyBridge implements SpotifyBridge {
       playing: !p.isPaused,
       position: Duration(milliseconds: p.playbackPosition),
       duration: Duration(milliseconds: t?.duration ?? 0),
+      repeating: p.playbackOptions.repeatMode != SpotifyRepeatMode.off,
     );
   });
 }
@@ -602,7 +610,27 @@ class SpotifyRemote extends TrackingRemote {
   @override
   Future<void> resume() => _bridge.resume();
   @override
-  Future<void> seek(Duration to) => _bridge.seek(to);
+  Future<void> seek(Duration to) {
+    noteSeek();
+    return _bridge.seek(to);
+  }
+
+  DateTime? _repeatOffAt;
+
+  /// O "repetir" do Spotify recomeçaria a música sem parar: desliga (a
+  /// fila, o repetir e o rádio são do KawaiiSongs).
+  @override
+  void onRemoteRepeating() {
+    final at = _repeatOffAt;
+    if (at != null && now().difference(at) < const Duration(seconds: 30)) {
+      return;
+    }
+    _repeatOffAt = now();
+    appLog.add('Spotify', 'o "repetir" do Spotify estava ligado; desliguei');
+    _bridge.repeatOff().catchError((Object e) {
+      appLog.add('Spotify', 'não deu para desligar o "repetir": ${_short(e)}');
+    });
+  }
 
   @override
   void dispose() {

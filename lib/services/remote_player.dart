@@ -12,6 +12,7 @@ class RemoteState {
     required this.playing,
     required this.position,
     required this.duration,
+    this.repeating = false,
   });
 
   /// Identifica a faixa lá dentro (o endereço do Spotify, ou nome + artista).
@@ -19,6 +20,10 @@ class RemoteState {
   final bool playing;
   final Duration position;
   final Duration duration;
+
+  /// O "repetir" do próprio app está ligado (aí ele recomeçaria a mesma
+  /// música em vez de deixar o KawaiiSongs seguir a fila).
+  final bool repeating;
 }
 
 /// O andamento da NOSSA música no outro app.
@@ -98,6 +103,18 @@ abstract class TrackingRemote implements RemotePlayer {
   bool _endedSent = false;
   RemoteState? _last;
 
+  /// Quando NÓS pulamos para outro ponto da música (voltar pro começo não é
+  /// a música recomeçando sozinha).
+  DateTime? _seekAt;
+
+  /// Avise antes de pular para outro ponto da música.
+  @protected
+  void noteSeek() => _seekAt = _clock();
+
+  /// O app está com o "repetir" dele ligado: quem herda pode desligar.
+  @protected
+  void onRemoteRepeating() {}
+
   /// O que o outro app está tocando, sempre que mudar (ou de tempos em tempos).
   Stream<RemoteState> get states;
 
@@ -113,6 +130,7 @@ abstract class TrackingRemote implements RemotePlayer {
     _ours = null;
     _askedAt = _clock();
     _endedSent = false;
+    _seekAt = null;
   }
 
   void stopTracking() {
@@ -123,6 +141,8 @@ abstract class TrackingRemote implements RemotePlayer {
   }
 
   void _onState(RemoteState s) {
+    final prev = _last;
+    final prevAt = _lastAt;
     _last = s;
     _lastAt = _clock();
     final asked = _askedAt;
@@ -138,15 +158,18 @@ abstract class TrackingRemote implements RemotePlayer {
       _ours = s.key;
     }
     if (_endedSent) return;
+    if (s.repeating && s.key == _ours) onRemoteRepeating();
     final nearEnd =
         s.duration > Duration.zero &&
         s.position >= s.duration - const Duration(seconds: 2);
+    final justAsked = _clock().difference(asked) < const Duration(seconds: 2);
     // Logo depois de mandar tocar, o app ainda pode contar o fim da anterior.
-    if (nearEnd && _clock().difference(asked) < const Duration(seconds: 2)) {
-      return;
-    }
-    if (s.key != _ours || (!s.playing && nearEnd)) {
-      // Passou para outra faixa (o outro app seguiu sozinho) ou parou no fim.
+    if (nearEnd && justAsked) return;
+    if (s.key != _ours ||
+        (!s.playing && nearEnd) ||
+        (!justAsked && _restarted(prev, prevAt, s))) {
+      // Passou para outra faixa (o outro app seguiu sozinho), parou no fim
+      // ou recomeçou a mesma (o "repetir" do outro app): acabou a nossa.
       _endedSent = true;
       _stopTick();
       _out.add(
@@ -171,6 +194,24 @@ abstract class TrackingRemote implements RemotePlayer {
     } else {
       _stopTick();
     }
+  }
+
+  /// A mesma faixa voltou para o começo sem a gente pedir: ela estava no
+  /// fim (pelo que contamos) e agora está nos primeiros segundos.
+  bool _restarted(RemoteState? prev, DateTime? prevAt, RemoteState s) {
+    if (prev == null || prevAt == null || prev.key != s.key) return false;
+    final total = s.duration > Duration.zero ? s.duration : prev.duration;
+    if (total <= Duration.zero) return false;
+    final seek = _seekAt;
+    if (seek != null &&
+        _clock().difference(seek) < const Duration(seconds: 3)) {
+      return false;
+    }
+    final was = prev.playing
+        ? prev.position + _clock().difference(prevAt)
+        : prev.position;
+    return was >= total - const Duration(seconds: 4) &&
+        s.position < const Duration(seconds: 5);
   }
 
   void _onTick() {
