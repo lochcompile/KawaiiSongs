@@ -388,4 +388,31 @@ const eoStrings = <String, String>{
       'Kiam la vico finiĝas, ĝi reiras al la unua kanto.',
   'Repetir esta música': 'Ripeti ĉi tiun kanton',
   'A mesma música, de novo e de novo.': 'La sama kanto, denove kaj denove.',
+  'Marshmallow de Unicórnio': 'Unikorna Marŝmalo',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastela ĉielarko, nubetoj kaj multe da brilo.',
+  'Céu de Algodão': 'Kotona Ĉielo',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Bebe-blua, molaj nuboj kaj timida suneto.',
+  'Conchinha de Sereia': 'Sirena Konketo',
+  'Água-marinha, conchinhas e pérolas.': 'Akvamarine, konketoj kaj perloj.',
+  'Algodão-Doce': 'Kotona Sukero',
+  'Rosa e azul, como no parquinho.': 'Roza kaj blua, kiel ĉe la foiro.',
+  'Chuva de Sakura': 'Sakura Pluvo',
+  'Pétalas de cerejeira e chá verde.': 'Ĉerizaj petaloj kaj verda teo.',
+  'Chocolate Quente': 'Varma Ĉokolado',
+  'Cacau, chantilly e marshmallow.': 'Kakao, kirlita kremo kaj marŝmaloj.',
+  'Limonada Rosa': 'Roza Limonado',
+  'Limão-siciliano com morango.': 'Citrono kun frago.',
+  'Galáxia de Bolso': 'Poŝa Galaksio',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Malhela reĝimo: nokte blua, planedetoj kaj cejana.',
+  'Matcha Latte': 'Matĉa Lateo',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matĉa verdo, lakteto kaj dolĉa ruĝa fabo.',
+  'Morceguinho Fofo': 'Ĉarma Vesperteto',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Malhela reĝimo: purpuro, kukurbo kaj multe da ĉarmo.',
+  '{n} temas': '{n} etosoj',
+  'Toque para ver os temas': 'Tuŝu por vidi la etosojn',
 };

@@ -389,4 +389,31 @@ const gnStrings = <String, String>{
       'Jerekua opávo, ojevy purahéi peteĩháme.',
   'Repetir esta música': 'Embopujey ko purahéi',
   'A mesma música, de novo e de novo.': 'Upe purahéi voi, jey ha jey.',
+  'Marshmallow de Unicórnio': 'Unicornio mbujape morotĩ',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Yvága sa\'y pastel, arai\'i ha heta mimbi.',
+  'Céu de Algodão': 'Yvága mandyju',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Hovy\'i, arai hu\'ũ ha kuarahy\'i otĩva.',
+  'Conchinha de Sereia': 'Ypo\'a jatyta',
+  'Água-marinha, conchinhas e pérolas.': 'Hovy yguasu, jatyta\'i ha perla.',
+  'Algodão-Doce': 'Mandyju he\'ẽ',
+  'Rosa e azul, como no parquinho.': 'Pytã\'i ha hovy, vy\'a rendápe guáicha.',
+  'Chuva de Sakura': 'Ama sakura',
+  'Pétalas de cerejeira e chá verde.': 'Cereza poty ha ka\'a hovy.',
+  'Chocolate Quente': 'Chokolate haku',
+  'Cacau, chantilly e marshmallow.': 'Kakáu, kamby ryjui ha mbujape morotĩ.',
+  'Limonada Rosa': 'Limonada pytã\'i',
+  'Limão-siciliano com morango.': 'Sidra frutílla ndive.',
+  'Galáxia de Bolso': 'Mbyja atyguasu vosápe',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Pytũ: hovy pyhare, planeta\'i ha hovy.',
+  'Matcha Latte': 'Matcha kamby ndive',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matcha hovy, kamby ha kumanda pytã he\'ẽ.',
+  'Morceguinho Fofo': 'Mbopi\'i porã',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Pytũ: lila, andai ha heta porã.',
+  '{n} temas': '{n} sa\'y',
+  'Toque para ver os temas': 'Ejopy ehecha hag̃ua sa\'ykuéra',
 };

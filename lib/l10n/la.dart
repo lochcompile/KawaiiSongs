@@ -388,4 +388,32 @@ const laStrings = <String, String>{
       'Ordine finito, ad primum carmen redit.',
   'Repetir esta música': 'Hoc carmen iterare',
   'A mesma música, de novo e de novo.': 'Idem carmen, iterum atque iterum.',
+  'Marshmallow de Unicórnio': 'Mollicellum Monocerotis',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Iris pastellus, nubeculae et multum splendoris.',
+  'Céu de Algodão': 'Caelum Gossypinum',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Caeruleum infantile, nubes molles et sol timidulus.',
+  'Conchinha de Sereia': 'Concha Sirenis',
+  'Água-marinha, conchinhas e pérolas.':
+      'Color aquae marinae, conchulae et margaritae.',
+  'Algodão-Doce': 'Saccharum Gossypinum',
+  'Rosa e azul, como no parquinho.': 'Roseum et caeruleum, ut in nundinis.',
+  'Chuva de Sakura': 'Imber Sakurae',
+  'Pétalas de cerejeira e chá verde.': 'Petala cerasi et thea viridis.',
+  'Chocolate Quente': 'Socolata Calida',
+  'Cacau, chantilly e marshmallow.': 'Cacao, cremor spumosus et mollicella.',
+  'Limonada Rosa': 'Limonata Rosea',
+  'Limão-siciliano com morango.': 'Citreum cum fragis.',
+  'Galáxia de Bolso': 'Galaxia Peralis',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Modus obscurus: caeruleum nocturnum, planetulae et cyaneum.',
+  'Matcha Latte': 'Matcha cum Lacte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Viride matcha, lacticulum et faba rubra dulcis.',
+  'Morceguinho Fofo': 'Vespertilio Bellulus',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Modus obscurus: purpureum, cucurbita et multa bellitudo.',
+  '{n} temas': '{n} themata',
+  'Toque para ver os temas': 'Tange ut themata videas',
 };

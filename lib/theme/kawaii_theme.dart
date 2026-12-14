@@ -20,6 +20,7 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
     required this.accent,
     required this.covers,
     this.face = Colors.white,
+    this.rainbow,
   });
 
   final String id;
@@ -55,6 +56,9 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
 
   /// Cor do rostinho dos bichinhos.
   final Color face;
+
+  /// Bolinhas do fundo em arco-íris (no lugar de [dot]), em diagonal.
+  final List<Color>? rainbow;
 
   /// Bochechas coradas dos bichinhos.
   static const blush = Color(0xFFFF9BB8);
@@ -102,6 +106,7 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
           c(covers[i], other.covers[i % other.covers.length]),
       ],
       face: c(face, other.face),
+      rainbow: o.rainbow,
     );
   }
 }
@@ -215,7 +220,245 @@ class KawaiiThemes {
     ],
   );
 
-  static const all = [morango, lavanda, menta, mel, meiaNoite];
+  static const unicornio = KawaiiPalette(
+    id: 'unicornio',
+    name: 'Marshmallow de Unicórnio',
+    tagline: 'Arco-íris pastel, nuvenzinhas e muito brilho.',
+    isDark: false,
+    bg: Color(0xFFF8EEFF),
+    dot: Color(0xFFFFFFFF),
+    paper: Color(0xFFFFFEFF),
+    soft: Color(0xFFFBE3F6),
+    ink: Color(0xFFB072C9),
+    text: Color(0xFF5B3470),
+    muted: Color(0xFF9A7AAE),
+    accent: Color(0xFFFF9ED2),
+    covers: [
+      Color(0xFFFFC8DD),
+      Color(0xFFFFE3B8),
+      Color(0xFFFFF6B0),
+      Color(0xFFC9F2D6),
+      Color(0xFFC6E4FF),
+      Color(0xFFE1CCFF),
+    ],
+    rainbow: [
+      Color(0xFFFFD0DF),
+      Color(0xFFFFE2C2),
+      Color(0xFFFFF3B8),
+      Color(0xFFD4F2D9),
+      Color(0xFFD0E6FF),
+      Color(0xFFE6D6FF),
+    ],
+  );
+
+  static const ceu = KawaiiPalette(
+    id: 'ceu',
+    name: 'Céu de Algodão',
+    tagline: 'Azul-bebê, nuvens fofinhas e um solzinho tímido.',
+    isDark: false,
+    bg: Color(0xFFDDEEFF),
+    dot: Color(0xFFF3F9FF),
+    paper: Color(0xFFFFFFFF),
+    soft: Color(0xFFD2E7FF),
+    ink: Color(0xFF4F86C6),
+    text: Color(0xFF1F3D66),
+    muted: Color(0xFF6A86A8),
+    accent: Color(0xFF7FB6F5),
+    covers: [
+      Color(0xFFC6E2FF),
+      Color(0xFFFFE6A8),
+      Color(0xFFFFD3E2),
+      Color(0xFFD3F2E4),
+    ],
+  );
+
+  static const sereia = KawaiiPalette(
+    id: 'sereia',
+    name: 'Conchinha de Sereia',
+    tagline: 'Água-marinha, conchinhas e pérolas.',
+    isDark: false,
+    bg: Color(0xFFD9F4F2),
+    dot: Color(0xFFF2FFFD),
+    paper: Color(0xFFFFFFFF),
+    soft: Color(0xFFC8EEEA),
+    ink: Color(0xFF2E9C9A),
+    text: Color(0xFF17504F),
+    muted: Color(0xFF5C8F8D),
+    accent: Color(0xFF5FD0C8),
+    covers: [
+      Color(0xFFB6EEE8),
+      Color(0xFFE6D6FF),
+      Color(0xFFFFD6E5),
+      Color(0xFFCFE8FF),
+    ],
+  );
+
+  static const algodao = KawaiiPalette(
+    id: 'algodao',
+    name: 'Algodão-Doce',
+    tagline: 'Rosa e azul, como no parquinho.',
+    isDark: false,
+    bg: Color(0xFFFCE9F5),
+    dot: Color(0xFFE6F2FF),
+    paper: Color(0xFFFFFFFF),
+    soft: Color(0xFFFFDDF0),
+    ink: Color(0xFFD36BA6),
+    text: Color(0xFF6A2D55),
+    muted: Color(0xFFA86E93),
+    accent: Color(0xFF8CC8F7),
+    covers: [
+      Color(0xFFFFCDE6),
+      Color(0xFFC8E4FF),
+      Color(0xFFFFD9F0),
+      Color(0xFFD5EEFF),
+    ],
+  );
+
+  static const sakura = KawaiiPalette(
+    id: 'sakura',
+    name: 'Chuva de Sakura',
+    tagline: 'Pétalas de cerejeira e chá verde.',
+    isDark: false,
+    bg: Color(0xFFFFEDF1),
+    dot: Color(0xFFFFF9FA),
+    paper: Color(0xFFFFFFFE),
+    soft: Color(0xFFFFE0E7),
+    ink: Color(0xFF6E9C5B),
+    text: Color(0xFF4D3B3F),
+    muted: Color(0xFF8C7A7E),
+    accent: Color(0xFFF39BB2),
+    covers: [
+      Color(0xFFFFD3DE),
+      Color(0xFFD9EFC9),
+      Color(0xFFFFF0D1),
+      Color(0xFFE8DAFF),
+    ],
+  );
+
+  static const chocolate = KawaiiPalette(
+    id: 'chocolate',
+    name: 'Chocolate Quente',
+    tagline: 'Cacau, chantilly e marshmallow.',
+    isDark: false,
+    bg: Color(0xFFF3E4D7),
+    dot: Color(0xFFFBF3EC),
+    paper: Color(0xFFFFFCF8),
+    soft: Color(0xFFEEDAC8),
+    ink: Color(0xFF8A5A3C),
+    text: Color(0xFF4A2D1C),
+    muted: Color(0xFF8C6A55),
+    accent: Color(0xFFF4A9B8),
+    covers: [
+      Color(0xFFE9CDB4),
+      Color(0xFFFFE0E6),
+      Color(0xFFF8EED8),
+      Color(0xFFD8C3E8),
+    ],
+  );
+
+  static const limonada = KawaiiPalette(
+    id: 'limonada',
+    name: 'Limonada Rosa',
+    tagline: 'Limão-siciliano com morango.',
+    isDark: false,
+    bg: Color(0xFFFFF7CC),
+    dot: Color(0xFFFFFCEB),
+    paper: Color(0xFFFFFFFA),
+    soft: Color(0xFFFFEFA6),
+    ink: Color(0xFFD06A86),
+    text: Color(0xFF6B3B4B),
+    muted: Color(0xFFA07B6A),
+    accent: Color(0xFFF7C948),
+    covers: [
+      Color(0xFFFFF0A0),
+      Color(0xFFFFC9D6),
+      Color(0xFFD7F2C2),
+      Color(0xFFFFE2B8),
+    ],
+  );
+
+  static const galaxia = KawaiiPalette(
+    id: 'galaxia',
+    name: 'Galáxia de Bolso',
+    tagline: 'Modo escuro: azul-noite, planetinhas e ciano.',
+    isDark: true,
+    bg: Color(0xFF101A33),
+    dot: Color(0xFF1A2748),
+    paper: Color(0xFF172443),
+    soft: Color(0xFF223563),
+    ink: Color(0xFF7FD8F2),
+    text: Color(0xFFEEF6FF),
+    muted: Color(0xFFA8BBD9),
+    accent: Color(0xFF9C8CFF),
+    face: Color(0xFFFFFFFF),
+    covers: [
+      Color(0xFF8FD9F5),
+      Color(0xFFC9B8FF),
+      Color(0xFFFFB8D9),
+      Color(0xFFFFE39A),
+    ],
+  );
+
+  static const matcha = KawaiiPalette(
+    id: 'matcha',
+    name: 'Matcha Latte',
+    tagline: 'Verde matcha, leitinho e doce de feijão.',
+    isDark: false,
+    bg: Color(0xFFE6F0D8),
+    dot: Color(0xFFF6FBEF),
+    paper: Color(0xFFFFFFFC),
+    soft: Color(0xFFDCEBC7),
+    ink: Color(0xFF6C8F45),
+    text: Color(0xFF34461F),
+    muted: Color(0xFF76875F),
+    accent: Color(0xFFA9CC7A),
+    covers: [
+      Color(0xFFD3EBB6),
+      Color(0xFFF1DCC4),
+      Color(0xFFFFE2E6),
+      Color(0xFFE6E0C8),
+    ],
+  );
+
+  static const morcego = KawaiiPalette(
+    id: 'morcego',
+    name: 'Morceguinho Fofo',
+    tagline: 'Modo escuro: roxo, abóbora e muita fofura.',
+    isDark: true,
+    bg: Color(0xFF1F1A24),
+    dot: Color(0xFF2C2533),
+    paper: Color(0xFF29222F),
+    soft: Color(0xFF3A2F43),
+    ink: Color(0xFFFFA95E),
+    text: Color(0xFFFFF3E8),
+    muted: Color(0xFFC9B8C9),
+    accent: Color(0xFFB784F5),
+    face: Color(0xFFFFF8F0),
+    covers: [
+      Color(0xFFFFB877),
+      Color(0xFFC9A2FF),
+      Color(0xFFA8E6A1),
+      Color(0xFFFFE08A),
+    ],
+  );
+
+  static const all = [
+    morango,
+    lavanda,
+    menta,
+    mel,
+    meiaNoite,
+    unicornio,
+    ceu,
+    sereia,
+    algodao,
+    sakura,
+    chocolate,
+    limonada,
+    galaxia,
+    matcha,
+    morcego,
+  ];
 
   static KawaiiPalette byId(String? id) =>
       all.firstWhere((p) => p.id == id, orElse: () => morango);

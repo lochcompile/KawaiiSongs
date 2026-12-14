@@ -447,14 +447,15 @@ class SongMenuButton extends StatelessWidget {
   }
 }
 
-/// O bichinho que "veste" cada tema (na ordem de [KawaiiThemes.all]).
-CritterKind themeCritter(int i) => const [
-  CritterKind.bunny,
-  CritterKind.cat,
-  CritterKind.bear,
-  CritterKind.chick,
-  CritterKind.panda,
-][i % 5];
+/// O bichinho de um tema.
+CritterKind critterFor(KawaiiPalette t) => switch (t.id) {
+  'morango' || 'algodao' || 'morcego' => CritterKind.bunny,
+  'lavanda' || 'sereia' || 'galaxia' => CritterKind.cat,
+  'menta' || 'ceu' || 'chocolate' => CritterKind.bear,
+  'mel' || 'limonada' => CritterKind.chick,
+  'unicornio' => CritterKind.unicorn,
+  _ => CritterKind.panda,
+};
 
 void _cycleTheme(BuildContext context) {
   final t = context.read<SettingsService>().nextTheme();
@@ -563,9 +564,8 @@ Future<void> showThemePicker(BuildContext context) {
           builder: (ctx, s, _) => Panel(
             radius: 24,
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: ListView(
+              shrinkWrap: true,
               children: [
                 Text(
                   context.tr('Escolha o tema'),
@@ -577,7 +577,7 @@ Future<void> showThemePicker(BuildContext context) {
                   ),
                 ),
                 const SizedBox(height: 8),
-                for (final (i, t) in KawaiiThemes.all.indexed)
+                for (final t in KawaiiThemes.all)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: Container(
@@ -593,7 +593,7 @@ Future<void> showThemePicker(BuildContext context) {
                         border: Border.all(color: t.ink, width: 2),
                       ),
                       alignment: Alignment.center,
-                      child: Critter(themeCritter(i), size: 34),
+                      child: Critter(critterFor(t), size: 34),
                     ),
                     title: Text(
                       context.tr(t.name),

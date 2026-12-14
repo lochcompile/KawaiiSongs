@@ -389,4 +389,31 @@ const ruStrings = <String, String>{
       'Когда очередь закончится, начнётся с первой песни.',
   'Repetir esta música': 'Повторять эту песню',
   'A mesma música, de novo e de novo.': 'Одна и та же песня, снова и снова.',
+  'Marshmallow de Unicórnio': 'Единорожий зефир',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Пастельная радуга, облачка и много блёсток.',
+  'Céu de Algodão': 'Ватное небо',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Нежно-голубой, пушистые облака и застенчивое солнышко.',
+  'Conchinha de Sereia': 'Ракушка русалки',
+  'Água-marinha, conchinhas e pérolas.': 'Аквамарин, ракушки и жемчуг.',
+  'Algodão-Doce': 'Сахарная вата',
+  'Rosa e azul, como no parquinho.': 'Розовый и голубой, как в парке.',
+  'Chuva de Sakura': 'Сакуропад',
+  'Pétalas de cerejeira e chá verde.': 'Лепестки сакуры и зелёный чай.',
+  'Chocolate Quente': 'Горячий шоколад',
+  'Cacau, chantilly e marshmallow.': 'Какао, взбитые сливки и маршмеллоу.',
+  'Limonada Rosa': 'Розовый лимонад',
+  'Limão-siciliano com morango.': 'Лимон с клубникой.',
+  'Galáxia de Bolso': 'Карманная галактика',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Тёмный режим: ночной синий, планетки и циан.',
+  'Matcha Latte': 'Матча латте',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Зелёный матча, молоко и сладкая фасоль.',
+  'Morceguinho Fofo': 'Милая летучая мышка',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Тёмный режим: фиолетовый, тыква и много милоты.',
+  '{n} temas': 'Тем: {n}',
+  'Toque para ver os temas': 'Нажмите, чтобы увидеть темы',
 };

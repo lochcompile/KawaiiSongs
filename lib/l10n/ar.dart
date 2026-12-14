@@ -382,4 +382,31 @@ const arStrings = <String, String>{
       'عند انتهاء قائمة الانتظار، تعود إلى الأغنية الأولى.',
   'Repetir esta música': 'تكرار هذه الأغنية',
   'A mesma música, de novo e de novo.': 'الأغنية نفسها، مرة بعد مرة.',
+  'Marshmallow de Unicórnio': 'مارشميلو وحيد القرن',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'قوس قزح باستيل، غيوم صغيرة وكثير من اللمعان.',
+  'Céu de Algodão': 'سماء القطن',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'أزرق فاتح، غيوم ناعمة وشمس صغيرة خجولة.',
+  'Conchinha de Sereia': 'صدفة حورية البحر',
+  'Água-marinha, conchinhas e pérolas.': 'أزرق مائي، أصداف صغيرة ولآلئ.',
+  'Algodão-Doce': 'غزل البنات',
+  'Rosa e azul, como no parquinho.': 'وردي وأزرق، كما في مدينة الملاهي.',
+  'Chuva de Sakura': 'مطر الساكورا',
+  'Pétalas de cerejeira e chá verde.': 'بتلات الكرز وشاي أخضر.',
+  'Chocolate Quente': 'شوكولاتة ساخنة',
+  'Cacau, chantilly e marshmallow.': 'كاكاو، كريمة مخفوقة ومارشميلو.',
+  'Limonada Rosa': 'ليموناضة وردية',
+  'Limão-siciliano com morango.': 'ليمون مع فراولة.',
+  'Galáxia de Bolso': 'مجرّة الجيب',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'الوضع الداكن: أزرق ليلي، كواكب صغيرة وسماوي.',
+  'Matcha Latte': 'ماتشا لاتيه',
+  'Verde matcha, leitinho e doce de feijão.':
+      'أخضر ماتشا، حليب وفاصولياء حمراء حلوة.',
+  'Morceguinho Fofo': 'خفّاش صغير لطيف',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'الوضع الداكن: بنفسجي، يقطين وكثير من اللطافة.',
+  '{n} temas': '{n} سمة',
+  'Toque para ver os temas': 'اضغط لعرض السمات',
 };

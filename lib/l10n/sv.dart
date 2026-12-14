@@ -392,4 +392,31 @@ const svStrings = <String, String>{
       'När kön tar slut börjar den om från första låten.',
   'Repetir esta música': 'Upprepa den här låten',
   'A mesma música, de novo e de novo.': 'Samma låt, om och om igen.',
+  'Marshmallow de Unicórnio': 'Enhörningsmarshmallow',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastellregnbåge, små moln och massor av glitter.',
+  'Céu de Algodão': 'Bomullshimmel',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Babyblått, fluffiga moln och en blyg liten sol.',
+  'Conchinha de Sereia': 'Sjöjungfruns snäcka',
+  'Água-marinha, conchinhas e pérolas.': 'Akvamarin, små snäckor och pärlor.',
+  'Algodão-Doce': 'Sockervadd',
+  'Rosa e azul, como no parquinho.': 'Rosa och blått, som på tivolit.',
+  'Chuva de Sakura': 'Sakuraregn',
+  'Pétalas de cerejeira e chá verde.': 'Körsbärsblad och grönt te.',
+  'Chocolate Quente': 'Varm choklad',
+  'Cacau, chantilly e marshmallow.': 'Kakao, vispgrädde och marshmallows.',
+  'Limonada Rosa': 'Rosa lemonad',
+  'Limão-siciliano com morango.': 'Citron med jordgubb.',
+  'Galáxia de Bolso': 'Fickgalax',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Mörkt läge: nattblått, små planeter och cyan.',
+  'Matcha Latte': 'Matcha latte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matchagrönt, mjölk och söta röda bönor.',
+  'Morceguinho Fofo': 'Gullig liten fladdermus',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Mörkt läge: lila, pumpa och massor av gullighet.',
+  '{n} temas': '{n} teman',
+  'Toque para ver os temas': 'Tryck för att se teman',
 };

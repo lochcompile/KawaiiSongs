@@ -10,13 +10,13 @@ import '../widgets/doodle.dart';
 import '../widgets/equalizer_panel.dart';
 import '../widgets/spotify_panel.dart';
 
-/// Ajustes: os 5 temas fofos (com miniatura), o idioma e o equalizador.
+/// Ajustes: o idioma, o Spotify, o equalizador e os temas fofos (com
+/// miniatura), cada um no seu cantinho.
 class ThemesPage extends StatelessWidget {
   const ThemesPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final settings = context.watch<SettingsService>();
     return ListView(
       padding: const EdgeInsets.fromLTRB(14, 30, 14, 24),
       children: [
@@ -37,29 +37,8 @@ class ThemesPage extends StatelessWidget {
         const EqualizerPanel(),
         const SizedBox(height: 22),
         SectionTitle(context.tr('Temas')),
-        const SizedBox(height: 14),
-        LayoutBuilder(
-          builder: (context, c) {
-            final cols = c.maxWidth > 900 ? 3 : (c.maxWidth > 560 ? 2 : 1);
-            final w = ((c.maxWidth - (cols - 1) * 14) / cols).floorToDouble();
-            return Wrap(
-              spacing: 14,
-              runSpacing: 16,
-              children: [
-                for (final (i, t) in KawaiiThemes.all.indexed)
-                  SizedBox(
-                    width: w,
-                    child: _ThemeCard(
-                      palette: t,
-                      critter: themeCritter(i),
-                      selected: t.id == settings.palette.id,
-                      onTap: () => settings.setTheme(t),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
+        const SizedBox(height: 8),
+        const ThemeFolder(),
       ],
     );
   }
@@ -271,32 +250,39 @@ class _ThemeCard extends StatelessWidget {
 
 /// Os idiomas guardados numa pastinha: fechada mostra só o idioma atual;
 /// tocando, ela abre com todos.
-class LanguageFolder extends StatefulWidget {
-  const LanguageFolder({super.key});
+/// Uma pastinha: fechada mostra só o que está escolhido; tocando, abre
+/// e mostra as opções.
+class KawaiiFolder extends StatefulWidget {
+  const KawaiiFolder({
+    super.key,
+    required this.title,
+    required this.closedHint,
+    required this.openHint,
+    required this.builder,
+    this.color,
+  });
+
+  /// O que está escolhido agora.
+  final String title;
+  final String closedHint;
+  final String openHint;
+
+  /// As opções; [close] fecha a pastinha.
+  final Widget Function(BuildContext context, VoidCallback close) builder;
+
+  /// A cor da pastinha (senão, a das capinhas do tema).
+  final Color? color;
 
   @override
-  State<LanguageFolder> createState() => _LanguageFolderState();
+  State<KawaiiFolder> createState() => _KawaiiFolderState();
 }
 
-class _LanguageFolderState extends State<LanguageFolder> {
+class _KawaiiFolderState extends State<KawaiiFolder> {
   bool _open = false;
-
-  /// "한국어 · coreano": o nome no próprio idioma e, se for diferente, no
-  /// idioma do app.
-  String _label(BuildContext context, AppLanguage l) {
-    if (l == AppLanguage.system) return context.tr('Do aparelho');
-    final here = context.tr(l.ptName);
-    return here.toLowerCase() == l.nativeName.toLowerCase()
-        ? l.nativeName
-        : '${l.nativeName} · $here';
-  }
 
   @override
   Widget build(BuildContext context) {
     final p = context.kp;
-    final settings = context.watch<SettingsService>();
-    final current = settings.language;
-    final count = AppLanguage.values.length - 1;
     return Panel(
       radius: 20,
       child: Material(
@@ -315,7 +301,7 @@ class _LanguageFolderState extends State<LanguageFolder> {
                       width: 46,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: p.cover(3),
+                        color: widget.color ?? p.cover(3),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: p.ink, width: 2),
                       ),
@@ -333,15 +319,13 @@ class _LanguageFolderState extends State<LanguageFolder> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _label(context, current),
+                            widget.title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: kStyle(15.5, weight: 900, color: p.text),
                           ),
                           Text(
-                            _open
-                                ? context.tr('{n} idiomas', {'n': count})
-                                : context.tr('Toque para ver os idiomas'),
+                            _open ? widget.openHint : widget.closedHint,
                             style: kStyle(12.5, weight: 700, color: p.muted),
                           ),
                         ],
@@ -364,28 +348,97 @@ class _LanguageFolderState extends State<LanguageFolder> {
                   ? const SizedBox(width: double.infinity)
                   : Padding(
                       padding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final l in AppLanguage.values)
-                            KawaiiChip(
-                              label: _label(context, l),
-                              icon: l == AppLanguage.system
-                                  ? Icons.phone_android_rounded
-                                  : null,
-                              selected: current == l,
-                              onTap: () {
-                                settings.setLanguage(l);
-                                setState(() => _open = false);
-                              },
-                            ),
-                        ],
+                      child: widget.builder(
+                        context,
+                        () => setState(() => _open = false),
                       ),
                     ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Os idiomas, guardadinhos numa pastinha.
+class LanguageFolder extends StatelessWidget {
+  const LanguageFolder({super.key});
+
+  /// "한국어 · coreano": o nome no próprio idioma e, se for diferente, no
+  /// idioma do app.
+  String _label(BuildContext context, AppLanguage l) {
+    if (l == AppLanguage.system) return context.tr('Do aparelho');
+    final here = context.tr(l.ptName);
+    return here.toLowerCase() == l.nativeName.toLowerCase()
+        ? l.nativeName
+        : '${l.nativeName} · $here';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsService>();
+    final current = settings.language;
+    return KawaiiFolder(
+      title: _label(context, current),
+      closedHint: context.tr('Toque para ver os idiomas'),
+      openHint: context.tr('{n} idiomas', {'n': AppLanguage.values.length - 1}),
+      builder: (context, close) => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final l in AppLanguage.values)
+            KawaiiChip(
+              label: _label(context, l),
+              icon: l == AppLanguage.system
+                  ? Icons.phone_android_rounded
+                  : null,
+              selected: current == l,
+              onTap: () {
+                settings.setLanguage(l);
+                close();
+              },
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Os temas, numa pastinha com os cartõezinhos de cada um.
+class ThemeFolder extends StatelessWidget {
+  const ThemeFolder({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsService>();
+    final current = settings.palette;
+    return KawaiiFolder(
+      title: context.tr(current.name),
+      color: current.accent,
+      closedHint: context.tr('Toque para ver os temas'),
+      openHint: context.tr('{n} temas', {'n': KawaiiThemes.all.length}),
+      builder: (context, close) => LayoutBuilder(
+        builder: (context, c) {
+          final cols = c.maxWidth > 860 ? 3 : (c.maxWidth > 520 ? 2 : 1);
+          final w = ((c.maxWidth - (cols - 1) * 14) / cols).floorToDouble();
+          return Wrap(
+            spacing: 14,
+            runSpacing: 16,
+            children: [
+              for (final t in KawaiiThemes.all)
+                SizedBox(
+                  width: w,
+                  child: _ThemeCard(
+                    palette: t,
+                    critter: critterFor(t),
+                    selected: t.id == current.id,
+                    onTap: () => settings.setTheme(t),
+                  ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }

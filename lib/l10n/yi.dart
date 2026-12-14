@@ -390,4 +390,31 @@ const yiStrings = <String, String>{
       'ווען די ריי ענדיקט זיך, גייט עס צוריק צום ערשטן ליד.',
   'Repetir esta música': 'איבערחזרן דאָס ליד',
   'A mesma música, de novo e de novo.': 'דאָס זעלבע ליד, ווידער און ווידער.',
+  'Marshmallow de Unicórnio': 'אײנהאָרן־מאַרשמעלאָו',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'פּאַסטעל־רעגנבויגן, כמאַרעלעך און אַ סך פֿינקל.',
+  'Céu de Algodão': 'וואַטע־הימל',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'בעיבי־בלוי, ווייכע כמאַרעס און אַ שעמעוודיק זונעלע.',
+  'Conchinha de Sereia': 'ים־מיידל־מושל',
+  'Água-marinha, conchinhas e pérolas.': 'ים־גרין, מושלעך און פּערל.',
+  'Algodão-Doce': 'צוקער־וואַטע',
+  'Rosa e azul, como no parquinho.': 'ראָזע און בלוי, ווי אויפֿן יריד.',
+  'Chuva de Sakura': 'סאַקוראַ־רעגן',
+  'Pétalas de cerejeira e chá verde.': 'קאַרש־בלעטלעך און גרינע טיי.',
+  'Chocolate Quente': 'הייסע שאָקאָלאַד',
+  'Cacau, chantilly e marshmallow.': 'קאַקאַאָ, שלאָגסמעטענע און מאַרשמעלאָוס.',
+  'Limonada Rosa': 'ראָזע לימענאַד',
+  'Limão-siciliano com morango.': 'לימענע מיט טרוסקאַפֿקע.',
+  'Galáxia de Bolso': 'קעשענע־גאַלאַקטיק',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'טונקעלע מאָדע: נאַכט־בלוי, פּלאַנעטעלעך און ציאַן.',
+  'Matcha Latte': 'מאַטשאַ לאַטע',
+  'Verde matcha, leitinho e doce de feijão.':
+      'מאַטשאַ־גרין, מילך און זיסע רויטע בעבלעך.',
+  'Morceguinho Fofo': 'זיס פֿלעדערמייַזל',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'טונקעלע מאָדע: לילאַ, קירבעס און אַ סך זיסקייט.',
+  '{n} temas': '{n} טעמעס',
+  'Toque para ver os temas': 'דריק צו זען די טעמעס',
 };

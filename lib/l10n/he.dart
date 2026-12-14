@@ -386,4 +386,31 @@ const heStrings = <String, String>{
       'כשהתור נגמר, חוזרים לשיר הראשון.',
   'Repetir esta música': 'לחזור על השיר הזה',
   'A mesma música, de novo e de novo.': 'אותו שיר, שוב ושוב.',
+  'Marshmallow de Unicórnio': 'מרשמלו חד־קרן',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'קשת בצבעי פסטל, ענני צמר ומלא נצנצים.',
+  'Céu de Algodão': 'שמיים של צמר גפן',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'תכלת, עננים רכים ושמש קטנה וביישנית.',
+  'Conchinha de Sereia': 'צדפת בת הים',
+  'Água-marinha, conchinhas e pérolas.': 'כחול־ים, צדפים ופנינים.',
+  'Algodão-Doce': 'שערות סבתא',
+  'Rosa e azul, como no parquinho.': 'ורוד ותכלת, כמו בלונה פארק.',
+  'Chuva de Sakura': 'גשם סאקורה',
+  'Pétalas de cerejeira e chá verde.': 'עלי פריחת הדובדבן ותה ירוק.',
+  'Chocolate Quente': 'שוקו חם',
+  'Cacau, chantilly e marshmallow.': 'קקאו, קצפת ומרשמלו.',
+  'Limonada Rosa': 'לימונדה ורודה',
+  'Limão-siciliano com morango.': 'לימון עם תות.',
+  'Galáxia de Bolso': 'גלקסיית כיס',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'מצב כהה: כחול לילה, כוכבי לכת קטנים וטורקיז.',
+  'Matcha Latte': 'מאצ׳ה לאטה',
+  'Verde matcha, leitinho e doce de feijão.':
+      'ירוק מאצ׳ה, חלב ושעועית אדומה מתוקה.',
+  'Morceguinho Fofo': 'עטלפון חמוד',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'מצב כהה: סגול, דלעת והמון חמידות.',
+  '{n} temas': '{n} ערכות נושא',
+  'Toque para ver os temas': 'לחיצה להצגת ערכות הנושא',
 };

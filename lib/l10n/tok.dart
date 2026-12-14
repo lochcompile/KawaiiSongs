@@ -389,4 +389,33 @@ const tokStrings = <String, String>{
       'linja li pini la ona li open sin lon kalama musi nanpa wan.',
   'Repetir esta música': 'o sin e kalama musi ni',
   'A mesma música, de novo e de novo.': 'kalama musi sama, sin en sin.',
+  'Marshmallow de Unicórnio': 'soweli wan pi palisa lawa',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'kule ale walo, sewi walo lili, suno mute.',
+  'Céu de Algodão': 'sewi pi len walo',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'laso walo, sewi walo kiwen ala, suno lili pi pilin monsuta.',
+  'Conchinha de Sereia': 'kiwen poki pi meli telo',
+  'Água-marinha, conchinhas e pérolas.':
+      'laso telo, kiwen poki lili, kiwen suno.',
+  'Algodão-Doce': 'suwi pi len walo',
+  'Rosa e azul, como no parquinho.': 'loje walo en laso, sama ma musi.',
+  'Chuva de Sakura': 'telo pi kasi sakura',
+  'Pétalas de cerejeira e chá verde.':
+      'lipu kasi pi kili loje en telo kasi laso.',
+  'Chocolate Quente': 'telo suwi seli',
+  'Cacau, chantilly e marshmallow.': 'kili pimeja, telo mama walo, suwi walo.',
+  'Limonada Rosa': 'telo kili jelo loje',
+  'Limão-siciliano com morango.': 'kili jelo en kili loje lili.',
+  'Galáxia de Bolso': 'sewi mute lili',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'nasin pimeja: laso pimeja, ma sike lili, laso suno.',
+  'Matcha Latte': 'telo kasi laso en telo mama',
+  'Verde matcha, leitinho e doce de feijão.':
+      'laso kasi, telo mama, kili lili loje suwi.',
+  'Morceguinho Fofo': 'waso pimeja lili suwi',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'nasin pimeja: laso loje, kili suli jelo, suwi mute.',
+  '{n} temas': 'kule {n}',
+  'Toque para ver os temas': 'o pilin tawa lukin e kule',
 };

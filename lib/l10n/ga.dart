@@ -388,4 +388,33 @@ const gaStrings = <String, String>{
   'Repetir esta música': 'Athsheinn an t-amhrán seo',
   'A mesma música, de novo e de novo.':
       'An t-amhrán céanna, arís agus arís eile.',
+  'Marshmallow de Unicórnio': 'Marshmallow Aonbheannaigh',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Bogha báistí pastail, scamaill bheaga agus a lán drithlíní.',
+  'Céu de Algodão': 'Spéir Chadáis',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Gorm leanbh, scamaill bhoga agus grian bheag chúthail.',
+  'Conchinha de Sereia': 'Sliogán Maighdine Mara',
+  'Água-marinha, conchinhas e pérolas.':
+      'Muirghorm, sliogáin bheaga agus péarlaí.',
+  'Algodão-Doce': 'Candaflas',
+  'Rosa e azul, como no parquinho.':
+      'Bándearg agus gorm, mar a bhíonn ag an aonach.',
+  'Chuva de Sakura': 'Cith Sakura',
+  'Pétalas de cerejeira e chá verde.': 'Peitil silíní agus tae glas.',
+  'Chocolate Quente': 'Seacláid The',
+  'Cacau, chantilly e marshmallow.': 'Cócó, uachtar coipthe agus marshmallows.',
+  'Limonada Rosa': 'Líomanáid Bhándearg',
+  'Limão-siciliano com morango.': 'Líomóid le sú talún.',
+  'Galáxia de Bolso': 'Réaltra Póca',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Mód dorcha: gorm oíche, pláinéid bheaga agus cian.',
+  'Matcha Latte': 'Matcha Latte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Glas matcha, bainne agus pónairí dearga milse.',
+  'Morceguinho Fofo': 'Ialtóg Bheag Ghleoite',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Mód dorcha: corcra, puimcín agus a lán gleoiteachta.',
+  '{n} temas': '{n} téama',
+  'Toque para ver os temas': 'Tapáil chun na téamaí a fheiceáil',
 };

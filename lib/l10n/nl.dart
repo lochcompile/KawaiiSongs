@@ -390,4 +390,31 @@ const nlStrings = <String, String>{
       'Als de wachtrij op is, begint het weer bij de eerste.',
   'Repetir esta música': 'Dit nummer herhalen',
   'A mesma música, de novo e de novo.': 'Hetzelfde nummer, steeds opnieuw.',
+  'Marshmallow de Unicórnio': 'Eenhoornmarshmallow',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastelregenboog, wolkjes en heel veel glitter.',
+  'Céu de Algodão': 'Wattenhemel',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Babyblauw, zachte wolkjes en een verlegen zonnetje.',
+  'Conchinha de Sereia': 'Zeemeerminschelp',
+  'Água-marinha, conchinhas e pérolas.': 'Aquamarijn, schelpjes en parels.',
+  'Algodão-Doce': 'Suikerspin',
+  'Rosa e azul, como no parquinho.': 'Roze en blauw, net als op de kermis.',
+  'Chuva de Sakura': 'Sakuraregen',
+  'Pétalas de cerejeira e chá verde.': 'Kersenbloesemblaadjes en groene thee.',
+  'Chocolate Quente': 'Warme Chocolademelk',
+  'Cacau, chantilly e marshmallow.': 'Cacao, slagroom en marshmallows.',
+  'Limonada Rosa': 'Roze Limonade',
+  'Limão-siciliano com morango.': 'Citroen met aardbei.',
+  'Galáxia de Bolso': 'Zakgalaxie',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Donkere modus: nachtblauw, planeetjes en cyaan.',
+  'Matcha Latte': 'Matcha Latte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matchagroen, melk en zoete rode bonen.',
+  'Morceguinho Fofo': 'Schattig Vleermuisje',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Donkere modus: paars, pompoen en heel veel schattigheid.',
+  '{n} temas': '{n} thema’s',
+  'Toque para ver os temas': 'Tik om de thema’s te zien',
 };

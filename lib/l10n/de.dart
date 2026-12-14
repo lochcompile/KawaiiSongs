@@ -389,4 +389,31 @@ const deStrings = <String, String>{
       'Wenn die Warteschlange endet, geht es zurück zum ersten Lied.',
   'Repetir esta música': 'Dieses Lied wiederholen',
   'A mesma música, de novo e de novo.': 'Dasselbe Lied, immer wieder.',
+  'Marshmallow de Unicórnio': 'Einhorn-Marshmallow',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastell-Regenbogen, Wölkchen und ganz viel Glitzer.',
+  'Céu de Algodão': 'Wattehimmel',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Babyblau, flauschige Wolken und eine schüchterne Sonne.',
+  'Conchinha de Sereia': 'Meerjungfrauen-Muschel',
+  'Água-marinha, conchinhas e pérolas.': 'Aquamarin, Muscheln und Perlen.',
+  'Algodão-Doce': 'Zuckerwatte',
+  'Rosa e azul, como no parquinho.': 'Rosa und Blau, wie auf dem Jahrmarkt.',
+  'Chuva de Sakura': 'Sakura-Regen',
+  'Pétalas de cerejeira e chá verde.': 'Kirschblütenblätter und grüner Tee.',
+  'Chocolate Quente': 'Heiße Schokolade',
+  'Cacau, chantilly e marshmallow.': 'Kakao, Sahne und Marshmallows.',
+  'Limonada Rosa': 'Pinke Limonade',
+  'Limão-siciliano com morango.': 'Zitrone mit Erdbeere.',
+  'Galáxia de Bolso': 'Taschengalaxie',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Dunkelmodus: Nachtblau, kleine Planeten und Cyan.',
+  'Matcha Latte': 'Matcha Latte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matchagrün, Milch und süße rote Bohnen.',
+  'Morceguinho Fofo': 'Süße Fledermaus',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Dunkelmodus: Lila, Kürbis und ganz viel Niedlichkeit.',
+  '{n} temas': '{n} Themen',
+  'Toque para ver os temas': 'Tippen, um die Themen zu sehen',
 };

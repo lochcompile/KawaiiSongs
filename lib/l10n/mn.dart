@@ -394,4 +394,31 @@ const mnStrings = <String, String>{
       'Дараалал дуусахад эхний дуу руу буцна.',
   'Repetir esta música': 'Энэ дууг давтах',
   'A mesma música, de novo e de novo.': 'Нэг л дуу, дахин дахин.',
+  'Marshmallow de Unicórnio': 'Ганцаар эвэрт зефир',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Пастел солонго, жижиг үүл, их гялалзсан.',
+  'Céu de Algodão': 'Хөвөн тэнгэр',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Цайвар цэнхэр, зөөлөн үүл, ичимхий нар.',
+  'Conchinha de Sereia': 'Лусын дагины хясаа',
+  'Água-marinha, conchinhas e pérolas.': 'Далайн ногоон, жижиг хясаа, сувд.',
+  'Algodão-Doce': 'Чихэр хөвөн',
+  'Rosa e azul, como no parquinho.': 'Ягаан, цэнхэр, баяр наадам шиг.',
+  'Chuva de Sakura': 'Сакурагийн бороо',
+  'Pétalas de cerejeira e chá verde.': 'Интоорын дэлбээ, ногоон цай.',
+  'Chocolate Quente': 'Халуун шоколад',
+  'Cacau, chantilly e marshmallow.': 'Какао, цөцгий, зефир.',
+  'Limonada Rosa': 'Ягаан нимбэгний ундаа',
+  'Limão-siciliano com morango.': 'Нимбэг, гүзээлзгэнэ.',
+  'Galáxia de Bolso': 'Халаасны од эрхис',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Харанхуй горим: шөнийн хөх, жижиг гараг, цэнхэр.',
+  'Matcha Latte': 'Матча латте',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Матча ногоон, сүү, чихэрлэг улаан буурцаг.',
+  'Morceguinho Fofo': 'Хөөрхөн сарьсан багваахай',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Харанхуй горим: нил ягаан, хулуу, их хөөрхөн.',
+  '{n} temas': '{n} загвар',
+  'Toque para ver os temas': 'Загваруудыг харахын тулд дарна уу',
 };

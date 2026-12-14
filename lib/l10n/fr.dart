@@ -390,4 +390,32 @@ const frStrings = <String, String>{
       'Quand la file est finie, ça revient à la première.',
   'Repetir esta música': 'Répéter cette chanson',
   'A mesma música, de novo e de novo.': 'La même chanson, encore et encore.',
+  'Marshmallow de Unicórnio': 'Guimauve de Licorne',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Arc-en-ciel pastel, petits nuages et plein de paillettes.',
+  'Céu de Algodão': 'Ciel de Coton',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Bleu bébé, nuages tout doux et un petit soleil timide.',
+  'Conchinha de Sereia': 'Coquillage de Sirène',
+  'Água-marinha, conchinhas e pérolas.':
+      'Aigue-marine, petits coquillages et perles.',
+  'Algodão-Doce': 'Barbe à Papa',
+  'Rosa e azul, como no parquinho.': 'Rose et bleu, comme à la fête foraine.',
+  'Chuva de Sakura': 'Pluie de Sakura',
+  'Pétalas de cerejeira e chá verde.': 'Pétales de cerisier et thé vert.',
+  'Chocolate Quente': 'Chocolat Chaud',
+  'Cacau, chantilly e marshmallow.': 'Cacao, chantilly et guimauves.',
+  'Limonada Rosa': 'Limonade Rose',
+  'Limão-siciliano com morango.': 'Citron et fraise.',
+  'Galáxia de Bolso': 'Galaxie de Poche',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Mode sombre : bleu nuit, petites planètes et cyan.',
+  'Matcha Latte': 'Matcha Latte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Vert matcha, petit lait et pâte de haricot rouge.',
+  'Morceguinho Fofo': 'Petite Chauve-Souris',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Mode sombre : violet, citrouille et plein de mignonnerie.',
+  '{n} temas': '{n} thèmes',
+  'Toque para ver os temas': 'Touche pour voir les thèmes',
 };

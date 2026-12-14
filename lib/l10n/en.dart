@@ -389,4 +389,32 @@ const enStrings = <String, String>{
       'When the queue ends, it goes back to the first song.',
   'Repetir esta música': 'Repeat this song',
   'A mesma música, de novo e de novo.': 'The same song, again and again.',
+  'Marshmallow de Unicórnio': 'Unicorn Marshmallow',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastel rainbow, little clouds and lots of sparkle.',
+  'Céu de Algodão': 'Cotton Sky',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Baby blue, fluffy clouds and a shy little sun.',
+  'Conchinha de Sereia': 'Mermaid Seashell',
+  'Água-marinha, conchinhas e pérolas.':
+      'Aquamarine, little shells and pearls.',
+  'Algodão-Doce': 'Cotton Candy',
+  'Rosa e azul, como no parquinho.': 'Pink and blue, like at the fair.',
+  'Chuva de Sakura': 'Sakura Shower',
+  'Pétalas de cerejeira e chá verde.': 'Cherry petals and green tea.',
+  'Chocolate Quente': 'Hot Cocoa',
+  'Cacau, chantilly e marshmallow.': 'Cocoa, whipped cream and marshmallows.',
+  'Limonada Rosa': 'Pink Lemonade',
+  'Limão-siciliano com morango.': 'Lemon with strawberry.',
+  'Galáxia de Bolso': 'Pocket Galaxy',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Dark mode: midnight blue, little planets and cyan.',
+  'Matcha Latte': 'Matcha Latte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matcha green, milk and sweet red bean.',
+  'Morceguinho Fofo': 'Cute Little Bat',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Dark mode: purple, pumpkin and lots of cuteness.',
+  '{n} temas': '{n} themes',
+  'Toque para ver os temas': 'Tap to see the themes',
 };

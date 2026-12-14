@@ -389,4 +389,31 @@ const esStrings = <String, String>{
       'Cuando termine la cola, vuelve a la primera.',
   'Repetir esta música': 'Repetir esta canción',
   'A mesma música, de novo e de novo.': 'La misma canción, una y otra vez.',
+  'Marshmallow de Unicórnio': 'Malvavisco de Unicornio',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Arcoíris pastel, nubecitas y mucho brillo.',
+  'Céu de Algodão': 'Cielo de Algodón',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Azul bebé, nubes esponjosas y un solecito tímido.',
+  'Conchinha de Sereia': 'Conchita de Sirena',
+  'Água-marinha, conchinhas e pérolas.': 'Aguamarina, conchitas y perlas.',
+  'Algodão-Doce': 'Algodón de Azúcar',
+  'Rosa e azul, como no parquinho.': 'Rosa y azul, como en la feria.',
+  'Chuva de Sakura': 'Lluvia de Sakura',
+  'Pétalas de cerejeira e chá verde.': 'Pétalos de cerezo y té verde.',
+  'Chocolate Quente': 'Chocolate Caliente',
+  'Cacau, chantilly e marshmallow.': 'Cacao, nata montada y malvaviscos.',
+  'Limonada Rosa': 'Limonada Rosa',
+  'Limão-siciliano com morango.': 'Limón con fresa.',
+  'Galáxia de Bolso': 'Galaxia de Bolsillo',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Modo oscuro: azul noche, planetitas y cian.',
+  'Matcha Latte': 'Matcha Latte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Verde matcha, lechita y dulce de judía roja.',
+  'Morceguinho Fofo': 'Murcielaguito Tierno',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Modo oscuro: morado, calabaza y mucha ternura.',
+  '{n} temas': '{n} temas',
+  'Toque para ver os temas': 'Toca para ver los temas',
 };

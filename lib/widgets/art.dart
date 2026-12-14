@@ -13,7 +13,8 @@ enum CritterKind {
   cat('gatinho'),
   bear('ursinho'),
   panda('pandinha'),
-  chick('pintinho');
+  chick('pintinho'),
+  unicorn('unicórnio');
 
   const CritterKind(this.label);
   final String label;
@@ -146,6 +147,15 @@ class CritterPainter extends CustomPainter {
   static const _dark = KawaiiPalette.eye;
   static const _chickHead = Color(0xFFFFF1B5);
   static const _beak = Color(0xFFFFB259);
+  static const _horn = Color(0xFFFFE89A);
+  static const _mane = [
+    Color(0xFFFFB3CF),
+    Color(0xFFFFD9A8),
+    Color(0xFFFFF1A0),
+    Color(0xFFBFEFCB),
+    Color(0xFFB8DCFF),
+    Color(0xFFD9C4FF),
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -238,6 +248,50 @@ class CritterPainter extends CustomPainter {
             stroke.strokeWidth = 2.3;
           }
         });
+      case CritterKind.unicorn:
+        ears(const Offset(24, 27), () {
+          // Orelhinhas pontudas e arredondadas.
+          shape(
+            Path()
+              ..moveTo(10, 26)
+              ..quadraticBezierTo(9, 15, 14, 12)
+              ..quadraticBezierTo(19, 16, 20, 21),
+          );
+          shape(
+            Path()
+              ..moveTo(38, 26)
+              ..quadraticBezierTo(39, 15, 34, 12)
+              ..quadraticBezierTo(29, 16, 28, 21),
+          );
+          canvas.drawPath(
+            tri(const [Offset(12.5, 22), Offset(14.2, 15.5), Offset(17, 20)]),
+            blush,
+          );
+          canvas.drawPath(
+            tri(const [Offset(35.5, 22), Offset(33.8, 15.5), Offset(31, 20)]),
+            blush,
+          );
+        });
+        // O chifre dourado, com listrinhas.
+        final horn = tri(const [
+          Offset(20.5, 19),
+          Offset(24, 2.5),
+          Offset(27.5, 19),
+        ]);
+        canvas.drawPath(horn, Paint()..color = _horn);
+        canvas.drawPath(horn, stroke);
+        canvas.drawPath(
+          Path()
+            ..moveTo(21.8, 14)
+            ..lineTo(26.2, 12)
+            ..moveTo(22.8, 9.5)
+            ..lineTo(25.3, 8.3),
+          Paint()
+            ..color = ink
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.4
+            ..strokeCap = StrokeCap.round,
+        );
       case CritterKind.chick:
         head = oval(24, 30, 16, 14);
         ears(const Offset(25, 17), () {
@@ -258,6 +312,21 @@ class CritterPainter extends CustomPainter {
       canvas.drawPath(head, stroke);
     } else {
       shape(head);
+    }
+    if (kind == CritterKind.unicorn) {
+      // A franjinha de arco-íris.
+      for (final (i, (x, y)) in const [
+        (14.5, 21.5),
+        (18.5, 19.2),
+        (23.0, 18.4),
+        (27.5, 18.8),
+        (31.5, 20.6),
+      ].indexed) {
+        final puff = oval(x, y, 3.6, 3.4);
+        canvas.drawPath(puff, Paint()..color = _mane[i]);
+        canvas.drawPath(puff, stroke..strokeWidth = 1.6);
+      }
+      stroke.strokeWidth = 2.3;
     }
     if (kind == CritterKind.panda) {
       for (final (x, a) in [(17.5, -20.0), (30.5, 20.0)]) {

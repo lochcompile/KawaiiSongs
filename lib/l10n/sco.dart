@@ -389,4 +389,31 @@ const scoStrings = <String, String>{
       'When the queue ends, it gangs back tae the first sang.',
   'Repetir esta música': 'Repeat this sang',
   'A mesma música, de novo e de novo.': 'The same sang, again an again.',
+  'Marshmallow de Unicórnio': 'Unicorn Marshmallow',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastel rainbow, wee cloods an hantles o glister.',
+  'Céu de Algodão': 'Cotton Lift',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Bairn blue, fluffy cloods an a blate wee sun.',
+  'Conchinha de Sereia': 'Mermaid Shell',
+  'Água-marinha, conchinhas e pérolas.': 'Aquamarine, wee shells an pearls.',
+  'Algodão-Doce': 'Candy Floss',
+  'Rosa e azul, como no parquinho.': 'Pink an blue, like at the shows.',
+  'Chuva de Sakura': 'Sakura Shouer',
+  'Pétalas de cerejeira e chá verde.': 'Cherry petals an green tea.',
+  'Chocolate Quente': 'Het Chocolate',
+  'Cacau, chantilly e marshmallow.': 'Cocoa, whippit cream an marshmallows.',
+  'Limonada Rosa': 'Pink Lemonade',
+  'Limão-siciliano com morango.': 'Lemon wi strawberry.',
+  'Galáxia de Bolso': 'Pooch Galaxy',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Daurk mode: midnicht blue, wee planets an cyan.',
+  'Matcha Latte': 'Matcha Latte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matcha green, milk an sweet reid bean.',
+  'Morceguinho Fofo': 'Wee Couthie Bat',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Daurk mode: purpie, pumpkin an hantles o cuteness.',
+  '{n} temas': '{n} themes',
+  'Toque para ver os temas': 'Tap tae see the themes',
 };

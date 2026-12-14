@@ -131,6 +131,13 @@ void main() {
     await pumpApp(tester, phone);
     await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
+    // Os temas ficam numa pastinha.
+    expect(find.text('Coelhinho da Meia-Noite'), findsNothing);
+    await tester.ensureVisible(find.text('Toque para ver os temas'));
+    await tester.tap(find.text('Toque para ver os temas'));
+    await tester.pumpAndSettle();
+    expect(find.text('15 temas'), findsOneWidget);
+    expect(find.text('Marshmallow de Unicórnio'), findsOneWidget);
     await tester.ensureVisible(find.text('Coelhinho da Meia-Noite'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Coelhinho da Meia-Noite'));
@@ -421,7 +428,10 @@ void main() {
     await tester.pumpAndSettle();
     // Fechada: nada de amontoado de idiomas.
     expect(find.text('English · inglês'), findsNothing);
-    expect(find.byIcon(Icons.folder_rounded), findsOneWidget);
+    expect(
+      find.byIcon(Icons.folder_rounded),
+      findsNWidgets(2),
+    ); // idiomas e temas
 
     await tester.tap(find.text('Toque para ver os idiomas'));
     await tester.pumpAndSettle();

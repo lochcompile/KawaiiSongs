@@ -388,4 +388,32 @@ const isStrings = <String, String>{
       'Þegar röðin klárast byrjar hún aftur á fyrsta laginu.',
   'Repetir esta música': 'Endurtaka þetta lag',
   'A mesma música, de novo e de novo.': 'Sama lagið, aftur og aftur.',
+  'Marshmallow de Unicórnio': 'Einhyrningasykurpúði',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastelregnbogi, lítil ský og mikið glitur.',
+  'Céu de Algodão': 'Bómullarhiminn',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Ljósblátt, mjúk ský og feimin lítil sól.',
+  'Conchinha de Sereia': 'Hafmeyjarskel',
+  'Água-marinha, conchinhas e pérolas.':
+      'Vatnsblátt, litlar skeljar og perlur.',
+  'Algodão-Doce': 'Kandífloss',
+  'Rosa e azul, como no parquinho.': 'Bleikt og blátt, eins og í tívolíinu.',
+  'Chuva de Sakura': 'Sakuraregn',
+  'Pétalas de cerejeira e chá verde.': 'Kirsuberjablöð og grænt te.',
+  'Chocolate Quente': 'Heitt kakó',
+  'Cacau, chantilly e marshmallow.': 'Kakó, rjómi og sykurpúðar.',
+  'Limonada Rosa': 'Bleikt límonaði',
+  'Limão-siciliano com morango.': 'Sítróna með jarðarberjum.',
+  'Galáxia de Bolso': 'Vasavetrarbraut',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Dökk stilling: næturblátt, litlar plánetur og blágrænt.',
+  'Matcha Latte': 'Matcha latte',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matcha-grænt, mjólk og sætar rauðar baunir.',
+  'Morceguinho Fofo': 'Krúttleg lítil leðurblaka',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Dökk stilling: fjólublátt, grasker og mikið krútt.',
+  '{n} temas': '{n} þemu',
+  'Toque para ver os temas': 'Ýttu til að sjá þemun',
 };

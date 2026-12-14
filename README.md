@@ -44,7 +44,7 @@ com músicas do Spotify e das suas pastas.**
 - **Playlists**: criar com ideias de nome e já sair pondo músicas (busca no Spotify e na biblioteca, com **+** e **✓**); capa com as capinhas das músicas, total de músicas e de tempo; **arrastar** para mudar a ordem, **deslizar** para tirar (com **Desfazer**), renomear e apagar; **Sugestões para esta playlist** com músicas parecidas; no **…** de uma música, o ✓ mostra em quais playlists ela já está
 - **Busca** na sua biblioteca e no Spotify ao mesmo tempo, com as buscas recentes à mão
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
-- **5 temas fofos** com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
+- **15 temas fofos** (guardadinhos numa pastinha em Ajustes) com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
 - **Visual kawaii com traço (*lineart*)**: caixas contornadas com sombra carimbada, fundo de bolinhas que desliza, rabisquinhos flutuando, polaroides com fita adesiva e janelinhas com barra de título; no player, o fundo puxa para a cor da capinha
 - **Capinhas**: a do Spotify quando a música é online; nas locais, uma cor pastel e um desenho (coração, estrela, nuvem, lua ou cereja)
 - **Bichinhos em traço** (coelhinha, gatinho, ursinho, pandinha e pintinho, desenhos originais) que piscam, mexem as orelhas e pulam enquanto a música toca; cada música ganha o seu, e o botão de tocar tem orelhinhas de coelho
@@ -84,7 +84,7 @@ Windows o KawaiiSongs toca as músicas do computador.
 O app do Spotify só conta a posição da música quando algo muda (pausa, pulo); entre uma notícia e
 outra o KawaiiSongs conta o tempo sozinho, para a letra andar junto.
 
-## Os 5 temas
+## Os 15 temas
 
 | # | Tema | Clima |
 |---|------|-------|
@@ -93,11 +93,21 @@ outra o KawaiiSongs conta o tempo sozinho, para a letra andar junto.
 | 3 | **Menta & Pêssego** | Verde-menta fresquinho com toques de pêssego |
 | 4 | **Bolinho de Mel** | Amarelo-manteiga, mel e pêssego |
 | 5 | **Coelhinho da Meia-Noite** | Modo escuro: céu roxo, estrelinhas e rosa neon |
+| 6 | **Marshmallow de Unicórnio** | Arco-íris pastel (bolinhas do fundo coloridas), nuvenzinhas e muito brilho. Tem um unicórnio de bichinho |
+| 7 | **Céu de Algodão** | Azul-bebê, nuvens fofinhas e um solzinho tímido |
+| 8 | **Conchinha de Sereia** | Água-marinha, conchinhas e pérolas |
+| 9 | **Algodão-Doce** | Rosa e azul, como no parquinho |
+| 10 | **Chuva de Sakura** | Pétalas de cerejeira e chá verde |
+| 11 | **Chocolate Quente** | Cacau, chantilly e marshmallow |
+| 12 | **Limonada Rosa** | Limão-siciliano com morango |
+| 13 | **Galáxia de Bolso** | Modo escuro: azul-noite, planetinhas e ciano |
+| 14 | **Matcha Latte** | Verde matcha, leitinho e doce de feijão |
+| 15 | **Morceguinho Fofo** | Modo escuro: roxo, abóbora e muita fofura |
 
 Há um protótipo interativo (abra no navegador, troque de tema e toque nas músicas) em
 [`docs/prototipo/index.html`](docs/prototipo/index.html), mockups em [`docs/mockups`](docs/mockups) e
 capturas do app de verdade em [`docs/screenshots`](docs/screenshots). As cores ficam em
-[`lib/theme/kawaii_theme.dart`](lib/theme/kawaii_theme.dart): para criar um sexto tema, copie um
+[`lib/theme/kawaii_theme.dart`](lib/theme/kawaii_theme.dart): para criar mais um tema, copie um
 `KawaiiPalette`, mude as cores e coloque-o em `KawaiiThemes.all`.
 
 ## Baixar
@@ -159,7 +169,7 @@ são **copiadas** para a pasta do app. No Windows elas são tocadas de onde est�
 ```
 lib/
   main.dart                    # liga tudo (Provider)
-  theme/kawaii_theme.dart      # os 5 temas e as fontes
+  theme/kawaii_theme.dart      # os 15 temas e as fontes
   models/song.dart             # música, leitura do nome do arquivo, capinha
   models/music.dart            # álbum, artista, playlist e busca do catálogo
   services/

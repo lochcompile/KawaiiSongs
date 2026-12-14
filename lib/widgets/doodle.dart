@@ -76,6 +76,7 @@ class _KawaiiBackdropState extends State<KawaiiBackdrop>
               painter: _DotsPainter(
                 bg: bg,
                 dot: p.dot,
+                rainbow: p.rainbow,
                 doodle: widget.doodles ? p.ink.withValues(alpha: 0.5) : null,
                 t: _c.value,
               ),
@@ -94,9 +95,11 @@ class _DotsPainter extends CustomPainter {
     required this.dot,
     required this.doodle,
     required this.t,
+    this.rainbow,
   });
   final Color bg;
   final Color dot;
+  final List<Color>? rainbow;
   final Color? doodle;
   final double t;
 
@@ -107,8 +110,16 @@ class _DotsPainter extends CustomPainter {
     canvas.drawRect(Offset.zero & size, Paint()..color = bg);
     final dx = (t * 240) % _gap, dy = (t * 120) % _gap;
     final paint = Paint()..color = dot;
-    for (var y = -_gap + dy; y < size.height + _gap; y += _gap) {
-      for (var x = -_gap + dx; x < size.width + _gap; x += _gap) {
+    final colors = rainbow;
+    // Faixas em diagonal que andam junto com as bolinhas.
+    final shift = ((t * 240) ~/ _gap) + ((t * 120) ~/ _gap);
+    var row = 0;
+    for (var y = -_gap + dy; y < size.height + _gap; y += _gap, row++) {
+      var col = 0;
+      for (var x = -_gap + dx; x < size.width + _gap; x += _gap, col++) {
+        if (colors != null && colors.isNotEmpty) {
+          paint.color = colors[(row + col - shift) % colors.length];
+        }
         canvas.drawCircle(Offset(x, y), 3.6, paint);
       }
     }
@@ -139,7 +150,11 @@ class _DotsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DotsPainter old) =>
-      old.t != t || old.bg != bg || old.dot != dot || old.doodle != doodle;
+      old.t != t ||
+      old.bg != bg ||
+      old.dot != dot ||
+      old.doodle != doodle ||
+      old.rainbow != rainbow;
 }
 
 enum Doodle { heart, star, note, spark, pencil }

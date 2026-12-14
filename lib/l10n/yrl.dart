@@ -389,4 +389,32 @@ const yrlStrings = <String, String>{
       'Sasawa upaĩ ramé, usuí yuíri purasei ipiranga waá upé.',
   'Repetir esta música': 'Repurasei yuíri kwá purasei',
   'A mesma música, de novo e de novo.': 'Yepé purasei, yuíri asui yuíri.',
+  'Marshmallow de Unicórnio': 'Unikoniu marshmallow',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Arkuíri pastel, iwákũ mirĩ asui reté uberaba.',
+  'Céu de Algodão': 'Iwaka amandiyu',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Sũiwa mirĩ, iwákũ puranga asui kwarasi mirĩ uyumuxĩ waá.',
+  'Conchinha de Sereia': 'Sereia yapuruna',
+  'Água-marinha, conchinhas e pérolas.':
+      'Sũiwa paranã, yapuruna mirĩ asui puirú.',
+  'Algodão-Doce': 'Amandiyu sé',
+  'Rosa e azul, como no parquinho.': 'Piranga mirĩ asui sũiwa, festa upé yawé.',
+  'Chuva de Sakura': 'Sakura amana',
+  'Pétalas de cerejeira e chá verde.': 'Sakura putira asui kaá sũiwa.',
+  'Chocolate Quente': 'Chokolati sakú',
+  'Cacau, chantilly e marshmallow.': 'Kakau, kamby kirá asui marshmallow.',
+  'Limonada Rosa': 'Limunada piranga',
+  'Limão-siciliano com morango.': 'Limã muranguĩ irumu.',
+  'Galáxia de Bolso': 'Yasitata itá pirasá upé',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Pituna yawé: sũiwa pituna, planeta mirĩ asui sũiwa sikiri.',
+  'Matcha Latte': 'Matcha kamby irumu',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matcha sũiwa, kamby asui kumandá piranga sé.',
+  'Morceguinho Fofo': 'Andirá mirĩ puranga',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Pituna yawé: lilás, yurumũ asui reté purangasawa.',
+  '{n} temas': '{n} pinima',
+  'Toque para ver os temas': 'Repuka remaã arama pinima itá',
 };
