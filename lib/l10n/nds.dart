@@ -426,4 +426,7 @@ const ndsStrings = <String, String>{
       'Düster Modus: lila, Kürbis un feel Söitigkeit.',
   '{n} temas': '{n} Themen',
   'Toque para ver os temas': 'Drück, üm dai Themen tau seien',
+  'Ver álbum': 'Album seien',
+  'Não achei o álbum desta música.':
+      'Ik heb dat Album fan dit Leid nich funnen.',
 };

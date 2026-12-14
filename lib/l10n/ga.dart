@@ -427,4 +427,6 @@ const gaStrings = <String, String>{
       'Mód dorcha: corcra, puimcín agus a lán gleoiteachta.',
   '{n} temas': '{n} téama',
   'Toque para ver os temas': 'Tapáil chun na téamaí a fheiceáil',
+  'Ver álbum': 'Féach ar an albam',
+  'Não achei o álbum desta música.': 'Níor aimsigh mé albam an amhráin seo.',
 };

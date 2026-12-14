@@ -410,4 +410,6 @@ const jaStrings = <String, String>{
   'Modo escuro: roxo, abóbora e muita fofura.': 'ダークモード：むらさき、かぼちゃ、かわいさいっぱい。',
   '{n} temas': '{n}このテーマ',
   'Toque para ver os temas': 'タップしてテーマを見る',
+  'Ver álbum': 'アルバムを見る',
+  'Não achei o álbum desta música.': 'この曲のアルバムが見つかりませんでした。',
 };

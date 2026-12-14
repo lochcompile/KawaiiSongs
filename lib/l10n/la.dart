@@ -426,4 +426,6 @@ const laStrings = <String, String>{
       'Modus obscurus: purpureum, cucurbita et multa bellitudo.',
   '{n} temas': '{n} themata',
   'Toque para ver os temas': 'Tange ut themata videas',
+  'Ver álbum': 'Album vide',
+  'Não achei o álbum desta música.': 'Album huius carminis non inveni.',
 };

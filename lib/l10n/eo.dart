@@ -425,4 +425,6 @@ const eoStrings = <String, String>{
       'Malhela reĝimo: purpuro, kukurbo kaj multe da ĉarmo.',
   '{n} temas': '{n} etosoj',
   'Toque para ver os temas': 'Tuŝu por vidi la etosojn',
+  'Ver álbum': 'Vidi albumon',
+  'Não achei o álbum desta música.': 'Mi ne trovis la albumon de ĉi tiu kanto.',
 };

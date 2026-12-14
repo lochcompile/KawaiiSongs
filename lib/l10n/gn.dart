@@ -426,4 +426,6 @@ const gnStrings = <String, String>{
       'Pytũ: lila, andai ha heta porã.',
   '{n} temas': '{n} sa\'y',
   'Toque para ver os temas': 'Ejopy ehecha hag̃ua sa\'ykuéra',
+  'Ver álbum': 'Ehecha álbum',
+  'Não achei o álbum desta música.': 'Ndajuhúi ko purahéi álbum.',
 };

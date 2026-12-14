@@ -427,4 +427,6 @@ const faStrings = <String, String>{
       'حالت تاریک: بنفش، کدو تنبل و کلی بامزگی.',
   '{n} temas': '{n} پوسته',
   'Toque para ver os temas': 'بزن تا پوسته‌ها را ببینی',
+  'Ver álbum': 'دیدن آلبوم',
+  'Não achei o álbum desta música.': 'آلبوم این آهنگ را پیدا نکردم.',
 };

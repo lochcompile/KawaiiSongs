@@ -428,4 +428,7 @@ const frStrings = <String, String>{
       'Mode sombre : violet, citrouille et plein de mignonnerie.',
   '{n} temas': '{n} thèmes',
   'Toque para ver os temas': 'Touche pour voir les thèmes',
+  'Ver álbum': 'Voir l\'album',
+  'Não achei o álbum desta música.':
+      'Je n\'ai pas trouvé l\'album de cette chanson.',
 };

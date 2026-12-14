@@ -423,4 +423,6 @@ const roStrings = <String, String>{
       'Mod întunecat: mov, dovleac și multă drăgălășenie.',
   '{n} temas': '{n} teme',
   'Toque para ver os temas': 'Atinge ca să vezi temele',
+  'Ver álbum': 'Vezi albumul',
+  'Não achei o álbum desta música.': 'Nu am găsit albumul acestei melodii.',
 };

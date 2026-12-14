@@ -423,4 +423,6 @@ const heStrings = <String, String>{
       'מצב כהה: סגול, דלעת והמון חמידות.',
   '{n} temas': '{n} ערכות נושא',
   'Toque para ver os temas': 'לחיצה להצגת ערכות הנושא',
+  'Ver álbum': 'לאלבום',
+  'Não achei o álbum desta música.': 'לא מצאתי את האלבום של השיר הזה.',
 };

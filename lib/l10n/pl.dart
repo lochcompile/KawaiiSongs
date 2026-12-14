@@ -426,4 +426,6 @@ const plStrings = <String, String>{
       'Tryb ciemny: fiolet, dynia i mnóstwo słodkości.',
   '{n} temas': '{n} motywów',
   'Toque para ver os temas': 'Dotknij, żeby zobaczyć motywy',
+  'Ver álbum': 'Zobacz album',
+  'Não achei o álbum desta música.': 'Nie znalazłam albumu tego utworu.',
 };

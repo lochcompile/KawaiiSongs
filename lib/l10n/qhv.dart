@@ -423,4 +423,6 @@ const qhvStrings = <String, String>{
       'Modo escuro: roxo, abóbora e muita fofura.',
   '{n} temas': '{n} temas',
   'Toque para ver os temas': 'Toque para ver os temas',
+  'Ver álbum': 'Ver álbum',
+  'Não achei o álbum desta música.': 'Não achei o álbum desta música.',
 };

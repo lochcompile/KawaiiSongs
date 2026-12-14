@@ -426,4 +426,6 @@ const ruStrings = <String, String>{
       'Тёмный режим: фиолетовый, тыква и много милоты.',
   '{n} temas': 'Тем: {n}',
   'Toque para ver os temas': 'Нажмите, чтобы увидеть темы',
+  'Ver álbum': 'Открыть альбом',
+  'Não achei o álbum desta música.': 'Не удалось найти альбом этой песни.',
 };

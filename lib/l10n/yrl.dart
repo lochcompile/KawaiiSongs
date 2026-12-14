@@ -427,4 +427,6 @@ const yrlStrings = <String, String>{
       'Pituna yawé: lilás, yurumũ asui reté purangasawa.',
   '{n} temas': '{n} pinima',
   'Toque para ver os temas': 'Repuka remaã arama pinima itá',
+  'Ver álbum': 'Umã álbum',
+  'Não achei o álbum desta música.': 'Ti arikuntai kuá purasei álbum.',
 };

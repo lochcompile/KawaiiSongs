@@ -431,4 +431,6 @@ const mnStrings = <String, String>{
       'Харанхуй горим: нил ягаан, хулуу, их хөөрхөн.',
   '{n} temas': '{n} загвар',
   'Toque para ver os temas': 'Загваруудыг харахын тулд дарна уу',
+  'Ver álbum': 'Цомгийг харах',
+  'Não achei o álbum desta música.': 'Энэ дууны цомгийг олсонгүй.',
 };

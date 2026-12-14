@@ -426,4 +426,6 @@ const ltStrings = <String, String>{
       'Tamsus režimas: violetinė, moliūgas ir daug mielumo.',
   '{n} temas': 'Temų: {n}',
   'Toque para ver os temas': 'Paliesk, kad pamatytum temas',
+  'Ver álbum': 'Žiūrėti albumą',
+  'Não achei o álbum desta música.': 'Neradau šios dainos albumo.',
 };

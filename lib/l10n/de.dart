@@ -426,4 +426,7 @@ const deStrings = <String, String>{
       'Dunkelmodus: Lila, Kürbis und ganz viel Niedlichkeit.',
   '{n} temas': '{n} Themen',
   'Toque para ver os temas': 'Tippen, um die Themen zu sehen',
+  'Ver álbum': 'Album ansehen',
+  'Não achei o álbum desta música.':
+      'Ich habe das Album zu diesem Song nicht gefunden.',
 };

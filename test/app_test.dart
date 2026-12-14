@@ -275,6 +275,55 @@ void main() {
     expect(find.byType(ArtistScreen), findsOneWidget);
   });
 
+  testWidgets('player: tocar no título abre o álbum da música', (tester) async {
+    final song = Song.online(
+      videoId: 'spotify:track:1',
+      title: 'Mon amie la rose',
+      artist: 'Françoise Hardy',
+    );
+    final online = FakeOnline()
+      ..albums = {
+        'spotify:track:1': const MusicItem(
+          kind: MusicKind.album,
+          title: 'Mon amie la rose (álbum)',
+          browseId: 'spotify:album:rose',
+        ),
+      }
+      ..pages = {
+        'spotify:album:rose': MusicPage(
+          title: 'Mon amie la rose (álbum)',
+          songs: [song],
+        ),
+      };
+    await pumpApp(tester, phone, online: online, spotify: FakeRemote());
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    ctx.read<PlayerService>().playQueue([song]);
+    Navigator.of(ctx)
+        .push(MaterialPageRoute<void>(builder: (_) => const PlayerPage()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(AlbumLink).first);
+    await tester.pumpAndSettle();
+    expect(online.albumsAsked, ['spotify:track:1']);
+    expect(online.browsed, ['spotify:album:rose']);
+    expect(find.byType(MusicPageScreen), findsOneWidget);
+
+    // Sem álbum: avisa com carinho e não sai do lugar.
+    Navigator.of(tester.element(find.byType(MusicPageScreen))).pop();
+    await tester.pumpAndSettle();
+    online.albums = {};
+    final other = Song.online(
+      videoId: 'spotify:track:2',
+      title: 'Sem álbum',
+      artist: 'Alguém',
+    );
+    ctx.read<PlayerService>().playQueue([other]);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(AlbumLink).first);
+    await tester.pumpAndSettle();
+    expect(find.text('Não achei o álbum desta música.'), findsOneWidget);
+    expect(find.byType(MusicPageScreen), findsNothing);
+  });
+
   testWidgets('página do artista: populares, curtidas, seguir e discografia', (
     tester,
   ) async {

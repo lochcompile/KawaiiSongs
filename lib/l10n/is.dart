@@ -426,4 +426,6 @@ const isStrings = <String, String>{
       'Dökk stilling: fjólublátt, grasker og mikið krútt.',
   '{n} temas': '{n} þemu',
   'Toque para ver os temas': 'Ýttu til að sjá þemun',
+  'Ver álbum': 'Sjá plötu',
+  'Não achei o álbum desta música.': 'Ég fann ekki plötuna með þessu lagi.',
 };

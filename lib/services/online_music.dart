@@ -33,5 +33,8 @@ abstract class OnlineMusic {
   /// O endereço da página do artista com esse nome (null se não achar).
   Future<String?> findArtist(String name);
 
+  /// O álbum (ou single, EP) de uma música online (null se não achar).
+  Future<MusicItem?> albumOf(String songId);
+
   void dispose() {}
 }

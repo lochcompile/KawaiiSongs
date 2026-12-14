@@ -427,4 +427,7 @@ const yiStrings = <String, String>{
       'טונקעלע מאָדע: לילאַ, קירבעס און אַ סך זיסקייט.',
   '{n} temas': '{n} טעמעס',
   'Toque para ver os temas': 'דריק צו זען די טעמעס',
+  'Ver álbum': 'זען דעם אַלבאָם',
+  'Não achei o álbum desta música.':
+      'כ׳האָב נישט געפֿונען דעם אַלבאָם פֿון דעם ליד.',
 };

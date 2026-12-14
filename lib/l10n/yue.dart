@@ -401,4 +401,6 @@ const yueStrings = <String, String>{
   'Modo escuro: roxo, abóbora e muita fofura.': '深色模式：紫色、南瓜同滿滿嘅可愛。',
   '{n} temas': '{n} 個主題',
   'Toque para ver os temas': '撳一下睇主題',
+  'Ver álbum': '睇專輯',
+  'Não achei o álbum desta música.': '搵唔到呢首歌嘅專輯。',
 };

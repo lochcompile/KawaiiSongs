@@ -411,4 +411,6 @@ const koStrings = <String, String>{
   'Modo escuro: roxo, abóbora e muita fofura.': '다크 모드: 보라, 호박, 귀여움 가득.',
   '{n} temas': '테마 {n}개',
   'Toque para ver os temas': '눌러서 테마 보기',
+  'Ver álbum': '앨범 보기',
+  'Não achei o álbum desta música.': '이 노래의 앨범을 찾지 못했어요.',
 };

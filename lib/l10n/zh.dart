@@ -401,4 +401,6 @@ const zhStrings = <String, String>{
   'Modo escuro: roxo, abóbora e muita fofura.': '深色模式：紫色、南瓜和满满的可爱。',
   '{n} temas': '{n} 个主题',
   'Toque para ver os temas': '点一下查看主题',
+  'Ver álbum': '查看专辑',
+  'Não achei o álbum desta música.': '没找到这首歌的专辑。',
 };

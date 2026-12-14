@@ -154,10 +154,8 @@ class PlayerPage extends StatelessWidget {
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                             children: [
-                                              Text(
-                                                s.title,
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
+                                              AlbumLink(
+                                                song: s,
                                                 style: kStyle(
                                                   21,
                                                   weight: 600,

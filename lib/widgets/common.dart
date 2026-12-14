@@ -9,6 +9,7 @@ import '../services/settings_service.dart';
 import '../theme/kawaii_theme.dart';
 import 'art.dart';
 import 'doodle.dart';
+import 'music_widgets.dart' show canBrowseSong, openArtist, openSongAlbum;
 
 /// Botão redondo só com ícone (sempre com dica/rótulo para acessibilidade).
 class RoundIconButton extends StatelessWidget {
@@ -381,6 +382,7 @@ class SongMenuButton extends StatelessWidget {
     final lib = context.read<LibraryService>();
     final liked = lib.isLiked(song);
     final inLibrary = !song.isOnline && lib.byId(song.id) != null;
+    final browse = canBrowseSong(context, song);
     return PopupMenuButton<String>(
       tooltip: context.tr('Mais opções'),
       iconSize: 22,
@@ -407,6 +409,10 @@ class SongMenuButton extends StatelessWidget {
             showCuteSnack(context, context.tr('Adicionada à fila!'));
           case 'playlist':
             await showAddToPlaylist(context, song);
+          case 'album':
+            await openSongAlbum(context, song);
+          case 'artist':
+            openArtist(context, song.artist);
           case 'unlist':
             lib.removeFromPlaylist(playlist!, song);
           case 'remove':
@@ -432,6 +438,14 @@ class SongMenuButton extends StatelessWidget {
           value: 'playlist',
           child: Text(context.tr('Pôr numa playlist')),
         ),
+        if (browse) ...[
+          PopupMenuItem(value: 'album', child: Text(context.tr('Ver álbum'))),
+          if (song.artist != Song.unknownArtist)
+            PopupMenuItem(
+              value: 'artist',
+              child: Text(context.tr('Ver artista')),
+            ),
+        ],
         if (playlist != null)
           PopupMenuItem(
             value: 'unlist',

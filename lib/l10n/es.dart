@@ -426,4 +426,6 @@ const esStrings = <String, String>{
       'Modo oscuro: morado, calabaza y mucha ternura.',
   '{n} temas': '{n} temas',
   'Toque para ver os temas': 'Toca para ver los temas',
+  'Ver álbum': 'Ver álbum',
+  'Não achei o álbum desta música.': 'No encontré el álbum de esta canción.',
 };

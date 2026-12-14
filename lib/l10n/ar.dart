@@ -419,4 +419,6 @@ const arStrings = <String, String>{
       'الوضع الداكن: بنفسجي، يقطين وكثير من اللطافة.',
   '{n} temas': '{n} سمة',
   'Toque para ver os temas': 'اضغط لعرض السمات',
+  'Ver álbum': 'عرض الألبوم',
+  'Não achei o álbum desta música.': 'لم أجد ألبوم هذه الأغنية.',
 };

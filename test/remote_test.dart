@@ -721,6 +721,35 @@ void main() {
       expect(pl.songs.single.title, 'Style');
     });
 
+    test(
+      'o álbum de uma música (e guarda para não perguntar de novo)',
+      () async {
+        final c = SpotifyCatalog(make());
+        replies['/v1/tracks/blank'] = {
+          ...track('blank', 'Blank Space'),
+          'album': {
+            'uri': 'spotify:album:1989',
+            'name': '1989',
+            'album_type': 'album',
+            'release_date': '2014-10-27',
+            'artists': [
+              {'name': 'Taylor Swift'},
+            ],
+          },
+        };
+        final album = await c.albumOf('spotify:track:blank');
+        expect(album?.browseId, 'spotify:album:1989');
+        expect(album?.title, '1989');
+        expect(album?.subtitle, 'Taylor Swift • 2014');
+        asked.clear();
+        await c.albumOf('spotify:track:blank');
+        expect(asked, isEmpty);
+        // Sem álbum na resposta: null.
+        replies['/v1/tracks/solta'] = {'name': 'Solta'};
+        expect(await c.albumOf('spotify:track:solta'), isNull);
+      },
+    );
+
     test('artista pelo nome, página dele e parecidas (Descobrir)', () async {
       final c = SpotifyCatalog(make());
       expect(

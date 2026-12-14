@@ -428,4 +428,6 @@ const itStrings = <String, String>{
       'Modalità scura: viola, zucca e tanta dolcezza.',
   '{n} temas': '{n} temi',
   'Toque para ver os temas': 'Tocca per vedere i temi',
+  'Ver álbum': 'Vedi l\'album',
+  'Não achei o álbum desta música.': 'Non ho trovato l\'album di questo brano.',
 };

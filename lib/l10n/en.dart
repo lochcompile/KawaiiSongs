@@ -427,4 +427,6 @@ const enStrings = <String, String>{
       'Dark mode: purple, pumpkin and lots of cuteness.',
   '{n} temas': '{n} themes',
   'Toque para ver os temas': 'Tap to see the themes',
+  'Ver álbum': 'See album',
+  'Não achei o álbum desta música.': 'I couldn\'t find this song\'s album.',
 };

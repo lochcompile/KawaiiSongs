@@ -429,4 +429,7 @@ const svStrings = <String, String>{
       'Mörkt läge: lila, pumpa och massor av gullighet.',
   '{n} temas': '{n} teman',
   'Toque para ver os temas': 'Tryck för att se teman',
+  'Ver álbum': 'Visa album',
+  'Não achei o álbum desta música.':
+      'Jag hittade inte albumet till den här låten.',
 };

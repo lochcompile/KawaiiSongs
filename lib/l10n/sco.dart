@@ -426,4 +426,6 @@ const scoStrings = <String, String>{
       'Daurk mode: purpie, pumpkin an hantles o cuteness.',
   '{n} temas': '{n} themes',
   'Toque para ver os temas': 'Tap tae see the themes',
+  'Ver álbum': 'See album',
+  'Não achei o álbum desta música.': 'A couldnae find this sang\'s album.',
 };

@@ -203,6 +203,18 @@ class FakeOnline implements OnlineMusic {
     return artists[name];
   }
 
+  /// O álbum de cada música (pelo id do Spotify).
+  Map<String, MusicItem> albums = {};
+  final List<String> albumsAsked = [];
+
+  @override
+  Future<MusicItem?> albumOf(String songId) async {
+    albumsAsked.add(songId);
+    await Future<void>.delayed(delay);
+    if (fail) throw Exception('sem internet');
+    return albums[songId];
+  }
+
   @override
   void dispose() {}
 }

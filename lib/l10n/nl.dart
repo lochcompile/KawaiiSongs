@@ -427,4 +427,7 @@ const nlStrings = <String, String>{
       'Donkere modus: paars, pompoen en heel veel schattigheid.',
   '{n} temas': '{n} thema’s',
   'Toque para ver os temas': 'Tik om de thema’s te zien',
+  'Ver álbum': 'Album bekijken',
+  'Não achei o álbum desta música.':
+      'Ik kon het album van dit nummer niet vinden.',
 };

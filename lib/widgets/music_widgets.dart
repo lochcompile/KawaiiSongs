@@ -109,6 +109,63 @@ class ArtistLink extends StatelessWidget {
   }
 }
 
+/// Abre o álbum (ou single, EP) da música, como no Spotify.
+Future<void> openSongAlbum(BuildContext context, Song song) async {
+  final online = context.read<OnlineMusic?>();
+  final id = song.videoId;
+  if (online == null || id == null) return;
+  MusicItem? album;
+  try {
+    album = await online.albumOf(id);
+  } catch (_) {
+    album = null;
+  }
+  if (!context.mounted) return;
+  if (album?.browseId == null) {
+    showCuteSnack(context, context.tr('Não achei o álbum desta música.'));
+    return;
+  }
+  openMusicItem(context, album!);
+}
+
+/// Pode abrir o álbum ou o artista desta música (online, com o catálogo).
+bool canBrowseSong(BuildContext context, Song song) =>
+    song.isOnline && context.read<OnlineMusic?>() != null;
+
+/// O título da música: tocando nele, abre o álbum dela (só das músicas
+/// online, quando há o catálogo do Spotify).
+class AlbumLink extends StatelessWidget {
+  const AlbumLink({
+    super.key,
+    required this.song,
+    required this.style,
+    this.maxLines = 2,
+  });
+  final Song song;
+  final TextStyle style;
+  final int maxLines;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Text(
+      song.title,
+      maxLines: maxLines,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
+    if (!canBrowseSong(context, song)) return text;
+    return Semantics(
+      link: true,
+      label: context.tr('Ver álbum'),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => openSongAlbum(context, song),
+        child: text,
+      ),
+    );
+  }
+}
+
 /// Abre um álbum, artista ou playlist.
 void openMusicItem(BuildContext context, MusicItem item) {
   if (item.browseId == null) return;

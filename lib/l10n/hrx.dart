@@ -423,4 +423,7 @@ const hrxStrings = <String, String>{
       'Tunkler Modus: lila, Kerbis un viel Siesichkeit.',
   '{n} temas': '{n} Theme',
   'Toque para ver os temas': 'Trick for tie Theme zu siehn',
+  'Ver álbum': 'Album siehn',
+  'Não achei o álbum desta música.':
+      'Ich hon tes Album vun tem Liid net kefun.',
 };

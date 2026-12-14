@@ -425,4 +425,6 @@ const etStrings = <String, String>{
       'Tume režiim: lilla, kõrvits ja palju armsust.',
   '{n} temas': '{n} teemat',
   'Toque para ver os temas': 'Puuduta, et teemasid näha',
+  'Ver álbum': 'Vaata albumit',
+  'Não achei o álbum desta música.': 'Ma ei leidnud selle laulu albumit.',
 };

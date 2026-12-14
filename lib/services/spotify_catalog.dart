@@ -66,6 +66,23 @@ class SpotifyCatalog implements OnlineMusic {
     return hit?.browseId;
   }
 
+  final _albums = <String, MusicItem?>{};
+
+  @override
+  Future<MusicItem?> albumOf(String songId) async {
+    final id = songId.split(':').last;
+    if (_albums.containsKey(id)) return _albums[id];
+    final track = await _remote.webGet('/v1/tracks/$id', {
+      'market': 'from_token',
+    });
+    final album = _albumItem(track['album']);
+    appLog.add(
+      'Spotify',
+      'álbum da música $id: ${album?.browseId ?? 'não achei'}',
+    );
+    return _albums[id] = album;
+  }
+
   /// Músicas do mesmo artista (o Spotify não deixa apps novos usarem as
   /// recomendações dele).
   /// Parecidas com [songId], para o rádio e o Descobrir. Mistura o artista

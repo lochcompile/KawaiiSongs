@@ -422,4 +422,6 @@ const hyStrings = <String, String>{
       'Մուգ ռեժիմ՝ մանուշակագույն, դդում և շատ սիրունություն։',
   '{n} temas': '{n} թեմա',
   'Toque para ver os temas': 'Սեղմիր՝ թեմաները տեսնելու համար',
+  'Ver álbum': 'Տեսնել ալբոմը',
+  'Não achei o álbum desta música.': 'Այս երգի ալբոմը չգտա։',
 };

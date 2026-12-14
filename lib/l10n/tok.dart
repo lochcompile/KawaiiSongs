@@ -428,4 +428,7 @@ const tokStrings = <String, String>{
       'nasin pimeja: laso loje, kili suli jelo, suwi mute.',
   '{n} temas': 'kule {n}',
   'Toque para ver os temas': 'o pilin tawa lukin e kule',
+  'Ver álbum': 'o lukin e kulupu musi',
+  'Não achei o álbum desta música.':
+      'mi ken ala alasa e kulupu musi pi kalama ni.',
 };
