@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -12,6 +13,7 @@ import 'package:kawaii_songs/services/online_music.dart';
 import 'package:kawaii_songs/services/spotify_catalog.dart';
 import 'package:kawaii_songs/services/spotify_remote.dart';
 import 'package:kawaii_songs/l10n/l10n.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
 
@@ -62,6 +64,18 @@ class FakeBridge implements SpotifyBridge {
   Future<void> connect(String clientId) async {
     log.add('connect $clientId');
     if (connectFails) throw Exception('AUTHENTICATION_SERVICE_UNAVAILABLE');
+  }
+
+  /// O que o login (PKCE) devolve; sem nada, uma chave simples.
+  SpotifyGrant Function()? grant;
+  int logins = 0;
+
+  @override
+  Future<SpotifyGrant> authorize(String clientId) async {
+    logins++;
+    await Future<void>.delayed(Duration.zero);
+    return grant?.call() ??
+        SpotifyGrant(accessToken: 'tok${++tokens}', expiresIn: 3600);
   }
 
   @override
@@ -628,6 +642,168 @@ void main() {
 
       final songsOnly = await c.search('blank');
       expect(songsOnly.first.videoId, 'spotify:track:blank');
+    });
+  });
+
+  group('sessão do Spotify que dura', () {
+    late FakeBridge bridge;
+    late Clock clock;
+    late SharedPreferences prefs;
+    late List<Map<String, String>> tokenCalls;
+    late List<String?> bearers;
+    var renewStatus = 200;
+    var n = 0;
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      prefs = await SharedPreferences.getInstance();
+      bridge = FakeBridge()
+        ..grant = () => const SpotifyGrant(code: 'c0de', verifier: 'v3r');
+      clock = Clock();
+      tokenCalls = [];
+      bearers = [];
+      renewStatus = 200;
+      n = 0;
+    });
+
+    SpotifyRemote make({String id = 'cid'}) => SpotifyRemote(
+      clientId: () => id,
+      bridge: bridge,
+      prefs: prefs,
+      clock: clock.call,
+      client: MockClient((req) async {
+        if (req.url.host == 'accounts.spotify.com') {
+          final body = req.bodyFields;
+          tokenCalls.add(body);
+          if (body['grant_type'] == 'refresh_token' && renewStatus != 200) {
+            return http.Response('{"error":"invalid_grant"}', renewStatus);
+          }
+          n++;
+          return http.Response(
+            jsonEncode({
+              'access_token': 'acc$n',
+              'expires_in': 3600,
+              // A renovação às vezes não manda outra: fica a de antes.
+              if (body['grant_type'] == 'authorization_code')
+                'refresh_token': 'ref$n',
+            }),
+            200,
+          );
+        }
+        bearers.add(req.headers['Authorization']);
+        return http.Response.bytes(
+          utf8.encode(
+            jsonEncode({'display_name': 'Irmã', 'product': 'premium'}),
+          ),
+          200,
+        );
+      }),
+    );
+
+    test('entra uma vez e continua conectada ao abrir de novo', () async {
+      final r = make();
+      await r.login();
+      expect(tokenCalls.single, {
+        'grant_type': 'authorization_code',
+        'code': 'c0de',
+        'redirect_uri': spotifyRedirectUrl,
+        'client_id': 'cid',
+        'code_verifier': 'v3r',
+      });
+      expect(bearers, ['Bearer acc1']);
+
+      // Fechou e abriu o app: já sabe quem é, sem login.
+      final again = make();
+      expect(again.loggedIn, isTrue);
+      expect(again.accountName, 'Irmã');
+      expect(again.accountProduct, 'premium');
+      await again.webGet('/v1/me');
+      expect(bearers.last, 'Bearer acc1');
+      expect(bridge.logins, 1);
+
+      // Passou da hora: renova sozinha, sem abrir o login.
+      clock.tick(3600);
+      await again.webGet('/v1/me');
+      expect(tokenCalls.last, {
+        'grant_type': 'refresh_token',
+        'refresh_token': 'ref1',
+        'client_id': 'cid',
+      });
+      expect(bearers.last, 'Bearer acc2');
+      expect(bridge.logins, 1);
+      // E a renovação continua guardada para a próxima vez.
+      clock.tick(3600);
+      await make().webGet('/v1/me');
+      expect(tokenCalls.last['refresh_token'], 'ref1');
+      expect(bearers.last, 'Bearer acc3');
+    });
+
+    test('várias perguntas juntas abrem o login uma vez só', () async {
+      final r = make();
+      await Future.wait([
+        r.webGet('/v1/a'),
+        r.webGet('/v1/b'),
+        r.webGet('/v1/c'),
+      ]);
+      expect(bridge.logins, 1);
+      expect(bearers, everyElement('Bearer acc1'));
+    });
+
+    test('acesso tirado no Spotify: pede login de novo', () async {
+      await make().login();
+      renewStatus = 400;
+      clock.tick(3600);
+      final r = make();
+      await r.webGet('/v1/me');
+      expect(bridge.logins, 2);
+      expect(r.loggedIn, isTrue);
+    });
+
+    test('sem internet na renovação não desconecta', () async {
+      await make().login();
+      renewStatus = 503;
+      clock.tick(3600);
+      final r = make();
+      await expectLater(r.webGet('/v1/me'), throwsA(isA<RemoteUnavailable>()));
+      expect(r.loggedIn, isTrue);
+      expect(bridge.logins, 1);
+    });
+
+    test('sair esquece a conta; outro Client ID começa do zero', () async {
+      final r = make();
+      await r.login();
+      r.logout();
+      expect(r.loggedIn, isFalse);
+      expect(r.accountName, isNull);
+      expect(make().loggedIn, isFalse);
+
+      await make().login();
+      final other = make(id: 'outro');
+      await other.webGet('/v1/me');
+      expect(bridge.logins, 3);
+      expect(other.accountName, isNull);
+    });
+
+    test('se o login que dura não der, usa o de 1 hora', () async {
+      bridge.grant = () => throw MissingPluginException();
+      final r = make();
+      await r.webGet('/v1/me');
+      expect(bearers.single, 'Bearer tok1');
+      expect(tokenCalls, isEmpty);
+    });
+
+    test('cancelou a tela de login: avisa', () async {
+      bridge.grant = () => throw const SpotifyLoginCancelled();
+      await expectLater(
+        make().login(),
+        throwsA(
+          isA<RemoteUnavailable>().having(
+            (e) => e.message.key,
+            'message',
+            contains('cancelado'),
+          ),
+        ),
+      );
     });
   });
 }

@@ -69,3 +69,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // O mesmo login oficial que o spotify_sdk usa, para o login com PKCE
+    // (SpotifyLogin.kt), que se renova sem pedir para entrar de novo.
+    implementation("com.spotify.android:auth:5.0.0")
+}

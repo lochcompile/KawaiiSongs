@@ -181,13 +181,42 @@ class _SpotifyLoginButtonState extends State<SpotifyLoginButton> {
               style: kStyle(14, weight: 800, color: p.ink),
             ),
           ),
-        PillButton(
-          icon: _busy ? Icons.hourglass_top_rounded : Icons.login_rounded,
-          label: account == null
-              ? context.tr('Entrar com Spotify')
-              : context.tr('Entrar de novo'),
-          onPressed: _busy ? null : _login,
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            PillButton(
+              icon: _busy ? Icons.hourglass_top_rounded : Icons.login_rounded,
+              label: account == null
+                  ? context.tr('Entrar com Spotify')
+                  : context.tr('Entrar de novo'),
+              filled: account == null,
+              onPressed: _busy ? null : _login,
+            ),
+            if (account != null)
+              PillButton(
+                icon: Icons.logout_rounded,
+                label: context.tr('Sair'),
+                filled: false,
+                onPressed: _busy
+                    ? null
+                    : () => setState(() {
+                        spotify?.logout();
+                        _error = null;
+                      }),
+              ),
+          ],
         ),
+        if (account != null && _error == null) ...[
+          const SizedBox(height: 8),
+          Text(
+            context.tr(
+              'Você continua conectado mesmo fechando o app; a entrada se '
+              'renova sozinha.',
+            ),
+            style: kStyle(12.5, weight: 700, color: p.muted),
+          ),
+        ],
         if (_error != null) ...[
           const SizedBox(height: 10),
           Text(

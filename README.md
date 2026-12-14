@@ -26,7 +26,7 @@ com músicas do Spotify e das suas pastas.**
 
 ## O que ele faz
 
-- **Busca e toca do Spotify (Android)**: a busca, os álbuns, os artistas e as playlists vêm do Spotify, com abas **Tudo, Músicas, Álbuns, Artistas e Playlists**, o "melhor resultado" em destaque e páginas de **álbum** e de **artista**. As músicas tocam pelo **app oficial do Spotify**, escondido no fundo, com a conta de quem usa (Premium: sem anúncios, com a tela apagada); a fila, a letra, o Descobrir e os controles ficam no KawaiiSongs. Login pelo botão **Entrar com Spotify** em Ajustes. Veja [docs/SPOTIFY.md](docs/SPOTIFY.md). Um álbum ou playlist vira playlist sua com **Salvar como playlist**
+- **Busca e toca do Spotify (Android)**: a busca, os álbuns, os artistas e as playlists vêm do Spotify, com abas **Tudo, Músicas, Álbuns, Artistas e Playlists**, o "melhor resultado" em destaque e páginas de **álbum** e de **artista**. As músicas tocam pelo **app oficial do Spotify**, escondido no fundo, com a conta de quem usa (Premium: sem anúncios, com a tela apagada); a fila, a letra, o Descobrir e os controles ficam no KawaiiSongs. Login pelo botão **Entrar com Spotify** em Ajustes, **uma vez só**: a entrada fica salva e se renova sozinha. Veja [docs/SPOTIFY.md](docs/SPOTIFY.md). Um álbum ou playlist vira playlist sua com **Salvar como playlist**
 - **Toque no nome do artista** no player ou na letra para abrir a página dele
 - **Página do artista** no estilo do Spotify, só que fofa: foto, seguidores e gêneros; **Populares** (as 5 mais ouvidas, até 10 com "Ver mais", com a popularidade em coraçõezinhos); **Músicas que você curtiu** daquele artista; **Seguir** (o artista vai para **Biblioteca › Artistas**); e a **Discografia** separada em **Álbuns**, **Singles e EPs** e **Coletâneas**, mais **Aparece em**. O Spotify não informa o número de streams, só a popularidade (0 a 100)
 - **Registro (log)** em **Ajustes › Spotify**: mostra o que o app buscou, o que mandou tocar e o que o Spotify tocou, com botão de copiar
@@ -40,7 +40,7 @@ com músicas do Spotify e das suas pastas.**
 - **Letras sincronizadas** (também nas músicas do Spotify): a linha que está tocando aparece num balãozinho de conversa, falada pelo bichinho da música, e a letra inteira rola sozinha (toque numa linha para pular até ela). Vêm do [LRCLIB](https://lrclib.net), um banco aberto e gratuito, ou de um arquivo `.lrc` com o mesmo nome ao lado da música
 - **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma. O **|◀** volta ao começo da música (ou para a anterior, nos 3 primeiros segundos); no fim da fila, o **▶|** e o fim da música ligam o **rádio**: músicas parecidas (do mesmo artista, pelo Spotify) entram na fila e a música continua
 - **Curtidas, recentes e novidades** na tela inicial
-- **Playlists**: criar, apagar, pôr e tirar músicas
+- **Playlists**: criar com ideias de nome e já sair pondo músicas (busca no Spotify e na biblioteca, com **+** e **✓**); capa com as capinhas das músicas, total de músicas e de tempo; **arrastar** para mudar a ordem, **deslizar** para tirar (com **Desfazer**), renomear e apagar; **Sugestões para esta playlist** com músicas parecidas; no **…** de uma música, o ✓ mostra em quais playlists ela já está
 - **Busca** na sua biblioteca e no Spotify ao mesmo tempo, com as buscas recentes à mão
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
 - **5 temas fofos** com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
@@ -126,7 +126,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 107 testes
+flutter test                  # 117 testes
 ```
 
 Para atualizar as capturas do README:

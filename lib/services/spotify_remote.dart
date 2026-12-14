@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spotify_sdk/spotify_sdk.dart';
 
 import '../l10n/l10n.dart';
@@ -28,12 +30,39 @@ const spotifyScopes = 'app-remote-control,user-read-private';
 abstract class SpotifyBridge {
   Future<bool> isInstalled();
   Future<void> connect(String clientId);
+
+  /// Login que dura (PKCE): o código para trocar por uma chave que se renova.
+  Future<SpotifyGrant> authorize(String clientId);
+
+  /// Login antigo: uma chave que vale 1 hora (se o [authorize] não der).
   Future<String> token(String clientId);
   Future<void> play(String uri);
   Future<void> pause();
   Future<void> resume();
   Future<void> seek(Duration to);
   Stream<RemoteState> states();
+}
+
+/// O que volta do login: um código para trocar (com o [verifier]) ou a
+/// própria chave.
+class SpotifyGrant {
+  const SpotifyGrant({
+    this.code,
+    this.verifier,
+    this.accessToken,
+    this.expiresIn,
+    this.refreshToken,
+  });
+  final String? code;
+  final String? verifier;
+  final String? accessToken;
+  final int? expiresIn;
+  final String? refreshToken;
+}
+
+/// A pessoa fechou a tela de login do Spotify.
+class SpotifyLoginCancelled implements Exception {
+  const SpotifyLoginCancelled();
 }
 
 /// O kit oficial de verdade (Spotify App Remote + login do Spotify).
@@ -50,6 +79,29 @@ class SdkSpotifyBridge implements SpotifyBridge {
       playerName: 'KawaiiSongs',
     );
     if (!ok) throw StateError('o Spotify recusou a conexão');
+  }
+
+  static const _login = MethodChannel('kawaii/spotify_login');
+
+  @override
+  Future<SpotifyGrant> authorize(String clientId) async {
+    try {
+      final r = await _login.invokeMapMethod<String, Object?>('authorize', {
+        'clientId': clientId,
+        'redirectUrl': spotifyRedirectUrl,
+        'scopes': spotifyScopes,
+      });
+      return SpotifyGrant(
+        code: r?['code'] as String?,
+        verifier: r?['verifier'] as String?,
+        accessToken: r?['accessToken'] as String?,
+        expiresIn: r?['expiresIn'] as int?,
+        refreshToken: r?['refreshToken'] as String?,
+      );
+    } on PlatformException catch (e) {
+      if (e.code == 'cancelled') throw const SpotifyLoginCancelled();
+      rethrow;
+    }
   }
 
   @override
@@ -105,15 +157,27 @@ class SpotifyRemote extends TrackingRemote {
     required this._clientId,
     SpotifyBridge? bridge,
     http.Client? client,
+    this._prefs,
     super.clock,
   }) : _bridge = bridge ?? SdkSpotifyBridge(),
-       _http = client ?? http.Client();
+       _http = client ?? http.Client() {
+    _loadSession();
+  }
 
   final String Function() _clientId;
   final SpotifyBridge _bridge;
   final http.Client _http;
+  final SharedPreferences? _prefs;
   bool _connected = false;
+
+  // A sessão do Spotify, guardada no aparelho para não pedir login toda vez:
+  // a chave (vale 1 hora) e a chave de renovar (dura até a pessoa sair).
   String? _token;
+  DateTime? _expires;
+  String? _refresh;
+  String? _sessionClient;
+  Future<String>? _asking;
+  static const _kSession = 'spotify.session';
   Stream<RemoteState>? _states;
 
   /// Já achadas: nome+artista → endereço no Spotify.
@@ -203,10 +267,10 @@ class SpotifyRemote extends TrackingRemote {
     }
   }
 
-  /// Entrou no Spotify nesta abertura do app.
-  bool get loggedIn => _token != null;
+  /// Tem uma conta do Spotify conectada (fica salva entre as aberturas).
+  bool get loggedIn => _refresh != null || _validToken != null;
 
-  /// Nome da conta conectada (depois do [login]).
+  /// Nome da conta conectada.
   String? get accountName => _account;
   String? _account;
 
@@ -226,18 +290,215 @@ class SpotifyRemote extends TrackingRemote {
         const Msg('O app do Spotify não está instalado neste celular.'),
       );
     }
-    _token = await _getToken(id);
+    _clearSession();
+    await _ask(() => _interactive(id));
     final me = await webGet('/v1/me');
     _account = (me['display_name'] as String?)?.trim().isNotEmpty == true
         ? me['display_name'] as String
         : (me['id'] as String? ?? 'Spotify');
     _product = me['product'] as String?;
+    _saveSession();
     appLog.add(
       'Spotify',
       'entrou: $_account, conta ${_product ?? 'desconhecida'}'
-          '${me['country'] == null ? '' : ', país ${me['country']}'}',
+          '${me['country'] == null ? '' : ', país ${me['country']}'}'
+          '${_refresh == null ? ' (sem renovação: vale 1 hora)' : ''}',
     );
     return _account!;
+  }
+
+  /// "Sair": esquece a conta neste aparelho.
+  void logout() {
+    _clearSession();
+    _account = null;
+    _product = null;
+    _saveSession();
+    appLog.add('Spotify', 'saiu da conta');
+  }
+
+  String? get _validToken {
+    final t = _token, exp = _expires;
+    if (t == null) return null;
+    if (exp != null && !now().isBefore(exp)) return null;
+    return t;
+  }
+
+  /// A chave para a API: a guardada, senão renova sozinho, senão pede login.
+  Future<String> _accessToken(String id) {
+    if (_sessionClient != null && _sessionClient != id) {
+      // Trocou o Client ID: a sessão antiga não vale mais.
+      _clearSession();
+      _account = null;
+      _product = null;
+    }
+    final t = _validToken;
+    if (t != null) return Future.value(t);
+    return _ask(() async {
+      final r = _refresh;
+      if (r != null) {
+        try {
+          await _renew(id, r);
+          return _token!;
+        } on _Revoked catch (e) {
+          appLog.add(
+            'Spotify',
+            'a renovação não vale mais ($e): login de novo',
+          );
+          _clearSession();
+        }
+      }
+      await _interactive(id);
+      return _token!;
+    });
+  }
+
+  /// Um pedido de chave por vez (a página do artista pede várias coisas
+  /// juntas; não abre o login várias vezes).
+  Future<String> _ask(Future<String> Function() run) {
+    return _asking ??= run().whenComplete(() => _asking = null);
+  }
+
+  Future<String> _interactive(String id) async {
+    SpotifyGrant g;
+    try {
+      g = await _bridge.authorize(id);
+    } on SpotifyLoginCancelled {
+      throw RemoteUnavailable(const Msg('O login do Spotify foi cancelado.'));
+    } catch (e) {
+      appLog.add(
+        'Spotify',
+        'login que dura não deu (${_short(e)}); uso o de 1 hora',
+      );
+      return _oneHour(id);
+    }
+    if (g.accessToken != null) {
+      _setTokens(g.accessToken!, g.expiresIn, g.refreshToken, id);
+      return _token!;
+    }
+    final code = g.code, verifier = g.verifier;
+    if (code == null || verifier == null) return _oneHour(id);
+    final res = await _tokenPost({
+      'grant_type': 'authorization_code',
+      'code': code,
+      'redirect_uri': spotifyRedirectUrl,
+      'client_id': id,
+      'code_verifier': verifier,
+    });
+    if (res == null) return _oneHour(id);
+    _setTokensFrom(res, id);
+    appLog.add('Spotify', 'login feito; a sessão se renova sozinha');
+    return _token!;
+  }
+
+  Future<String> _oneHour(String id) async {
+    final t = await _getToken(id);
+    _setTokens(t, 3600, null, id);
+    return t;
+  }
+
+  Future<void> _renew(String id, String refresh) async {
+    final res = await _tokenPost({
+      'grant_type': 'refresh_token',
+      'refresh_token': refresh,
+      'client_id': id,
+    }, renewing: true);
+    _setTokensFrom(res!, id);
+    appLog.add('Spotify', 'sessão renovada sozinha');
+  }
+
+  /// Fala com o login do Spotify. null se a troca do código não deu.
+  Future<Map<String, dynamic>?> _tokenPost(
+    Map<String, String> body, {
+    bool renewing = false,
+  }) async {
+    http.Response res;
+    try {
+      res = await _http
+          .post(Uri.https('accounts.spotify.com', '/api/token'), body: body)
+          .timeout(const Duration(seconds: 15));
+    } catch (e) {
+      throw RemoteUnavailable(
+        const Msg('O Spotify não respondeu. Tente de novo.'),
+        _short(e),
+      );
+    }
+    final text = utf8.decode(res.bodyBytes);
+    if (res.statusCode == 200) {
+      return jsonDecode(text) as Map<String, dynamic>;
+    }
+    final detail =
+        '${res.statusCode} ${text.length > 120 ? text.substring(0, 120) : text}';
+    appLog.add('Spotify', 'login: $detail');
+    if (renewing) {
+      if (res.statusCode == 400 || res.statusCode == 401) {
+        throw _Revoked(detail);
+      }
+      throw RemoteUnavailable(
+        const Msg('O Spotify não respondeu. Tente de novo.'),
+        detail,
+      );
+    }
+    return null;
+  }
+
+  void _setTokensFrom(Map<String, dynamic> json, String id) => _setTokens(
+    json['access_token'] as String,
+    (json['expires_in'] as num?)?.toInt(),
+    json['refresh_token'] as String? ?? _refresh,
+    id,
+  );
+
+  void _setTokens(String token, int? expiresIn, String? refresh, String id) {
+    _token = token;
+    // Um minuto de folga, para não usar uma chave que vence no caminho.
+    _expires = now().add(Duration(seconds: (expiresIn ?? 3600) - 60));
+    _refresh = refresh;
+    _sessionClient = id;
+    _saveSession();
+  }
+
+  void _clearSession() {
+    _token = null;
+    _expires = null;
+    _refresh = null;
+    _sessionClient = null;
+  }
+
+  void _loadSession() {
+    final raw = _prefs?.getString(_kSession);
+    if (raw == null) return;
+    try {
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      _token = j['token'] as String?;
+      final exp = j['expires'] as int?;
+      _expires = exp == null ? null : DateTime.fromMillisecondsSinceEpoch(exp);
+      _refresh = j['refresh'] as String?;
+      _sessionClient = j['client'] as String?;
+      _account = j['account'] as String?;
+      _product = j['product'] as String?;
+    } catch (_) {
+      // Sessão estragada: começa do zero.
+    }
+  }
+
+  void _saveSession() {
+    final prefs = _prefs;
+    if (prefs == null) return;
+    if (_token == null && _refresh == null && _account == null) {
+      prefs.remove(_kSession);
+      return;
+    }
+    prefs.setString(
+      _kSession,
+      jsonEncode({
+        'token': _token,
+        'expires': _expires?.millisecondsSinceEpoch,
+        'refresh': _refresh,
+        'client': _sessionClient,
+        'account': _account,
+        'product': _product,
+      }),
+    );
   }
 
   /// Pergunta à API oficial do Spotify (com o login da pessoa).
@@ -247,7 +508,7 @@ class SpotifyRemote extends TrackingRemote {
   ]) async {
     final id = _id();
     for (var attempt = 0; attempt < 2; attempt++) {
-      final token = _token ??= await _getToken(id);
+      final token = await _accessToken(id);
       final res = await _http
           .get(
             Uri.https('api.spotify.com', path, query),
@@ -255,7 +516,9 @@ class SpotifyRemote extends TrackingRemote {
           )
           .timeout(const Duration(seconds: 12));
       if (res.statusCode == 401) {
-        _token = null; // venceu (dura 1 hora): pede outro
+        // Venceu antes da hora: renova (ou pede login) e tenta de novo.
+        _token = null;
+        _expires = null;
         continue;
       }
       if (res.statusCode != 200) {
@@ -351,6 +614,14 @@ class SpotifyRemote extends TrackingRemote {
     final t = e.toString().split('\n').first.trim();
     return t.length > 160 ? '${t.substring(0, 160)}…' : t;
   }
+}
+
+/// A renovação foi recusada (a pessoa tirou o acesso, ou trocou a senha).
+class _Revoked implements Exception {
+  const _Revoked(this.detail);
+  final String detail;
+  @override
+  String toString() => detail;
 }
 
 /// Uma faixa da busca do Spotify.

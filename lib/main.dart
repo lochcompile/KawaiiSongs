@@ -46,6 +46,7 @@ Future<void> main() async {
   OnlineMusic? online;
   if (android) {
     spotify = SpotifyRemote(
+      prefs: prefs,
       clientId: () {
         final id = SettingsService.spotifyClientIdIn(prefs);
         return id.isNotEmpty ? id : spotifyDefaultClientId;

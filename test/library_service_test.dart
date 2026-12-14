@@ -91,4 +91,36 @@ void main() {
     expect(again.likedSongs.single.title, 'Online');
     expect(again.playlist('Mix').single.videoId, 'yt1');
   });
+
+  test('playlists: renomear, mudar a ordem e desfazer', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final lib = LibraryService(prefs);
+    lib.addPaths(['/m/A - Um.mp3', '/m/B - Dois.mp3', '/m/C - Tres.mp3']);
+    Song t(String title) => lib.songs.firstWhere((s) => s.title == title);
+    lib
+      ..createPlaylist('A')
+      ..createPlaylist('B')
+      ..createPlaylist('C');
+    expect(lib.addToPlaylist('B', t('Um')), isTrue);
+    expect(lib.addToPlaylist('B', t('Um')), isFalse);
+    lib
+      ..addToPlaylist('B', t('Dois'))
+      ..addToPlaylist('B', t('Tres'));
+    expect(lib.inPlaylist('B', t('Dois')), isTrue);
+    expect(lib.inPlaylist('A', t('Dois')), isFalse);
+
+    // Renomear fica no mesmo lugar; nome repetido ou vazio não vale.
+    expect(lib.renamePlaylist('B', 'C'), isFalse);
+    expect(lib.renamePlaylist('B', '  '), isFalse);
+    expect(lib.renamePlaylist('B', ' Bê '), isTrue);
+    expect(lib.playlistNames, ['A', 'Bê', 'C']);
+
+    lib.reorderPlaylist('Bê', [t('Tres'), t('Um'), t('Dois')]);
+    lib.removeFromPlaylist('Bê', t('Um'));
+    lib.insertIntoPlaylist('Bê', 1, t('Um'));
+
+    final again = LibraryService(prefs);
+    expect(again.playlistNames, ['A', 'Bê', 'C']);
+    expect(again.playlist('Bê').map((s) => s.title), ['Tres', 'Um', 'Dois']);
+  });
 }

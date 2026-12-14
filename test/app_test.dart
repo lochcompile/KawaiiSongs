@@ -23,6 +23,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kawaii_songs/widgets/music_widgets.dart';
 import 'package:kawaii_songs/screens/artist_page.dart';
+import 'package:kawaii_songs/screens/playlist_page.dart';
+
+import 'dart:async';
 
 import 'fakes.dart';
 
@@ -602,5 +605,138 @@ void main() {
     expect(online.musicSearches.last, ('taylor', MusicFilter.albums));
     expect(find.text('Anti-Hero'), findsNothing);
     expect(find.text('Lover'), findsOneWidget);
+  });
+
+  testWidgets(
+    'nova playlist: nome, busca no Spotify, ordem, tirar e sugestões',
+    (tester) async {
+      Song sp(String id, String title) => Song.online(
+        videoId: 'spotify:track:$id',
+        title: title,
+        artist: 'Lua',
+      );
+      final online = FakeOnline()
+        ..searchFor = {
+          'lua': [sp('a', 'Algodão'), sp('b', 'Bolhas'), sp('c', 'Cereja')],
+        }
+        ..relatedTo = {
+          'spotify:track:a': [sp('d', 'Docinho'), sp('b', 'Bolhas')],
+          'spotify:track:b': [sp('d', 'Docinho')],
+        };
+      final spotify = FakeRemote();
+      await pumpApp(tester, phone, online: online, spotify: spotify);
+      await tester.tap(find.text('Biblioteca').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Playlists (0)'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Nova playlist'));
+      await tester.pumpAndSettle();
+
+      // Nome vazio avisa; ideia preenche.
+      await tester.tap(find.text('Criar'));
+      await tester.pump();
+      expect(find.text('Dê um nome para a playlist.'), findsOneWidget);
+      await tester.tap(find.text('Dia de chuva'));
+      await tester.tap(find.text('Criar'));
+      await tester.pumpAndSettle();
+
+      // Abre a playlist já com a gaveta de pôr músicas.
+      expect(find.byType(PlaylistPage), findsOneWidget);
+      expect(find.text('Adicionar músicas'), findsWidgets);
+      await tester.enterText(find.byType(TextField), 'lua');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      expect(find.text('No Spotify'), findsOneWidget);
+      for (final t in ['Algodão', 'Bolhas', 'Cereja']) {
+        await tester.tap(
+          find.descendant(
+            of: find
+                .ancestor(of: find.text(t), matching: find.byType(Row))
+                .first,
+            matching: find.byIcon(Icons.add_circle_outline_rounded),
+          ),
+        );
+        await tester.pump();
+      }
+      expect(find.text('3 novas em "Dia de chuva"'), findsOneWidget);
+      await tester.tap(find.text('Pronto'));
+      await tester.pumpAndSettle();
+
+      final ctx = tester.element(find.byType(PlaylistPage));
+      final lib = ctx.read<LibraryService>();
+      List<String> titles() =>
+          lib.playlist('Dia de chuva').map((s) => s.title).toList();
+      expect(titles(), ['Algodão', 'Bolhas', 'Cereja']);
+      expect(find.text('3 músicas'), findsOneWidget);
+
+      // Sugestões: parecidas, sem repetir as que já estão.
+      await tester.scrollUntilVisible(find.text('Docinho'), 200);
+      expect(find.text('Sugestões para esta playlist'), findsOneWidget);
+      await tester.tap(
+        find.descendant(
+          of: find
+              .ancestor(of: find.text('Docinho'), matching: find.byType(Row))
+              .first,
+          matching: find.byIcon(Icons.add_circle_outline_rounded),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(titles(), ['Algodão', 'Bolhas', 'Cereja', 'Docinho']);
+
+      // Tirar deslizando, e desfazer.
+      await tester.scrollUntilVisible(find.text('Bolhas'), -200);
+      await tester.drag(find.text('Bolhas'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      expect(titles(), ['Algodão', 'Cereja', 'Docinho']);
+      await tester.tap(find.text('Desfazer'));
+      await tester.pumpAndSettle();
+      expect(titles(), ['Algodão', 'Bolhas', 'Cereja', 'Docinho']);
+
+      // Renomear.
+      await tester.tap(find.byTooltip('Renomear playlist'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Chuvinha');
+      await tester.tap(find.text('Salvar'));
+      await tester.pumpAndSettle();
+      expect(lib.playlistNames, ['Chuvinha']);
+      expect(find.text('Chuvinha'), findsOneWidget);
+
+      // Tocar toca a playlist inteira.
+      await tester.tap(find.byTooltip('Tocar').first);
+      await tester.pumpAndSettle();
+      expect(spotify.played.first, 'spotify:track:a');
+    },
+  );
+
+  testWidgets('pôr numa playlist mostra onde a música já está', (tester) async {
+    final online = FakeOnline(
+      results: [Song.online(videoId: 'v1', title: 'Anti-Hero', artist: 'T')],
+    );
+    await pumpApp(tester, phone, online: online, spotify: FakeRemote());
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    final lib = ctx.read<LibraryService>();
+    final song = Song.online(videoId: 'v1', title: 'Anti-Hero', artist: 'T');
+    lib
+      ..createPlaylist('Já tem')
+      ..createPlaylist('Outra')
+      ..addToPlaylist('Já tem', song);
+    unawaited(showAddToPlaylist(ctx, song));
+    await tester.pumpAndSettle();
+    // Só a que já tem a música ganha o ✓.
+    expect(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('Já tem'),
+          matching: find.byType(ListTile),
+        ),
+        matching: find.byIcon(Icons.check_circle_rounded),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+    await tester.tap(find.text('Já tem'));
+    await tester.pumpAndSettle();
+    expect(find.text('Já estava em "Já tem".'), findsOneWidget);
+    expect(lib.playlist('Já tem'), hasLength(1));
   });
 }

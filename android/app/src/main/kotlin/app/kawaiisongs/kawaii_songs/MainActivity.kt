@@ -1,5 +1,6 @@
 package app.kawaiisongs.kawaii_songs
 
+import android.content.Intent
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -9,7 +10,16 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, KawaiiEqualizer.CHANNEL)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, KawaiiEqualizer.CHANNEL)
             .setMethodCallHandler(KawaiiEqualizer::handle)
+        MethodChannel(messenger, SpotifyLogin.CHANNEL)
+            .setMethodCallHandler { call, result -> SpotifyLogin.handle(this, call, result) }
+    }
+
+    // A resposta do login do Spotify (SpotifyLogin.kt) volta por aqui.
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (SpotifyLogin.onActivityResult(requestCode, resultCode, data)) return
+        super.onActivityResult(requestCode, resultCode, data)
     }
 }

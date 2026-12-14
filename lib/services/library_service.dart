@@ -168,11 +168,58 @@ class LibraryService extends ChangeNotifier {
     _save();
   }
 
-  void addToPlaylist(String name, Song s) {
+  /// Põe a música no fim da playlist. Devolve false se ela já estava lá.
+  bool addToPlaylist(String name, Song s) {
     _remember(s);
     final list = _playlists.putIfAbsent(name, () => []);
-    if (!list.contains(s.id)) list.add(s.id);
+    if (list.contains(s.id)) return false;
+    list.add(s.id);
     _save();
+    return true;
+  }
+
+  bool inPlaylist(String name, Song s) =>
+      _playlists[name]?.contains(s.id) ?? false;
+
+  /// Põe a música de volta num lugar (o "desfazer" de tirar).
+  void insertIntoPlaylist(String name, int index, Song s) {
+    _remember(s);
+    final list = _playlists.putIfAbsent(name, () => []);
+    list.remove(s.id);
+    list.insert(index.clamp(0, list.length), s.id);
+    _save();
+  }
+
+  /// Muda a ordem das músicas (como aparecem na tela).
+  void reorderPlaylist(String name, List<Song> ordered) {
+    final list = _playlists[name];
+    if (list == null) return;
+    final ids = [for (final s in ordered) s.id];
+    _playlists[name] = [
+      ...ids.where(list.contains),
+      ...list.where((id) => !ids.contains(id)),
+    ];
+    _save();
+  }
+
+  /// Troca o nome, no mesmo lugar da lista. false se o nome novo está vazio
+  /// ou já existe.
+  bool renamePlaylist(String from, String to) {
+    final n = to.trim();
+    if (n == from) return true;
+    if (n.isEmpty ||
+        _playlists.containsKey(n) ||
+        !_playlists.containsKey(from)) {
+      return false;
+    }
+    final entries = _playlists.entries.toList();
+    _playlists
+      ..clear()
+      ..addEntries([
+        for (final e in entries) MapEntry(e.key == from ? n : e.key, e.value),
+      ]);
+    _save();
+    return true;
   }
 
   /// Curte várias músicas de uma vez (importação). A primeira da lista fica

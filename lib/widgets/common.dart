@@ -631,86 +631,257 @@ void showCuteSnack(BuildContext context, String text) {
     );
 }
 
-Future<String?> askPlaylistName(BuildContext context) {
-  final controller = TextEditingController();
+/// Pede o nome de uma playlist (nova, ou [initial] para renomear). Avisa na
+/// hora se o nome está vazio ou já existe. Devolve o nome sem espaços nas
+/// pontas, ou null se cancelou.
+Future<String?> askPlaylistName(BuildContext context, {String? initial}) {
+  final lib = context.read<LibraryService>();
+  final controller = TextEditingController(text: initial);
   final p = context.kp;
+  final ideas = [
+    context.tr('Sonecas fofas'),
+    context.tr('Pra dançar'),
+    context.tr('Dia de chuva'),
+    context.tr('Estudando'),
+    context.tr('Favoritas da semana'),
+  ];
+  String? problem(String v) {
+    final n = v.trim();
+    if (n.isEmpty) return context.tr('Dê um nome para a playlist.');
+    if (n != initial && lib.playlistNames.contains(n)) {
+      return context.tr('Já existe uma playlist com esse nome.');
+    }
+    return null;
+  }
+
+  var tried = false;
   return showDialog<String>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(
-        context.tr('Nova playlist'),
-        style: kStyle(22, weight: 600, display: true, color: p.text),
-      ),
-      content: TextField(
-        controller: controller,
-        autofocus: true,
-        decoration: InputDecoration(hintText: context.tr('Ex.: Sonecas fofas')),
-        onSubmitted: (v) => Navigator.pop(ctx, v),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(ctx),
-          child: Text(context.tr('Cancelar')),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(ctx, controller.text),
-          child: Text(context.tr('Criar')),
-        ),
-      ],
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setState) {
+        final error = tried ? problem(controller.text) : null;
+        void submit() {
+          if (problem(controller.text) != null) {
+            setState(() => tried = true);
+            return;
+          }
+          Navigator.pop(ctx, controller.text.trim());
+        }
+
+        return AlertDialog(
+          title: Row(
+            children: [
+              const Critter(CritterKind.bunny, size: 34),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  initial == null
+                      ? context.tr('Nova playlist')
+                      : context.tr('Renomear playlist'),
+                  style: kStyle(22, weight: 600, display: true, color: p.text),
+                ),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: controller,
+                autofocus: true,
+                maxLength: 40,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  hintText: context.tr('Ex.: Sonecas fofas'),
+                  errorText: error,
+                  counterText: '',
+                ),
+                onChanged: (_) {
+                  if (tried) setState(() {});
+                },
+                onSubmitted: (_) => submit(),
+              ),
+              if (initial == null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  context.tr('Ideias:'),
+                  style: kStyle(12.5, weight: 800, color: p.muted),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final idea in ideas)
+                      ActionChip(
+                        label: Text(
+                          idea,
+                          style: kStyle(12.5, weight: 800, color: p.ink),
+                        ),
+                        onPressed: () => setState(() {
+                          controller.text = idea;
+                          controller.selection = TextSelection.collapsed(
+                            offset: idea.length,
+                          );
+                        }),
+                      ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(context.tr('Cancelar')),
+            ),
+            FilledButton(
+              onPressed: submit,
+              child: Text(
+                initial == null ? context.tr('Criar') : context.tr('Salvar'),
+              ),
+            ),
+          ],
+        );
+      },
     ),
   );
 }
 
+/// "Pôr numa playlist": mostra as playlists (com ✓ nas que já têm a música)
+/// e deixa criar uma nova já com ela.
 Future<void> showAddToPlaylist(BuildContext context, Song song) async {
   final lib = context.read<LibraryService>();
   final p = context.kp;
+  const newOne = '\u0000new';
   final chosen = await showModalBottomSheet<String>(
     context: context,
+    isScrollControlled: true,
     builder: (ctx) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              context.tr('Pôr em qual playlist?'),
-              style: kStyle(20, weight: 600, display: true, color: p.text),
-            ),
-            const SizedBox(height: 8),
-            for (final name in lib.playlistNames)
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(ctx).height * 0.7,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                context.tr('Pôr em qual playlist?'),
+                style: kStyle(20, weight: 600, display: true, color: p.text),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                '${song.title} • ${song.artistIn(context)}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: kStyle(13, weight: 700, color: p.muted),
+              ),
+              const SizedBox(height: 8),
               ListTile(
-                leading: Icon(Icons.queue_music_rounded, color: p.ink),
-                title: Text(
-                  name,
-                  style: kStyle(15, weight: 700, color: p.text),
+                leading: CircleAvatar(
+                  backgroundColor: p.accent,
+                  child: Icon(Icons.add_rounded, color: p.onAccent),
                 ),
-                onTap: () => Navigator.pop(ctx, name),
+                title: Text(
+                  context.tr('Criar nova playlist'),
+                  style: kStyle(15, weight: 800, color: p.text),
+                ),
+                onTap: () => Navigator.pop(ctx, newOne),
               ),
-            ListTile(
-              leading: Icon(Icons.add_rounded, color: p.ink),
-              title: Text(
-                context.tr('Criar nova playlist'),
-                style: kStyle(15, weight: 700, color: p.text),
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    for (final (i, name) in lib.playlistNames.indexed)
+                      _PlaylistChoice(
+                        name: name,
+                        index: i,
+                        has: lib.inPlaylist(name, song),
+                        count: lib.playlist(name).length,
+                        onTap: () => Navigator.pop(ctx, name),
+                      ),
+                  ],
+                ),
               ),
-              onTap: () => Navigator.pop(ctx, '\u0000new'),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     ),
   );
   if (chosen == null || !context.mounted) return;
   var name = chosen;
-  if (chosen == '\u0000new') {
+  if (chosen == newOne) {
     final n = await askPlaylistName(context);
-    if (n == null || n.trim().isEmpty) return;
-    name = n.trim();
+    if (n == null || !context.mounted) return;
+    name = n;
     lib.createPlaylist(name);
   }
-  lib.addToPlaylist(name, song);
+  final added = lib.addToPlaylist(name, song);
   if (context.mounted) {
-    showCuteSnack(context, context.tr('Guardada em "{name}"!', {'name': name}));
+    showCuteSnack(
+      context,
+      added
+          ? context.tr('Guardada em "{name}"!', {'name': name})
+          : context.tr('Já estava em "{name}".', {'name': name}),
+    );
+  }
+}
+
+class _PlaylistChoice extends StatelessWidget {
+  const _PlaylistChoice({
+    required this.name,
+    required this.index,
+    required this.has,
+    required this.count,
+    required this.onTap,
+  });
+  final String name;
+  final int index;
+  final bool has;
+  final int count;
+  final VoidCallback onTap;
+
+  static const _kinds = [
+    CritterKind.cat,
+    CritterKind.panda,
+    CritterKind.chick,
+    CritterKind.bear,
+    CritterKind.bunny,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    return ListTile(
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: p.cover(index),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: p.ink, width: 2),
+        ),
+        child: Center(child: Critter(_kinds[index % _kinds.length], size: 28)),
+      ),
+      title: Text(name, style: kStyle(15, weight: 800, color: p.text)),
+      subtitle: Text(
+        context.songs(count),
+        style: kStyle(12.5, weight: 700, color: p.muted),
+      ),
+      trailing: has
+          ? Icon(
+              Icons.check_circle_rounded,
+              color: p.accent,
+              semanticLabel: context.tr('Já está nesta playlist'),
+            )
+          : null,
+      onTap: onTap,
+    );
   }
 }
 

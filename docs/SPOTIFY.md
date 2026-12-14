@@ -51,6 +51,12 @@ faz o cadastro é você (dono do app); depois é só pôr quem vai usar numa lis
    aparece **Conectado ao Spotify: (seu nome)**. Se der erro, o **Detalhe**
    embaixo do botão diz o motivo (veja a tabela abaixo).
 
+   Só precisa entrar **uma vez**: o login fica guardado no aparelho e se renova
+   sozinho (o jeito oficial do Spotify para apps de celular, chamado PKCE), sem
+   abrir a tela do Spotify de novo. Para desconectar, toque em **Sair**. Se você
+   tirar o acesso do KawaiiSongs na sua conta do Spotify, o app pede para
+   entrar de novo.
+
 Pronto: busque, toque e pronto. No player, tocar no **nome do artista** abre a
 página dele.
 

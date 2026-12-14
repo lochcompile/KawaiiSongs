@@ -6,6 +6,7 @@ import '../services/library_service.dart';
 import '../services/player_service.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
+import 'playlist_page.dart';
 import '../widgets/doodle.dart';
 import '../widgets/music_widgets.dart';
 import '../theme/kawaii_theme.dart';
@@ -137,17 +138,7 @@ class _LibraryPageState extends State<LibraryPage> {
               icon: Icons.add_rounded,
               label: context.tr('Nova playlist'),
               filled: false,
-              onPressed: () async {
-                final name = await askPlaylistName(context);
-                if (name != null &&
-                    !lib.createPlaylist(name) &&
-                    context.mounted) {
-                  showCuteSnack(
-                    context,
-                    context.tr('Esse nome está vazio ou já existe.'),
-                  );
-                }
-              },
+              onPressed: () => createPlaylistAndOpen(context),
             ),
           ),
           const SizedBox(height: 16),

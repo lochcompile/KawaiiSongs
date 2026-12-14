@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show protected;
+
 import '../l10n/l10n.dart';
 import '../models/song.dart';
 
@@ -72,6 +74,10 @@ abstract class TrackingRemote implements RemotePlayer {
   }) : _clock = clock ?? DateTime.now;
 
   final DateTime Function() _clock;
+
+  /// A hora agora (o relógio dos testes, quando há).
+  @protected
+  DateTime now() => _clock();
 
   /// O Spotify só conta a posição quando algo muda (pausa, pulo...). Entre
   /// uma notícia e outra, contamos o tempo nós mesmos, nesse ritmo, para a
