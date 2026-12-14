@@ -97,7 +97,7 @@ class _HomePageState extends State<HomePage> {
             desktop ? 4 : 14,
             desktop ? 32 : 30,
             desktop ? 4 : 14,
-            24,
+            bottomGap(context),
           ),
           sliver: SliverList.list(
             children: [

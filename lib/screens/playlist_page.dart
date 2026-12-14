@@ -297,7 +297,12 @@ class _PlaylistPageState extends State<PlaylistPage> {
                     ),
                   if (songs.isNotEmpty && hasOnline)
                     SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
+                      padding: EdgeInsets.fromLTRB(
+                        16,
+                        14,
+                        16,
+                        bottomGap(context),
+                      ),
                       sliver: SliverToBoxAdapter(
                         child: _Suggestions(
                           songs: _suggestions,

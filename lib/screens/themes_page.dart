@@ -18,7 +18,7 @@ class ThemesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(14, 30, 14, 24),
+      padding: EdgeInsets.fromLTRB(14, 30, 14, bottomGap(context)),
       children: [
         PageBanner(
           title: context.tr('Ajustes'),
@@ -37,8 +37,8 @@ class ThemesPage extends StatelessWidget {
         const EqualizerPanel(),
         const SizedBox(height: 22),
         SectionTitle(context.tr('Temas')),
-        const SizedBox(height: 8),
-        const ThemeFolder(),
+        const SizedBox(height: 14),
+        const ThemeCards(),
       ],
     );
   }
@@ -405,41 +405,35 @@ class LanguageFolder extends StatelessWidget {
   }
 }
 
-/// Os temas, numa pastinha com os cartõezinhos de cada um.
-class ThemeFolder extends StatelessWidget {
-  const ThemeFolder({super.key});
+/// Os cartõezinhos dos temas, todos à mostra (tocando num, ele veste).
+class ThemeCards extends StatelessWidget {
+  const ThemeCards({super.key});
 
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsService>();
     final current = settings.palette;
-    return KawaiiFolder(
-      title: context.tr(current.name),
-      color: current.accent,
-      closedHint: context.tr('Toque para ver os temas'),
-      openHint: context.tr('{n} temas', {'n': KawaiiThemes.all.length}),
-      builder: (context, close) => LayoutBuilder(
-        builder: (context, c) {
-          final cols = c.maxWidth > 860 ? 3 : (c.maxWidth > 520 ? 2 : 1);
-          final w = ((c.maxWidth - (cols - 1) * 14) / cols).floorToDouble();
-          return Wrap(
-            spacing: 14,
-            runSpacing: 16,
-            children: [
-              for (final t in KawaiiThemes.all)
-                SizedBox(
-                  width: w,
-                  child: _ThemeCard(
-                    palette: t,
-                    critter: critterFor(t),
-                    selected: t.id == current.id,
-                    onTap: () => settings.setTheme(t),
-                  ),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final cols = c.maxWidth > 860 ? 3 : (c.maxWidth > 520 ? 2 : 1);
+        final w = ((c.maxWidth - (cols - 1) * 14) / cols).floorToDouble();
+        return Wrap(
+          spacing: 14,
+          runSpacing: 16,
+          children: [
+            for (final t in KawaiiThemes.all)
+              SizedBox(
+                width: w,
+                child: _ThemeCard(
+                  palette: t,
+                  critter: critterFor(t),
+                  selected: t.id == current.id,
+                  onTap: () => settings.setTheme(t),
                 ),
-            ],
-          );
-        },
-      ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

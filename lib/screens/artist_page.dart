@@ -163,7 +163,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
     final tabs = _tabs.where(_releases.containsKey).toList();
     final group = _group;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      padding: EdgeInsets.fromLTRB(16, 0, 16, bottomGap(context)),
       children: [
         _Hero(page: page),
         const SizedBox(height: 16),

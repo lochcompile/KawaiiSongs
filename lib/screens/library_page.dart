@@ -34,7 +34,7 @@ class _LibraryPageState extends State<LibraryPage> {
     };
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(14, 30, 14, 24),
+      padding: EdgeInsets.fromLTRB(14, 30, 14, bottomGap(context)),
       children: [
         PageBanner(
           title: context.tr('Biblioteca'),

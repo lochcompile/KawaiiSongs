@@ -107,7 +107,12 @@ class _MusicPageScreenState extends State<MusicPageScreen> {
                           : Critter(CritterKind.cat, size: 70, bounce: true),
                     )
                   : ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                      padding: EdgeInsets.fromLTRB(
+                        16,
+                        4,
+                        16,
+                        bottomGap(context, 20),
+                      ),
                       children: [
                         _Header(item: item, page: page),
                         const SizedBox(height: 14),

@@ -461,6 +461,11 @@ class SongMenuButton extends StatelessWidget {
   }
 }
 
+/// O espaço no fim das telas: [extra] mais a altura do que fica por cima
+/// lá embaixo (o menu e o mini player), para nada ficar escondido atrás.
+double bottomGap(BuildContext context, [double extra = 24]) =>
+    extra + MediaQuery.paddingOf(context).bottom;
+
 /// O bichinho de um tema.
 CritterKind critterFor(KawaiiPalette t) => switch (t.id) {
   'morango' || 'algodao' || 'morcego' => CritterKind.bunny,

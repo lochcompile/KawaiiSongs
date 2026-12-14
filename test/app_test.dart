@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/main.dart';
 import 'package:kawaii_songs/screens/player_page.dart';
 import 'package:kawaii_songs/screens/shell.dart';
+import 'package:kawaii_songs/screens/themes_page.dart';
 import 'package:kawaii_songs/models/lyrics.dart';
 import 'package:kawaii_songs/screens/lyrics_page.dart';
 import 'package:kawaii_songs/services/app_log.dart';
@@ -169,13 +170,26 @@ void main() {
     await pumpApp(tester, phone);
     await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
-    // Os temas ficam numa pastinha.
-    expect(find.text('Coelhinho da Meia-Noite'), findsNothing);
-    await tester.ensureVisible(find.text('Toque para ver os temas'));
-    await tester.tap(find.text('Toque para ver os temas'));
-    await tester.pumpAndSettle();
-    expect(find.text('15 temas'), findsOneWidget);
+    // Os temas ficam à mostra, sem pastinha.
+    expect(find.text('Toque para ver os temas'), findsNothing);
     expect(find.text('Marshmallow de Unicórnio'), findsOneWidget);
+    // Rolando até o fim, o último tema fica acima do menu de baixo (dá para
+    // tocar nele).
+    await tester.fling(
+      find
+          .descendant(
+            of: find.byType(ThemesPage),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+      const Offset(0, -30000),
+      4000,
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.text('Morceguinho Fofo')).bottom,
+      lessThan(tester.getRect(find.byType(KawaiiNavBar)).top),
+    );
     await tester.ensureVisible(find.text('Coelhinho da Meia-Noite'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Coelhinho da Meia-Noite'));
@@ -517,7 +531,7 @@ void main() {
     expect(find.text('English · inglês'), findsNothing);
     expect(
       find.byIcon(Icons.folder_rounded),
-      findsNWidgets(2),
+      findsOneWidget,
     ); // idiomas e temas
 
     await tester.tap(find.text('Toque para ver os idiomas'));

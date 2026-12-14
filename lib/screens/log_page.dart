@@ -34,7 +34,12 @@ class LogPage extends StatelessWidget {
                 builder: (context, _) {
                   final lines = log.lines.reversed.toList();
                   return ListView(
-                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+                    padding: EdgeInsets.fromLTRB(
+                      14,
+                      10,
+                      14,
+                      bottomGap(context),
+                    ),
                     children: [
                       Row(
                         children: [
