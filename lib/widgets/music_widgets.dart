@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
 import '../models/song.dart';
+import '../screens/artist_page.dart';
 import '../screens/music_page.dart';
 import '../services/online_music.dart';
 import '../services/player_service.dart';
@@ -60,7 +61,7 @@ void openArtist(BuildContext context, String name) {
   if (name.trim().isEmpty || name == Song.unknownArtist) return;
   Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => MusicPageScreen(
+      builder: (_) => ArtistScreen(
         item: MusicItem(kind: MusicKind.artist, title: name),
       ),
     ),
@@ -111,9 +112,13 @@ class ArtistLink extends StatelessWidget {
 /// Abre um álbum, artista ou playlist.
 void openMusicItem(BuildContext context, MusicItem item) {
   if (item.browseId == null) return;
-  Navigator.of(
-    context,
-  ).push(MaterialPageRoute<void>(builder: (_) => MusicPageScreen(item: item)));
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => item.kind == MusicKind.artist
+          ? ArtistScreen(item: item)
+          : MusicPageScreen(item: item),
+    ),
+  );
 }
 
 /// Uma linha de álbum, artista ou playlist (as músicas usam [SongTile]).

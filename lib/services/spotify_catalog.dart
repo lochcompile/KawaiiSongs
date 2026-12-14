@@ -78,6 +78,85 @@ class SpotifyCatalog implements OnlineMusic {
   @override
   void dispose() {}
 
+  /// As mais ouvidas ({"tracks": [...]}). Apps em modo de desenvolvimento
+  /// podem não ter "top-tracks": aí vêm da busca, pela popularidade.
+  Future<SpotifyJson> _topTracks(String id, String name) async {
+    try {
+      return await _remote.webGet('/v1/artists/$id/top-tracks', {
+        'market': 'from_token',
+      });
+    } catch (e) {
+      appLog.add('Spotify', 'top-tracks indisponível; usando a busca');
+      final items =
+          [
+            ...(((await _searchJson('artist:"$name"', 'track'))['tracks']
+                        as Map?)?['items']
+                    as List? ??
+                const []),
+          ]..sort(
+            (a, b) => _pop(b).compareTo(_pop(a)), // mais popular primeiro
+          );
+      return {'tracks': items};
+    }
+  }
+
+  static int _pop(Object? t) => t is Map && t['popularity'] is num
+      ? (t['popularity'] as num).toInt()
+      : -1;
+
+  @override
+  Future<ArtistPage> artist(String uri) async {
+    final id = uri.split(':').last;
+    final info = await _remote.webGet('/v1/artists/$id');
+    final name = info['name'] as String? ?? '';
+    final results = await Future.wait([
+      _topTracks(id, name),
+      for (final g in ReleaseGroup.values)
+        _releasesJson(id, g, 0).then<Object?>(
+          (j) => j,
+          onError: (Object e) {
+            appLog.add('Spotify', 'discografia (${g.apiName}): $e');
+            return null;
+          },
+        ),
+    ]);
+    final releases = <ReleaseGroup, List<Release>>{};
+    final more = <ReleaseGroup, bool>{};
+    for (final (i, g) in ReleaseGroup.values.indexed) {
+      final j = results[i + 1];
+      if (j is! Map) continue;
+      final (list, hasMore) = parseSpotifyReleases(j, g);
+      if (list.isEmpty) continue;
+      releases[g] = list;
+      more[g] = hasMore;
+    }
+    return parseSpotifyArtistPage(
+      info,
+      results[0] as SpotifyJson,
+      uri: uri,
+      releases: releases,
+      hasMore: more,
+    );
+  }
+
+  Future<SpotifyJson> _releasesJson(String id, ReleaseGroup g, int offset) =>
+      _remote.webGet('/v1/artists/$id/albums', {
+        'include_groups': g.apiName,
+        'limit': '10',
+        'offset': '$offset',
+        'market': 'from_token',
+      });
+
+  @override
+  Future<(List<Release>, bool)> releases(
+    String uri,
+    ReleaseGroup group, {
+    int offset = 0,
+  }) async => parseSpotifyReleases(
+    await _releasesJson(uri.split(':').last, group, offset),
+    group,
+  );
+
   @override
   Future<MusicPage> browse(String uri) async {
     final parts = uri.split(':');
@@ -94,22 +173,7 @@ class SpotifyCatalog implements OnlineMusic {
         );
       case 'artist':
         final artist = await _remote.webGet('/v1/artists/$id');
-        SpotifyJson top;
-        try {
-          top = await _remote.webGet('/v1/artists/$id/top-tracks', {
-            'market': 'from_token',
-          });
-        } catch (e) {
-          // Apps em modo de desenvolvimento podem não ter "top-tracks":
-          // as músicas dele pela busca.
-          final name = artist['name'] as String? ?? '';
-          top = {
-            'tracks':
-                ((await _searchJson('artist:"$name"', 'track'))['tracks']
-                    as Map?)?['items'] ??
-                const [],
-          };
-        }
+        final top = await _topTracks(id, artist['name'] as String? ?? '');
         SpotifyJson? albums;
         try {
           albums = await _remote.webGet('/v1/artists/$id/albums', {
@@ -280,5 +344,63 @@ MusicPage parseSpotifyArtist(
       for (final t in (top['tracks'] as List? ?? const [])) ?spotifySong(t),
     ],
     sections: [if (albumItems.isNotEmpty) MusicSection('', albumItems)],
+  );
+}
+
+/// Uma página da discografia: os lançamentos (sem repetidos) e se há mais.
+(List<Release>, bool) parseSpotifyReleases(
+  Map<dynamic, dynamic> json,
+  ReleaseGroup group,
+) {
+  final seen = <String>{};
+  final list = <Release>[];
+  for (final a in (json['items'] as List? ?? const [])) {
+    final item = _albumItem(a);
+    if (item == null) continue;
+    final m = a as Map;
+    // O Spotify repete o mesmo álbum (edições de países diferentes).
+    if (!seen.add(item.title.toLowerCase())) continue;
+    list.add(
+      Release(
+        item: item,
+        group: group,
+        year: (m['release_date'] as String?)?.split('-').first,
+        tracks: (m['total_tracks'] as num?)?.toInt() ?? 0,
+      ),
+    );
+  }
+  return (list, json['next'] != null);
+}
+
+ArtistPage parseSpotifyArtistPage(
+  SpotifyJson info,
+  SpotifyJson top, {
+  String? uri,
+  Map<ReleaseGroup, List<Release>> releases = const {},
+  Map<ReleaseGroup, bool> hasMore = const {},
+}) {
+  final popular = <Song>[];
+  final popularity = <String, int>{};
+  for (final t in (top['tracks'] as List? ?? const [])) {
+    final s = spotifySong(t);
+    if (s == null || popular.contains(s)) continue;
+    popular.add(s);
+    final pop = (t as Map)['popularity'];
+    if (pop is num) popularity[s.videoId!] = pop.toInt();
+  }
+  final followers = (info['followers'] as Map?)?['total'];
+  return ArtistPage(
+    uri: uri ?? info['uri'] as String? ?? 'spotify:artist:${info['id']}',
+    name: info['name'] as String? ?? '',
+    image: _image(info['images']),
+    followers: followers is num ? followers.toInt() : null,
+    genres: [
+      for (final g in (info['genres'] as List? ?? const []))
+        if (g is String) g,
+    ],
+    popular: popular,
+    popularity: popularity,
+    releases: releases,
+    hasMore: hasMore,
   );
 }

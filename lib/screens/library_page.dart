@@ -7,6 +7,8 @@ import '../services/player_service.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
+import '../widgets/music_widgets.dart';
+import '../theme/kawaii_theme.dart';
 import '../l10n/l10n.dart';
 import 'home_page.dart';
 
@@ -73,10 +75,62 @@ class _LibraryPageState extends State<LibraryPage> {
               selected: _tab == 2,
               onTap: () => setState(() => _tab = 2),
             ),
+            KawaiiChip(
+              label: context.tr('Artistas ({n})', {
+                'n': lib.followedArtists.length,
+              }),
+              selected: _tab == 3,
+              onTap: () => setState(() => _tab = 3),
+            ),
           ],
         ),
         const SizedBox(height: 16),
-        if (_tab == 2) ...[
+        if (_tab == 3) ...[
+          if (lib.followedArtists.isEmpty)
+            EmptyBunny(
+              title: context.tr('Nenhum artista ainda'),
+              message: context.tr(
+                'Na página de um artista, toque em Seguir para guardar aqui.',
+              ),
+            )
+          else
+            Wrap(
+              spacing: 18,
+              runSpacing: 18,
+              children: [
+                for (final a in lib.followedArtists)
+                  Semantics(
+                    button: true,
+                    label: a.title,
+                    excludeSemantics: true,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () => openMusicItem(context, a),
+                      child: SizedBox(
+                        width: 104,
+                        child: Column(
+                          children: [
+                            MusicCover(item: a, size: 96),
+                            const SizedBox(height: 6),
+                            Text(
+                              a.title,
+                              maxLines: 2,
+                              textAlign: TextAlign.center,
+                              overflow: TextOverflow.ellipsis,
+                              style: kStyle(
+                                13.5,
+                                weight: 800,
+                                color: context.kp.text,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+        ] else if (_tab == 2) ...[
           Align(
             alignment: Alignment.centerLeft,
             child: PillButton(

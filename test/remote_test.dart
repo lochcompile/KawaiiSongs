@@ -411,6 +411,7 @@ void main() {
 
     Map<String, Object> track(String id, String name) => {
       'uri': 'spotify:track:$id',
+      'popularity': id == 'style' ? 80 : 60,
       'name': name,
       'duration_ms': 231000,
       'artists': [
@@ -579,7 +580,7 @@ void main() {
       replies['/v1/artists/ts'] = {'name': 'Taylor Swift'};
       final page = await c.browse('spotify:artist:ts');
       expect(page.title, 'Taylor Swift');
-      expect(page.songs.map((s) => s.title), ['Blank Space', 'Style']);
+      expect(page.songs.map((s) => s.title), ['Style', 'Blank Space']);
       expect(
         asked.where((u) => u.path == '/v1/search').last.queryParameters['q'],
         'artist:"Taylor Swift"',
@@ -589,6 +590,41 @@ void main() {
       final related = await c.related('spotify:track:blank');
       expect(related.map((s) => s.title), ['Style']);
       expect(await c.related('yt-antigo'), isEmpty);
+
+      // Página completa: populares (pela busca, a mais popular primeiro)
+      // e a discografia por tipo, sem repetidos.
+      replies['/v1/artists/ts'] = {
+        'name': 'Taylor Swift',
+        'followers': {'total': 1000},
+        'genres': ['pop'],
+      };
+      final full = await c.artist('spotify:artist:ts');
+      expect(full.uri, 'spotify:artist:ts');
+      expect(full.followers, 1000);
+      expect(full.genres, ['pop']);
+      expect(full.popular.map((s) => s.title), ['Style', 'Blank Space']);
+      expect(full.popularity['spotify:track:style'], 80);
+      replies['/v1/artists/ts/albums'] = {
+        'items': [
+          {
+            'uri': 'spotify:album:1989',
+            'name': '1989',
+            'release_date': '2014-10-27',
+            'total_tracks': 13,
+          },
+          {'uri': 'spotify:album:1989b', 'name': '1989', 'total_tracks': 13},
+        ],
+        'next': 'https://api.spotify.com/v1/...',
+      };
+      final (more, hasMore) = await c.releases(
+        'spotify:artist:ts',
+        ReleaseGroup.album,
+        offset: 10,
+      );
+      expect(more.single.year, '2014');
+      expect(more.single.tracks, 13);
+      expect(hasMore, isTrue);
+      expect(asked.last.queryParameters, containsPair('offset', '10'));
 
       final songsOnly = await c.search('blank');
       expect(songsOnly.first.videoId, 'spotify:track:blank');

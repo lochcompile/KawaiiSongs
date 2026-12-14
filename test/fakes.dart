@@ -160,6 +160,33 @@ class FakeOnline implements OnlineMusic {
     return page;
   }
 
+  /// Páginas de artista (endereço → página).
+  Map<String, ArtistPage> artistPages = {};
+
+  /// Mais lançamentos: (endereço, grupo) → próxima página.
+  Map<(String, ReleaseGroup), List<Release>> moreReleases = {};
+  final List<(String, ReleaseGroup, int)> releasesAsked = [];
+
+  @override
+  Future<ArtistPage> artist(String uri) async {
+    browsed.add(uri);
+    await Future<void>.delayed(delay);
+    if (fail) throw Exception('sem internet');
+    final page = artistPages[uri];
+    if (page == null) throw Exception('não existe');
+    return page;
+  }
+
+  @override
+  Future<(List<Release>, bool)> releases(
+    String uri,
+    ReleaseGroup group, {
+    int offset = 0,
+  }) async {
+    releasesAsked.add((uri, group, offset));
+    return (moreReleases[(uri, group)] ?? const <Release>[], false);
+  }
+
   /// Artistas pelo nome → endereço da página.
   Map<String, String> artists = {};
   final List<String> artistsAsked = [];

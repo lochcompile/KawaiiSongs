@@ -28,6 +28,7 @@ com músicas do Spotify e das suas pastas.**
 
 - **Busca e toca do Spotify (Android)**: a busca, os álbuns, os artistas e as playlists vêm do Spotify, com abas **Tudo, Músicas, Álbuns, Artistas e Playlists**, o "melhor resultado" em destaque e páginas de **álbum** e de **artista**. As músicas tocam pelo **app oficial do Spotify**, escondido no fundo, com a conta de quem usa (Premium: sem anúncios, com a tela apagada); a fila, a letra, o Descobrir e os controles ficam no KawaiiSongs. Login pelo botão **Entrar com Spotify** em Ajustes. Veja [docs/SPOTIFY.md](docs/SPOTIFY.md). Um álbum ou playlist vira playlist sua com **Salvar como playlist**
 - **Toque no nome do artista** no player ou na letra para abrir a página dele
+- **Página do artista** no estilo do Spotify, só que fofa: foto, seguidores e gêneros; **Populares** (as 5 mais ouvidas, até 10 com "Ver mais", com a popularidade em coraçõezinhos); **Músicas que você curtiu** daquele artista; **Seguir** (o artista vai para **Biblioteca › Artistas**); e a **Discografia** separada em **Álbuns**, **Singles e EPs** e **Coletâneas**, mais **Aparece em**. O Spotify não informa o número de streams, só a popularidade (0 a 100)
 - **Registro (log)** em **Ajustes › Spotify**: mostra o que o app buscou, o que mandou tocar e o que o Spotify tocou, com botão de copiar
 - **Descobrir, com sugestões do seu gosto**: o app lembra o que você ouviu, até onde ouviu, o que pulou e o que pesquisou, e monta um mix "Feito pra você" com músicas novas parecidas, cada uma dizendo o porquê ("Porque você ouviu…"). Tem prateleiras por música, "Ouvidas recentemente", "Suas buscas" e um **✕ Não curti** que ensina o algoritmo. Tudo fica só no aparelho (veja [Como o Descobrir escolhe](#como-o-descobrir-escolhe))
 - **Climas**: cartões (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
@@ -125,7 +126,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 106 testes
+flutter test                  # 107 testes
 ```
 
 Para atualizar as capturas do README:
@@ -177,7 +178,8 @@ lib/
     settings_service.dart      # tema, idioma e Client ID do Spotify
   l10n/                        # traduções: o texto em português é a chave (en.dart, ja.dart)
   screens/                     # início, descobrir, buscar, biblioteca, ajustes, playlist, player,
-                               # registro, álbum/artista do Spotify (music_page.dart)
+                               # registro, álbum do Spotify (music_page.dart),
+                               # página do artista (artist_page.dart)
   widgets/                     # bichinhos (art.dart), caixas com traço (doodle.dart), mini player, barra do Windows
 ```
 

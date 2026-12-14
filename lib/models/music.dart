@@ -75,3 +75,75 @@ class MusicPage {
 
 /// Filtros da busca.
 enum MusicFilter { songs, albums, artists, playlists }
+
+/// Os grupos da discografia, como no Spotify.
+enum ReleaseGroup {
+  album('album'),
+  single('single'),
+  compilation('compilation'),
+  appearsOn('appears_on');
+
+  const ReleaseGroup(this.apiName);
+
+  /// O nome no Spotify (include_groups).
+  final String apiName;
+}
+
+/// Um lançamento do artista (álbum, single, EP, coletânea...).
+class Release {
+  const Release({
+    required this.item,
+    required this.group,
+    this.year,
+    this.tracks = 0,
+  });
+  final MusicItem item;
+  final ReleaseGroup group;
+  final String? year;
+  final int tracks;
+
+  /// O Spotify guarda EPs como "single": de 4 faixas para cima, é EP.
+  bool get isEp => group == ReleaseGroup.single && tracks >= 4;
+}
+
+/// A página do artista, do jeito do Spotify: as mais ouvidas e a
+/// discografia por tipo.
+class ArtistPage {
+  const ArtistPage({
+    required this.uri,
+    required this.name,
+    this.image,
+    this.followers,
+    this.genres = const [],
+    this.popular = const [],
+    this.popularity = const {},
+    this.releases = const {},
+    this.hasMore = const {},
+  });
+
+  final String uri;
+  final String name;
+  final String? image;
+
+  /// Seguidores no Spotify (se o Spotify disser).
+  final int? followers;
+  final List<String> genres;
+
+  /// As mais ouvidas, da mais para a menos.
+  final List<Song> popular;
+
+  /// Popularidade de 0 a 100, por música (se o Spotify disser).
+  final Map<String, int> popularity;
+
+  final Map<ReleaseGroup, List<Release>> releases;
+
+  /// Ainda há mais lançamentos desse grupo para carregar.
+  final Map<ReleaseGroup, bool> hasMore;
+
+  MusicItem get item => MusicItem(
+    kind: MusicKind.artist,
+    title: name,
+    thumbnail: image,
+    browseId: uri,
+  );
+}

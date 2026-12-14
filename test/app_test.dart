@@ -22,6 +22,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kawaii_songs/widgets/music_widgets.dart';
+import 'package:kawaii_songs/screens/artist_page.dart';
 
 import 'fakes.dart';
 
@@ -169,8 +170,12 @@ void main() {
     );
     final online = FakeOnline()
       ..artists = {'Françoise Hardy': 'spotify:artist:fh'}
-      ..pages = {
-        'spotify:artist:fh': MusicPage(title: 'Françoise Hardy', songs: [song]),
+      ..artistPages = {
+        'spotify:artist:fh': ArtistPage(
+          uri: 'spotify:artist:fh',
+          name: 'Françoise Hardy',
+          popular: [song],
+        ),
       };
     await pumpApp(tester, phone, online: online, spotify: FakeRemote());
     final ctx = tester.element(find.byType(KawaiiNavBar));
@@ -182,7 +187,111 @@ void main() {
     await tester.pumpAndSettle();
     expect(online.artistsAsked, ['Françoise Hardy']);
     expect(online.browsed, ['spotify:artist:fh']);
-    expect(find.byType(MusicPageScreen), findsOneWidget);
+    expect(find.byType(ArtistScreen), findsOneWidget);
+  });
+
+  testWidgets('página do artista: populares, curtidas, seguir e discografia', (
+    tester,
+  ) async {
+    final popular = [
+      for (var i = 1; i <= 8; i++)
+        Song.online(
+          videoId: 'spotify:track:$i',
+          title: 'Hit $i',
+          artist: 'Mochi Band',
+        ),
+    ];
+    Release rel(String id, String name, ReleaseGroup g, {int tracks = 10}) =>
+        Release(
+          item: MusicItem(
+            kind: MusicKind.album,
+            title: name,
+            browseId: 'spotify:album:$id',
+          ),
+          group: g,
+          year: '2024',
+          tracks: tracks,
+        );
+    final online = FakeOnline()
+      ..artistPages = {
+        'spotify:artist:mb': ArtistPage(
+          uri: 'spotify:artist:mb',
+          name: 'Mochi Band',
+          followers: 1234567,
+          popular: popular,
+          popularity: {'spotify:track:1': 90},
+          releases: {
+            ReleaseGroup.album: [rel('a1', 'Nuvem Doce', ReleaseGroup.album)],
+            ReleaseGroup.single: [
+              rel('s1', 'Chuvinha', ReleaseGroup.single, tracks: 1),
+              rel('e1', 'Mini EP', ReleaseGroup.single, tracks: 5),
+            ],
+          },
+          hasMore: {ReleaseGroup.album: true},
+        ),
+      }
+      ..moreReleases = {
+        ('spotify:artist:mb', ReleaseGroup.album): [
+          rel('a2', 'Segundo Álbum', ReleaseGroup.album),
+        ],
+      };
+    final spotify = FakeRemote();
+    await pumpApp(tester, phone, online: online, spotify: spotify);
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    ctx.read<LibraryService>().toggleLike(popular[2]);
+    Navigator.of(ctx).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const ArtistScreen(
+          item: MusicItem(
+            kind: MusicKind.artist,
+            title: 'Mochi Band',
+            browseId: 'spotify:artist:mb',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Mochi Band'), findsOneWidget);
+    expect(find.text('1,2 mi seguidores'), findsOneWidget);
+    // Curtidas desse artista.
+    expect(find.text('Músicas que você curtiu'), findsOneWidget);
+    expect(find.text('1 música de Mochi Band'), findsOneWidget);
+    // Seguir: aparece na Biblioteca.
+    await tester.tap(find.text('Seguir'));
+    await tester.pumpAndSettle();
+    expect(find.text('Seguindo'), findsOneWidget);
+    expect(
+      ctx.read<LibraryService>().followedArtists.single.title,
+      'Mochi Band',
+    );
+    // As 5 mais ouvidas; "Ver mais" mostra até 10.
+    await tester.scrollUntilVisible(find.text('Hit 5'), 200);
+    await tester.pumpAndSettle();
+    expect(find.text('Hit 6'), findsNothing);
+    expect(find.byType(PopularityHearts), findsOneWidget);
+    // Tocar uma das populares toca a lista a partir dela.
+    await tester.tap(find.text('Hit 2'));
+    await tester.pumpAndSettle();
+    expect(spotify.played, ['spotify:track:2']);
+    await tester.tap(find.text('Ver mais').first);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Hit 8'), 200);
+    expect(find.text('Hit 8'), findsOneWidget);
+    // Discografia: álbuns, singles e EPs (EP pelo número de faixas).
+    await tester.scrollUntilVisible(find.text('Discografia'), 200);
+    await tester.pumpAndSettle();
+    expect(find.text('Nuvem Doce'), findsOneWidget);
+    await tester.ensureVisible(find.text('Ver mais').last);
+    await tester.tap(find.text('Ver mais').last);
+    await tester.pumpAndSettle();
+    expect(online.releasesAsked, [
+      ('spotify:artist:mb', ReleaseGroup.album, 1),
+    ]);
+    expect(find.text('Segundo Álbum'), findsOneWidget);
+    await tester.tap(find.text('Singles e EPs'));
+    await tester.pumpAndSettle();
+    expect(find.text('2024 • Single'), findsOneWidget);
+    expect(find.text('2024 • EP'), findsOneWidget);
   });
 
   testWidgets('sem internet a busca mostra um aviso fofo', (tester) async {

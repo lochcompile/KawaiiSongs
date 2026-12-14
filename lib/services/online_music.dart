@@ -19,6 +19,17 @@ abstract class OnlineMusic {
   /// Músicas parecidas com esta (para o Descobrir).
   Future<List<Song>> related(String songId);
 
+  /// A página do artista: mais ouvidas e discografia.
+  Future<ArtistPage> artist(String uri);
+
+  /// Mais lançamentos de um grupo da discografia (a partir de [offset]).
+  /// Devolve os lançamentos e se ainda há mais.
+  Future<(List<Release>, bool)> releases(
+    String uri,
+    ReleaseGroup group, {
+    int offset = 0,
+  });
+
   /// O endereço da página do artista com esse nome (null se não achar).
   Future<String?> findArtist(String name);
 

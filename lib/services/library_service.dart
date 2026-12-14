@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/music.dart';
 import '../models/song.dart';
 
 /// Biblioteca local: músicas, curtidas, playlists e tocadas recentemente.
@@ -23,6 +24,35 @@ class LibraryService extends ChangeNotifier {
   static const _kPlaylists = 'library.playlists';
   static const _kRecent = 'library.recent';
   static const _kOnline = 'library.online';
+  static const _kArtists = 'library.artists';
+
+  /// Artistas seguidos (endereço → artista), na ordem em que foram seguidos.
+  final Map<String, MusicItem> _artists = {};
+
+  List<MusicItem> get followedArtists =>
+      _artists.values.toList().reversed.toList();
+  bool isFollowing(String uri) => _artists.containsKey(uri);
+
+  void toggleFollow(MusicItem artist) {
+    final uri = artist.browseId;
+    if (uri == null) return;
+    if (_artists.remove(uri) == null) _artists[uri] = artist;
+    _save();
+  }
+
+  /// As curtidas desse artista (também quando ele aparece junto: "A, B").
+  List<Song> likedBy(String name) {
+    final key = name.trim().toLowerCase();
+    if (key.isEmpty) return const [];
+    return [
+      for (final s in likedSongs)
+        if (s.artist
+            .toLowerCase()
+            .split(RegExp(r',|&| feat\.? | ft\.? '))
+            .any((a) => a.trim() == key))
+          s,
+    ];
+  }
 
   final List<Song> _songs = [];
   final Set<String> _liked = {};
@@ -265,6 +295,19 @@ class LibraryService extends ChangeNotifier {
           _online[s.id] = s;
         }
       }
+      final artists = _prefs.getString(_kArtists);
+      if (artists != null) {
+        for (final e in jsonDecode(artists) as List) {
+          final m = e as Map<String, dynamic>;
+          final uri = m['uri'] as String;
+          _artists[uri] = MusicItem(
+            kind: MusicKind.artist,
+            title: m['name'] as String? ?? '',
+            thumbnail: m['image'] as String?,
+            browseId: uri,
+          );
+        }
+      }
       final pl = _prefs.getString(_kPlaylists);
       if (pl != null) {
         (jsonDecode(pl) as Map<String, dynamic>).forEach((k, v) {
@@ -287,6 +330,13 @@ class LibraryService extends ChangeNotifier {
     _prefs.setStringList(_kLiked, _liked.toList());
     _prefs.setStringList(_kRecent, _recent);
     _prefs.setString(_kPlaylists, jsonEncode(_playlists));
+    _prefs.setString(
+      _kArtists,
+      jsonEncode([
+        for (final a in _artists.values)
+          {'uri': a.browseId, 'name': a.title, 'image': a.thumbnail},
+      ]),
+    );
     _prefs.setString(
       _kOnline,
       jsonEncode(_online.values.map((s) => s.toJson()).toList()),
