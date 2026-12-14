@@ -374,6 +374,16 @@ const yrlStrings = <String, String>{
   'guarani': 'Guarani',
   'nheengatu': 'Nheengatu',
   'toki pona': 'Toki pona',
+  'polonês': 'puluneisa',
+  'italiano': 'italianu',
+  'pomerano': 'pumeranu',
+  'hunsrik': 'hunsrik',
+  'lituano': 'lituanu',
+  'farsi': 'pérsia',
+  'romeno': 'rumenu',
+  'alto valiriano': 'valiriana iwaté',
+  'armênio': 'armeniu',
+  'estoniano': 'estunianu',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'Ti ukwau apurasei "{title}". Remaã internet resé, resaã yuíri.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

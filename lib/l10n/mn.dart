@@ -379,6 +379,16 @@ const mnStrings = <String, String>{
   'guarani': 'гуарани',
   'nheengatu': 'ньенгату',
   'toki pona': 'токи пона',
+  'polonês': 'польш',
+  'italiano': 'итали',
+  'pomerano': 'помераны',
+  'hunsrik': 'хунсрик',
+  'lituano': 'литва',
+  'farsi': 'перс',
+  'romeno': 'румын',
+  'alto valiriano': 'өндөр валири',
+  'armênio': 'армен',
+  'estoniano': 'эстони',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       '«{title}»-г тоглуулж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

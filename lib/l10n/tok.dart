@@ -374,6 +374,16 @@ const tokStrings = <String, String>{
   'guarani': 'toki Kalani',
   'nheengatu': 'toki Njenkatu',
   'toki pona': 'toki pona',
+  'polonês': 'toki Posuka',
+  'italiano': 'toki Italija',
+  'pomerano': 'toki Pomelanija',
+  'hunsrik': 'toki Unsuli',
+  'lituano': 'toki Lijetuwa',
+  'farsi': 'toki Pasi',
+  'romeno': 'toki Lomani',
+  'alto valiriano': 'toki Walilija suli',
+  'armênio': 'toki Aja',
+  'estoniano': 'toki Esi',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'mi ken ala musi e "{title}". o lukin e linluwi, o pali sin.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

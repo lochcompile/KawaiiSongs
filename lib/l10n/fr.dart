@@ -375,6 +375,16 @@ const frStrings = <String, String>{
   'guarani': 'guarani',
   'nheengatu': 'nheengatu',
   'toki pona': 'toki pona',
+  'polonês': 'polonais',
+  'italiano': 'italien',
+  'pomerano': 'poméranien',
+  'hunsrik': 'hunsrik',
+  'lituano': 'lituanien',
+  'farsi': 'persan',
+  'romeno': 'roumain',
+  'alto valiriano': 'haut valyrien',
+  'armênio': 'arménien',
+  'estoniano': 'estonien',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'Impossible de lire « {title} ». Vérifie ta connexion et réessaie.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

@@ -374,6 +374,16 @@ const gnStrings = <String, String>{
   'guarani': 'Avañe\'ẽ',
   'nheengatu': 'Ñe\'engatu',
   'toki pona': 'Toki pona',
+  'polonês': 'polaco',
+  'italiano': 'italiano',
+  'pomerano': 'pomerano',
+  'hunsrik': 'hunsrik',
+  'lituano': 'lituano',
+  'farsi': 'persa',
+  'romeno': 'rumano',
+  'alto valiriano': 'valyrio yvate',
+  'armênio': 'armenio',
+  'estoniano': 'estonio',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'Ndaikatúi ambopu "{title}". Ehecha ne ñanduti ha eha\'ã jey.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

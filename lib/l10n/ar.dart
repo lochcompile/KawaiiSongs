@@ -367,6 +367,16 @@ const arStrings = <String, String>{
   'guarani': 'الغوارانية',
   'nheengatu': 'النيينغاتو',
   'toki pona': 'توكي بونا',
+  'polonês': 'البولندية',
+  'italiano': 'الإيطالية',
+  'pomerano': 'البوميرانية',
+  'hunsrik': 'الهونسريك',
+  'lituano': 'الليتوانية',
+  'farsi': 'الفارسية',
+  'romeno': 'الرومانية',
+  'alto valiriano': 'الفاليرية العليا',
+  'armênio': 'الأرمنية',
+  'estoniano': 'الإستونية',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'تعذّر تشغيل «{title}». تحقّق من الإنترنت وحاول مرة أخرى.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

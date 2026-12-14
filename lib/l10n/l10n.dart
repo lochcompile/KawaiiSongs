@@ -25,6 +25,16 @@ import 'yue.dart';
 import 'gn.dart';
 import 'yrl.dart';
 import 'tok.dart';
+import 'it.dart';
+import 'ro.dart';
+import 'pl.dart';
+import 'lt.dart';
+import 'et.dart';
+import 'hy.dart';
+import 'fa.dart';
+import 'nds.dart';
+import 'hrx.dart';
+import 'qhv.dart';
 
 /// Idiomas do app. O texto em português é a própria chave: no código fica
 /// `context.tr('Início')`, e os outros idiomas são tabelas de tradução.
@@ -35,6 +45,8 @@ enum AppLanguage {
   ja('ja', '日本語', 'japonês', Locale('ja')),
   es('es', 'Español', 'espanhol', Locale('es')),
   fr('fr', 'Français', 'francês', Locale('fr')),
+  it('it', 'Italiano', 'italiano', Locale('it')),
+  ro('ro', 'Română', 'romeno', Locale('ro')),
   de('de', 'Deutsch', 'alemão', Locale('de')),
   nl('nl', 'Nederlands', 'holandês', Locale('nl')),
   sv('sv', 'Svenska', 'sueco', Locale('sv')),
@@ -43,11 +55,16 @@ enum AppLanguage {
   sco('sco', 'Scots', 'escocês', Locale('en')),
   la('la', 'Latina', 'latim', Locale('it')),
   eo('eo', 'Esperanto', 'esperanto', Locale('en')),
+  pl('pl', 'Polski', 'polonês', Locale('pl')),
+  lt('lt', 'Lietuvių', 'lituano', Locale('lt')),
+  et('et', 'Eesti', 'estoniano', Locale('et')),
   ru('ru', 'Русский', 'russo', Locale('ru')),
   mn('mn', 'Монгол', 'mongol', Locale('mn')),
+  hy('hy', 'Հայերեն', 'armênio', Locale('hy')),
   he('he', 'עברית', 'hebraico', Locale('he')),
   yi('yi', 'ייִדיש', 'iídiche', Locale('he')),
   ar('ar', 'العربية', 'árabe', Locale('ar')),
+  fa('fa', 'فارسی', 'farsi', Locale('fa')),
   ko('ko', '한국어', 'coreano', Locale('ko')),
   zh(
     'zh',
@@ -67,7 +84,13 @@ enum AppLanguage {
   ),
   gn('gn', 'Avañe\'ẽ', 'guarani', Locale('es')),
   yrl('yrl', 'Nheengatu', 'nheengatu', Locale('pt')),
-  tok('tok', 'toki pona', 'toki pona', Locale('en'));
+  nds('nds', 'Pomerisch', 'pomerano', Locale('pt')),
+  hrx('hrx', 'Hunsrik', 'hunsrik', Locale('pt')),
+  tok('tok', 'toki pona', 'toki pona', Locale('en')),
+
+  /// Alto Valiriano, só de brincadeira: o texto fica em português com uns
+  /// cumprimentos em valiriano (o vocabulário da língua é pequeno).
+  qhv('qhv', 'Valyrio Ēngos', 'alto valiriano', Locale('pt'));
 
   const AppLanguage(this.code, this.nativeName, this.ptName, this.material);
 
@@ -89,8 +112,8 @@ enum AppLanguage {
     orElse: () => AppLanguage.system,
   );
 
-  /// Lê da direita para a esquerda (hebraico, iídiche, árabe).
-  bool get rtl => const {'he', 'yi', 'ar'}.contains(code);
+  /// Lê da direita para a esquerda (hebraico, iídiche, árabe, farsi).
+  bool get rtl => const {'he', 'yi', 'ar', 'fa'}.contains(code);
 }
 
 /// Idiomas com tradução (o primeiro é o padrão).
@@ -145,6 +168,16 @@ const translationTables = <String, Map<String, String>>{
   'gn': gnStrings,
   'yrl': yrlStrings,
   'tok': tokStrings,
+  'it': itStrings,
+  'ro': roStrings,
+  'pl': plStrings,
+  'lt': ltStrings,
+  'et': etStrings,
+  'hy': hyStrings,
+  'fa': faStrings,
+  'nds': ndsStrings,
+  'hrx': hrxStrings,
+  'qhv': qhvStrings,
 };
 
 /// Traduz [key] (o texto em português) e troca `{nome}` pelos [args].

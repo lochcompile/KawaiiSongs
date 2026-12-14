@@ -356,6 +356,16 @@ const zhStrings = <String, String>{
   'guarani': '瓜拉尼语',
   'nheengatu': '宁加图语',
   'toki pona': '道本语',
+  'polonês': '波兰语',
+  'italiano': '意大利语',
+  'pomerano': '波美拉尼亚语',
+  'hunsrik': '洪斯吕克语',
+  'lituano': '立陶宛语',
+  'farsi': '波斯语',
+  'romeno': '罗马尼亚语',
+  'alto valiriano': '高等瓦雷利亚语',
+  'armênio': '亚美尼亚语',
+  'estoniano': '爱沙尼亚语',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       '无法播放“{title}”。请检查网络后再试一次。',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

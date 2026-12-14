@@ -374,6 +374,16 @@ const esStrings = <String, String>{
   'guarani': 'guaraní',
   'nheengatu': 'ñe\'engatú',
   'toki pona': 'toki pona',
+  'polonês': 'polaco',
+  'italiano': 'italiano',
+  'pomerano': 'pomerano',
+  'hunsrik': 'hunsrik',
+  'lituano': 'lituano',
+  'farsi': 'persa',
+  'romeno': 'rumano',
+  'alto valiriano': 'alto valyrio',
+  'armênio': 'armenio',
+  'estoniano': 'estonio',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'No pude reproducir "{title}". Revisa tu internet e inténtalo de nuevo.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

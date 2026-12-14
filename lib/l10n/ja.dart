@@ -363,6 +363,16 @@ const jaStrings = <String, String>{
   'guarani': 'グアラニー語',
   'nheengatu': 'ニェエンガトゥ語',
   'toki pona': 'トキポナ',
+  'polonês': 'ポーランド語',
+  'italiano': 'イタリア語',
+  'pomerano': 'ポメラニア語',
+  'hunsrik': 'フンスリク語',
+  'lituano': 'リトアニア語',
+  'farsi': 'ペルシア語',
+  'romeno': 'ルーマニア語',
+  'alto valiriano': '高地ヴァリリア語',
+  'armênio': 'アルメニア語',
+  'estoniano': 'エストニア語',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       '「{title}」を再生できませんでした。ネット接続を確認してもう一度どうぞ。',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

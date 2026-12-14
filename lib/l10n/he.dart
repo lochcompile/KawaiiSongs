@@ -371,6 +371,16 @@ const heStrings = <String, String>{
   'guarani': 'גוארני',
   'nheengatu': 'ניינגאטו',
   'toki pona': 'טוקי פונה',
+  'polonês': 'פולנית',
+  'italiano': 'איטלקית',
+  'pomerano': 'פומרנית',
+  'hunsrik': 'הונסריק',
+  'lituano': 'ליטאית',
+  'farsi': 'פרסית',
+  'romeno': 'רומנית',
+  'alto valiriano': 'ואלירית עילית',
+  'armênio': 'ארמנית',
+  'estoniano': 'אסטונית',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'לא הצלחתי לנגן את "{title}". כדאי לבדוק את האינטרנט ולנסות שוב.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

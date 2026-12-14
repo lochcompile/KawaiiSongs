@@ -374,6 +374,16 @@ const scoStrings = <String, String>{
   'guarani': 'Guarani',
   'nheengatu': 'Nheengatu',
   'toki pona': 'Toki Pona',
+  'polonês': 'Pols',
+  'italiano': 'Italian',
+  'pomerano': 'Pomeranian',
+  'hunsrik': 'Hunsrik',
+  'lituano': 'Lithuanian',
+  'farsi': 'Persian',
+  'romeno': 'Romanian',
+  'alto valiriano': 'Heich Valyrian',
+  'armênio': 'Armenian',
+  'estoniano': 'Estonian',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'A couldnae play "{title}". Check yer internet an try again.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

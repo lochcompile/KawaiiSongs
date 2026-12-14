@@ -356,6 +356,16 @@ const yueStrings = <String, String>{
   'guarani': '瓜拉尼語',
   'nheengatu': '寧加圖語',
   'toki pona': '道本語',
+  'polonês': '波蘭話',
+  'italiano': '意大利話',
+  'pomerano': '波美拉尼亞話',
+  'hunsrik': '洪斯呂克話',
+  'lituano': '立陶宛話',
+  'farsi': '波斯話',
+  'romeno': '羅馬尼亞話',
+  'alto valiriano': '高等瓦雷利亞話',
+  'armênio': '亞美尼亞話',
+  'estoniano': '愛沙尼亞話',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       '播唔到「{title}」。檢查吓網絡再試多次啦。',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

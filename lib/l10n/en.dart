@@ -374,6 +374,16 @@ const enStrings = <String, String>{
   'guarani': 'Guarani',
   'nheengatu': 'Nheengatu',
   'toki pona': 'Toki Pona',
+  'polonês': 'Polish',
+  'italiano': 'Italian',
+  'pomerano': 'Pomeranian',
+  'hunsrik': 'Hunsrik',
+  'lituano': 'Lithuanian',
+  'farsi': 'Persian (Farsi)',
+  'romeno': 'Romanian',
+  'alto valiriano': 'High Valyrian',
+  'armênio': 'Armenian',
+  'estoniano': 'Estonian',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'I couldn\'t play "{title}". Check your internet and try again.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

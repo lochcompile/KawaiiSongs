@@ -365,6 +365,16 @@ const koStrings = <String, String>{
   'guarani': '과라니어',
   'nheengatu': '녱가투어',
   'toki pona': '도키 포나',
+  'polonês': '폴란드어',
+  'italiano': '이탈리아어',
+  'pomerano': '포메라니아어',
+  'hunsrik': '훈스리크어',
+  'lituano': '리투아니아어',
+  'farsi': '페르시아어',
+  'romeno': '루마니아어',
+  'alto valiriano': '고지 발리리아어',
+  'armênio': '아르메니아어',
+  'estoniano': '에스토니아어',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       '"{title}"을(를) 재생할 수 없어요. 인터넷을 확인하고 다시 시도해 주세요.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

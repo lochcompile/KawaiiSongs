@@ -373,6 +373,16 @@ const eoStrings = <String, String>{
   'guarani': 'gvarania',
   'nheengatu': 'njengatua',
   'toki pona': 'tokipona',
+  'polonês': 'pola',
+  'italiano': 'itala',
+  'pomerano': 'pomera',
+  'hunsrik': 'hunsrika',
+  'lituano': 'litova',
+  'farsi': 'persa',
+  'romeno': 'rumana',
+  'alto valiriano': 'alta valiria',
+  'armênio': 'armena',
+  'estoniano': 'estona',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'Mi ne povis ludi «{title}». Kontrolu la interreton kaj reprovu.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

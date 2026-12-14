@@ -374,6 +374,16 @@ const ruStrings = <String, String>{
   'guarani': 'гуарани',
   'nheengatu': 'ньенгату',
   'toki pona': 'токипона',
+  'polonês': 'польский',
+  'italiano': 'итальянский',
+  'pomerano': 'померанский',
+  'hunsrik': 'хунсрик',
+  'lituano': 'литовский',
+  'farsi': 'персидский',
+  'romeno': 'румынский',
+  'alto valiriano': 'высокий валирийский',
+  'armênio': 'армянский',
+  'estoniano': 'эстонский',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'Не получилось включить «{title}». Проверь интернет и попробуй ещё раз.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

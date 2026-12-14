@@ -377,6 +377,16 @@ const svStrings = <String, String>{
   'guarani': 'guaraní',
   'nheengatu': 'nheengatu',
   'toki pona': 'toki pona',
+  'polonês': 'polska',
+  'italiano': 'italienska',
+  'pomerano': 'pommerska',
+  'hunsrik': 'hunsrik',
+  'lituano': 'litauiska',
+  'farsi': 'persiska',
+  'romeno': 'rumänska',
+  'alto valiriano': 'högvalyriska',
+  'armênio': 'armeniska',
+  'estoniano': 'estniska',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'Kunde inte spela ”{title}”. Kolla internet och försök igen.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

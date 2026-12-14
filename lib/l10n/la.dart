@@ -373,6 +373,16 @@ const laStrings = <String, String>{
   'guarani': 'Guaranica',
   'nheengatu': 'Nheengatu',
   'toki pona': 'Toki Pona',
+  'polonês': 'Polonica',
+  'italiano': 'Italica',
+  'pomerano': 'Pomeranica',
+  'hunsrik': 'Hunsrikica',
+  'lituano': 'Lituanica',
+  'farsi': 'Persica',
+  'romeno': 'Romanica',
+  'alto valiriano': 'Valyrica alta',
+  'armênio': 'Armeniaca',
+  'estoniano': 'Estonica',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       '«{title}» canere non potui. Conexum inspice et iterum conare.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':

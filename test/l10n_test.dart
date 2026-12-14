@@ -67,7 +67,7 @@ void main() {
     expect(resolveLanguage(AppLanguage.ja, const Locale('en')), 'ja');
     expect(resolveLanguage(AppLanguage.system, const Locale('en', 'US')), 'en');
     expect(resolveLanguage(AppLanguage.system, const Locale('ja')), 'ja');
-    expect(resolveLanguage(AppLanguage.system, const Locale('pl')), 'pt');
+    expect(resolveLanguage(AppLanguage.system, const Locale('fi')), 'pt');
     expect(resolveLanguage(AppLanguage.system, const Locale('fr', 'CA')), 'fr');
     expect(resolveLanguage(AppLanguage.system, const Locale('zh', 'CN')), 'zh');
     expect(
@@ -75,6 +75,9 @@ void main() {
       'yue',
     );
     expect(resolveLanguage(AppLanguage.system, const Locale('iw')), 'he');
+    expect(resolveLanguage(AppLanguage.system, const Locale('pl')), 'pl');
+    expect(resolveLanguage(AppLanguage.system, const Locale('fa', 'IR')), 'fa');
+    expect(AppLanguage.fa.rtl, isTrue);
     expect(resolveLanguage(AppLanguage.ko, const Locale('en')), 'ko');
     expect(resolveLanguage(AppLanguage.system, null), 'pt');
   });

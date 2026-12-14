@@ -373,6 +373,16 @@ const isStrings = <String, String>{
   'guarani': 'gvaraní',
   'nheengatu': 'nheengatu',
   'toki pona': 'toki pona',
+  'polonês': 'pólska',
+  'italiano': 'ítalska',
+  'pomerano': 'pommerska',
+  'hunsrik': 'hunsrik',
+  'lituano': 'litháíska',
+  'farsi': 'persneska',
+  'romeno': 'rúmenska',
+  'alto valiriano': 'háválýríska',
+  'armênio': 'armenska',
+  'estoniano': 'eistneska',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       'Gat ekki spilað „{title}“. Athugaðu netið og reyndu aftur.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
