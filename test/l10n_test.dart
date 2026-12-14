@@ -67,7 +67,44 @@ void main() {
     expect(resolveLanguage(AppLanguage.ja, const Locale('en')), 'ja');
     expect(resolveLanguage(AppLanguage.system, const Locale('en', 'US')), 'en');
     expect(resolveLanguage(AppLanguage.system, const Locale('ja')), 'ja');
-    expect(resolveLanguage(AppLanguage.system, const Locale('fr')), 'pt');
+    expect(resolveLanguage(AppLanguage.system, const Locale('pl')), 'pt');
+    expect(resolveLanguage(AppLanguage.system, const Locale('fr', 'CA')), 'fr');
+    expect(resolveLanguage(AppLanguage.system, const Locale('zh', 'CN')), 'zh');
+    expect(
+      resolveLanguage(AppLanguage.system, const Locale('zh', 'HK')),
+      'yue',
+    );
+    expect(resolveLanguage(AppLanguage.system, const Locale('iw')), 'he');
+    expect(resolveLanguage(AppLanguage.ko, const Locale('en')), 'ko');
     expect(resolveLanguage(AppLanguage.system, null), 'pt');
+  });
+
+  test('todos os idiomas têm todas as chaves, com os {campos}', () {
+    final field = RegExp(r'\{\w+\}');
+    Set<String> fields(String s) =>
+        field.allMatches(s).map((m) => m[0]!).toSet();
+    final keys = enStrings.keys.toSet();
+    expect(translationTables.keys.toSet(), {
+      for (final c in supportedLanguageCodes)
+        if (c != 'pt') c,
+    });
+    for (final MapEntry(key: code, value: table) in translationTables.entries) {
+      expect(table.keys.toSet(), keys, reason: code);
+      for (final k in keys) {
+        expect(fields(table[k]!), fields(k), reason: '$code: $k');
+        expect(table[k]!.trim(), isNotEmpty, reason: '$code: $k');
+      }
+    }
+  });
+
+  test('cada idioma tem o seu nome traduzido em todos os outros', () {
+    for (final l in AppLanguage.values) {
+      if (l == AppLanguage.system) continue;
+      for (final table in translationTables.values) {
+        expect(table.containsKey(l.ptName), isTrue, reason: l.ptName);
+      }
+    }
+    expect(translate('ko', 'Início'), '홈');
+    expect(translate('es', '{n} músicas', {'n': 3}), contains('3'));
   });
 }

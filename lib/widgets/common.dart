@@ -144,7 +144,14 @@ class KawaiiChip extends StatelessWidget {
               Icon(icon, size: 16, color: p.ink),
               const SizedBox(width: 6),
             ],
-            Text(label, style: kStyle(13, weight: 800, color: p.text)),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: kStyle(13, weight: 800, color: p.text),
+              ),
+            ),
           ],
         ),
       ),

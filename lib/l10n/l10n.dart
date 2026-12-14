@@ -4,48 +4,152 @@ import 'package:flutter/widgets.dart';
 import '../models/song.dart';
 import 'en.dart';
 import 'ja.dart';
+import 'es.dart';
+import 'fr.dart';
+import 'de.dart';
+import 'nl.dart';
+import 'sv.dart';
+import 'is.dart';
+import 'ga.dart';
+import 'sco.dart';
+import 'la.dart';
+import 'eo.dart';
+import 'ru.dart';
+import 'mn.dart';
+import 'he.dart';
+import 'yi.dart';
+import 'ar.dart';
+import 'ko.dart';
+import 'zh.dart';
+import 'yue.dart';
+import 'gn.dart';
+import 'yrl.dart';
+import 'tok.dart';
 
 /// Idiomas do app. O texto em português é a própria chave: no código fica
 /// `context.tr('Início')`, e os outros idiomas são tabelas de tradução.
 enum AppLanguage {
-  system('system'),
-  pt('pt'),
-  en('en'),
-  ja('ja');
+  system('system', '', '', Locale('pt')),
+  pt('pt', 'Português', 'português', Locale('pt')),
+  en('en', 'English', 'inglês', Locale('en')),
+  ja('ja', '日本語', 'japonês', Locale('ja')),
+  es('es', 'Español', 'espanhol', Locale('es')),
+  fr('fr', 'Français', 'francês', Locale('fr')),
+  de('de', 'Deutsch', 'alemão', Locale('de')),
+  nl('nl', 'Nederlands', 'holandês', Locale('nl')),
+  sv('sv', 'Svenska', 'sueco', Locale('sv')),
+  is_('is', 'Íslenska', 'islandês', Locale('is')),
+  ga('ga', 'Gaeilge', 'irlandês', Locale('ga')),
+  sco('sco', 'Scots', 'escocês', Locale('en')),
+  la('la', 'Latina', 'latim', Locale('it')),
+  eo('eo', 'Esperanto', 'esperanto', Locale('en')),
+  ru('ru', 'Русский', 'russo', Locale('ru')),
+  mn('mn', 'Монгол', 'mongol', Locale('mn')),
+  he('he', 'עברית', 'hebraico', Locale('he')),
+  yi('yi', 'ייִדיש', 'iídiche', Locale('he')),
+  ar('ar', 'العربية', 'árabe', Locale('ar')),
+  ko('ko', '한국어', 'coreano', Locale('ko')),
+  zh(
+    'zh',
+    '中文（普通话）',
+    'mandarim',
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
+  ),
+  yue(
+    'yue',
+    '粵語',
+    'cantonês',
+    Locale.fromSubtags(
+      languageCode: 'zh',
+      scriptCode: 'Hant',
+      countryCode: 'HK',
+    ),
+  ),
+  gn('gn', 'Avañe\'ẽ', 'guarani', Locale('es')),
+  yrl('yrl', 'Nheengatu', 'nheengatu', Locale('pt')),
+  tok('tok', 'toki pona', 'toki pona', Locale('en'));
 
-  const AppLanguage(this.code);
+  const AppLanguage(this.code, this.nativeName, this.ptName, this.material);
+
+  /// Código usado nas tabelas e no que fica salvo.
   final String code;
+
+  /// Nome do idioma escrito nele mesmo (como nos celulares).
+  final String nativeName;
+
+  /// Nome em português (a chave para traduzir o nome do idioma).
+  final String ptName;
+
+  /// O idioma dos botões do sistema (o Flutter não tem todos): o mais
+  /// parecido. Também decide se o app vira da direita para a esquerda.
+  final Locale material;
 
   static AppLanguage byCode(String? code) => AppLanguage.values.firstWhere(
     (l) => l.code == code,
     orElse: () => AppLanguage.system,
   );
 
-  /// Nome do idioma escrito nele mesmo (como nos celulares).
-  String get nativeName => switch (this) {
-    system => '',
-    pt => 'Português',
-    en => 'English',
-    ja => '日本語',
-  };
+  /// Lê da direita para a esquerda (hebraico, iídiche, árabe).
+  bool get rtl => const {'he', 'yi', 'ar'}.contains(code);
 }
 
 /// Idiomas com tradução (o primeiro é o padrão).
-const supportedLanguageCodes = ['pt', 'en', 'ja'];
+final supportedLanguageCodes = [
+  for (final l in AppLanguage.values)
+    if (l != AppLanguage.system) l.code,
+];
+
+/// Os idiomas dos botões do sistema, sem repetir.
+final materialLocales = {for (final l in AppLanguage.values) l.material}
+    .toList();
 
 /// Escolhe o idioma: o que a pessoa escolheu, ou o do aparelho se tivermos,
 /// ou português.
 String resolveLanguage(AppLanguage choice, Locale? device) {
   if (choice != AppLanguage.system) return choice.code;
-  final code = device?.languageCode;
-  return supportedLanguageCodes.contains(code) ? code! : 'pt';
+  if (device == null) return 'pt';
+  var code = switch (device.languageCode) {
+    'iw' => 'he', // nomes antigos do Android
+    'ji' => 'yi',
+    final c => c,
+  };
+  if (code == 'zh' &&
+      (device.countryCode == 'HK' || device.countryCode == 'MO')) {
+    code = 'yue';
+  }
+  return supportedLanguageCodes.contains(code) ? code : 'pt';
 }
 
-const _tables = <String, Map<String, String>>{'en': enStrings, 'ja': jaStrings};
+/// As tabelas de tradução, por código (português não tem: é a chave).
+const translationTables = <String, Map<String, String>>{
+  'en': enStrings,
+  'ja': jaStrings,
+  'es': esStrings,
+  'fr': frStrings,
+  'de': deStrings,
+  'nl': nlStrings,
+  'sv': svStrings,
+  'is': isStrings,
+  'ga': gaStrings,
+  'sco': scoStrings,
+  'la': laStrings,
+  'eo': eoStrings,
+  'ru': ruStrings,
+  'mn': mnStrings,
+  'he': heStrings,
+  'yi': yiStrings,
+  'ar': arStrings,
+  'ko': koStrings,
+  'zh': zhStrings,
+  'yue': yueStrings,
+  'gn': gnStrings,
+  'yrl': yrlStrings,
+  'tok': tokStrings,
+};
 
 /// Traduz [key] (o texto em português) e troca `{nome}` pelos [args].
 String translate(String code, String key, [Map<String, Object?>? args]) {
-  var text = _tables[code]?[key] ?? key;
+  var text = translationTables[code]?[key] ?? key;
   if (args != null) {
     for (final e in args.entries) {
       text = text.replaceAll('{${e.key}}', '${e.value}');
@@ -68,14 +172,14 @@ class LangScope extends InheritedWidget {
 }
 
 extension TrContext on BuildContext {
-  /// Código do idioma em uso: pt, en ou ja.
+  /// Código do idioma em uso: pt, en, ja, ko…
   String get lang => LangScope.of(this);
 
   /// Texto traduzido. Ex.: `context.tr('{n} músicas', {'n': 3})`.
   String tr(String key, [Map<String, Object?>? args]) =>
       translate(LangScope.of(this), key, args);
 
-  /// "1 música" / "3 músicas", nos três idiomas.
+  /// "1 música" / "3 músicas", em cada idioma.
   String songs(int n) => n == 1 ? tr('1 música') : tr('{n} músicas', {'n': n});
 }
 

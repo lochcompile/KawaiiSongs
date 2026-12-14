@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/main.dart';
 import 'package:kawaii_songs/screens/player_page.dart';
@@ -22,6 +23,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kawaii_songs/widgets/music_widgets.dart';
+import 'package:kawaii_songs/l10n/l10n.dart';
 import 'package:kawaii_songs/screens/artist_page.dart';
 import 'package:kawaii_songs/screens/playlist_page.dart';
 
@@ -376,23 +378,115 @@ void main() {
     expect(source.asked, hasLength(2));
   });
 
-  testWidgets('dá para trocar o idioma para inglês e japonês', (tester) async {
+  testWidgets('os idiomas ficam numa pastinha que abre ao tocar', (
+    tester,
+  ) async {
     await pumpApp(tester, phone);
     await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('English'));
+    // Fechada: nada de amontoado de idiomas.
+    expect(find.text('English · inglês'), findsNothing);
+    expect(find.byIcon(Icons.folder_rounded), findsOneWidget);
+
+    await tester.tap(find.text('Toque para ver os idiomas'));
+    await tester.pumpAndSettle();
+    expect(find.text('24 idiomas'), findsOneWidget);
+    expect(find.text('한국어 · coreano'), findsOneWidget);
+    expect(find.text('ייִדיש · iídiche'), findsOneWidget);
+    expect(find.text('Avañe\'ẽ · guarani'), findsOneWidget);
+    expect(find.text('Nheengatu'), findsOneWidget);
+    expect(find.text('toki pona'), findsOneWidget);
+    await tester.tap(find.text('English · inglês'));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsWidgets);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Discover'), findsOneWidget);
+    // Escolher fecha a pastinha.
+    expect(find.text('日本語 · Japanese'), findsNothing);
 
-    await tester.tap(find.text('日本語'));
+    await tester.tap(find.text('Tap to see the languages'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('日本語 · Japanese'));
     await tester.pumpAndSettle();
     expect(find.text('ホーム'), findsOneWidget);
     expect(find.text('みつける'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('settings.language'), 'ja');
   });
+
+  testWidgets('árabe, hebraico e iídiche ficam da direita para a esquerda', (
+    tester,
+  ) async {
+    for (final code in ['ar', 'he', 'yi', 'ko']) {
+      await tester.pumpWidget(const SizedBox());
+      await pumpApp(tester, phone, prefs: {'settings.language': code});
+      final dir = Directionality.of(tester.element(find.byType(KawaiiNavBar)));
+      expect(
+        dir,
+        code == 'ko' ? TextDirection.ltr : TextDirection.rtl,
+        reason: code,
+      );
+    }
+  });
+
+  for (final size in [phone, desktop]) {
+    testWidgets('todas as abas abrem em todos os idiomas sem estourar '
+        '(${size == phone ? 'celular' : 'computador'})', (tester) async {
+      for (final code in supportedLanguageCodes) {
+        await tester.pumpWidget(const SizedBox());
+        await pumpApp(tester, size, prefs: {'settings.language': code});
+        final ctx = tester.element(find.byType(Shell));
+        ctx.read<LibraryService>().addPaths([
+          '/m/Pipoca Lunar - Nuvem de Algodão.mp3',
+          '/m/Mochi - Chá de Morango.mp3',
+        ]);
+        await tester.pumpAndSettle();
+        for (final tab in [
+          'Início',
+          'Descobrir',
+          'Buscar',
+          'Biblioteca',
+          'Ajustes',
+        ]) {
+          final label = translate(code, tab);
+          await tester.tap(
+            find
+                .byWidgetPredicate(
+                  (w) =>
+                      w is Semantics &&
+                      w.properties.button == true &&
+                      w.properties.label == label,
+                )
+                .first,
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: '$code $tab');
+        }
+        await tester.tap(
+          find.text(translate(code, 'Toque para ver os idiomas')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$code idiomas');
+        // Nenhum nome de idioma cortado com "…" (no computador; no teste
+        // do celular a letra de teste é bem mais larga que a de verdade).
+        for (final chip
+            in size == phone
+                ? const <RenderParagraph>[]
+                : tester.renderObjectList<RenderParagraph>(
+                    find.descendant(
+                      of: find.byType(KawaiiChip),
+                      matching: find.byType(RichText),
+                    ),
+                  )) {
+          expect(
+            chip.didExceedMaxLines,
+            isFalse,
+            reason: '$code: ${chip.text.toPlainText()}',
+          );
+        }
+      }
+    });
+  }
 
   testWidgets('Descobrir mostra sugestões com o porquê', (tester) async {
     final online = FakeOnline()

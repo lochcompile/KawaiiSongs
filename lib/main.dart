@@ -132,27 +132,36 @@ class KawaiiSongsApp extends StatelessWidget {
         ),
       ],
       child: Consumer<SettingsService>(
-        builder: (context, settings, _) => MaterialApp(
-          title: 'KawaiiSongs',
-          debugShowCheckedModeBanner: false,
-          theme: buildKawaiiTheme(settings.palette),
-          themeAnimationDuration: const Duration(milliseconds: 650),
-          themeAnimationCurve: Curves.easeInOutCubic,
-          // "Do aparelho": null deixa o Flutter escolher pelo celular.
-          locale: settings.language == AppLanguage.system
-              ? null
-              : Locale(settings.language.code),
-          supportedLocales: [for (final c in supportedLanguageCodes) Locale(c)],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          builder: (context, child) {
-            final code = resolveLanguage(
-              settings.language,
-              Localizations.maybeLocaleOf(context),
-            );
-            return LangScope(code: code, child: child!);
-          },
-          home: const Shell(),
-        ),
+        builder: (context, settings, _) {
+          // "Do aparelho": o idioma do celular, se tivermos tradução.
+          final code = resolveLanguage(
+            settings.language,
+            WidgetsBinding.instance.platformDispatcher.locale,
+          );
+          return MaterialApp(
+            title: 'KawaiiSongs',
+            debugShowCheckedModeBanner: false,
+            theme: buildKawaiiTheme(settings.palette),
+            themeAnimationDuration: const Duration(milliseconds: 650),
+            themeAnimationCurve: Curves.easeInOutCubic,
+            // O idioma dos botões do sistema e a direção (hebraico, iídiche e
+            // árabe leem da direita para a esquerda).
+            locale: AppLanguage.byCode(code).material,
+            supportedLocales: materialLocales,
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            builder: (context, child) {
+              final rtl = AppLanguage.byCode(code).rtl;
+              return LangScope(
+                code: code,
+                child: Directionality(
+                  textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+                  child: child!,
+                ),
+              );
+            },
+            home: const Shell(),
+          );
+        },
       ),
     );
   }

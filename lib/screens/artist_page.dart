@@ -696,18 +696,29 @@ String compactNumber(int n, String lang) {
     return t.replaceAll('.', sep);
   }
 
-  switch (lang) {
-    case 'ja':
-      if (n >= 100000000) return '${fmt(n / 100000000, '.')}億';
-      if (n >= 10000) return '${fmt(n / 10000, '.')}万';
-      return '$n';
-    case 'en':
-      if (n >= 1000000) return '${fmt(n / 1000000, '.')}M';
-      if (n >= 1000) return '${fmt(n / 1000, '.')}K';
-      return '$n';
-    default:
-      if (n >= 1000000) return '${fmt(n / 1000000, ',')} mi';
-      if (n >= 1000) return '${fmt(n / 1000, ',')} mil';
-      return '$n';
+  // Japonês, chinês e coreano contam de 10 mil em 10 mil.
+  final east = switch (lang) {
+    'ja' => ('万', '億'),
+    'zh' => ('万', '亿'),
+    'yue' => ('萬', '億'),
+    'ko' => ('만', '억'),
+    _ => null,
+  };
+  if (east != null) {
+    if (n >= 100000000) return '${fmt(n / 100000000, '.')}${east.$2}';
+    if (n >= 10000) return '${fmt(n / 10000, '.')}${east.$1}';
+    return '$n';
   }
+  if (lang == 'pt' || lang == 'yrl') {
+    if (n >= 1000000) return '${fmt(n / 1000000, ',')} mi';
+    if (n >= 1000) return '${fmt(n / 1000, ',')} mil';
+    return '$n';
+  }
+  // Os outros: 1.2M / 1,2 M, com a vírgula ou o ponto de cada idioma.
+  const dot = {'en', 'sco', 'ga', 'he', 'yi', 'ar', 'tok', 'la'};
+  final sep = dot.contains(lang) ? '.' : ',';
+  final gap = dot.contains(lang) ? '' : '\u00a0';
+  if (n >= 1000000) return '${fmt(n / 1000000, sep)}${gap}M';
+  if (n >= 1000) return '${fmt(n / 1000, sep)}${gap}K';
+  return '$n';
 }

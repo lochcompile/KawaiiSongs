@@ -35,7 +35,7 @@ com músicas do Spotify e das suas pastas.**
 - **Busca pela letra ("Aparece na letra")**: lembra só de um pedaço? Escolha **Pela letra**, digite o trecho e o app procura, confere nas letras e mostra a linha onde ele aparece
 - **Toca com a tela apagada no Android**: continua em segundo plano, com controles na notificação, na tela de bloqueio e no fone Bluetooth; pausa sozinho numa ligação ou se o fone desconectar
 - **Equalizador** (Android): 6 jeitos prontos (Normal, Grave fofinho, Voz clarinha, Pop, Lo-fi quentinho, Brilhinho) ou "Do meu jeito", faixa por faixa. Fica em **Ajustes** e no player. No Windows, use o equalizador do sistema
-- **Português, inglês e japonês**: em **Ajustes › Idioma** (ou segue o idioma do aparelho)
+- **24 idiomas**, guardadinhos numa pastinha em **Ajustes › Idioma** (ou segue o idioma do aparelho): português, inglês, japonês, espanhol, francês, alemão, holandês, sueco, islandês, irlandês, escocês (Scots), latim, esperanto, russo, mongol, hebraico, iídiche, árabe, coreano, mandarim, cantonês, guarani, nheengatu e toki pona. Hebraico, iídiche e árabe viram da direita para a esquerda. As traduções foram feitas sem revisão de falantes nativos: correções são bem-vindas
 - **Toca suas músicas**: MP3, M4A, AAC, FLAC, OGG, OPUS e WAV (e WMA no Windows)
 - **Letras sincronizadas** (também nas músicas do Spotify): a linha que está tocando aparece num balãozinho de conversa, falada pelo bichinho da música, e a letra inteira rola sozinha (toque numa linha para pular até ela). Vêm do [LRCLIB](https://lrclib.net), um banco aberto e gratuito, ou de um arquivo `.lrc` com o mesmo nome ao lado da música
 - **Fila de verdade**: tocar a partir de qualquer música, próxima/anterior, aleatório, repetir tudo ou uma. O **|◀** volta ao começo da música (ou para a anterior, nos 3 primeiros segundos); no fim da fila, o **▶|** e o fim da música ligam o **rádio**: músicas parecidas (do mesmo artista, pelo Spotify) entram na fila e a música continua
@@ -126,7 +126,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 117 testes
+flutter test                  # 122 testes
 ```
 
 Para atualizar as capturas do README:
@@ -176,7 +176,7 @@ lib/
     discover_service.dart      # o algoritmo do Descobrir
     lyrics_search.dart         # "Aparece na letra"
     settings_service.dart      # tema, idioma e Client ID do Spotify
-  l10n/                        # traduções: o texto em português é a chave (en.dart, ja.dart)
+  l10n/                        # traduções: o texto em português é a chave (en.dart, ja.dart, ko.dart…)
   screens/                     # início, descobrir, buscar, biblioteca, ajustes, playlist, player,
                                # registro, álbum do Spotify (music_page.dart),
                                # página do artista (artist_page.dart)
@@ -195,7 +195,7 @@ Ideias para as próximas versões:
 - [ ] Ler título, artista e capa de dentro do arquivo (tags ID3/Vorbis)
 - [ ] Achar sozinho as músicas do celular (MediaStore) em vez de copiar
 - [x] Equalizador (Android)
-- [x] Descobrir com sugestões do seu gosto, busca pela letra, inglês e japonês
+- [x] Descobrir com sugestões do seu gosto, busca pela letra, 24 idiomas
 - [ ] Equalizador no Windows
 - [ ] Mais orelhinhas: um player em formato de rádio, de fita cassete...
 

@@ -28,23 +28,7 @@ class ThemesPage extends StatelessWidget {
         const SizedBox(height: 18),
         SectionTitle(context.tr('Idioma')),
         const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final l in AppLanguage.values)
-              KawaiiChip(
-                label: l == AppLanguage.system
-                    ? context.tr('Do aparelho')
-                    : l.nativeName,
-                icon: l == AppLanguage.system
-                    ? Icons.phone_android_rounded
-                    : null,
-                selected: settings.language == l,
-                onTap: () => settings.setLanguage(l),
-              ),
-          ],
-        ),
+        const LanguageFolder(),
         const SizedBox(height: 22),
         const SpotifyPanel(),
         const SizedBox(height: 22),
@@ -279,6 +263,128 @@ class _ThemeCard extends StatelessWidget {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Os idiomas guardados numa pastinha: fechada mostra só o idioma atual;
+/// tocando, ela abre com todos.
+class LanguageFolder extends StatefulWidget {
+  const LanguageFolder({super.key});
+
+  @override
+  State<LanguageFolder> createState() => _LanguageFolderState();
+}
+
+class _LanguageFolderState extends State<LanguageFolder> {
+  bool _open = false;
+
+  /// "한국어 · coreano": o nome no próprio idioma e, se for diferente, no
+  /// idioma do app.
+  String _label(BuildContext context, AppLanguage l) {
+    if (l == AppLanguage.system) return context.tr('Do aparelho');
+    final here = context.tr(l.ptName);
+    return here.toLowerCase() == l.nativeName.toLowerCase()
+        ? l.nativeName
+        : '${l.nativeName} · $here';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    final settings = context.watch<SettingsService>();
+    final current = settings.language;
+    final count = AppLanguage.values.length - 1;
+    return Panel(
+      radius: 20,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            InkWell(
+              borderRadius: BorderRadius.circular(18),
+              onTap: () => setState(() => _open = !_open),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 46,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: p.cover(3),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: p.ink, width: 2),
+                      ),
+                      child: Icon(
+                        _open
+                            ? Icons.folder_open_rounded
+                            : Icons.folder_rounded,
+                        color: p.ink,
+                        size: 26,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _label(context, current),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: kStyle(15.5, weight: 900, color: p.text),
+                          ),
+                          Text(
+                            _open
+                                ? context.tr('{n} idiomas', {'n': count})
+                                : context.tr('Toque para ver os idiomas'),
+                            style: kStyle(12.5, weight: 700, color: p.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    AnimatedRotation(
+                      turns: _open ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 200),
+                      child: Icon(Icons.expand_more_rounded, color: p.ink),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: !_open
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final l in AppLanguage.values)
+                            KawaiiChip(
+                              label: _label(context, l),
+                              icon: l == AppLanguage.system
+                                  ? Icons.phone_android_rounded
+                                  : null,
+                              selected: current == l,
+                              onTap: () {
+                                settings.setLanguage(l);
+                                setState(() => _open = false);
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
+            ),
+          ],
         ),
       ),
     );
