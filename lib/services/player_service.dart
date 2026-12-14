@@ -320,10 +320,12 @@ class PlayerService extends ChangeNotifier {
     if (_recent.length > 150) _recent.remove(_recent.first);
   }
 
-  Future<void> previous() async {
+  /// A anterior. Com [restart] (o botão), se já tocou um pouquinho, volta
+  /// pro começo da mesma, como nos players de verdade; arrastando, vai
+  /// direto para a anterior.
+  Future<void> previous({bool restart = true}) async {
     if (_queue.isEmpty) return;
-    // Como nos players de verdade: se já tocou um pouquinho, volta pro começo.
-    if (_position > const Duration(seconds: 3) || _index == 0) {
+    if ((restart && _position > const Duration(seconds: 3)) || _index == 0) {
       await seek(Duration.zero);
       return;
     }

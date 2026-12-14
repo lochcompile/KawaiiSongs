@@ -14,20 +14,116 @@ import 'doodle.dart';
 import 'lyrics_view.dart';
 import 'music_widgets.dart';
 
+/// O navegador do app (para abrir o player de fora, pela notificação).
+final appNavigator = GlobalKey<NavigatorState>();
+
+/// A tela "Tocando agora" aberta (para não abrir duas).
+Route<void>? _playerRoute;
+bool get _playerOpen => _playerRoute?.isActive ?? false;
+
+/// Tocaram na notificação da música: abre a tela "Tocando agora" (com a
+/// letra), se ela ainda não estiver aberta.
+void openPlayerFromNotification() {
+  final ctx = appNavigator.currentContext;
+  if (ctx == null || _playerOpen) return;
+  if (ctx.read<PlayerService>().current == null) return;
+  openPlayer(ctx);
+}
+
 void openPlayer(BuildContext context) {
-  Navigator.of(context).push(
-    PageRouteBuilder(
-      pageBuilder: (_, _, _) => const PlayerPage(),
-      transitionsBuilder: (_, anim, _, child) => SlideTransition(
-        position: Tween(
-          begin: const Offset(0, 1),
-          end: Offset.zero,
-        ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
-        child: child,
-      ),
-      transitionDuration: const Duration(milliseconds: 420),
+  if (_playerOpen) return;
+  final route = _playerRoute = PageRouteBuilder<void>(
+    pageBuilder: (_, _, _) => const PlayerPage(),
+    transitionsBuilder: (_, anim, _, child) => SlideTransition(
+      position: Tween(
+        begin: const Offset(0, 1),
+        end: Offset.zero,
+      ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
+      child: child,
     ),
+    transitionDuration: const Duration(milliseconds: 420),
   );
+  Navigator.of(context).push(route);
+}
+
+/// Arrastar para o lado troca de música, como no Spotify: para a esquerda
+/// vem a próxima; para a direita, a anterior (ao contrário nos idiomas da
+/// direita para a esquerda).
+class SwipeToSkip extends StatefulWidget {
+  const SwipeToSkip({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State<SwipeToSkip> createState() => _SwipeToSkipState();
+}
+
+class _SwipeToSkipState extends State<SwipeToSkip>
+    with SingleTickerProviderStateMixin {
+  double _dx = 0;
+  double _from = 0;
+  late final AnimationController _back =
+      AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 220),
+      )..addListener(
+        () => setState(
+          () => _dx = _from * (1 - Curves.easeOutCubic.transform(_back.value)),
+        ),
+      );
+
+  @override
+  void dispose() {
+    _back.dispose();
+    super.dispose();
+  }
+
+  void _snapBack() {
+    _from = _dx;
+    _back.forward(from: 0);
+  }
+
+  void _end(DragEndDetails d) {
+    final width = _width;
+    final speed = d.primaryVelocity ?? 0;
+    var go = 0;
+    if (_dx < -width * 0.22 || speed < -700) go = 1;
+    if (_dx > width * 0.22 || speed > 700) go = -1;
+    if (Directionality.of(context) == TextDirection.rtl) go = -go;
+    final player = context.read<PlayerService>();
+    if (go == 1) player.next();
+    if (go == -1) player.previous(restart: false);
+    _snapBack();
+  }
+
+  double _width = 300;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = _width;
+    return LayoutBuilder(
+      builder: (context, c) {
+        if (c.maxWidth.isFinite) _width = c.maxWidth;
+        return _gestures(width);
+      },
+    );
+  }
+
+  Widget _gestures(double width) {
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onHorizontalDragStart: (_) => _back.stop(),
+      onHorizontalDragUpdate: (d) => setState(() => _dx += d.delta.dx),
+      onHorizontalDragEnd: _end,
+      onHorizontalDragCancel: _snapBack,
+      child: Transform.translate(
+        offset: Offset(_dx * 0.7, 0),
+        child: Opacity(
+          opacity: (1 - (_dx.abs() / width) * 0.6).clamp(0.4, 1.0),
+          child: widget.child,
+        ),
+      ),
+    );
+  }
 }
 
 /// Play/pausa redondo com orelhinhas de coelho que balançam enquanto toca;
@@ -183,38 +279,40 @@ class MiniPlayer extends StatelessWidget {
             onTap: () => openPlayer(context),
             child: Stack(
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(7, 14, 9, 15),
-                  child: Row(
-                    children: [
-                      SongCover.forSong(
-                        s,
-                        size: 46,
-                        radius: 12,
-                        bounce: player.isPlaying,
-                      ),
-                      const SizedBox(width: 9),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              s.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: kStyle(14, weight: 900, color: p.text),
-                            ),
-                            Text(
-                              s.artistIn(context),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: kStyle(12, weight: 700, color: p.muted),
-                            ),
-                          ],
+                SwipeToSkip(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(7, 14, 9, 15),
+                    child: Row(
+                      children: [
+                        SongCover.forSong(
+                          s,
+                          size: 46,
+                          radius: 12,
+                          bounce: player.isPlaying,
                         ),
-                      ),
-                      const PlayPauseButton(size: 46, iconSize: 24),
-                    ],
+                        const SizedBox(width: 9),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                s.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: kStyle(14, weight: 900, color: p.text),
+                              ),
+                              Text(
+                                s.artistIn(context),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: kStyle(12, weight: 700, color: p.muted),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const PlayPauseButton(size: 46, iconSize: 24),
+                      ],
+                    ),
                   ),
                 ),
                 Positioned(

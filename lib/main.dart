@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +23,8 @@ import 'services/spotify_catalog.dart';
 import 'services/spotify_remote.dart';
 import 'services/settings_service.dart';
 import 'theme/kawaii_theme.dart';
+import 'widgets/player_widgets.dart'
+    show appNavigator, openPlayerFromNotification;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,6 +41,12 @@ Future<void> main() async {
     final session = await AudioSession.instance;
     await session.configure(const AudioSessionConfiguration.music());
     media = await startMediaHandler();
+    // Tocar na notificação da música abre a tela "Tocando agora".
+    if (media != null) {
+      AudioService.notificationClicked
+          .where((clicked) => clicked)
+          .listen((_) => openPlayerFromNotification());
+    }
   }
 
   // Músicas online: o catálogo do Spotify, tocando pelo app do Spotify (só
@@ -141,6 +150,7 @@ class KawaiiSongsApp extends StatelessWidget {
           );
           return MaterialApp(
             title: 'KawaiiSongs',
+            navigatorKey: appNavigator,
             debugShowCheckedModeBanner: false,
             theme: buildKawaiiTheme(settings.palette),
             themeAnimationDuration: const Duration(milliseconds: 650),

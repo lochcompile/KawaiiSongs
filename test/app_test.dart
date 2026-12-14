@@ -23,6 +23,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kawaii_songs/widgets/music_widgets.dart';
+import 'package:kawaii_songs/widgets/player_widgets.dart';
 import 'package:kawaii_songs/l10n/l10n.dart';
 import 'package:kawaii_songs/screens/artist_page.dart';
 import 'package:kawaii_songs/screens/playlist_page.dart';
@@ -125,6 +126,43 @@ void main() {
     await tester.tap(find.byTooltip('Repetir: esta música'));
     await tester.pumpAndSettle();
     expect(find.text('Seguir com parecidas'), findsOneWidget);
+  });
+
+  testWidgets('arrastar para o lado troca de música (player e mini player)', (
+    tester,
+  ) async {
+    await pumpApp(tester, phone);
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    ctx.read<LibraryService>().addPaths([
+      '/m/Pipoca - Ameixa.mp3',
+      '/m/Pipoca - Bolacha.mp3',
+      '/m/Pipoca - Cereja.mp3',
+    ]);
+    await tester.pump();
+    await tester.tap(find.text('Ameixa').first);
+    await tester.pump();
+    final player = ctx.read<PlayerService>();
+    expect(player.current!.title, 'Ameixa');
+
+    // No mini player: para a esquerda, a próxima.
+    await tester.drag(find.byType(SwipeToSkip), const Offset(-250, 0));
+    await tester.pumpAndSettle();
+    expect(player.current!.title, 'Bolacha');
+
+    // No "Tocando agora" (na capinha): esquerda e depois direita.
+    await tester.tap(find.text('Bolacha').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(PlayerPage), findsOneWidget);
+    await tester.drag(find.byType(SwipeToSkip).last, const Offset(-250, 0));
+    await tester.pumpAndSettle();
+    expect(player.current!.title, 'Cereja');
+    await tester.drag(find.byType(SwipeToSkip).last, const Offset(250, 0));
+    await tester.pumpAndSettle();
+    expect(player.current!.title, 'Bolacha');
+    // Um arrastinho pequeno não troca.
+    await tester.drag(find.byType(SwipeToSkip).last, const Offset(-30, 0));
+    await tester.pumpAndSettle();
+    expect(player.current!.title, 'Bolacha');
   });
 
   testWidgets('trocar de tema muda as cores e fica salvo', (tester) async {

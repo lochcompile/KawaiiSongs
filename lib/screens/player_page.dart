@@ -118,31 +118,33 @@ class PlayerPage extends StatelessWidget {
                                 child: Column(
                                   children: [
                                     const SizedBox(height: 26),
-                                    Stack(
-                                      clipBehavior: Clip.none,
-                                      children: [
-                                        Polaroid(
-                                          width: photo + 22,
-                                          photoHeight: photo * 0.9,
-                                          angle: -0.035,
-                                          twoTapes: true,
-                                          big: true,
-                                          caption: s.title,
-                                          photo: SongPhoto(
-                                            song: s,
-                                            critterSize: photo * 0.55,
-                                            bounce: player.isPlaying,
+                                    SwipeToSkip(
+                                      child: Stack(
+                                        clipBehavior: Clip.none,
+                                        children: [
+                                          Polaroid(
+                                            width: photo + 22,
+                                            photoHeight: photo * 0.9,
+                                            angle: -0.035,
+                                            twoTapes: true,
+                                            big: true,
+                                            caption: s.title,
+                                            photo: SongPhoto(
+                                              song: s,
+                                              critterSize: photo * 0.55,
+                                              bounce: player.isPlaying,
+                                            ),
                                           ),
-                                        ),
-                                        const Positioned(
-                                          right: -34,
-                                          bottom: -10,
-                                          child: Critter(
-                                            CritterKind.cat,
-                                            size: 46,
+                                          const Positioned(
+                                            right: -34,
+                                            bottom: -10,
+                                            child: Critter(
+                                              CritterKind.cat,
+                                              size: 46,
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                     const SizedBox(height: 20),
                                     Row(
