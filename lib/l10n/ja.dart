@@ -5,45 +5,6 @@ const jaStrings = <String, String>{
   'Início': 'ホーム',
   '{n} músicas': '{n}曲',
   '1 música': '1曲',
-  'Voltar': 'もどる',
-  'Trazer do YouTube Music': 'YouTube Musicから持ってくる',
-  'suas playlists e curtidas': 'プレイリストと高評価',
-  'O KawaiiSongs só pede para ver suas playlists e curtidas (não muda nada na sua conta) e guarda as músicas só neste aparelho. Você pode tirar o acesso quando quiser em myaccount.google.com, em "Segurança".': 'KawaiiSongsがお願いするのは、プレイリストと高評価を見ることだけ（アカウントは何も変えません）。曲はこの端末だけに保存されます。アクセスはいつでも myaccount.google.com の「セキュリティ」から取り消せます。',
-  'Detalhe: {d}': '詳細: {d}',
-  'login desligado': 'ログインはオフ',
-  'Esta versão do app foi montada sem as chaves do Google, então ainda não dá para entrar.':
-      'このバージョンのアプリはGoogleのキーなしでビルドされているので、まだログインできません。',
-  'Quem monta o app liga o login seguindo o guia docs/LOGIN-GOOGLE.md do projeto. Enquanto isso, a busca do YouTube Music funciona normalmente.': 'アプリをビルドする人が、プロジェクトの docs/LOGIN-GOOGLE.md の手順でログインをオンにできます。それまでもYouTube Musicの検索はふつうに使えます。',
-  'entrar': 'ログイン',
-  'Entre com a sua conta Google para trazer as playlists e as músicas curtidas do YouTube Music.':
-      'Googleアカウントでログインすると、YouTube Musicのプレイリストと高評価した曲を持ってこられます。',
-  'Entrar com Google': 'Googleでログイン',
-  'entrando…': 'ログイン中…',
-  'Abri a página do Google no navegador. Entre lá e depois volte para cá.':
-      'ブラウザでGoogleのページを開きました。そこでログインしたら、ここにもどってきてね。',
-  'Escolha a sua conta na janelinha do Google.': 'Googleの小さなウィンドウでアカウントを選んでね。',
-  'Cancelar': 'キャンセル',
-  'Conectada como': 'ログイン中のアカウント',
-  'Conta Google': 'Googleアカウント',
-  'Sair': 'ログアウト',
-  'Procurando suas playlists…': 'プレイリストを探しています…',
-  'Não achei nenhuma playlist nesta conta.': 'このアカウントにはプレイリストが見つかりませんでした。',
-  'Procurar de novo': 'もう一度探す',
-  '1 coisinha para trazer': '持ってこられるもの：1つ',
-  '{n} coisinhas para trazer': '持ってこられるもの：{n}つ',
-  'Trazer tudo': 'ぜんぶ持ってくる',
-  'Uma música nova chegou!': '新しい曲が1曲とどいたよ！',
-  '{n} músicas chegaram!': '{n}曲とどいたよ！',
-  'Lendo…': '読みこみ中…',
-  'Lendo… {n} músicas': '読みこみ中… {n}曲',
-  'Já estava tudo aqui ♡': 'もうぜんぶあったよ ♡',
-  '1 música nova': '新しい曲 1曲',
-  '{n} músicas novas': '新しい曲 {n}曲',
-  'vira as suas curtidas': 'お気に入りになります',
-  'Trazer "{title}" de novo': '「{title}」をもう一度持ってくる',
-  'Trazer "{title}"': '「{title}」を持ってくる',
-  'De novo': 'もう一度',
-  'Trazer': '持ってくる',
   'Descobrir': 'みつける',
   'músicas com a sua cara': 'あなたにぴったりの曲',
   'Novas sugestões': '新しいおすすめ',
@@ -63,6 +24,7 @@ const jaStrings = <String, String>{
   'Apagar histórico?': '履歴を消しますか？',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.':
       '「みつける」が聴いた曲と検索を忘れます。お気に入りとプレイリストはそのままです。',
+  'Cancelar': 'キャンセル',
   'Apagar': '削除',
   'aprendendo seu gosto': '好みをおぼえ中',
   'Ainda não sei do que você gosta!': 'まだあなたの好みがわからないの！',
@@ -79,11 +41,11 @@ const jaStrings = <String, String>{
   'Curtidas': 'お気に入り',
   'Recentes': '最近',
   'Novidades': '新着',
-  'Climas no YouTube Music': 'YouTube Musicの気分',
+  'Climas no Spotify': 'Spotifyの気分',
   'Climas': '気分',
   'Sua biblioteca está vazia': 'ライブラリはからっぽです',
-  'Toque num clima acima para ouvir do YouTube Music,\ntraga suas playlists de lá ou as músicas do aparelho.':
-      '上の気分をタップしてYouTube Musicで聴いたり、\nプレイリストや端末の曲を持ってきたりしてね。',
+  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.':
+      '上の気分をタップしてSpotifyで聴くか、\n端末の曲を追加してね。',
   'Adicionar músicas': '曲を追加',
   'Adicionar pasta': 'フォルダを追加',
   'Escolhas rápidas': 'クイックピック',
@@ -112,6 +74,7 @@ const jaStrings = <String, String>{
   'Toque no coraçãozinho de uma música para guardar aqui.':
       '曲のハートをタップすると、ここにしまえるよ。',
   'Tocar tudo': 'ぜんぶ再生',
+  'Voltar': 'もどる',
   'Registro': 'ログ',
   'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.':
       'アプリが今したこと（新しい順）。問題を伝えるには「コピー」を押してチャットに貼り付けてね。',
@@ -136,8 +99,7 @@ const jaStrings = <String, String>{
   'Salvar como playlist': 'プレイリストとして保存',
   'Músicas': '曲',
   'Nada por aqui': 'ここにはなにもないよ',
-  'O YouTube Music não mostrou músicas nesta página.':
-      'このページにはYouTube Musicの曲がありませんでした。',
+  'O Spotify não mostrou músicas nesta página.': 'Spotifyはこのページに曲を表示しませんでした。',
   'Nada tocando': 'なにも再生していません',
   'Escolha uma música na biblioteca.': 'ライブラリから曲を選んでね。',
   'Minimizar player': 'プレーヤーを小さくする',
@@ -147,24 +109,23 @@ const jaStrings = <String, String>{
   'Curtir': 'お気に入り',
   'tocando pelo {app}': '{app} で再生中',
   'tocando': '再生中',
+  'Detalhe: {d}': '詳細: {d}',
   'Soneca às {time}': '{time}におやすみ',
   'Fila': '再生キュー',
   'Letra': '歌詞',
   'Equalizador': 'イコライザー',
   'Timer de soneca': 'おやすみタイマー',
   'Pôr numa playlist': 'プレイリストに追加',
-  'Áudio': 'オーディオ',
-  'Clipe': 'MV',
   'Apagar playlist': 'プレイリストを削除',
   'Apagar "{name}"?': '「{name}」を削除しますか？',
   'As músicas continuam na sua biblioteca.': '曲はライブラリに残ります。',
   'Playlist vazinha': 'からっぽのプレイリスト',
   'Use o menu "…" de uma música e escolha "Pôr numa playlist".':
       '曲の「…」メニューから「プレイリストに追加」を選んでね。',
-  'Não consegui falar com o YouTube Music. Confira a internet e tente de novo.':
-      'YouTube Musicにつながりませんでした。インターネットを確認して、もう一度ためしてね。',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Spotifyにつながりませんでした。インターネットを確認して、もう一度試してね。',
   'Buscar': 'さがす',
-  'no YouTube Music e nas suas músicas': 'YouTube Musicとあなたの曲から',
+  'no Spotify e nas suas músicas': 'Spotifyとあなたの曲から',
   'Um pedacinho da letra…': '歌詞のひとかけら…',
   'Músicas, álbuns, artistas…': '曲、アルバム、アーティスト…',
   'Lembra só de um pedaço?': 'ちょっとしか覚えてない？',
@@ -173,11 +134,9 @@ const jaStrings = <String, String>{
   'Buscas recentes': '最近の検索',
   'Ideias': 'アイデア',
   'O que vamos ouvir?': 'なにを聴く？',
-  'Busque na sua biblioteca e no YouTube Music,\nsem anúncios e sem precisar de conta.':
-      'ライブラリとYouTube Musicを検索。\n広告なし、アカウントもいりません。',
+  'Busque na sua biblioteca e no Spotify.': 'ライブラリとSpotifyを検索しよう。',
   'Na sua biblioteca': 'ライブラリの中',
   'Aparece na letra': '歌詞に出てくる',
-  'YouTube Music': 'YouTube Music',
   'Nadinha encontrado': 'なにも見つかりません',
   'Nada com "{q}". Tente outro nome?': '「{q}」は見つかりませんでした。ほかの名前でためしてみる？',
   'Ver tudo': 'すべて見る',
@@ -185,8 +144,8 @@ const jaStrings = <String, String>{
   'Procurando e conferindo as letras…': '歌詞を探して、確かめています…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
       'その歌詞は見つかりませんでした。ほかの部分か、曲で歌われているとおりにためしてね。',
-  'Não consegui conferir nas letras, mas o YouTube achou estas:':
-      '歌詞では確かめられなかったけど、YouTubeでこれが見つかったよ：',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      '歌詞は確認できなかったけど、検索で見つかった曲：',
   'Talvez seja uma destas': 'このどれかかも',
   'Ajustes': '設定',
   'temas, idioma e som': 'テーマ・言語・サウンド',
@@ -197,22 +156,12 @@ const jaStrings = <String, String>{
   'vestindo agora': 'いま着ているよ',
   'toque para vestir': 'タップして着がえる',
   'Tema atual': '今のテーマ',
-  'O Google não deixou o app ver o YouTube da conta {email}. Se apareceu "Acesso bloqueado", essa conta precisa estar em "Usuários de teste" no Google Cloud (veja docs/LOGIN-GOOGLE.md). Se foi a tela de permissão, toque em Continuar e marque a opção do YouTube.': 'Google が {email} の YouTube へのアクセスを許可しませんでした。「アクセスをブロック」と表示された場合は、Google Cloud の「テストユーザー」にこのアカウントを追加してください（docs/LOGIN-GOOGLE.md を参照）。許可の画面だった場合は「続行」を押して YouTube の項目にチェックを入れてください。',
-  'Não consegui entrar com o Google agora. Confira a internet e tente de novo.':
-      'いまはGoogleでログインできませんでした。インターネットを確認して、もう一度ためしてね。',
-  'Esta conta ainda não tem um canal no YouTube, então não tem playlists para trazer.':
-      'このアカウントにはまだYouTubeチャンネルがないので、持ってこられるプレイリストがありません。',
-  'O login expirou. Entre de novo, por favor.': 'ログインの期限が切れました。もう一度ログインしてね。',
-  'Não consegui falar com o YouTube agora. Confira a internet e tente de novo.':
-      'いまはYouTubeにつながりませんでした。インターネットを確認して、もう一度ためしてね。',
-  'O login expirou. Saia e entre de novo, por favor.':
-      'ログインの期限が切れました。ログアウトして、もう一度ログインしてね。',
-  'Não consegui trazer "{title}" agora. Confira a internet e tente de novo.':
-      'いまは「{title}」を持ってこられませんでした。インターネットを確認して、もう一度ためしてね。',
   'Porque você ouviu "{title}"': '「{title}」を聴いたあなたに',
   'Porque você curte {artist}': '{artist}が好きなあなたに',
   'Parecida com a sua busca "{q}"': '「{q}」の検索に似ている曲',
   'Combina com várias que você ouve': 'よく聴く曲たちにぴったり',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Spotifyの曲は、Spotifyアプリが入ったAndroidでだけ再生できます。',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
       'Spotify の Client ID がありません。設定に入れてください（docs/SPOTIFY.md を参照）。',
   'O app do Spotify não está instalado neste celular.':
@@ -222,21 +171,6 @@ const jaStrings = <String, String>{
   'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
       'Spotify で再生できませんでした。曲を選んで再生するには Spotify Premium が必要です。',
   'O Spotify não respondeu. Tente de novo.': 'Spotify から応答がありません。もう一度どうぞ。',
-  'O limite diário de importação do YouTube acabou. Tente de novo amanhã.':
-      'YouTubeの1日の読みこみ上限に達しました。また明日ためしてね。',
-  'A API do YouTube não está ligada no Google Cloud deste app.':
-      'このアプリのGoogle CloudでYouTube APIがオンになっていません。',
-  'Não achei esta playlist (ela foi apagada?).': 'このプレイリストが見つかりません（削除された？）。',
-  'O Google não deixou ler esta conta. Tente sair e entrar de novo.':
-      'Googleがこのアカウントを読ませてくれませんでした。ログアウトして、もう一度ログインしてね。',
-  'O YouTube não respondeu direito (erro {code}).':
-      'YouTubeからうまく返事がありませんでした（エラー {code}）。',
-  'Não consegui tocar "{title}". O arquivo ainda existe?':
-      '「{title}」を再生できませんでした。ファイルはまだありますか？',
-  'O app do YouTube Music não está instalado neste celular.':
-      'このスマホに YouTube Music アプリが入っていません。',
-  'Falta a permissão para o KawaiiSongs acompanhar o YouTube Music: em Ajustes, toque em "Dar permissão".':
-      'KawaiiSongs が YouTube Music を見守るための許可がありません。設定で「許可する」をタップしてください。',
   'Coelhinha dançando': 'おどるうさぎ',
   'Coelhinha do KawaiiSongs': 'KawaiiSongsのうさぎ',
   'Online': 'オンライン',
@@ -262,6 +196,7 @@ const jaStrings = <String, String>{
   'Criar': '作る',
   'Pôr em qual playlist?': 'どのプレイリストに入れる？',
   'Criar nova playlist': '新しいプレイリストを作る',
+  'Uma música nova chegou!': '新しい曲が1曲とどいたよ！',
   '{n} músicas novas chegaram!': '新しい曲が{n}曲とどいたよ！',
   'Ops! Não consegui importar: {error}': 'あれれ！読みこめませんでした：{error}',
   'equalizador': 'イコライザー',
@@ -278,27 +213,9 @@ const jaStrings = <String, String>{
   'letrinha · ao vivo': '歌詞 · リアルタイム',
   'letrinha': '歌詞',
   'Letra sem tempos · toque para ver inteira': 'タイミングなしの歌詞 · タップでぜんぶ見る',
+  'Ver artista': 'アーティストを見る',
   'Melhor resultado': 'トップの結果',
   'Abrir': '開く',
-  'Tocar músicas online por': 'オンラインの曲の再生方法',
-  'Direto do YouTube': 'YouTube から直接',
-  'O YouTube costuma barrar o áudio tocado fora dos apps dele. Se não tocar, escolha o Spotify ou o YouTube Music.': 'YouTube は自分のアプリ以外での再生をよく止めます。再生できないときは Spotify か YouTube Music を選んでください。',
-  'Toca pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Spotify アプリとそのアカウントで再生します。Premium なら広告なしでどの曲でも。無料プランでは Spotify のルール（広告とシャッフル）になります。',
-  'Client ID do Spotify': 'Spotify の Client ID',
-  'do painel do Spotify (veja o guia)': 'Spotify のダッシュボードから（ガイドを参照）',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
-      '無料の登録は一度だけ：アプリの GitHub の docs/SPOTIFY.md。',
-  'Toca pelo app do YouTube Music, com a conta dele. Com Premium: sem anúncios e com a tela apagada. Ao escolher uma música, o YouTube Music abre por um instante; depois é só voltar para cá.': 'YouTube Music アプリとそのアカウントで再生します。Premium なら広告なし、画面オフでも再生。曲を選ぶと YouTube Music が一瞬開くので、そのあとこちらに戻ってください。',
-  'Permissão dada': '許可済み',
-  'Para o KawaiiSongs ver o que está tocando e pausar/pular, o Android pede a permissão "Acesso às notificações". Nenhuma notificação é lida.': 'KawaiiSongs が再生中の曲を表示して一時停止・スキップするには、Android の「通知へのアクセス」の許可が必要です。通知は読みません。',
-  'Dar permissão': '許可する',
-  'Ver registro (log)': 'ログを見る',
-  'Conectado ao Spotify: {name}': 'Spotify に接続済み：{name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Spotifyに接続中：{name}（{plan}）',
-  'Grátis': '無料',
-  'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'このSpotifyアカウントは無料プランです：曲はSpotifyが選びます（シャッフル）。選んだ曲を再生するには、SpotifyアプリにPremiumアカウントでログインして「もう一度ログイン」を押してね。',
-  'Entrar com Spotify': 'Spotify でログイン',
-  'Entrar de novo': 'もう一度ログイン',
   'Pausar': '一時停止',
   '{a} de {b}': '{a} / {b}',
   'Repetir: desligado': 'リピート：オフ',
@@ -314,9 +231,21 @@ const jaStrings = <String, String>{
   'Volume': '音量',
   'Volume {n}%': '音量 {n}%',
   'tocando agora': '再生中',
-  'Nada tocando ainda.\nQue tal buscar algo no YouTube Music?':
-      'まだなにも再生していません。\nYouTube Musicで探してみる？',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'まだ何も再生していません。\nSpotifyで探してみる？',
   'A seguir': '次の曲',
+  'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': '曲はSpotifyアプリで、そのアカウントで再生されます。Premiumなら広告なしでどの曲でも。Spotify無料プランではSpotifyのルール（広告とシャッフル）になります。',
+  'Client ID do Spotify': 'Spotify の Client ID',
+  'do painel do Spotify (veja o guia)': 'Spotify のダッシュボードから（ガイドを参照）',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      '無料の登録は一度だけ：アプリの GitHub の docs/SPOTIFY.md。',
+  'Ver registro (log)': 'ログを見る',
+  'Conectado ao Spotify: {name}': 'Spotify に接続済み：{name}',
+  'Conectado ao Spotify: {name} ({plan})': 'Spotifyに接続中：{name}（{plan}）',
+  'Grátis': '無料',
+  'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'このSpotifyアカウントは無料プランです：曲はSpotifyが選びます（シャッフル）。選んだ曲を再生するには、SpotifyアプリにPremiumアカウントでログインして「もう一度ログイン」を押してね。',
+  'Entrar com Spotify': 'Spotify でログイン',
+  'Entrar de novo': 'もう一度ログイン',
   'Lo-fi fofinho': 'ゆるかわLo-fi',
   'J-pop': 'J-POP',
   'K-pop': 'K-POP',
@@ -344,12 +273,12 @@ const jaStrings = <String, String>{
   'Álbuns': 'アルバム',
   'Artistas': 'アーティスト',
   'Playlists': 'プレイリスト',
-  'Clipes': 'ミュージックビデオ',
   'Pela letra': '歌詞で',
   'Músicas curtidas': '高評価した曲',
   'Artista desconhecido': '不明なアーティスト',
   'arquivo .lrc': '.lrcファイル',
-  'O YouTube não deixou tocar "{title}". Em Ajustes, escolha tocar pelo Spotify ou pelo YouTube Music.': 'YouTube が「{title}」を再生させてくれませんでした。設定で Spotify か YouTube Music での再生を選んでください。',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.':
       '「{title}」を再生できませんでした。ネット接続を確認してもう一度どうぞ。',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      '「{title}」を再生できませんでした。ファイルはまだありますか？',
 };

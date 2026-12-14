@@ -11,6 +11,7 @@ import '../widgets/common.dart';
 import '../widgets/doodle.dart';
 import '../widgets/lyrics_view.dart';
 import '../widgets/player_widgets.dart';
+import '../widgets/music_widgets.dart';
 
 /// Letra em tela cheia: a linha que está tocando fica grande e a tela
 /// rola sozinha. Toque numa linha para pular para aquele trecho.
@@ -228,10 +229,8 @@ class _LyricsPageState extends State<LyricsPage> {
                                     color: p.text,
                                   ),
                                 ),
-                                Text(
-                                  s.artistIn(context),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                ArtistLink(
+                                  song: s,
                                   style: kStyle(
                                     13,
                                     weight: 800,

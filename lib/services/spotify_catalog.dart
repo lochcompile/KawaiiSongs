@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
-
 import '../models/song.dart';
+import 'app_log.dart';
 import 'online_music.dart';
 import 'spotify_remote.dart';
 
@@ -9,27 +8,77 @@ typedef SpotifyJson = Map<String, dynamic>;
 /// O catálogo do Spotify (busca, álbuns, artistas, playlists) no formato das
 /// telas do app. As músicas guardam o endereço do Spotify ("spotify:track:...")
 /// e tocam pelo app do Spotify.
-class SpotifyCatalog {
+class SpotifyCatalog implements OnlineMusic {
   SpotifyCatalog(this._remote);
   final SpotifyRemote _remote;
 
-  Future<MusicSearch> search(String query, {MusicFilter? filter}) async {
+  @override
+  Future<MusicSearch> searchMusic(String query, {MusicFilter? filter}) async {
     final type = switch (filter) {
       null => 'track,artist,album,playlist',
-      MusicFilter.songs || MusicFilter.videos => 'track',
+      MusicFilter.songs => 'track',
       MusicFilter.albums => 'album',
       MusicFilter.artists => 'artist',
       MusicFilter.playlists => 'playlist',
     };
-    final json = await _remote.webGet('/v1/search', {
-      'q': query,
-      'type': type,
-      'limit': '10',
-      'market': 'from_token',
-    });
-    return parseSpotifySearch(json, query);
+    return parseSpotifySearch(await _searchJson(query, type), query);
   }
 
+  @override
+  Future<List<Song>> search(String query) async {
+    final q = query.trim();
+    if (q.isEmpty) return const [];
+    return _tracks(await _searchJson(q, 'track'));
+  }
+
+  Future<SpotifyJson> _searchJson(String q, String type) => _remote.webGet(
+    '/v1/search',
+    {'q': q, 'type': type, 'limit': '10', 'market': 'from_token'},
+  );
+
+  static List<Song> _tracks(SpotifyJson json) => [
+    for (final t in ((json['tracks'] as Map?)?['items'] as List? ?? const []))
+      ?spotifySong(t),
+  ];
+
+  @override
+  Future<String?> findArtist(String name) async {
+    // "A, B" ou "A feat. B": a primeira.
+    final first = name.split(RegExp(r',|&| feat\.? | ft\.? | x ')).first.trim();
+    if (first.isEmpty || name == Song.unknownArtist) return null;
+    final items = _items(
+      await _searchJson(first, 'artist'),
+      'artists',
+      _artistItem,
+    );
+    final key = first.toLowerCase();
+    final hit =
+        items.where((a) => a.title.toLowerCase() == key).firstOrNull ??
+        items.firstOrNull;
+    appLog.add('Spotify', 'artista "$first": ${hit?.browseId ?? 'não achei'}');
+    return hit?.browseId;
+  }
+
+  /// Músicas do mesmo artista (o Spotify não deixa apps novos usarem as
+  /// recomendações dele).
+  @override
+  Future<List<Song>> related(String songId) async {
+    if (!songId.startsWith('spotify:track:')) return const [];
+    final track = await _remote.webGet('/v1/tracks/${songId.split(':').last}', {
+      'market': 'from_token',
+    });
+    final artist = ((track['artists'] as List?)?.firstOrNull as Map?)?['name'];
+    if (artist is! String) return const [];
+    return [
+      for (final s in _tracks(await _searchJson('artist:"$artist"', 'track')))
+        if (s.videoId != songId) s,
+    ];
+  }
+
+  @override
+  void dispose() {}
+
+  @override
   Future<MusicPage> browse(String uri) async {
     final parts = uri.split(':');
     if (parts.length != 3) throw ArgumentError(uri);
@@ -45,9 +94,22 @@ class SpotifyCatalog {
         );
       case 'artist':
         final artist = await _remote.webGet('/v1/artists/$id');
-        final top = await _remote.webGet('/v1/artists/$id/top-tracks', {
-          'market': 'from_token',
-        });
+        SpotifyJson top;
+        try {
+          top = await _remote.webGet('/v1/artists/$id/top-tracks', {
+            'market': 'from_token',
+          });
+        } catch (e) {
+          // Apps em modo de desenvolvimento podem não ter "top-tracks":
+          // as músicas dele pela busca.
+          final name = artist['name'] as String? ?? '';
+          top = {
+            'tracks':
+                ((await _searchJson('artist:"$name"', 'track'))['tracks']
+                    as Map?)?['items'] ??
+                const [],
+          };
+        }
         SpotifyJson? albums;
         try {
           albums = await _remote.webGet('/v1/artists/$id/albums', {
@@ -56,7 +118,7 @@ class SpotifyCatalog {
             'market': 'from_token',
           });
         } catch (e) {
-          debugPrint('KawaiiSongs: álbuns do artista no Spotify: $e');
+          appLog.add('Spotify', 'álbuns do artista: $e');
         }
         return parseSpotifyArtist(artist, top, albums);
     }
@@ -219,53 +281,4 @@ MusicPage parseSpotifyArtist(
     ],
     sections: [if (albumItems.isNotEmpty) MusicSection('', albumItems)],
   );
-}
-
-/// Busca no Spotify quando é por ele que o app toca (e o resto no YouTube
-/// Music). Se o Spotify falhar, cai no YouTube Music.
-class RoutedOnline implements OnlineMusic {
-  RoutedOnline(this._youtube, this._spotify, {required this.useSpotify});
-  final OnlineMusic _youtube;
-  final SpotifyCatalog _spotify;
-  final bool Function() useSpotify;
-
-  @override
-  Future<MusicSearch> searchMusic(String query, {MusicFilter? filter}) async {
-    if (useSpotify()) {
-      try {
-        return await _spotify.search(query, filter: filter);
-      } catch (e) {
-        debugPrint('KawaiiSongs: busca do Spotify falhou ($e)');
-      }
-    }
-    return _youtube.searchMusic(query, filter: filter);
-  }
-
-  @override
-  Future<MusicPage> browse(String browseId, {String? playlistId}) =>
-      browseId.startsWith('spotify:')
-      ? _spotify.browse(browseId)
-      : _youtube.browse(browseId, playlistId: playlistId);
-
-  @override
-  Future<List<Song>> search(String query) => _youtube.search(query);
-
-  @override
-  Future<SongVersions?> versions(Song song) async =>
-      (song.videoId?.startsWith('spotify:') ?? false)
-      ? null
-      : _youtube.versions(song);
-
-  @override
-  set language(String code) => _youtube.language = code;
-
-  @override
-  Future<String> audioUrl(String videoId) => _youtube.audioUrl(videoId);
-
-  @override
-  Future<List<Song>> related(String videoId) async =>
-      videoId.startsWith('spotify:') ? const [] : _youtube.related(videoId);
-
-  @override
-  void dispose() => _youtube.dispose();
 }

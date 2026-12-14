@@ -22,7 +22,7 @@ import 'online_music.dart';
 // 2. Sementes: sorteamos (com mais chance para as de peso maior) algumas
 //    músicas, artistas e buscas favoritas. Sorteio, e não só "as 5 mais",
 //    para cada atualização trazer coisas diferentes.
-// 3. Candidatas: para cada semente pedimos ao YouTube as músicas parecidas
+// 3. Candidatas: para cada semente pedimos ao Spotify as músicas parecidas
 //    (vídeos relacionados) ou buscamos o artista/termo.
 // 4. Nota: cada candidata soma pontos de cada semente onde apareceu (mais
 //    pontos quanto mais no topo da lista ela estava e quanto mais forte a
@@ -485,7 +485,7 @@ class Recommender {
 enum DiscoverState { idle, loading, ready, error }
 
 /// O Descobrir: guarda as sugestões, sabe quando atualizar e busca as
-/// candidatas no YouTube.
+/// candidatas no Spotify.
 class DiscoverService extends ChangeNotifier {
   DiscoverService(
     this._prefs, {
@@ -573,7 +573,7 @@ class DiscoverService extends ChangeNotifier {
     if (seeds.isNotEmpty && failures == seeds.length) {
       _state = DiscoverState.error;
       _error = const Msg(
-        'Não consegui falar com o YouTube Music. Confira a internet e tente de novo.',
+        'Não consegui falar com o Spotify. Confira a internet e tente de novo.',
       );
       notifyListeners();
       return;

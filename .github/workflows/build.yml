@@ -24,13 +24,6 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      # Confere a leitura do YouTube Music com respostas de verdade. Não trava
-      # o build: se o YouTube mudar algo, aparece aqui como aviso.
-      - name: YouTube Music ao vivo
-        continue-on-error: true
-        env:
-          KAWAII_LIVE: '1'
-        run: flutter test test/live --reporter expanded
 
   android:
     name: Android (APK)
@@ -100,7 +93,7 @@ jobs:
           "C:\flutter\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - run: flutter --version
       - run: flutter pub get
-      - run: flutter build windows --release --dart-define=GOOGLE_DESKTOP_CLIENT_SECRET=${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+      - run: flutter build windows --release
       - name: Empacotar
         shell: pwsh
         run: Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath KawaiiSongs-windows.zip

@@ -7,8 +7,8 @@ plugins {
 }
 
 // Chave de assinatura fixa (android/key.properties, fora do git). O login do
-// Google no Android só funciona com a mesma chave cadastrada no Google Cloud;
-// sem o arquivo, o APK sai assinado com a chave de teste (sem login).
+// Spotify confere a SHA-1 desta chave (cadastrada no painel do Spotify); sem o
+// arquivo, o APK sai assinado com a chave de teste.
 val keyProps = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }

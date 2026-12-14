@@ -21,6 +21,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:kawaii_songs/widgets/music_widgets.dart';
+
 import 'fakes.dart';
 
 Future<void> pumpApp(
@@ -30,7 +32,7 @@ Future<void> pumpApp(
   FakeOnline? online,
   FakeAudio? audio,
   List<LyricsSource> lyrics = const [],
-  Map<PlayVia, RemotePlayer> remotes = const {},
+  RemotePlayer? spotify,
 }) async {
   kawaiiMotion = false;
   SharedPreferences.setMockInitialValues({'settings.language': 'pt', ...prefs});
@@ -44,7 +46,7 @@ Future<void> pumpApp(
       audio: audio ?? FakeAudio(),
       online: online ?? FakeOnline(),
       lyricsSources: lyrics,
-      remotes: remotes,
+      spotify: spotify,
     ),
   );
   await tester.pump();
@@ -133,9 +135,7 @@ void main() {
     expect(find.text('Tema: Lavanda Sonhadora'), findsOneWidget);
   });
 
-  testWidgets('clima do Início abre a busca no YouTube Music e toca', (
-    tester,
-  ) async {
+  testWidgets('clima do Início abre a busca no Spotify e toca', (tester) async {
     final online = FakeOnline(
       results: [
         Song.online(
@@ -146,47 +146,43 @@ void main() {
         ),
       ],
     );
-    await pumpApp(tester, phone, online: online);
+    final spotify = FakeRemote();
+    await pumpApp(tester, phone, online: online, spotify: spotify);
     await tester.tap(find.text('Lo-fi fofinho'));
     await tester.pumpAndSettle();
     expect(online.musicSearches, [('lofi cute', null)]);
-    expect(find.text('YouTube Music'), findsOneWidget);
+    expect(find.text('Spotify'), findsOneWidget);
     await tester.tap(find.text('Chuva de Pétalas'));
     await tester.pumpAndSettle();
-    expect(online.resolved, ['abc']);
+    expect(spotify.played, ['abc']);
     final ctx = tester.element(find.byType(KawaiiNavBar));
     expect(ctx.read<PlayerService>().current?.videoId, 'abc');
   });
 
-  testWidgets('player: toca o áudio e deixa trocar para o clipe', (
+  testWidgets('player: tocar no nome do artista abre a página dele', (
     tester,
   ) async {
-    final clip = Song.online(
-      videoId: 'clip',
-      title: 'Chuva (Clipe Oficial)',
-      artist: 'Mochi Band',
+    final song = Song.online(
+      videoId: 'spotify:track:1',
+      title: 'Le temps de l\'amour',
+      artist: 'Françoise Hardy',
     );
-    final audio = Song.online(
-      videoId: 'aud',
-      title: 'Chuva',
-      artist: 'Mochi Band',
-    );
-    final v = SongVersions(audio: audio, video: clip);
-    final online = FakeOnline()..versionsFor = {'clip': v, 'aud': v};
-    await pumpApp(tester, phone, online: online);
+    final online = FakeOnline()
+      ..artists = {'Françoise Hardy': 'spotify:artist:fh'}
+      ..pages = {
+        'spotify:artist:fh': MusicPage(title: 'Françoise Hardy', songs: [song]),
+      };
+    await pumpApp(tester, phone, online: online, spotify: FakeRemote());
     final ctx = tester.element(find.byType(KawaiiNavBar));
-    final player = ctx.read<PlayerService>();
-    player.playQueue([clip]); // termina nos pumps abaixo
+    ctx.read<PlayerService>().playQueue([song]);
     Navigator.of(ctx)
         .push(MaterialPageRoute<void>(builder: (_) => const PlayerPage()));
     await tester.pumpAndSettle();
-    expect(find.text('Chuva'), findsWidgets);
-    expect(find.text('Áudio'), findsOneWidget);
-    await tester.tap(find.text('Clipe'));
+    await tester.tap(find.byType(ArtistLink).first);
     await tester.pumpAndSettle();
-    expect(player.current, clip);
-    expect(online.resolved.last, 'clip');
-    expect(find.text('Chuva (Clipe Oficial)'), findsWidgets);
+    expect(online.artistsAsked, ['Françoise Hardy']);
+    expect(online.browsed, ['spotify:artist:fh']);
+    expect(find.byType(MusicPageScreen), findsOneWidget);
   });
 
   testWidgets('sem internet a busca mostra um aviso fofo', (tester) async {
@@ -198,7 +194,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 700));
     await tester.pumpAndSettle();
     expect(
-      find.textContaining('Não consegui falar com o YouTube Music'),
+      find.textContaining('Não consegui falar com o Spotify'),
       findsOneWidget,
     );
   });
@@ -334,45 +330,41 @@ void main() {
     expect(find.textContaining('o gatinho dormia no sol'), findsOneWidget);
   });
 
-  testWidgets('Ajustes: tocar pelo Spotify, com o Client ID guardado', (
-    tester,
-  ) async {
+  testWidgets('Ajustes: Spotify, com o Client ID guardado', (tester) async {
     final spotify = FakeRemote();
-    final online = FakeOnline();
-    await pumpApp(
-      tester,
-      phone,
-      online: online,
-      remotes: {PlayVia.spotify: spotify},
-    );
+    await pumpApp(tester, phone, spotify: spotify);
     await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
-    expect(find.text('Tocar músicas online por'), findsOneWidget);
-    await tester.tap(find.text('Spotify'));
-    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Client ID do Spotify'));
     await tester.enterText(find.byType(TextField).first, ' abc123 ');
     await tester.pumpAndSettle();
     final ctx = tester.element(find.byType(KawaiiNavBar));
-    final settings = ctx.read<SettingsService>();
-    expect(settings.playVia, PlayVia.spotify);
-    expect(settings.spotifyClientId, 'abc123');
-    // A música online agora vai pelo Spotify.
+    expect(ctx.read<SettingsService>().spotifyClientId, 'abc123');
+    // As músicas online tocam pelo Spotify.
     final player = ctx.read<PlayerService>();
     expect(player.remote, same(spotify));
     player.playQueue([Song.online(videoId: 'v', title: 'T', artist: 'A')]);
     await tester.pumpAndSettle();
     expect(spotify.played, ['v']);
-    expect(online.resolved, isEmpty);
+  });
+
+  testWidgets('sem o app do Spotify (Windows), não toca e explica', (
+    tester,
+  ) async {
+    await pumpApp(tester, phone);
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    final player = ctx.read<PlayerService>();
+    player.playQueue([Song.online(videoId: 'v', title: 'T', artist: 'A')]);
+    await tester.pumpAndSettle();
+    expect(player.lastError.toString(), contains('só tocam no Android'));
   });
 
   testWidgets('Ajustes: ver o registro (log) e copiar', (tester) async {
     appLog
       ..clear()
       ..add('Spotify', 'mandei tocar spotify:track:abc');
-    await pumpApp(tester, phone, remotes: {PlayVia.spotify: FakeRemote()});
+    await pumpApp(tester, phone, spotify: FakeRemote());
     await tester.tap(find.text('Ajustes'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Spotify'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Ver registro (log)'));
     await tester.tap(find.text('Ver registro (log)'));
@@ -417,7 +409,7 @@ void main() {
     );
   });
 
-  testWidgets('busca do YouTube Music: melhor resultado, músicas e álbuns', (
+  testWidgets('busca do Spotify: melhor resultado, músicas e álbuns', (
     tester,
   ) async {
     final hero = Song.online(
@@ -459,8 +451,8 @@ void main() {
           Song.online(videoId: 't2', title: 'Paper Rings', artist: 'Taylor'),
         ],
       );
-    final audio = FakeAudio();
-    await pumpApp(tester, phone, online: online, audio: audio);
+    final spotify = FakeRemote();
+    await pumpApp(tester, phone, online: online, spotify: spotify);
     await tester.tap(find.text('Buscar').last);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'taylor');
@@ -474,7 +466,7 @@ void main() {
 
     await tester.tap(find.text('Anti-Hero'));
     await tester.pumpAndSettle();
-    expect(audio.played, ['https://audio.example/v1.m4a']);
+    expect(spotify.played, ['v1']);
 
     // Abre o álbum e toca.
     await tester.ensureVisible(find.text('Lover').first);
@@ -485,7 +477,7 @@ void main() {
     expect(find.text('Paper Rings'), findsOneWidget);
     await tester.tap(find.text('Tocar'));
     await tester.pumpAndSettle();
-    expect(audio.played.last, 'https://audio.example/t1.m4a');
+    expect(spotify.played.last, 't1');
 
     // Salvar como playlist.
     await tester.tap(find.text('Salvar como playlist'));

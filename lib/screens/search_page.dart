@@ -4,14 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
-import '../services/remote_player.dart';
-import '../services/settings_service.dart';
 import '../models/song.dart';
 import '../services/history_service.dart';
 import '../services/library_service.dart';
 import '../services/lyrics_search.dart';
 import '../services/lyrics_service.dart';
+import '../services/app_log.dart';
 import '../services/online_music.dart';
+import '../services/remote_player.dart';
 import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
@@ -19,14 +19,13 @@ import '../widgets/common.dart';
 import '../widgets/doodle.dart';
 import '../widgets/music_widgets.dart';
 
-/// As abas da busca, como no YouTube Music: tudo, só músicas, álbuns...
+/// As abas da busca: tudo, só músicas, álbuns...
 enum SearchMode {
   all(null, 'Tudo', Icons.auto_awesome_rounded),
   songs(MusicFilter.songs, 'Músicas', Icons.music_note_rounded),
   albums(MusicFilter.albums, 'Álbuns', Icons.album_rounded),
   artists(MusicFilter.artists, 'Artistas', Icons.person_rounded),
   playlists(MusicFilter.playlists, 'Playlists', Icons.queue_music_rounded),
-  videos(MusicFilter.videos, 'Clipes', Icons.smart_display_rounded),
   lyrics(null, 'Pela letra', Icons.lyrics_rounded);
 
   const SearchMode(this.filter, this.label, this.icon);
@@ -39,15 +38,14 @@ enum SearchMode {
   /// A aba que mostra só este tipo de resultado.
   static SearchMode? forKind(MusicKind k) => switch (k) {
     MusicKind.song => songs,
-    MusicKind.video => videos,
     MusicKind.album => albums,
     MusicKind.artist => artists,
     MusicKind.playlist => playlists,
   };
 }
 
-/// Busca na biblioteca e no YouTube Music ao mesmo tempo: músicas, álbuns,
-/// artistas, playlists e clipes, ou por um pedaço da letra.
+/// Busca na biblioteca e no Spotify ao mesmo tempo: músicas, álbuns,
+/// artistas e playlists, ou por um pedaço da letra.
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key, this.initialQuery});
   final String? initialQuery;
@@ -150,12 +148,14 @@ class _SearchPageState extends State<SearchPage> {
       }
     } catch (e) {
       if (!mounted || req != _request) return;
-      debugPrint('KawaiiSongs: busca online falhou: $e');
+      appLog.add('Busca', 'falhou: $e');
       setState(() {
         _searching = false;
-        _error = const Msg(
-          'Não consegui falar com o YouTube Music. Confira a internet e tente de novo.',
-        );
+        _error = e is RemoteUnavailable
+            ? e.message
+            : const Msg(
+                'Não consegui falar com o Spotify. Confira a internet e tente de novo.',
+              );
       });
     }
   }
@@ -194,7 +194,7 @@ class _SearchPageState extends State<SearchPage> {
       children: [
         PageBanner(
           title: context.tr('Buscar'),
-          subtitle: context.tr('no YouTube Music e nas suas músicas'),
+          subtitle: context.tr('no Spotify e nas suas músicas'),
           critter: CritterKind.cat,
         ),
         const SizedBox(height: 14),
@@ -297,9 +297,7 @@ class _SearchPageState extends State<SearchPage> {
             if (recent.isEmpty)
               EmptyBunny(
                 title: context.tr('O que vamos ouvir?'),
-                message: context.tr(
-                  'Busque na sua biblioteca e no YouTube Music,\nsem anúncios e sem precisar de conta.',
-                ),
+                message: context.tr('Busque na sua biblioteca e no Spotify.'),
               ),
           ],
         ] else ...[
@@ -314,11 +312,7 @@ class _SearchPageState extends State<SearchPage> {
             const SizedBox(height: 14),
           ],
           SectionTitle(
-            lyricsMode
-                ? context.tr('Aparece na letra')
-                : _fromSpotify(context)
-                ? 'Spotify'
-                : context.tr('YouTube Music'),
+            lyricsMode ? context.tr('Aparece na letra') : 'Spotify',
             trailing: _searching
                 ? SizedBox(
                     width: 20,
@@ -367,13 +361,6 @@ class _SearchPageState extends State<SearchPage> {
       ],
       for (final sec in _music.sections) ..._section(context, sec),
     ];
-  }
-
-  /// No modo Spotify (Android), a busca vem do Spotify.
-  bool _fromSpotify(BuildContext context) {
-    final remotes = context.read<Map<PlayVia, RemotePlayer>>();
-    return remotes.containsKey(PlayVia.spotify) &&
-        context.watch<SettingsService>().playVia == PlayVia.spotify;
   }
 
   List<Widget> _section(BuildContext context, MusicSection sec) {
@@ -478,7 +465,7 @@ class _SearchPageState extends State<SearchPage> {
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
             context.tr(
-              'Não consegui conferir nas letras, mas o YouTube achou estas:',
+              'Não consegui conferir nas letras, mas a busca achou estas:',
             ),
             style: kStyle(13.5, weight: 700, color: p.muted),
           ),

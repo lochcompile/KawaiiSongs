@@ -11,7 +11,7 @@ import 'art.dart';
 import 'common.dart';
 import 'doodle.dart';
 
-/// Capa de um álbum, artista ou playlist (a do YouTube, ou um bichinho).
+/// Capa de um álbum, artista ou playlist (a do Spotify, ou um bichinho).
 class MusicCover extends StatelessWidget {
   const MusicCover({
     super.key,
@@ -50,11 +50,63 @@ class MusicCover extends StatelessWidget {
 
 IconData musicKindIcon(MusicKind k) => switch (k) {
   MusicKind.song => Icons.music_note_rounded,
-  MusicKind.video => Icons.smart_display_rounded,
   MusicKind.album => Icons.album_rounded,
   MusicKind.artist => Icons.person_rounded,
   MusicKind.playlist => Icons.queue_music_rounded,
 };
+
+/// Abre a página do artista pelo nome (o Spotify acha qual é).
+void openArtist(BuildContext context, String name) {
+  if (name.trim().isEmpty || name == Song.unknownArtist) return;
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => MusicPageScreen(
+        item: MusicItem(kind: MusicKind.artist, title: name),
+      ),
+    ),
+  );
+}
+
+/// O nome do artista: tocando nele, abre a página do artista (só das músicas
+/// online, quando há o catálogo do Spotify).
+class ArtistLink extends StatelessWidget {
+  const ArtistLink({super.key, required this.song, required this.style});
+  final Song song;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Text(
+      song.artistIn(context),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
+    final canOpen =
+        song.isOnline &&
+        song.artist != Song.unknownArtist &&
+        context.read<OnlineMusic?>() != null;
+    if (!canOpen) return text;
+    return Semantics(
+      link: true,
+      label: context.tr('Ver artista'),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => openArtist(context, song.artist),
+        child: Text(
+          song.artistIn(context),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: style.copyWith(
+            decoration: TextDecoration.underline,
+            decorationStyle: TextDecorationStyle.dotted,
+            decorationColor: style.color,
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// Abre um álbum, artista ou playlist.
 void openMusicItem(BuildContext context, MusicItem item) {

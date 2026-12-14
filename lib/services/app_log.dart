@@ -16,7 +16,7 @@ class LogLine {
 }
 
 /// Registro (log) do que o app fez: o que buscou, o que pediu ao Spotify /
-/// YouTube Music, o que eles tocaram e os erros. Fica só na memória (some ao
+/// o que ele tocou e os erros. Fica só na memória (some ao
 /// fechar o app) e aparece em Ajustes › Ver registro.
 class AppLog extends ChangeNotifier {
   AppLog({this.max = 400});

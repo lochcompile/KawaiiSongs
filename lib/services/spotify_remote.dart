@@ -98,7 +98,8 @@ class SdkSpotifyBridge implements SpotifyBridge {
 }
 
 /// Toca pelo app do Spotify (conta Premium: sem anúncios, qualquer música).
-/// As músicas da busca vêm do YouTube Music; aqui achamos a mesma no Spotify.
+/// As músicas guardadas de antes (sem endereço do Spotify) são achadas pelo
+/// nome e artista.
 class SpotifyRemote extends TrackingRemote {
   SpotifyRemote({
     required this._clientId,

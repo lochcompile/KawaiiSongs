@@ -9,7 +9,6 @@ import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
 import '../l10n/l10n.dart';
-import 'account_page.dart';
 import 'playlist_page.dart';
 
 enum HomeMood { forYou, liked, recent, newest }
@@ -21,7 +20,7 @@ class HomePage extends StatefulWidget {
     required this.onExplore,
   });
 
-  /// Abre a busca do YouTube Music já com um termo.
+  /// Abre a busca do Spotify já com um termo.
   final ValueChanged<String> onExplore;
 
   /// No celular a página mostra a coelhinha + logo no topo; no Windows isso fica na barra lateral.
@@ -107,9 +106,9 @@ class _HomePageState extends State<HomePage> {
               if (!empty) ...[chips, const SizedBox(height: 14)],
               SectionTitle(
                 desktop
-                    ? context.tr('Climas no YouTube Music')
+                    ? context.tr('Climas no Spotify')
                     : context.tr('Climas'),
-                trailing: desktop ? null : const SectionLink('YouTube Music'),
+                trailing: desktop ? null : const SectionLink('Spotify'),
               ),
               _Discover(onExplore: widget.onExplore, grid: desktop),
               const SizedBox(height: 10),
@@ -117,7 +116,7 @@ class _HomePageState extends State<HomePage> {
                 EmptyBunny(
                   title: context.tr('Sua biblioteca está vazia'),
                   message: context.tr(
-                    'Toque num clima acima para ouvir do YouTube Music,\ntraga suas playlists de lá ou as músicas do aparelho.',
+                    'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.',
                   ),
                   action: Wrap(
                     spacing: 10,
@@ -125,14 +124,8 @@ class _HomePageState extends State<HomePage> {
                     alignment: WrapAlignment.center,
                     children: [
                       PillButton(
-                        icon: Icons.cloud_download_rounded,
-                        label: context.tr('Trazer do YouTube Music'),
-                        onPressed: () => openAccount(context),
-                      ),
-                      PillButton(
                         icon: Icons.library_add_rounded,
                         label: context.tr('Adicionar músicas'),
-                        filled: false,
                         onPressed: () => importMusic(context),
                       ),
                       if (LibraryService.canImportFolder)
@@ -329,7 +322,7 @@ class _Banner extends StatelessWidget {
   }
 }
 
-/// Climas para descobrir músicas no YouTube Music: polaroides com bichinhos.
+/// Climas para descobrir músicas no Spotify: polaroides com bichinhos.
 class _Discover extends StatelessWidget {
   const _Discover({required this.onExplore, required this.grid});
   final ValueChanged<String> onExplore;

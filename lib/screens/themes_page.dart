@@ -8,7 +8,7 @@ import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
 import '../widgets/equalizer_panel.dart';
-import '../widgets/play_via_panel.dart';
+import '../widgets/spotify_panel.dart';
 
 /// Ajustes: os 5 temas fofos (com miniatura), o idioma e o equalizador.
 class ThemesPage extends StatelessWidget {
@@ -46,7 +46,7 @@ class ThemesPage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 22),
-        const PlayViaPanel(),
+        const SpotifyPanel(),
         const SizedBox(height: 22),
         SectionTitle(context.tr('Equalizador')),
         const SizedBox(height: 8),

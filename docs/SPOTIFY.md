@@ -1,29 +1,20 @@
-# Tocar pelo Spotify (e pelo YouTube Music oficial)
+# Tocar pelo Spotify
 
-O YouTube barra o áudio tocado fora dos apps dele. Por isso o KawaiiSongs pode
-mandar o **app oficial** tocar as músicas, com a conta Premium de quem usa o
-celular: sem anúncios, com a tela apagada e qualquer música. A busca, os
-álbuns, o Descobrir, a fila, a letra e o histórico continuam no KawaiiSongs.
+O KawaiiSongs usa o **Spotify** para tudo o que é online:
 
-Escolha em **Ajustes › Tocar músicas online por**:
+- a **busca**, os **álbuns**, os **artistas** e as **playlists** vêm do Spotify;
+- as músicas **tocam pelo app oficial do Spotify**, escondido no fundo, com a
+  conta de quem usa o celular. Com Premium: sem anúncios, com a tela apagada e
+  qualquer música;
+- a fila, a letra sincronizada, o Descobrir, o histórico e os controles ficam
+  no KawaiiSongs. Não precisa abrir o Spotify.
 
-| Opção | Precisa de | Como fica |
-|---|---|---|
-| **Spotify** | App do Spotify instalado e logado. Premium para escolher a música e não ter anúncios | O Spotify toca; o KawaiiSongs mostra o tempo, pausa, pula e manda a próxima da fila |
-| **YouTube Music** | App do YouTube Music instalado e logado. Premium para não ter anúncios e tocar com a tela apagada | Ao escolher uma música, o YouTube Music abre por um instante e começa a tocar; volte para o KawaiiSongs |
-| **Direto do YouTube** | Nada | O YouTube costuma barrar |
+O Spotify não entrega o som das músicas para outros apps (é protegido), por
+isso quem toca é o app dele. O Spotify Grátis também funciona, mas com as
+regras dele: anúncios, modo aleatório e limite de pulos.
 
-O Spotify Grátis também funciona, mas com as regras dele: anúncios, modo
-aleatório e limite de pulos.
-
-## YouTube Music: dar a permissão (1 minuto)
-
-1. Em **Ajustes**, escolha **YouTube Music** e toque em **Dar permissão**.
-2. O Android abre **Acesso às notificações**. Ative o **KawaiiSongs** e confirme.
-3. Volte para o app: aparece **Permissão dada**.
-
-Essa permissão deixa o KawaiiSongs ver qual música o YouTube Music está tocando
-e pausar/pular. O app não lê nenhuma notificação.
+No Windows não existe o kit do Spotify: lá o KawaiiSongs toca só as músicas
+do computador.
 
 ## Spotify: cadastro grátis, uma vez só (uns 10 minutos)
 
@@ -40,8 +31,8 @@ faz o cadastro é você (dono do app); depois é só pôr quem vai usar numa lis
    - Aceite os termos e toque em **Save**.
 3. No app criado, abra **Settings** › **Edit** e, na parte **Android packages**:
    - **Package name**: `app.kawaiisongs.kawaii_songs`
-   - **SHA1 fingerprint**: a mesma SHA-1 da chave do app que você usou no
-     cadastro do Google ([LOGIN-GOOGLE.md](LOGIN-GOOGLE.md), passo da chave:
+   - **SHA1 fingerprint**: a SHA-1 da chave que assina o app (veja
+     [CHAVE-ANDROID.md](CHAVE-ANDROID.md):
      `keytool -list -v -keystore kawaiisongs.jks -alias kawaiisongs`).
    - Toque em **Add** e depois **Save**.
 4. Ainda em **Settings**, copie o **Client ID** (não precisa do Client secret).
@@ -49,8 +40,7 @@ faz o cadastro é você (dono do app); depois é só pôr quem vai usar numa lis
    de cada pessoa que vai usar (por exemplo, a sua irmã). Enquanto o app estiver
    em modo de desenvolvimento, só quem estiver nessa lista consegue conectar.
 6. Coloque o Client ID no app, de um destes jeitos:
-   - **No celular**: **Ajustes › Tocar músicas online por › Spotify**, campo
-     **Client ID do Spotify**; ou
+   - **No celular**: **Ajustes › Spotify**, campo **Client ID do Spotify**; ou
    - **Para todos os celulares de uma vez**: no GitHub do app, **Settings ›
      Secrets and variables › Actions › New repository secret**, nome
      `SPOTIFY_CLIENT_ID`, valor = o Client ID. O próximo app montado já vem
@@ -61,13 +51,12 @@ faz o cadastro é você (dono do app); depois é só pôr quem vai usar numa lis
    aparece **Conectado ao Spotify: (seu nome)**. Se der erro, o **Detalhe**
    embaixo do botão diz o motivo (veja a tabela abaixo).
 
-Com o Spotify escolhido, a **busca, os álbuns, os artistas e as playlists vêm
-do Spotify** (o título da busca mostra "Spotify"). Se o Spotify não responder,
-a busca volta a usar o YouTube Music.
+Pronto: busque, toque e pronto. No player, tocar no **nome do artista** abre a
+página dele.
 
 ## Se der errado
 
-Em **Ajustes › Tocar músicas online por › Ver registro (log)** aparece o que o
+Em **Ajustes › Spotify › Ver registro (log)** aparece o que o
 app fez: o que buscou no Spotify, a faixa que escolheu, o que o Spotify
 realmente tocou e o tipo de conta (Premium ou Grátis). O botão **Copiar** copia
 tudo para mandar a quem estiver ajudando.
@@ -85,5 +74,4 @@ O aviso do player (e o botão Entrar com Spotify) mostra um **Detalhe** pequenin
 | "O Spotify não deixou conectar" com `AUTHENTICATION` ou `INVALID_CLIENT` | Confira o Client ID, o Redirect URI `spotify-sdk://auth`, o nome do pacote e a SHA-1 (passos 2 e 3), e se a conta está em **User Management** (passo 5). |
 | "O Spotify não tocou… Premium" | No Spotify Grátis não dá para escolher a música exata. |
 | "O Spotify não respondeu" com `/v1/me 403` | A conta não está em **User Management** (passo 5). |
-| "Não achei … no Spotify" | Essa música não está no Spotify (ou tem outro nome lá). |
-| "Falta a permissão para o KawaiiSongs acompanhar o YouTube Music" | Veja "YouTube Music: dar a permissão". |
+| "Não achei … no Spotify" | Essa música não está no Spotify (ou tem outro nome lá). Acontece com músicas guardadas de antes, que vinham do YouTube. |

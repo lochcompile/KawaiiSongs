@@ -12,6 +12,7 @@ import 'art.dart';
 import 'common.dart';
 import 'doodle.dart';
 import 'lyrics_view.dart';
+import 'music_widgets.dart';
 
 void openPlayer(BuildContext context) {
   Navigator.of(context).push(
@@ -690,7 +691,7 @@ class NowPlayingPanel extends StatelessWidget {
                               const SizedBox(height: 10),
                               Text(
                                 context.tr(
-                                  'Nada tocando ainda.\nQue tal buscar algo no YouTube Music?',
+                                  'Nada tocando ainda.\nQue tal buscar algo no Spotify?',
                                 ),
                                 textAlign: TextAlign.center,
                                 style: kStyle(14, weight: 800, color: p.muted),
@@ -730,8 +731,8 @@ class NowPlayingPanel extends StatelessWidget {
                               color: p.text,
                             ),
                           ),
-                          Text(
-                            s.artistIn(context),
+                          ArtistLink(
+                            song: s,
                             style: kStyle(13, weight: 800, color: p.muted),
                           ),
                           const DashedDivider(),

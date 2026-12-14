@@ -1,14 +1,9 @@
 import 'dart:async';
-import 'dart:convert';
-
-import 'package:http/http.dart';
-import 'package:http/testing.dart';
 
 import 'package:kawaii_songs/models/lyrics.dart';
 import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/services/lyrics_service.dart';
 import 'package:kawaii_songs/services/audio_backend.dart';
-import 'package:kawaii_songs/services/google_account.dart';
 import 'package:kawaii_songs/services/online_music.dart';
 import 'package:kawaii_songs/services/remote_player.dart';
 
@@ -77,17 +72,13 @@ class FakeAudio implements AudioBackend {
   Future<void> dispose() async {}
 }
 
-/// YouTube Music de mentirinha.
+/// Catálogo (Spotify) de mentirinha.
 class FakeOnline implements OnlineMusic {
   FakeOnline({this.results = const [], this.delay = Duration.zero});
   List<Song> results;
   Duration delay;
   final List<String> searches = [];
-  final List<String> resolved = [];
   bool fail = false;
-
-  /// Erro ao pedir o áudio (ex.: o YouTube recusou).
-  Exception? audioError;
 
   @override
   Future<List<Song>> search(String query) async {
@@ -95,15 +86,6 @@ class FakeOnline implements OnlineMusic {
     await Future<void>.delayed(delay);
     if (fail) throw Exception('sem internet');
     return searchFor[query] ?? results;
-  }
-
-  @override
-  Future<String> audioUrl(String videoId) async {
-    resolved.add(videoId);
-    await Future<void>.delayed(delay);
-    if (fail) throw Exception('sem internet');
-    if (audioError != null) throw audioError!;
-    return 'https://audio.example/$videoId.m4a';
   }
 
   /// Relacionadas por vídeo (as que não estiverem aqui voltam vazias).
@@ -121,7 +103,7 @@ class FakeOnline implements OnlineMusic {
     return relatedTo[videoId] ?? const [];
   }
 
-  /// Busca do YouTube Music: por termo, ou as [results] como músicas.
+  /// Busca completa: por termo, ou as [results] como músicas.
   Map<String, MusicSearch> musicFor = {};
   final List<(String, MusicFilter?)> musicSearches = [];
 
@@ -135,7 +117,6 @@ class FakeOnline implements OnlineMusic {
       if (filter == null) return found;
       final kind = switch (filter) {
         MusicFilter.songs => MusicKind.song,
-        MusicFilter.videos => MusicKind.video,
         MusicFilter.albums => MusicKind.album,
         MusicFilter.artists => MusicKind.artist,
         MusicFilter.playlists => MusicKind.playlist,
@@ -170,7 +151,7 @@ class FakeOnline implements OnlineMusic {
   final List<String> browsed = [];
 
   @override
-  Future<MusicPage> browse(String browseId, {String? playlistId}) async {
+  Future<MusicPage> browse(String browseId) async {
     browsed.add(browseId);
     await Future<void>.delayed(delay);
     if (fail) throw Exception('sem internet');
@@ -179,15 +160,16 @@ class FakeOnline implements OnlineMusic {
     return page;
   }
 
-  String language = 'pt';
-
-  /// Pares áudio/clipe por videoId.
-  Map<String, SongVersions> versionsFor = {};
+  /// Artistas pelo nome → endereço da página.
+  Map<String, String> artists = {};
+  final List<String> artistsAsked = [];
 
   @override
-  Future<SongVersions?> versions(Song song) async {
+  Future<String?> findArtist(String name) async {
+    artistsAsked.add(name);
     await Future<void>.delayed(delay);
-    return versionsFor[song.videoId];
+    if (fail) throw Exception('sem internet');
+    return artists[name];
   }
 
   @override
@@ -208,145 +190,6 @@ class FakeLyricsSource implements LyricsSource {
     return lyrics;
   }
 }
-
-/// Login do Google de mentirinha.
-class FakeGoogleLogin implements GoogleLogin {
-  FakeGoogleLogin({
-    this.available = true,
-    this.cancel = false,
-    this.deny = false,
-  });
-  @override
-  final bool available;
-  bool cancel;
-
-  /// Simula o "Acesso bloqueado" do Google (conta fora dos testadores).
-  bool deny;
-  bool signedIn = false;
-  int refreshes = 0;
-  Completer<void>? hold;
-
-  @override
-  Future<GoogleUser?> restore() async => null;
-
-  @override
-  Future<GoogleUser> signIn() async {
-    await hold?.future;
-    if (cancel) throw LoginCanceled();
-    if (deny) throw PermissionDenied('mae@example.com', 'canceled');
-    signedIn = true;
-    return const GoogleUser(name: 'Mamãe', email: 'mae@example.com');
-  }
-
-  @override
-  Future<String> accessToken({bool forceRefresh = false}) async {
-    if (!signedIn) throw LoginNeeded();
-    if (forceRefresh) refreshes++;
-    return 'token-$refreshes';
-  }
-
-  @override
-  Future<void> signOut() async => signedIn = false;
-}
-
-/// API do YouTube de mentirinha: um canal com curtidas e duas playlists.
-MockClient fakeYouTube({
-  List<String>? log,
-  bool quota = false,
-  bool noChannel = false,
-}) => MockClient((req) async {
-  log?.add('${req.url.path.split('/').last} ${req.url.query}');
-  Response json(Object body, [int status = 200]) => Response.bytes(
-    utf8.encode(jsonEncode(body)),
-    status,
-    headers: {'content-type': 'application/json; charset=utf-8'},
-  );
-  if (quota) {
-    return json({
-      'error': {
-        'code': 403,
-        'errors': [
-          {'reason': 'quotaExceeded'},
-        ],
-      },
-    }, 403);
-  }
-  Map<String, Object> item(String id, String title, String? owner) => {
-    'snippet': {
-      'title': title,
-      'videoOwnerChannelTitle': ?owner,
-      'resourceId': {'videoId': id},
-      'thumbnails': {
-        'default': {'url': 'https://i.ytimg.com/$id.jpg'},
-      },
-    },
-  };
-  final q = req.url.queryParameters;
-  switch (req.url.path.split('/').last) {
-    case 'channels' when noChannel:
-      return json({'items': <Object>[]});
-    case 'channels':
-      return json({
-        'items': [
-          {
-            'snippet': {'title': 'Canal da Mamãe'},
-            'contentDetails': {
-              'relatedPlaylists': {'likes': 'LL'},
-            },
-          },
-        ],
-      });
-    case 'playlists':
-      return json({
-        'items': [
-          {
-            'id': 'PL1',
-            'snippet': {'title': 'Para cozinhar'},
-            'contentDetails': {'itemCount': 3},
-          },
-          {
-            'id': 'PL2',
-            'snippet': {'title': 'Sertanejo'},
-            'contentDetails': {'itemCount': 1},
-          },
-        ],
-      });
-    case 'playlistItems':
-      return switch (q['playlistId']) {
-        'LL' => json({
-          'items': [
-            item('a1', 'Fofura (Official Video)', 'Banda Fofa - Topic'),
-            item('a2', 'Outra Curtida', 'Cantora'),
-          ],
-        }),
-        'PL1' when q['pageToken'] == null => json({
-          'nextPageToken': 'p2',
-          'items': [
-            item('c1', 'Bolo de Cenoura', 'Cozinha Musical'),
-            item('xx', 'Deleted video', null),
-          ],
-        }),
-        'PL1' => json({
-          'items': [item('c2', 'Café Quentinho', 'Cozinha Musical')],
-        }),
-        _ => json({
-          'items': [item('s1', 'Moda de Viola', 'Dupla')],
-        }),
-      };
-    case 'videos':
-      final ids = q['id']!.split(',');
-      return json({
-        'items': [
-          for (final id in ids)
-            {
-              'id': id,
-              'contentDetails': {'duration': 'PT3M5S'},
-            },
-        ],
-      });
-  }
-  return json({}, 404);
-});
 
 class FakeEqualizer implements EqualizerControl {
   final ready = Completer<void>();
@@ -376,7 +219,7 @@ class FakeEqualizer implements EqualizerControl {
   Future<void> setGain(int band, double db) async => gains[band] = db;
 }
 
-/// Um app oficial de mentirinha (Spotify / YouTube Music).
+/// Um app do Spotify de mentirinha.
 class FakeRemote implements RemotePlayer {
   FakeRemote([this.name = 'Spotify']);
   @override

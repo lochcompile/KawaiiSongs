@@ -3,7 +3,7 @@ import 'package:path/path.dart' as p;
 /// Os desenhinhos usados nas capinhas geradas.
 enum Motif { heart, star, cloud, moon, cherry }
 
-/// Uma música: um arquivo do aparelho ou uma faixa do YouTube Music.
+/// Uma música: um arquivo do aparelho ou uma faixa online (Spotify).
 class Song {
   /// Guardado assim no aparelho; a tela traduz (veja `artistIn`).
   static const unknownArtist = 'Artista desconhecido';
@@ -26,7 +26,7 @@ class Song {
   final String artist;
   final DateTime addedAt;
 
-  /// Capa online (só para músicas do YouTube Music).
+  /// Capa online (só para músicas online).
   final String? thumbnail;
   final Duration? duration;
 

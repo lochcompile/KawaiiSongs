@@ -3,7 +3,7 @@ import 'dart:async';
 import '../l10n/l10n.dart';
 import '../models/song.dart';
 
-/// O que o outro app (Spotify, YouTube Music) está tocando agora.
+/// O que o outro app (Spotify) está tocando agora.
 class RemoteState {
   const RemoteState({
     required this.key,
@@ -48,7 +48,7 @@ class RemoteUnavailable implements Exception {
 /// pessoa, sem anúncios). A fila, o aleatório, o repetir, a letra e o
 /// histórico continuam no KawaiiSongs: ele só manda tocar e acompanha.
 abstract class RemotePlayer {
-  /// "Spotify", "YouTube Music".
+  /// "Spotify".
   String get name;
 
   /// Começa [song] no outro app. Lança [RemoteUnavailable] se não der.
@@ -66,9 +66,19 @@ abstract class RemotePlayer {
 /// A parte comum: olha o que o outro app conta ([states]) e descobre se ainda
 /// é a nossa música, até onde foi e quando ela acabou.
 abstract class TrackingRemote implements RemotePlayer {
-  TrackingRemote({DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+  TrackingRemote({
+    DateTime Function()? clock,
+    this.tickEvery = const Duration(milliseconds: 250),
+  }) : _clock = clock ?? DateTime.now;
 
   final DateTime Function() _clock;
+
+  /// O Spotify só conta a posição quando algo muda (pausa, pulo...). Entre
+  /// uma notícia e outra, contamos o tempo nós mesmos, nesse ritmo, para a
+  /// letra andar junto.
+  final Duration tickEvery;
+  Timer? _tick;
+  DateTime? _lastAt;
   final _out = StreamController<RemotePlayback>.broadcast();
   StreamSubscription<RemoteState>? _sub;
 
@@ -89,7 +99,7 @@ abstract class TrackingRemote implements RemotePlayer {
   Stream<RemotePlayback> get playback => _out.stream;
 
   /// Chame logo antes de mandar o outro app tocar. [expectedKey]: a faixa
-  /// que vai tocar, se souber (o Spotify sabe; o YouTube Music, não).
+  /// que vai tocar, se souber (o Spotify sabe).
   void startTracking({String? expectedKey}) {
     _sub ??= states.listen(_onState);
     _expected = expectedKey;
@@ -100,6 +110,7 @@ abstract class TrackingRemote implements RemotePlayer {
   }
 
   void stopTracking() {
+    _stopTick();
     _ours = null;
     _expected = null;
     _askedAt = null;
@@ -107,6 +118,7 @@ abstract class TrackingRemote implements RemotePlayer {
 
   void _onState(RemoteState s) {
     _last = s;
+    _lastAt = _clock();
     final asked = _askedAt;
     if (asked == null || s.key == null) return;
     if (_ours == null) {
@@ -130,6 +142,7 @@ abstract class TrackingRemote implements RemotePlayer {
     if (s.key != _ours || (!s.playing && nearEnd)) {
       // Passou para outra faixa (o outro app seguiu sozinho) ou parou no fim.
       _endedSent = true;
+      _stopTick();
       _out.add(
         RemotePlayback(
           playing: false,
@@ -147,10 +160,40 @@ abstract class TrackingRemote implements RemotePlayer {
         duration: s.duration,
       ),
     );
+    if (s.playing) {
+      _tick ??= Timer.periodic(tickEvery, (_) => _onTick());
+    } else {
+      _stopTick();
+    }
+  }
+
+  void _onTick() {
+    final s = _last;
+    final at = _lastAt;
+    if (s == null ||
+        at == null ||
+        _ours == null ||
+        s.key != _ours ||
+        _endedSent ||
+        !s.playing) {
+      _stopTick();
+      return;
+    }
+    var pos = s.position + _clock().difference(at);
+    if (s.duration > Duration.zero && pos > s.duration) pos = s.duration;
+    _out.add(
+      RemotePlayback(playing: true, position: pos, duration: s.duration),
+    );
+  }
+
+  void _stopTick() {
+    _tick?.cancel();
+    _tick = null;
   }
 
   @override
   void dispose() {
+    _stopTick();
     _sub?.cancel();
     _out.close();
   }

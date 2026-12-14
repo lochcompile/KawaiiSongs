@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -12,7 +11,6 @@ import 'package:kawaii_songs/services/app_log.dart';
 import 'package:kawaii_songs/services/online_music.dart';
 import 'package:kawaii_songs/services/spotify_catalog.dart';
 import 'package:kawaii_songs/services/spotify_remote.dart';
-import 'package:kawaii_songs/services/ytmusic_app_remote.dart';
 import 'package:kawaii_songs/l10n/l10n.dart';
 
 import 'fakes.dart';
@@ -25,7 +23,9 @@ class Clock {
 }
 
 class Tracked extends TrackingRemote {
-  Tracked(Clock clock) : super(clock: clock.call);
+  // Sem o contador de tempo, a não ser no teste dele.
+  Tracked(Clock clock, {Duration tick = const Duration(hours: 1)})
+    : super(clock: clock.call, tickEvery: tick);
   final ctl = StreamController<RemoteState>.broadcast();
   @override
   Stream<RemoteState> get states => ctl.stream;
@@ -128,19 +128,41 @@ void main() {
       ]);
     });
 
+    test('sem saber a faixa: a primeira que muda é a nossa', () async {
+      r.ctl.add(st('anterior', 100));
+      await settle();
+      r.startTracking();
+      r.ctl.add(st('anterior', 101)); // ainda a de antes
+      clock.tick(1);
+      r.ctl.add(st('nossa', 0));
+      clock.tick(197);
+      r.ctl.add(st('nossa', 199, playing: false)); // parou no fim
+      await settle();
+      expect(out.map((p) => p.ended), [false, true]);
+    });
+
     test(
-      'sem saber a faixa (YouTube Music): a primeira que muda é a nossa',
+      'entre as notícias do Spotify, o tempo anda sozinho (letra)',
       () async {
-        r.ctl.add(st('anterior', 100));
+        final fast = Tracked(clock, tick: const Duration(milliseconds: 10));
+        final seen = <RemotePlayback>[];
+        fast.playback.listen(seen.add);
+        fast.startTracking(expectedKey: 'nossa');
+        fast.ctl.add(st('nossa', 40));
         await settle();
-        r.startTracking();
-        r.ctl.add(st('anterior', 101)); // ainda a de antes
-        clock.tick(1);
-        r.ctl.add(st('nossa', 0));
-        clock.tick(197);
-        r.ctl.add(st('nossa', 199, playing: false)); // parou no fim
+        clock.tick(3);
+        await Future<void>.delayed(const Duration(milliseconds: 40));
+        expect(seen.last.position, const Duration(seconds: 43));
+        expect(seen.last.playing, isTrue);
+        // Pausou: para de contar.
+        fast.ctl.add(st('nossa', 44, playing: false));
         await settle();
-        expect(out.map((p) => p.ended), [false, true]);
+        final count = seen.length;
+        clock.tick(5);
+        await Future<void>.delayed(const Duration(milliseconds: 40));
+        expect(seen.length, count);
+        expect(seen.last.position, const Duration(seconds: 44));
+        fast.dispose();
       },
     );
   });
@@ -287,76 +309,6 @@ void main() {
         ),
         isNull,
       );
-    });
-  });
-
-  group('YouTube Music oficial', () {
-    const channel = MethodChannel('app.kawaiisongs/ytmusic_app');
-    late List<MethodCall> calls;
-    late bool access;
-    Map<String, Object?>? state;
-
-    setUp(() {
-      calls = [];
-      access = true;
-      state = null;
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, (call) async {
-            calls.add(call);
-            return switch (call.method) {
-              'isInstalled' => true,
-              'hasAccess' => access,
-              'play' => true,
-              'state' => state,
-              _ => true,
-            };
-          });
-    });
-    tearDown(() {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, null);
-    });
-
-    final song = Song.online(videoId: 'yt9', title: 'Style', artist: 'TS');
-
-    test('abre a música no app e acompanha pelo Android', () async {
-      final r = YtMusicAppRemote(pollEvery: const Duration(milliseconds: 5));
-      addTearDown(r.dispose);
-      final out = <RemotePlayback>[];
-      r.playback.listen(out.add);
-      await r.play(song);
-      final play = calls.lastWhere((c) => c.method == 'play');
-      expect(play.arguments, {'videoId': 'yt9'});
-      state = {
-        'title': 'Style',
-        'artist': 'TS',
-        'durationMs': 231000,
-        'positionMs': 4000,
-        'playing': true,
-      };
-      await Future<void>.delayed(const Duration(milliseconds: 40));
-      expect(out, isNotEmpty);
-      expect(out.last.position, const Duration(seconds: 4));
-      expect(out.last.duration, const Duration(seconds: 231));
-      await r.pause();
-      expect(calls.map((c) => c.method), contains('pause'));
-    });
-
-    test('sem a permissão, explica onde dar', () async {
-      access = false;
-      final r = YtMusicAppRemote();
-      addTearDown(r.dispose);
-      await expectLater(
-        r.play(song),
-        throwsA(
-          isA<RemoteUnavailable>().having(
-            (e) => e.message.key,
-            'message',
-            contains('Dar permissão'),
-          ),
-        ),
-      );
-      expect(calls.where((c) => c.method == 'play'), isEmpty);
     });
   });
 
@@ -585,7 +537,7 @@ void main() {
       'busca do Spotify vira prateleiras e as músicas tocam direto',
       () async {
         final r = make();
-        final res = await SpotifyCatalog(r).search('taylor swift');
+        final res = await SpotifyCatalog(r).searchMusic('taylor swift');
         expect(res.top!.kind, MusicKind.artist);
         expect(res.sections.map((s) => s.items.first.kind), [
           MusicKind.song,
@@ -615,32 +567,31 @@ void main() {
       expect(pl.songs.single.title, 'Style');
     });
 
-    test(
-      'no modo Spotify a busca vem dele; se falhar, do YouTube Music',
-      () async {
-        var useSpotify = true;
-        final yt = FakeOnline()
-          ..musicFor = {
-            'oi': const MusicSearch(
-              sections: [
-                MusicSection('YT', [
-                  MusicItem(kind: MusicKind.artist, title: 'YT'),
-                ]),
-              ],
-            ),
-          };
-        final routed = RoutedOnline(
-          yt,
-          SpotifyCatalog(make()),
-          useSpotify: () => useSpotify,
-        );
-        expect((await routed.searchMusic('oi')).top!.title, 'Blank Space');
-        replies.remove('/v1/search');
-        expect((await routed.searchMusic('oi')).sections.single.title, 'YT');
-        useSpotify = false;
-        expect((await routed.searchMusic('oi')).sections.single.title, 'YT');
-        expect(await routed.related('spotify:track:x'), isEmpty);
-      },
-    );
+    test('artista pelo nome, página dele e parecidas (Descobrir)', () async {
+      final c = SpotifyCatalog(make());
+      expect(
+        await c.findArtist('Taylor Swift, Ed Sheeran'),
+        'spotify:artist:ts',
+      );
+      expect(await c.findArtist(Song.unknownArtist), isNull);
+
+      // Sem "top-tracks" (apps novos do Spotify): as músicas vêm da busca.
+      replies['/v1/artists/ts'] = {'name': 'Taylor Swift'};
+      final page = await c.browse('spotify:artist:ts');
+      expect(page.title, 'Taylor Swift');
+      expect(page.songs.map((s) => s.title), ['Blank Space', 'Style']);
+      expect(
+        asked.where((u) => u.path == '/v1/search').last.queryParameters['q'],
+        'artist:"Taylor Swift"',
+      );
+
+      replies['/v1/tracks/blank'] = track('blank', 'Blank Space');
+      final related = await c.related('spotify:track:blank');
+      expect(related.map((s) => s.title), ['Style']);
+      expect(await c.related('yt-antigo'), isEmpty);
+
+      final songsOnly = await c.search('blank');
+      expect(songsOnly.first.videoId, 'spotify:track:blank');
+    });
   });
 }

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/l10n.dart';
 import '../models/song.dart';
 import '../services/library_service.dart';
+import '../services/app_log.dart';
 import '../services/online_music.dart';
 import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
@@ -13,7 +14,7 @@ import '../widgets/doodle.dart';
 import '../widgets/music_widgets.dart';
 import '../widgets/player_widgets.dart';
 
-/// Um álbum, artista ou playlist do YouTube Music.
+/// Um álbum, artista ou playlist do Spotify.
 class MusicPageScreen extends StatefulWidget {
   const MusicPageScreen({super.key, required this.item});
   final MusicItem item;
@@ -34,17 +35,24 @@ class _MusicPageScreenState extends State<MusicPageScreen> {
 
   Future<void> _load() async {
     final online = context.read<OnlineMusic?>();
-    final id = widget.item.browseId;
-    if (online == null || id == null) {
+    final item = widget.item;
+    if (online == null) {
       setState(() => _failed = true);
       return;
     }
     setState(() => _failed = false);
     try {
-      final page = await online.browse(id, playlistId: widget.item.playlistId);
+      // Aberto pelo nome do artista (no player): acha a página dele.
+      final id =
+          item.browseId ??
+          (item.kind == MusicKind.artist
+              ? await online.findArtist(item.title)
+              : null);
+      if (id == null) throw StateError('não achei "${item.title}"');
+      final page = await online.browse(id);
       if (mounted) setState(() => _page = page);
     } catch (e) {
-      debugPrint('KawaiiSongs: não abriu $id: $e');
+      appLog.add('Spotify', 'não abriu ${item.browseId ?? item.title}: $e');
       if (mounted) setState(() => _failed = true);
     }
   }
@@ -155,7 +163,7 @@ class _MusicPageScreenState extends State<MusicPageScreen> {
                           EmptyBunny(
                             title: context.tr('Nada por aqui'),
                             message: context.tr(
-                              'O YouTube Music não mostrou músicas nesta página.',
+                              'O Spotify não mostrou músicas nesta página.',
                             ),
                           ),
                       ],
