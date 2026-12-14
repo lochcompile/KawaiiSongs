@@ -127,7 +127,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 129 testes
+flutter test                  # 132 testes
 ```
 
 Para atualizar as capturas do README:

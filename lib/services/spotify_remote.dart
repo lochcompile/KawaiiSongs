@@ -167,6 +167,7 @@ class SpotifyRemote extends TrackingRemote {
     http.Client? client,
     this._prefs,
     super.clock,
+    this.startTimeout = const Duration(seconds: 6),
   }) : _bridge = bridge ?? SdkSpotifyBridge(),
        _http = client ?? http.Client() {
     _loadSession();
@@ -196,6 +197,12 @@ class SpotifyRemote extends TrackingRemote {
 
   @override
   Stream<RemoteState> get states => _states ??= _bridge.states();
+
+  @override
+  void listenAgain() {
+    _states = null; // uma escuta nova, da conexão nova
+    super.listenAgain();
+  }
 
   String _id() {
     final id = _clientId().trim();
@@ -237,12 +244,18 @@ class SpotifyRemote extends TrackingRemote {
     }
   }
 
+  /// Cada pedido de tocar ganha um número; um pedido antigo não insiste
+  /// por cima de uma música escolhida depois.
+  int _playing = 0;
+
   @override
   Future<void> play(Song song) async {
+    final mine = ++_playing;
     final id = _id();
     await _connect(id);
     appLog.add('Spotify', 'pedido: ${song.title} — ${song.artist}');
     final uri = await find(song, id);
+    if (mine != _playing) return;
     if (uri == null) {
       appLog.add('Spotify', 'não achei uma faixa igual; não toquei nada');
       throw RemoteUnavailable(
@@ -254,24 +267,44 @@ class SpotifyRemote extends TrackingRemote {
     try {
       await _bridge.play(uri);
     } catch (e) {
+      if (mine != _playing) return;
       appLog.add('Spotify', 'erro ao tocar: ${_short(e)}; tentando de novo');
       // A conexão pode ter caído (o Spotify foi fechado): tenta mais uma vez.
-      _connected = false;
-      try {
-        await _connect(id);
-        await _bridge.play(uri);
-      } on RemoteUnavailable {
-        rethrow;
-      } catch (e) {
-        appLog.add('Spotify', 'não tocou: ${_short(e)}');
-        throw RemoteUnavailable(
-          const Msg(
-            'O Spotify não tocou. Para escolher a música é preciso ter o '
-            'Spotify Premium.',
-          ),
-          _short(e),
-        );
-      }
+      await _reconnectAndPlay(id, uri);
+      return;
+    }
+    // O Spotify às vezes aceita o pedido e não toca (o app dele estava
+    // dormindo ou a conexão ficou velha). Se ele não mostrar a música
+    // começando, reconecta e pede de novo.
+    if (await waitStarted(startTimeout) || mine != _playing) return;
+    appLog.add('Spotify', 'o Spotify não começou $uri; pedindo de novo');
+    await _reconnectAndPlay(id, uri);
+    if (!await waitStarted(startTimeout) && mine == _playing) {
+      appLog.add('Spotify', 'ainda sem notícia do Spotify sobre $uri');
+    }
+  }
+
+  /// Quanto esperar o Spotify mostrar que a música começou.
+  final Duration startTimeout;
+
+  Future<void> _reconnectAndPlay(String id, String uri) async {
+    _connected = false;
+    try {
+      await _connect(id);
+      listenAgain();
+      startTracking(expectedKey: uri);
+      await _bridge.play(uri);
+    } on RemoteUnavailable {
+      rethrow;
+    } catch (e) {
+      appLog.add('Spotify', 'não tocou: ${_short(e)}');
+      throw RemoteUnavailable(
+        const Msg(
+          'O Spotify não tocou. Para escolher a música é preciso ter o '
+          'Spotify Premium.',
+        ),
+        _short(e),
+      );
     }
   }
 

@@ -89,8 +89,28 @@ class FakeBridge implements SpotifyBridge {
 
   @override
   Future<String> token(String clientId) async => 'tok${++tokens}';
+
+  /// Quantos pedidos de tocar o Spotify vai "perder" (aceita e não toca).
+  int dropPlays = 0;
+
   @override
-  Future<void> play(String uri) async => log.add('play $uri');
+  Future<void> play(String uri) async {
+    log.add('play $uri');
+    if (dropPlays > 0) {
+      dropPlays--;
+      return;
+    }
+    // O Spotify conta que começou.
+    ctl.add(
+      RemoteState(
+        key: uri,
+        playing: true,
+        position: Duration.zero,
+        duration: const Duration(minutes: 3),
+      ),
+    );
+  }
+
   @override
   Future<void> pause() async => log.add('pause');
   @override
@@ -238,6 +258,7 @@ void main() {
     var clientId = 'cid';
 
     SpotifyRemote make({int status = 200}) => SpotifyRemote(
+      startTimeout: const Duration(milliseconds: 50),
       clientId: () => clientId,
       bridge: bridge,
       client: MockClient((req) async {
@@ -303,6 +324,45 @@ void main() {
       );
       await settle();
       expect(bridge.log.where((l) => l == 'repeat off'), hasLength(1));
+    });
+
+    test('o Spotify aceitou e não tocou: reconecta e pede de novo', () async {
+      reply = searchJson([
+        ('spotify:track:real', 'Blank Space', 'Taylor Swift'),
+      ]);
+      bridge.dropPlays = 1;
+      final r = make();
+      await r.play(song);
+      expect(bridge.log, [
+        'connect cid',
+        'play spotify:track:real',
+        'connect cid',
+        'play spotify:track:real',
+      ]);
+    });
+
+    test('escolheu outra enquanto esperava: a antiga não insiste', () async {
+      reply = searchJson([
+        ('spotify:track:real', 'Blank Space', 'Taylor Swift'),
+      ]);
+      bridge.dropPlays = 1;
+      final r = make();
+      final first = r.play(song);
+      while (!bridge.log.contains('play spotify:track:real')) {
+        await settle();
+      }
+      await r.play(
+        Song.online(
+          videoId: 'spotify:track:outra',
+          title: 'Outra',
+          artist: 'X',
+        ),
+      );
+      await first;
+      expect(bridge.log.where((l) => l.startsWith('play')), [
+        'play spotify:track:real',
+        'play spotify:track:outra',
+      ]);
     });
 
     test('a chave (token) venceu: pede outra e tenta de novo', () async {
@@ -491,6 +551,7 @@ void main() {
     late Map<String, Object> replies;
 
     SpotifyRemote make() => SpotifyRemote(
+      startTimeout: const Duration(milliseconds: 50),
       clientId: () => 'cid',
       bridge: bridge,
       client: MockClient((req) async {
@@ -745,6 +806,7 @@ void main() {
     });
 
     SpotifyRemote make({String id = 'cid'}) => SpotifyRemote(
+      startTimeout: const Duration(milliseconds: 50),
       clientId: () => id,
       bridge: bridge,
       prefs: prefs,

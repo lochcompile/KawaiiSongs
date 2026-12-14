@@ -103,6 +103,31 @@ abstract class TrackingRemote implements RemotePlayer {
   bool _endedSent = false;
   RemoteState? _last;
 
+  /// Completa quando o outro app mostra que começou a nossa música.
+  Completer<void>? _started;
+
+  /// Espera o outro app mostrar que começou a nossa música. false se não
+  /// mostrar dentro de [timeout] (o pedido se perdeu ou a conexão caiu).
+  @protected
+  Future<bool> waitStarted(Duration timeout) async {
+    final c = _started;
+    if (c == null) return false;
+    try {
+      await c.future.timeout(timeout);
+      return true;
+    } on TimeoutException {
+      return false;
+    }
+  }
+
+  /// Escuta o outro app de novo do zero (depois de reconectar, a escuta
+  /// antiga para de chegar).
+  @protected
+  void listenAgain() {
+    _sub?.cancel();
+    _sub = states.listen(_onState);
+  }
+
   /// Quando NÓS pulamos para outro ponto da música (voltar pro começo não é
   /// a música recomeçando sozinha).
   DateTime? _seekAt;
@@ -125,6 +150,7 @@ abstract class TrackingRemote implements RemotePlayer {
   /// que vai tocar, se souber (o Spotify sabe).
   void startTracking({String? expectedKey}) {
     _sub ??= states.listen(_onState);
+    _started = Completer<void>();
     _expected = expectedKey;
     _before = _last?.key;
     _ours = null;
@@ -156,6 +182,7 @@ abstract class TrackingRemote implements RemotePlayer {
                     s.position < const Duration(seconds: 3)));
       if (!isOurs) return;
       _ours = s.key;
+      if (_started?.isCompleted == false) _started!.complete();
     }
     if (_endedSent) return;
     if (s.repeating && s.key == _ours) onRemoteRepeating();

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -138,6 +139,33 @@ void main() {
     again.setRepeatChoice(RepeatChoice.all);
     expect(again.repeat, LoopMode.all);
     expect(PlayerService(audio, prefs: prefs).repeatChoice, RepeatChoice.all);
+  });
+
+  test('tocar outra enquanto o rádio procura: vale a escolhida', () async {
+    final a = Song.online(videoId: 'spotify:track:a', title: 'A', artist: 'X');
+    final b = Song.online(videoId: 'spotify:track:b', title: 'B', artist: 'Y');
+    final radio = Song.online(
+      videoId: 'spotify:track:r',
+      title: 'Rádio',
+      artist: 'X',
+    );
+    final online = FakeOnline()
+      ..relatedTo = {
+        'spotify:track:a': [radio],
+      }
+      ..relatedGate = Completer<void>();
+    final remote = FakeRemote();
+    final p = PlayerService(audio, online: online)..remote = remote;
+    await p.playQueue([a]);
+    final ending = p.next(); // fim da fila: o rádio procura (internet lenta)
+    await Future<void>.delayed(Duration.zero);
+    await p.playQueue([b]); // a pessoa toca outra
+    online.relatedGate!.complete();
+    await ending;
+    expect(p.current, b);
+    expect(p.queue, [b]);
+    expect(remote.played, ['spotify:track:a', 'spotify:track:b']);
+    expect(p.isLoading, isFalse);
   });
 
   test('repetir uma toca a mesma música quando acaba', () async {

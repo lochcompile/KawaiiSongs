@@ -95,10 +95,14 @@ class FakeOnline implements OnlineMusic {
   Map<String, List<Song>> searchFor = {};
   final List<String> relatedAsked = [];
 
+  /// Segura a resposta das parecidas até completar (internet lenta).
+  Completer<void>? relatedGate;
+
   @override
   Future<List<Song>> related(String videoId) async {
     relatedAsked.add(videoId);
     await Future<void>.delayed(delay);
+    await relatedGate?.future;
     if (fail) throw Exception('sem internet');
     return relatedTo[videoId] ?? const [];
   }

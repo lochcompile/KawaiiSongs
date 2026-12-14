@@ -222,14 +222,19 @@ class PlayerService extends ChangeNotifier {
 
   Future<void> next() async {
     if (_queue.isEmpty) return;
+    final request = _request;
     if (_index < _queue.length - 1) {
       _index++;
     } else if (_repeat == LoopMode.all) {
       _index = 0;
     } else if (_radio && await _addRadio()) {
+      // Enquanto o rádio procurava, a pessoa escolheu outra música: vale a
+      // escolha dela.
+      if (request != _request) return;
       // Fim da fila: entrou o "rádio" (músicas parecidas).
       _index++;
     } else {
+      if (request != _request) return;
       // Fim da fila. No app oficial, para também a música que ele puxou sozinho.
       await (_onRemote ? _remote!.pause() : _audio.stop());
       _playing = false;
@@ -248,6 +253,8 @@ class PlayerService extends ChangeNotifier {
     final source = online;
     final s = current;
     if (source == null || s == null || _fetchingRadio) return false;
+    final queue = _queue;
+    final request = _request;
     _fetchingRadio = true;
     _loading = true;
     notifyListeners();
@@ -280,7 +287,10 @@ class PlayerService extends ChangeNotifier {
             ? 'nada parecido com ${s.title}'
             : '+${add.length} parecidas com ${s.title} — ${s.artist}',
       );
-      if (add.isEmpty) return false;
+      // A fila mudou enquanto procurava (a pessoa tocou outra coisa).
+      if (add.isEmpty || !identical(queue, _queue) || request != _request) {
+        return false;
+      }
       _queue.addAll(add);
       _original.addAll(add);
       return true;
@@ -289,7 +299,8 @@ class PlayerService extends ChangeNotifier {
       return false;
     } finally {
       _fetchingRadio = false;
-      _loading = false;
+      if (request == _request) _loading = false;
+      notifyListeners();
     }
   }
 
