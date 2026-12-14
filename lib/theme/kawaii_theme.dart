@@ -442,6 +442,122 @@ class KawaiiThemes {
     ],
   );
 
+  /// Um dragãozinho preto de chifres dourados (só inspirado nos dragões das
+  /// histórias de fantasia).
+  static const dragao = KawaiiPalette(
+    id: 'dragao',
+    name: 'Dragãozinho de Fogo',
+    tagline: 'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.',
+    isDark: true,
+    bg: Color(0xFF161012),
+    dot: Color(0xFF231719),
+    paper: Color(0xFF20161A),
+    soft: Color(0xFF3A1C21),
+    ink: Color(0xFFFF5A5F),
+    text: Color(0xFFFFF1E6),
+    muted: Color(0xFFD1B3AE),
+    accent: Color(0xFFF5C451),
+    face: Color(0xFF2E2427),
+    covers: [
+      Color(0xFFFF8A80),
+      Color(0xFFF7CF6B),
+      Color(0xFFFFB37A),
+      Color(0xFFE5A3B0),
+    ],
+  );
+
+  /// Bichinhos azuis numa floresta que brilha no escuro.
+  static const navi = KawaiiPalette(
+    id: 'navi',
+    name: 'Floresta que Brilha',
+    tagline: 'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.',
+    isDark: true,
+    bg: Color(0xFF07182B),
+    dot: Color(0xFF0F2742),
+    paper: Color(0xFF0D2238),
+    soft: Color(0xFF15365A),
+    ink: Color(0xFF55F0DC),
+    text: Color(0xFFE6FBFF),
+    muted: Color(0xFF9CC3D6),
+    accent: Color(0xFFC88BFF),
+    face: Color(0xFF79C4F2),
+    covers: [
+      Color(0xFF6FE6D8),
+      Color(0xFFC9A0FF),
+      Color(0xFF8FEA9F),
+      Color(0xFFFF9FD8),
+    ],
+  );
+
+  /// Gótico romântico, das histórias de castelos nas montanhas.
+  static const gotico = KawaiiPalette(
+    id: 'gotico',
+    name: 'Rosa Gótica',
+    tagline: 'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.',
+    isDark: true,
+    bg: Color(0xFF150D11),
+    dot: Color(0xFF22151B),
+    paper: Color(0xFF1F141A),
+    soft: Color(0xFF3B1E2A),
+    ink: Color(0xFFCFC8D6),
+    text: Color(0xFFF6EFF3),
+    muted: Color(0xFFB7A6B0),
+    accent: Color(0xFFDB5C77),
+    face: Color(0xFFF4EEF3),
+    covers: [
+      Color(0xFFD98A9C),
+      Color(0xFFB9B3C9),
+      Color(0xFFC4789A),
+      Color(0xFFE6D6E0),
+    ],
+  );
+
+  /// Uma saga no espaço, numa galáxia bem distante.
+  static const saga = KawaiiPalette(
+    id: 'saga',
+    name: 'Galáxia Bem Distante',
+    tagline: 'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.',
+    isDark: true,
+    bg: Color(0xFF090A10),
+    dot: Color(0xFF181A24),
+    paper: Color(0xFF13151E),
+    soft: Color(0xFF232736),
+    ink: Color(0xFFFFE34D),
+    text: Color(0xFFF6F6F0),
+    muted: Color(0xFFAAAEBA),
+    accent: Color(0xFF55C8FF),
+    face: Color(0xFFD2AD84),
+    covers: [
+      Color(0xFF7FD3FF),
+      Color(0xFFFFE680),
+      Color(0xFF8CF0A0),
+      Color(0xFFFF8C8C),
+    ],
+  );
+
+  /// Uma escola de magia: pergaminho, vinho, dourado e corujinhas.
+  static const magia = KawaiiPalette(
+    id: 'magia',
+    name: 'Escola de Magia',
+    tagline: 'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.',
+    isDark: false,
+    bg: Color(0xFFF2E4C8),
+    dot: Color(0xFFFAF1DD),
+    paper: Color(0xFFFFFBF0),
+    soft: Color(0xFFF0D8B2),
+    ink: Color(0xFF7D2330),
+    text: Color(0xFF3A1A1E),
+    muted: Color(0xFF86675A),
+    accent: Color(0xFFE2B44C),
+    face: Color(0xFFFFFAF0),
+    covers: [
+      Color(0xFFEBB8BC),
+      Color(0xFFF4DA8E),
+      Color(0xFFD5C2E6),
+      Color(0xFFC9DBB8),
+    ],
+  );
+
   static const all = [
     morango,
     lavanda,
@@ -458,6 +574,11 @@ class KawaiiThemes {
     galaxia,
     matcha,
     morcego,
+    dragao,
+    navi,
+    gotico,
+    saga,
+    magia,
   ];
 
   static KawaiiPalette byId(String? id) =>

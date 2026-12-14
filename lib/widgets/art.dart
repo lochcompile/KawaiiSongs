@@ -14,7 +14,10 @@ enum CritterKind {
   bear('ursinho'),
   panda('pandinha'),
   chick('pintinho'),
-  unicorn('unicórnio');
+  unicorn('unicórnio'),
+  dragon('dragãozinho'),
+  bat('morceguinho'),
+  owl('corujinha');
 
   const CritterKind(this.label);
   final String label;
@@ -148,6 +151,7 @@ class CritterPainter extends CustomPainter {
   static const _chickHead = Color(0xFFFFF1B5);
   static const _beak = Color(0xFFFFB259);
   static const _horn = Color(0xFFFFE89A);
+  static const _owlRing = Color(0xFFFFE9C2);
   static const _mane = [
     Color(0xFFFFB3CF),
     Color(0xFFFFD9A8),
@@ -292,6 +296,50 @@ class CritterPainter extends CustomPainter {
             ..strokeWidth = 1.4
             ..strokeCap = StrokeCap.round,
         );
+      case CritterKind.dragon:
+        // Asinhas dos lados (batem junto com as orelhas).
+        ears(const Offset(24, 30), () {
+          for (final m in [1.0, -1.0]) {
+            double x(double v) => m > 0 ? v : 48 - v;
+            shape(
+              Path()
+                ..moveTo(x(10), 27)
+                ..lineTo(x(1.5), 22)
+                ..quadraticBezierTo(x(4), 26.5, x(2.5), 30)
+                ..quadraticBezierTo(x(5.5), 30, x(4.5), 34.5)
+                ..quadraticBezierTo(x(7.5), 34, x(9.5), 37),
+            );
+          }
+        });
+        // Chifrinhos dourados, curvados para trás.
+        for (final m in [1.0, -1.0]) {
+          double x(double v) => m > 0 ? v : 48 - v;
+          final horn = Path()
+            ..moveTo(x(14), 22)
+            ..quadraticBezierTo(x(11), 14, x(13.5), 8)
+            ..quadraticBezierTo(x(16), 15, x(20), 19);
+          canvas.drawPath(horn, Paint()..color = _horn);
+          canvas.drawPath(horn, stroke);
+        }
+      case CritterKind.bat:
+        ears(const Offset(24, 27), () {
+          shape(tri(const [Offset(9, 28), Offset(5, 5), Offset(21, 19)]));
+          shape(tri(const [Offset(39, 28), Offset(43, 5), Offset(27, 19)]));
+          canvas.drawPath(
+            tri(const [Offset(11.5, 22), Offset(8.5, 11), Offset(17, 19)]),
+            blush,
+          );
+          canvas.drawPath(
+            tri(const [Offset(36.5, 22), Offset(39.5, 11), Offset(31, 19)]),
+            blush,
+          );
+        });
+      case CritterKind.owl:
+        head = oval(24, 30, 17, 14.5);
+        ears(const Offset(24, 22), () {
+          shape(tri(const [Offset(9, 24), Offset(10, 11), Offset(19, 18)]));
+          shape(tri(const [Offset(39, 24), Offset(38, 11), Offset(29, 18)]));
+        });
       case CritterKind.chick:
         head = oval(24, 30, 16, 14);
         ears(const Offset(25, 17), () {
@@ -328,6 +376,14 @@ class CritterPainter extends CustomPainter {
       }
       stroke.strokeWidth = 2.3;
     }
+    if (kind == CritterKind.owl) {
+      // Os óculos de penas em volta dos olhos.
+      for (final x in [18.0, 30.0]) {
+        canvas.drawCircle(Offset(x, 30.5), 5.4, Paint()..color = _owlRing);
+        canvas.drawCircle(Offset(x, 30.5), 5.4, stroke..strokeWidth = 1.5);
+      }
+      stroke.strokeWidth = 2.3;
+    }
     if (kind == CritterKind.panda) {
       for (final (x, a) in [(17.5, -20.0), (30.5, 20.0)]) {
         canvas.save();
@@ -340,7 +396,7 @@ class CritterPainter extends CustomPainter {
         canvas.restore();
       }
     }
-    if (kind == CritterKind.chick) {
+    if (kind == CritterKind.chick || kind == CritterKind.owl) {
       final beak = tri(const [
         Offset(22, 34),
         Offset(24, 36.6),
@@ -364,8 +420,13 @@ class CritterPainter extends CustomPainter {
         blush,
       );
     }
-    final eye = Paint()
-      ..color = kind == CritterKind.panda ? Colors.white : _dark;
+    // Num rostinho escuro (o dragãozinho preto), os olhos ficam claros.
+    final darkFace = face.computeLuminance() < 0.12;
+    final eyeColor =
+        kind == CritterKind.panda || (darkFace && kind != CritterKind.owl)
+        ? Colors.white
+        : _dark;
+    final eye = Paint()..color = eyeColor;
     for (final x in [18.0, 30.0]) {
       canvas.drawOval(
         Rect.fromCenter(
@@ -376,14 +437,33 @@ class CritterPainter extends CustomPainter {
         eye,
       );
     }
-    if (kind != CritterKind.chick) {
+    if (kind == CritterKind.bat) {
+      // Dentinhos.
+      for (final x in [21.8, 26.2]) {
+        final fang = tri([
+          Offset(x - 0.9, 35.4),
+          Offset(x, 38),
+          Offset(x + 0.9, 35.4),
+        ]);
+        canvas.drawPath(fang, Paint()..color = Colors.white);
+        canvas.drawPath(
+          fang,
+          Paint()
+            ..color = _dark
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.8
+            ..strokeJoin = StrokeJoin.round,
+        );
+      }
+    }
+    if (kind != CritterKind.chick && kind != CritterKind.owl) {
       canvas.drawPath(
         Path()
           ..moveTo(21, 35)
           ..quadraticBezierTo(22.5, 36.8, 24, 35)
           ..quadraticBezierTo(25.5, 36.8, 27, 35),
         Paint()
-          ..color = _dark
+          ..color = darkFace ? Colors.white : _dark
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.6
           ..strokeCap = StrokeCap.round,

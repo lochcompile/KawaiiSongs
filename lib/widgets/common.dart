@@ -473,6 +473,11 @@ CritterKind critterFor(KawaiiPalette t) => switch (t.id) {
   'menta' || 'ceu' || 'chocolate' => CritterKind.bear,
   'mel' || 'limonada' => CritterKind.chick,
   'unicornio' => CritterKind.unicorn,
+  'dragao' => CritterKind.dragon,
+  'navi' => CritterKind.cat,
+  'gotico' => CritterKind.bat,
+  'saga' => CritterKind.bear,
+  'magia' => CritterKind.owl,
   _ => CritterKind.panda,
 };
 
