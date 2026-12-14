@@ -378,4 +378,15 @@ const enStrings = <String, String>{
       'I couldn\'t play "{title}". Check your internet and try again.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'I couldn\'t play "{title}". Does the file still exist?',
+  'Repetir ou seguir?': 'Repeat or keep going?',
+  'Seguir com parecidas': 'Keep going with similar songs',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'When the queue ends, it keeps going with similar songs.',
+  'Parar no fim': 'Stop at the end',
+  'Toca a fila uma vez e para.': 'Plays the queue once and stops.',
+  'Repetir a fila': 'Repeat the queue',
+  'Quando a fila acabar, volta para a primeira.':
+      'When the queue ends, it goes back to the first song.',
+  'Repetir esta música': 'Repeat this song',
+  'A mesma música, de novo e de novo.': 'The same song, again and again.',
 };

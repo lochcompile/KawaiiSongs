@@ -34,6 +34,7 @@ com músicas do Spotify e das suas pastas.**
 - **Climas**: cartões (Lo-fi fofinho, J-pop, K-pop, Anime, City pop, Pop BR) que abrem uma busca
 - **Busca pela letra ("Aparece na letra")**: lembra só de um pedaço? Escolha **Pela letra**, digite o trecho e o app procura, confere nas letras e mostra a linha onde ele aparece
 - **Toca com a tela apagada no Android**: continua em segundo plano, com controles na notificação, na tela de bloqueio e no fone Bluetooth; pausa sozinho numa ligação ou se o fone desconectar
+- **Repetir ou seguir?**: um botãozinho no player mostra o que acontece quando a música acaba e deixa escolher: seguir com músicas parecidas, parar no fim, repetir a fila ou repetir esta música. A escolha fica salva
 - **Equalizador** (Android): 6 jeitos prontos (Normal, Grave fofinho, Voz clarinha, Pop, Lo-fi quentinho, Brilhinho) ou "Do meu jeito", faixa por faixa. Fica em **Ajustes** e no player. No Windows, use o equalizador do sistema
 - **24 idiomas**, guardadinhos numa pastinha em **Ajustes › Idioma** (ou segue o idioma do aparelho): português, inglês, japonês, espanhol, francês, alemão, holandês, sueco, islandês, irlandês, escocês (Scots), latim, esperanto, russo, mongol, hebraico, iídiche, árabe, coreano, mandarim, cantonês, guarani, nheengatu e toki pona. Hebraico, iídiche e árabe viram da direita para a esquerda. As traduções foram feitas sem revisão de falantes nativos: correções são bem-vindas
 - **Toca suas músicas**: MP3, M4A, AAC, FLAC, OGG, OPUS e WAV (e WMA no Windows)
@@ -126,7 +127,7 @@ Precisa do [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou mais 
 flutter pub get
 flutter run -d windows        # no Windows (precisa do Visual Studio com "Desktop C++")
 flutter run -d <seu-celular>  # Android com depuração USB ligada
-flutter test                  # 127 testes
+flutter test                  # 129 testes
 ```
 
 Para atualizar as capturas do README:

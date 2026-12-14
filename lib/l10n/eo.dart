@@ -377,4 +377,15 @@ const eoStrings = <String, String>{
       'Mi ne povis ludi «{title}». Kontrolu la interreton kaj reprovu.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Mi ne povis ludi «{title}». Ĉu la dosiero ankoraŭ ekzistas?',
+  'Repetir ou seguir?': 'Ripeti aŭ daŭrigi?',
+  'Seguir com parecidas': 'Daŭrigi per similaj',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Kiam la vico finiĝas, ĝi daŭras per similaj kantoj.',
+  'Parar no fim': 'Halti ĉe la fino',
+  'Toca a fila uma vez e para.': 'Ludas la vicon unufoje kaj haltas.',
+  'Repetir a fila': 'Ripeti la vicon',
+  'Quando a fila acabar, volta para a primeira.':
+      'Kiam la vico finiĝas, ĝi reiras al la unua kanto.',
+  'Repetir esta música': 'Ripeti ĉi tiun kanton',
+  'A mesma música, de novo e de novo.': 'La sama kanto, denove kaj denove.',
 };

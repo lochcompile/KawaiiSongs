@@ -119,6 +119,7 @@ class KawaiiSongsApp extends StatelessWidget {
             final player = PlayerService(
               audio,
               online: online,
+              prefs: prefs,
               onSongStarted: (s) {
                 library.markPlayed(s);
                 history.recordStart(s);

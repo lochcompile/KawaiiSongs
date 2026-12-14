@@ -379,4 +379,15 @@ const nlStrings = <String, String>{
   'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Kon "{title}" niet afspelen. Controleer je internet en probeer het opnieuw.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Kon "{title}" niet afspelen. Bestaat het bestand nog?',
+  'Repetir ou seguir?': 'Herhalen of doorgaan?',
+  'Seguir com parecidas': 'Doorgaan met vergelijkbare',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Als de wachtrij op is, gaat het verder met vergelijkbare nummers.',
+  'Parar no fim': 'Stoppen aan het eind',
+  'Toca a fila uma vez e para.': 'Speelt de wachtrij één keer en stopt.',
+  'Repetir a fila': 'Wachtrij herhalen',
+  'Quando a fila acabar, volta para a primeira.':
+      'Als de wachtrij op is, begint het weer bij de eerste.',
+  'Repetir esta música': 'Dit nummer herhalen',
+  'A mesma música, de novo e de novo.': 'Hetzelfde nummer, steeds opnieuw.',
 };

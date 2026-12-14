@@ -360,4 +360,13 @@ const yueStrings = <String, String>{
       '播唔到「{title}」。檢查吓網絡再試多次啦。',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       '播唔到「{title}」。個檔案仲喺度嗎？',
+  'Repetir ou seguir?': '重複定繼續？',
+  'Seguir com parecidas': '用相似嘅歌繼續',
+  'Quando a fila acabar, continua com músicas parecidas.': '播放隊列播完之後，繼續播相似嘅歌。',
+  'Parar no fim': '播完就停',
+  'Toca a fila uma vez e para.': '播放隊列播一次就停。',
+  'Repetir a fila': '重複播放隊列',
+  'Quando a fila acabar, volta para a primeira.': '播放隊列播完之後，返去第一首。',
+  'Repetir esta música': '重複呢首歌',
+  'A mesma música, de novo e de novo.': '同一首歌，一次又一次。',
 };

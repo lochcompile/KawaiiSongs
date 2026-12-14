@@ -378,4 +378,15 @@ const deStrings = <String, String>{
   'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Konnte „{title}“ nicht abspielen. Prüf dein Internet und versuch es noch mal.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Konnte „{title}“ nicht abspielen. Gibt es die Datei noch?',
+  'Repetir ou seguir?': 'Wiederholen oder weiter?',
+  'Seguir com parecidas': 'Mit ähnlichen weiter',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Wenn die Warteschlange endet, geht es mit ähnlichen Liedern weiter.',
+  'Parar no fim': 'Am Ende anhalten',
+  'Toca a fila uma vez e para.': 'Spielt die Warteschlange einmal und hält an.',
+  'Repetir a fila': 'Warteschlange wiederholen',
+  'Quando a fila acabar, volta para a primeira.':
+      'Wenn die Warteschlange endet, geht es zurück zum ersten Lied.',
+  'Repetir esta música': 'Dieses Lied wiederholen',
+  'A mesma música, de novo e de novo.': 'Dasselbe Lied, immer wieder.',
 };

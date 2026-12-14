@@ -377,4 +377,15 @@ const isStrings = <String, String>{
       'Gat ekki spilað „{title}“. Athugaðu netið og reyndu aftur.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Gat ekki spilað „{title}“. Er skráin enn til?',
+  'Repetir ou seguir?': 'Endurtaka eða halda áfram?',
+  'Seguir com parecidas': 'Halda áfram með svipuðum',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Þegar röðin klárast heldur það áfram með svipuðum lögum.',
+  'Parar no fim': 'Stoppa í lokin',
+  'Toca a fila uma vez e para.': 'Spilar röðina einu sinni og stoppar.',
+  'Repetir a fila': 'Endurtaka röðina',
+  'Quando a fila acabar, volta para a primeira.':
+      'Þegar röðin klárast byrjar hún aftur á fyrsta laginu.',
+  'Repetir esta música': 'Endurtaka þetta lag',
+  'A mesma música, de novo e de novo.': 'Sama lagið, aftur og aftur.',
 };

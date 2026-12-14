@@ -369,4 +369,14 @@ const koStrings = <String, String>{
       '"{title}"을(를) 재생할 수 없어요. 인터넷을 확인하고 다시 시도해 주세요.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       '"{title}"을(를) 재생할 수 없어요. 파일이 아직 있나요?',
+  'Repetir ou seguir?': '반복할까요, 계속할까요?',
+  'Seguir com parecidas': '비슷한 곡으로 계속',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      '대기열이 끝나면 비슷한 곡으로 계속 재생해요.',
+  'Parar no fim': '끝에서 멈추기',
+  'Toca a fila uma vez e para.': '대기열을 한 번 재생하고 멈춰요.',
+  'Repetir a fila': '대기열 반복',
+  'Quando a fila acabar, volta para a primeira.': '대기열이 끝나면 첫 곡으로 돌아가요.',
+  'Repetir esta música': '이 곡 반복',
+  'A mesma música, de novo e de novo.': '같은 곡을 계속 또 계속.',
 };

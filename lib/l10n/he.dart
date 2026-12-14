@@ -375,4 +375,15 @@ const heStrings = <String, String>{
       'לא הצלחתי לנגן את "{title}". כדאי לבדוק את האינטרנט ולנסות שוב.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'לא הצלחתי לנגן את "{title}". הקובץ עדיין קיים?',
+  'Repetir ou seguir?': 'לחזור או להמשיך?',
+  'Seguir com parecidas': 'להמשיך עם שירים דומים',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'כשהתור נגמר, ממשיכים עם שירים דומים.',
+  'Parar no fim': 'לעצור בסוף',
+  'Toca a fila uma vez e para.': 'מנגן את התור פעם אחת ועוצר.',
+  'Repetir a fila': 'לחזור על התור',
+  'Quando a fila acabar, volta para a primeira.':
+      'כשהתור נגמר, חוזרים לשיר הראשון.',
+  'Repetir esta música': 'לחזור על השיר הזה',
+  'A mesma música, de novo e de novo.': 'אותו שיר, שוב ושוב.',
 };

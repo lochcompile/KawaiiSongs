@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/services/player_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
 
@@ -110,6 +111,33 @@ void main() {
     expect(p.current!.title, 'Doce Nova');
     expect(p.queue.map((s) => s.title), ['Cereja', 'Doce Nova']);
     expect(remote.played.where((id) => id == 'spotify:track:a'), hasLength(1));
+  });
+
+  test('as escolhas de repetir: parar no fim, seguir e lembrar', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final b = Song.online(videoId: 'spotify:track:b', title: 'B', artist: 'X');
+    final online = FakeOnline()
+      ..relatedTo = {
+        'spotify:track:a': [b],
+      };
+    final remote = FakeRemote();
+    final p = PlayerService(audio, online: online, prefs: prefs)
+      ..remote = remote;
+    expect(p.repeatChoice, RepeatChoice.radio);
+    p.setRepeatChoice(RepeatChoice.stop);
+    final a = Song.online(videoId: 'spotify:track:a', title: 'A', artist: 'X');
+    await p.playQueue([a]);
+    await p.next();
+    expect(p.isPlaying, isFalse); // parou, sem rádio
+    expect(online.relatedAsked, isEmpty);
+
+    // Abrindo o app de novo, a escolha continua.
+    final again = PlayerService(audio, online: online, prefs: prefs);
+    expect(again.repeatChoice, RepeatChoice.stop);
+    again.setRepeatChoice(RepeatChoice.all);
+    expect(again.repeat, LoopMode.all);
+    expect(PlayerService(audio, prefs: prefs).repeatChoice, RepeatChoice.all);
   });
 
   test('repetir uma toca a mesma música quando acaba', () async {

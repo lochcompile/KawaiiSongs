@@ -378,4 +378,15 @@ const scoStrings = <String, String>{
       'A couldnae play "{title}". Check yer internet an try again.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'A couldnae play "{title}". Is the file aye there?',
+  'Repetir ou seguir?': 'Repeat or keep gaun?',
+  'Seguir com parecidas': 'Keep gaun wi seemilar sangs',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'When the queue ends, it keeps gaun wi seemilar sangs.',
+  'Parar no fim': 'Stap at the end',
+  'Toca a fila uma vez e para.': 'Plays the queue the ance an staps.',
+  'Repetir a fila': 'Repeat the queue',
+  'Quando a fila acabar, volta para a primeira.':
+      'When the queue ends, it gangs back tae the first sang.',
+  'Repetir esta música': 'Repeat this sang',
+  'A mesma música, de novo e de novo.': 'The same sang, again an again.',
 };

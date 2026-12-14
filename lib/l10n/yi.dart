@@ -379,4 +379,15 @@ const yiStrings = <String, String>{
   'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'כ\'האָב נישט געקענט שפּילן „{title}“. קוק איבער דעם אינטערנעט און פּרוּוו נאָך אַ מאָל.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'כ\'האָב נישט געקענט שפּילן „{title}“. איז די טעקע נאָך דאָ?',
+  'Repetir ou seguir?': 'איבערחזרן אָדער ווייַטער?',
+  'Seguir com parecidas': 'ווייַטער מיט ענלעכע',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'ווען די ריי ענדיקט זיך, גייט עס ווייַטער מיט ענלעכע לידער.',
+  'Parar no fim': 'אָפּשטעלן בייַם סוף',
+  'Toca a fila uma vez e para.': 'שפּילט די ריי איין מאָל און שטעלט זיך אָפּ.',
+  'Repetir a fila': 'איבערחזרן די ריי',
+  'Quando a fila acabar, volta para a primeira.':
+      'ווען די ריי ענדיקט זיך, גייט עס צוריק צום ערשטן ליד.',
+  'Repetir esta música': 'איבערחזרן דאָס ליד',
+  'A mesma música, de novo e de novo.': 'דאָס זעלבע ליד, ווידער און ווידער.',
 };

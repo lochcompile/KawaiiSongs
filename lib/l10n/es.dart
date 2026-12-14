@@ -378,4 +378,15 @@ const esStrings = <String, String>{
       'No pude reproducir "{title}". Revisa tu internet e inténtalo de nuevo.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'No pude reproducir "{title}". ¿El archivo todavía existe?',
+  'Repetir ou seguir?': '¿Repetir o seguir?',
+  'Seguir com parecidas': 'Seguir con parecidas',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Cuando termine la cola, sigue con canciones parecidas.',
+  'Parar no fim': 'Parar al final',
+  'Toca a fila uma vez e para.': 'Reproduce la cola una vez y se detiene.',
+  'Repetir a fila': 'Repetir la cola',
+  'Quando a fila acabar, volta para a primeira.':
+      'Cuando termine la cola, vuelve a la primera.',
+  'Repetir esta música': 'Repetir esta canción',
+  'A mesma música, de novo e de novo.': 'La misma canción, una y otra vez.',
 };

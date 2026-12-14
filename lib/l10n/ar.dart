@@ -371,4 +371,15 @@ const arStrings = <String, String>{
       'تعذّر تشغيل «{title}». تحقّق من الإنترنت وحاول مرة أخرى.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'تعذّر تشغيل «{title}». هل ما زال الملف موجودًا؟',
+  'Repetir ou seguir?': 'تكرار أم متابعة؟',
+  'Seguir com parecidas': 'متابعة بأغانٍ مشابهة',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'عند انتهاء قائمة الانتظار، تستمر بأغانٍ مشابهة.',
+  'Parar no fim': 'التوقف في النهاية',
+  'Toca a fila uma vez e para.': 'تُشغّل قائمة الانتظار مرة واحدة ثم تتوقف.',
+  'Repetir a fila': 'تكرار قائمة الانتظار',
+  'Quando a fila acabar, volta para a primeira.':
+      'عند انتهاء قائمة الانتظار، تعود إلى الأغنية الأولى.',
+  'Repetir esta música': 'تكرار هذه الأغنية',
+  'A mesma música, de novo e de novo.': 'الأغنية نفسها، مرة بعد مرة.',
 };

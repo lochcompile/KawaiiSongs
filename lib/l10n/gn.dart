@@ -378,4 +378,15 @@ const gnStrings = <String, String>{
       'Ndaikatúi ambopu "{title}". Ehecha ne ñanduti ha eha\'ã jey.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Ndaikatúi ambopu "{title}". Kuatia oĩ gueteri piko?',
+  'Repetir ou seguir?': 'Embopujey térã eho tenonde?',
+  'Seguir com parecidas': 'Eho tenonde purahéi ojoguáva ndive',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Jerekua opávo, oho tenonde purahéi ojoguáva ndive.',
+  'Parar no fim': 'Epyta opahápe',
+  'Toca a fila uma vez e para.': 'Ombopu jerekua peteĩ jey ha opyta.',
+  'Repetir a fila': 'Embopujey jerekua',
+  'Quando a fila acabar, volta para a primeira.':
+      'Jerekua opávo, ojevy purahéi peteĩháme.',
+  'Repetir esta música': 'Embopujey ko purahéi',
+  'A mesma música, de novo e de novo.': 'Upe purahéi voi, jey ha jey.',
 };

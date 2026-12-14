@@ -379,4 +379,15 @@ const frStrings = <String, String>{
       'Impossible de lire « {title} ». Vérifie ta connexion et réessaie.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Impossible de lire « {title} ». Le fichier existe-t-il encore ?',
+  'Repetir ou seguir?': 'Répéter ou continuer ?',
+  'Seguir com parecidas': 'Continuer avec des chansons proches',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Quand la file est finie, ça continue avec des chansons proches.',
+  'Parar no fim': 'S’arrêter à la fin',
+  'Toca a fila uma vez e para.': 'Joue la file une fois et s’arrête.',
+  'Repetir a fila': 'Répéter la file',
+  'Quando a fila acabar, volta para a primeira.':
+      'Quand la file est finie, ça revient à la première.',
+  'Repetir esta música': 'Répéter cette chanson',
+  'A mesma música, de novo e de novo.': 'La même chanson, encore et encore.',
 };

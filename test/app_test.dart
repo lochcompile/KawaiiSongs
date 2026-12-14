@@ -92,6 +92,41 @@ void main() {
     expect(find.text('2 de 2'), findsOneWidget);
   });
 
+  testWidgets('o botãozinho de repetir mostra a escolha e fica salvo', (
+    tester,
+  ) async {
+    await pumpApp(tester, phone);
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    ctx.read<LibraryService>().addPaths([
+      '/m/Pipoca Lunar - Nuvem de Algodão.mp3',
+    ]);
+    await tester.pump();
+    await tester.tap(find.text('Nuvem de Algodão').first);
+    await tester.pump();
+    await tester.tap(find.text('Nuvem de Algodão').last);
+    await tester.pumpAndSettle();
+    // Começa seguindo com parecidas.
+    expect(find.text('Seguir com parecidas'), findsOneWidget);
+    await tester.ensureVisible(find.text('Seguir com parecidas'));
+    await tester.tap(find.text('Seguir com parecidas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Repetir ou seguir?'), findsOneWidget);
+    expect(find.text('Toca a fila uma vez e para.'), findsOneWidget);
+    await tester.tap(find.text('Repetir esta música'));
+    await tester.pumpAndSettle();
+    expect(find.text('Repetir ou seguir?'), findsNothing);
+    expect(find.text('Repetir esta música'), findsOneWidget);
+    final player = ctx.read<PlayerService>();
+    expect(player.repeat, LoopMode.one);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('player.repeat'), 'one');
+
+    // O botão redondo do player muda junto (esta música → desligado).
+    await tester.tap(find.byTooltip('Repetir: esta música'));
+    await tester.pumpAndSettle();
+    expect(find.text('Seguir com parecidas'), findsOneWidget);
+  });
+
   testWidgets('trocar de tema muda as cores e fica salvo', (tester) async {
     await pumpApp(tester, phone);
     await tester.tap(find.text('Ajustes'));

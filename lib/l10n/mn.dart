@@ -383,4 +383,15 @@ const mnStrings = <String, String>{
       '«{title}»-г тоглуулж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       '«{title}»-г тоглуулж чадсангүй. Файл байсаар байна уу?',
+  'Repetir ou seguir?': 'Давтах уу, үргэлжлүүлэх үү?',
+  'Seguir com parecidas': 'Төстэй дуугаар үргэлжлүүлэх',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Дараалал дуусахад төстэй дуунуудаар үргэлжилнэ.',
+  'Parar no fim': 'Төгсгөлд нь зогсох',
+  'Toca a fila uma vez e para.': 'Дарааллыг нэг удаа тоглуулаад зогсоно.',
+  'Repetir a fila': 'Дарааллыг давтах',
+  'Quando a fila acabar, volta para a primeira.':
+      'Дараалал дуусахад эхний дуу руу буцна.',
+  'Repetir esta música': 'Энэ дууг давтах',
+  'A mesma música, de novo e de novo.': 'Нэг л дуу, дахин дахин.',
 };

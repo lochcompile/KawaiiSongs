@@ -367,4 +367,14 @@ const jaStrings = <String, String>{
       '「{title}」を再生できませんでした。ネット接続を確認してもう一度どうぞ。',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       '「{title}」を再生できませんでした。ファイルはまだありますか？',
+  'Repetir ou seguir?': 'くりかえす？つづける？',
+  'Seguir com parecidas': 'にている曲でつづける',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'キューがおわったら、にている曲でつづけます。',
+  'Parar no fim': 'さいごでとめる',
+  'Toca a fila uma vez e para.': 'キューを1回ながして、とまります。',
+  'Repetir a fila': 'キューをくりかえす',
+  'Quando a fila acabar, volta para a primeira.': 'キューがおわったら、さいしょの曲にもどります。',
+  'Repetir esta música': 'この曲をくりかえす',
+  'A mesma música, de novo e de novo.': 'おなじ曲を、なんどでも。',
 };

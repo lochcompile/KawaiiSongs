@@ -377,4 +377,15 @@ const gaStrings = <String, String>{
   'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Níorbh fhéidir “{title}” a sheinm. Seiceáil an t-idirlíon agus bain triail eile as.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Níorbh fhéidir “{title}” a sheinm. An bhfuil an comhad ann fós?',
+  'Repetir ou seguir?': 'Athsheinm nó lean ar aghaidh?',
+  'Seguir com parecidas': 'Lean ar aghaidh le hamhráin cosúla',
+  'Quando a fila acabar, continua com músicas parecidas.': 'Nuair a chríochnaíonn an scuaine, leanann sé ar aghaidh le hamhráin cosúla.',
+  'Parar no fim': 'Stad ag an deireadh',
+  'Toca a fila uma vez e para.':
+      'Seinneann sé an scuaine uair amháin agus stadann sé.',
+  'Repetir a fila': 'Athsheinn an scuaine',
+  'Quando a fila acabar, volta para a primeira.': 'Nuair a chríochnaíonn an scuaine, téann sé ar ais go dtí an chéad cheann.',
+  'Repetir esta música': 'Athsheinn an t-amhrán seo',
+  'A mesma música, de novo e de novo.':
+      'An t-amhrán céanna, arís agus arís eile.',
 };

@@ -228,6 +228,8 @@ class PlayerPage extends StatelessWidget {
                                           children: [
                                             SeekBar(),
                                             TransportControls(),
+                                            SizedBox(height: 10),
+                                            RepeatChip(),
                                           ],
                                         ),
                                       ),

@@ -378,4 +378,15 @@ const yrlStrings = <String, String>{
       'Ti ukwau apurasei "{title}". Remaã internet resé, resaã yuíri.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Ti ukwau apurasei "{title}". Kwatiara uiku rain?',
+  'Repetir ou seguir?': 'Repurasei yuíri nti resú tenondé?',
+  'Seguir com parecidas': 'Resú tenondé purasei yepeyawé irumu',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Sasawa upaĩ ramé, usú tenondé purasei yepeyawé irumu.',
+  'Parar no fim': 'Repitá i pawasawa upé',
+  'Toca a fila uma vez e para.': 'Upurasei sasawa yepé wasú asui upitá.',
+  'Repetir a fila': 'Repurasei yuíri sasawa',
+  'Quando a fila acabar, volta para a primeira.':
+      'Sasawa upaĩ ramé, usuí yuíri purasei ipiranga waá upé.',
+  'Repetir esta música': 'Repurasei yuíri kwá purasei',
+  'A mesma música, de novo e de novo.': 'Yepé purasei, yuíri asui yuíri.',
 };

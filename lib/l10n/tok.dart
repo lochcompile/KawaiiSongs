@@ -378,4 +378,15 @@ const tokStrings = <String, String>{
       'mi ken ala musi e "{title}". o lukin e linluwi, o pali sin.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'mi ken ala musi e "{title}". lipu li lon ala lon?',
+  'Repetir ou seguir?': 'sin anu tawa?',
+  'Seguir com parecidas': 'o tawa kepeken kalama musi sama',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'linja li pini la kalama musi sama li kama.',
+  'Parar no fim': 'o pini lon pini',
+  'Toca a fila uma vez e para.': 'ona li musi e linja lon tenpo wan, li pini.',
+  'Repetir a fila': 'o sin e linja',
+  'Quando a fila acabar, volta para a primeira.':
+      'linja li pini la ona li open sin lon kalama musi nanpa wan.',
+  'Repetir esta música': 'o sin e kalama musi ni',
+  'A mesma música, de novo e de novo.': 'kalama musi sama, sin en sin.',
 };

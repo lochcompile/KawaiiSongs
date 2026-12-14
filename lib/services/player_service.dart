@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
 import '../models/song.dart';
@@ -13,6 +14,21 @@ import 'remote_player.dart';
 
 enum LoopMode { off, all, one }
 
+/// O que fazer quando a música ou a fila acaba (a escolha da pessoa).
+enum RepeatChoice {
+  /// A fila acabou: continua com músicas parecidas (rádio).
+  radio,
+
+  /// Toca a fila uma vez e para.
+  stop,
+
+  /// Volta para a primeira da fila.
+  all,
+
+  /// A mesma música de novo.
+  one,
+}
+
 /// Fila, play/pause, aleatório, repetir e timer de soneca.
 class PlayerService extends ChangeNotifier {
   PlayerService(
@@ -21,7 +37,13 @@ class PlayerService extends ChangeNotifier {
     this.onSongStarted,
     this.onSongEnded,
     Random? random,
-  }) : _random = random ?? Random() {
+    SharedPreferences? prefs,
+  }) : _random = random ?? Random(),
+       _prefs = prefs {
+    final saved = RepeatChoice.values
+        .where((c) => c.name == prefs?.getString(_repeatPref))
+        .firstOrNull;
+    if (saved != null) _applyChoice(saved);
     _subs.add(
       _audio.position.listen((d) {
         _position = d;
@@ -46,6 +68,8 @@ class PlayerService extends ChangeNotifier {
   }
 
   final AudioBackend _audio;
+  final SharedPreferences? _prefs;
+  static const _repeatPref = 'player.repeat';
 
   /// O catálogo online (Spotify). Pode faltar nos testes.
   final OnlineMusic? online;
@@ -65,6 +89,9 @@ class PlayerService extends ChangeNotifier {
   bool _playing = false;
   bool _shuffle = false;
   LoopMode _repeat = LoopMode.off;
+
+  /// No fim da fila (sem repetir), seguir com músicas parecidas.
+  bool _radio = true;
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
   double _volume = 1;
@@ -120,6 +147,30 @@ class PlayerService extends ChangeNotifier {
   bool get isPlaying => _playing;
   bool get shuffle => _shuffle;
   LoopMode get repeat => _repeat;
+
+  /// A escolha de repetir/seguir, do jeito que aparece para a pessoa.
+  RepeatChoice get repeatChoice => switch (_repeat) {
+    LoopMode.all => RepeatChoice.all,
+    LoopMode.one => RepeatChoice.one,
+    LoopMode.off => _radio ? RepeatChoice.radio : RepeatChoice.stop,
+  };
+
+  void setRepeatChoice(RepeatChoice c) {
+    _applyChoice(c);
+    _prefs?.setString(_repeatPref, c.name);
+    notifyListeners();
+  }
+
+  void _applyChoice(RepeatChoice c) {
+    _repeat = switch (c) {
+      RepeatChoice.all => LoopMode.all,
+      RepeatChoice.one => LoopMode.one,
+      RepeatChoice.radio || RepeatChoice.stop => LoopMode.off,
+    };
+    if (c == RepeatChoice.radio) _radio = true;
+    if (c == RepeatChoice.stop) _radio = false;
+  }
+
   Duration get position => _position;
   Duration get duration => _duration;
   double get volume => _volume;
@@ -175,7 +226,7 @@ class PlayerService extends ChangeNotifier {
       _index++;
     } else if (_repeat == LoopMode.all) {
       _index = 0;
-    } else if (await _addRadio()) {
+    } else if (_radio && await _addRadio()) {
       // Fim da fila: entrou o "rádio" (músicas parecidas).
       _index++;
     } else {
@@ -304,8 +355,10 @@ class PlayerService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// O botão de repetir do player: desligado → tudo → esta música.
   void cycleRepeat() {
     _repeat = LoopMode.values[(_repeat.index + 1) % LoopMode.values.length];
+    _prefs?.setString(_repeatPref, repeatChoice.name);
     notifyListeners();
   }
 

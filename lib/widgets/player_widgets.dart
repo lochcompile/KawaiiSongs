@@ -458,6 +458,153 @@ class TransportControls extends StatelessWidget {
   }
 }
 
+IconData repeatIcon(RepeatChoice c) => switch (c) {
+  RepeatChoice.radio => Icons.all_inclusive_rounded,
+  RepeatChoice.stop => Icons.last_page_rounded,
+  RepeatChoice.all => Icons.repeat_rounded,
+  RepeatChoice.one => Icons.repeat_one_rounded,
+};
+
+String repeatName(BuildContext context, RepeatChoice c) => switch (c) {
+  RepeatChoice.radio => context.tr('Seguir com parecidas'),
+  RepeatChoice.stop => context.tr('Parar no fim'),
+  RepeatChoice.all => context.tr('Repetir a fila'),
+  RepeatChoice.one => context.tr('Repetir esta música'),
+};
+
+String repeatHint(BuildContext context, RepeatChoice c) => switch (c) {
+  RepeatChoice.radio => context.tr(
+    'Quando a fila acabar, continua com músicas parecidas.',
+  ),
+  RepeatChoice.stop => context.tr('Toca a fila uma vez e para.'),
+  RepeatChoice.all => context.tr(
+    'Quando a fila acabar, volta para a primeira.',
+  ),
+  RepeatChoice.one => context.tr('A mesma música, de novo e de novo.'),
+};
+
+/// Botãozinho que mostra a escolha de repetir (e abre as opções).
+class RepeatChip extends StatelessWidget {
+  const RepeatChip({super.key, this.compact = false});
+
+  /// Só o ícone (barra do computador).
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    final choice = context.watch<PlayerService>().repeatChoice;
+    final name = repeatName(context, choice);
+    if (compact) {
+      return ToggleCircle(
+        icon: repeatIcon(choice),
+        label: '${context.tr('Repetir ou seguir?')} $name',
+        active: choice != RepeatChoice.radio,
+        size: 38,
+        iconSize: 20,
+        onPressed: () => showRepeatChooser(context),
+      );
+    }
+    return Semantics(
+      button: true,
+      label: '${context.tr('Repetir ou seguir?')} $name',
+      excludeSemantics: true,
+      child: Material(
+        color: choice == RepeatChoice.radio ? p.surface : p.soft,
+        shape: StadiumBorder(side: BorderSide(color: p.ink, width: 2)),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: () => showRepeatChooser(context),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 7, 10, 7),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(repeatIcon(choice), size: 18, color: p.ink),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: kStyle(13, weight: 800, color: p.text),
+                  ),
+                ),
+                const SizedBox(width: 2),
+                Icon(Icons.expand_more_rounded, size: 18, color: p.ink),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// As opções de repetir: seguir com parecidas, parar, repetir a fila ou a
+/// música.
+Future<void> showRepeatChooser(BuildContext context) async {
+  final player = context.read<PlayerService>();
+  final p = context.kp;
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) => SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                const Critter(CritterKind.cat, size: 40),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    context.tr('Repetir ou seguir?'),
+                    style: kStyle(
+                      20,
+                      weight: 600,
+                      display: true,
+                      color: p.text,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            for (final c in RepeatChoice.values)
+              ListTile(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                selected: player.repeatChoice == c,
+                selectedTileColor: p.soft,
+                leading: Icon(repeatIcon(c), color: p.ink),
+                title: Text(
+                  repeatName(context, c),
+                  style: kStyle(15, weight: 800, color: p.text),
+                ),
+                subtitle: Text(
+                  repeatHint(context, c),
+                  style: kStyle(12.5, weight: 600, color: p.muted),
+                ),
+                trailing: player.repeatChoice == c
+                    ? Icon(Icons.check_circle_rounded, color: p.ink)
+                    : null,
+                onTap: () {
+                  player.setRepeatChoice(c);
+                  Navigator.pop(ctx);
+                },
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 Future<void> showSleepTimer(BuildContext context) async {
   final player = context.read<PlayerService>();
   final p = context.kp;
@@ -619,6 +766,8 @@ class DesktopPlayerBar extends StatelessWidget {
                       iconSize: 20,
                       onPressed: () => openLyrics(context),
                     ),
+                  const RepeatChip(compact: true),
+                  const SizedBox(width: 4),
                   ToggleCircle(
                     icon: Icons.bedtime_rounded,
                     label: context.tr('Timer de soneca'),

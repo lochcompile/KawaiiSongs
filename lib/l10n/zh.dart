@@ -360,4 +360,13 @@ const zhStrings = <String, String>{
       '无法播放“{title}”。请检查网络后再试一次。',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       '无法播放“{title}”。文件还在吗？',
+  'Repetir ou seguir?': '重复还是继续？',
+  'Seguir com parecidas': '用相似的歌继续',
+  'Quando a fila acabar, continua com músicas parecidas.': '播放队列结束后，继续播放相似的歌。',
+  'Parar no fim': '播完就停',
+  'Toca a fila uma vez e para.': '播放队列播一遍就停。',
+  'Repetir a fila': '重复播放队列',
+  'Quando a fila acabar, volta para a primeira.': '播放队列结束后，回到第一首。',
+  'Repetir esta música': '重复这首歌',
+  'A mesma música, de novo e de novo.': '同一首歌，一遍又一遍。',
 };

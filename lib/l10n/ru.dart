@@ -378,4 +378,15 @@ const ruStrings = <String, String>{
       'Не получилось включить «{title}». Проверь интернет и попробуй ещё раз.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Не получилось включить «{title}». Файл ещё существует?',
+  'Repetir ou seguir?': 'Повторять или дальше?',
+  'Seguir com parecidas': 'Дальше — похожие',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Когда очередь закончится, заиграют похожие песни.',
+  'Parar no fim': 'Остановиться в конце',
+  'Toca a fila uma vez e para.': 'Очередь играет один раз, потом стоп.',
+  'Repetir a fila': 'Повторять очередь',
+  'Quando a fila acabar, volta para a primeira.':
+      'Когда очередь закончится, начнётся с первой песни.',
+  'Repetir esta música': 'Повторять эту песню',
+  'A mesma música, de novo e de novo.': 'Одна и та же песня, снова и снова.',
 };

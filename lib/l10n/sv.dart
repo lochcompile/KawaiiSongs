@@ -381,4 +381,15 @@ const svStrings = <String, String>{
       'Kunde inte spela ”{title}”. Kolla internet och försök igen.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       'Kunde inte spela ”{title}”. Finns filen kvar?',
+  'Repetir ou seguir?': 'Upprepa eller fortsätta?',
+  'Seguir com parecidas': 'Fortsätt med liknande',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'När kön tar slut fortsätter det med liknande låtar.',
+  'Parar no fim': 'Stanna i slutet',
+  'Toca a fila uma vez e para.': 'Spelar kön en gång och stannar.',
+  'Repetir a fila': 'Upprepa kön',
+  'Quando a fila acabar, volta para a primeira.':
+      'När kön tar slut börjar den om från första låten.',
+  'Repetir esta música': 'Upprepa den här låten',
+  'A mesma música, de novo e de novo.': 'Samma låt, om och om igen.',
 };

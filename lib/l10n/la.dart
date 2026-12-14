@@ -377,4 +377,15 @@ const laStrings = <String, String>{
       '«{title}» canere non potui. Conexum inspice et iterum conare.',
   'Não consegui tocar "{title}". O arquivo ainda existe?':
       '«{title}» canere non potui. Exstatne adhuc fasciculus?',
+  'Repetir ou seguir?': 'Iterare an pergere?',
+  'Seguir com parecidas': 'Pergere cum similibus',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Ordine finito, cum carminibus similibus pergit.',
+  'Parar no fim': 'In fine consistere',
+  'Toca a fila uma vez e para.': 'Ordinem semel canit et consistit.',
+  'Repetir a fila': 'Ordinem iterare',
+  'Quando a fila acabar, volta para a primeira.':
+      'Ordine finito, ad primum carmen redit.',
+  'Repetir esta música': 'Hoc carmen iterare',
+  'A mesma música, de novo e de novo.': 'Idem carmen, iterum atque iterum.',
 };
