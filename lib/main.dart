@@ -17,6 +17,7 @@ import 'services/history_service.dart';
 import 'services/library_service.dart';
 import 'services/lyrics_service.dart';
 import 'services/media_handler.dart';
+import 'services/session_keeper.dart';
 import 'services/online_music.dart';
 import 'services/player_service.dart';
 import 'services/remote_player.dart';
@@ -77,6 +78,7 @@ Future<void> main() async {
       prefs: prefs,
       audio: audio,
       mediaHandler: media,
+      sessionKeeper: media == null ? null : SessionKeeper(JustAudioSilence()),
       online: online,
       spotify: spotify,
       lyricsSources: [const LocalLrcSource(), LrcLibSource()],
@@ -92,6 +94,7 @@ class KawaiiSongsApp extends StatelessWidget {
     this.online,
     this.lyricsSources = const [],
     this.mediaHandler,
+    this.sessionKeeper,
     this.spotify,
   });
 
@@ -107,6 +110,9 @@ class KawaiiSongsApp extends StatelessWidget {
 
   /// Controles fora do app (notificação, tela de bloqueio). Só no Android.
   final KawaiiMediaHandler? mediaHandler;
+
+  /// Deixa a notificação do KawaiiSongs como a principal (Android).
+  final SessionKeeper? sessionKeeper;
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +150,7 @@ class KawaiiSongsApp extends StatelessWidget {
               onSongEnded: history.recordEnd,
             );
             mediaHandler?.attach(player);
+            sessionKeeper?.attach(player);
             player.remote = spotify;
             return player;
           },
