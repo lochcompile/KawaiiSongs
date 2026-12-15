@@ -5,7 +5,8 @@ const qsmStrings = <String, String>{
   '{n} músicas': '{n} sooblies',
   '1 música': '1 soobly',
   'Ops!': 'Ooh boo!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Nagoo zib wab. Fritz da wooboo e zib zab!',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Nagoo zib wab. Fritz da wooboo e zib zab!',
   'Tentar de novo': 'Zib zab',
   'Populares': 'Fibbly woo',
   'Ver menos': 'Nerb woo',
@@ -13,14 +14,16 @@ const qsmStrings = <String, String>{
   'Discografia': 'Sooblidoo',
   'Aparece em': 'Ploobi daz',
   'Nada por aqui': 'Nooba bah',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify nooba sooblies hoobla.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify nooba sooblies hoobla.',
   'Álbuns': 'Grubbadoos',
   'Singles e EPs': 'Sibbles e Eepees',
   'Coletâneas': 'Grubbaflay',
   '{n} seguidores': '{n} floopers',
   'Seguindo': 'Floopin',
   'Seguir': 'Floop!',
-  'Seguindo {name}! Fica na Biblioteca.': 'Fredishay! Floopin {name}! Hoob da Libbaboo.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Fredishay! Floopin {name}! Hoob da Libbaboo.',
   'Misturar': 'Shmoosh',
   'Tocar': 'Woobee',
   'Músicas que você curtiu': 'Sooblies fuffa',
@@ -36,16 +39,19 @@ const qsmStrings = <String, String>{
   'Feito pra você': 'Fuffa wa woo',
   'Tocar mix': 'Woobee mishmash',
   'Procurando músicas com a sua cara…': 'Zib zab sooblies wa woo…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Nooba zibbers! Woobee sooblies e flib "zib zab".',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Nooba zibbers! Woobee sooblies e flib "zib zab".',
   'Entendido! Vou sugerir menos assim.': 'Vadish! Nerb woo zibbers.',
   'Ouvidas recentemente': 'Woobee nooboo',
   'tocou 1 vez': 'woobee 1 flib',
   'tocou {n} vezes': 'woobee {n} flibs',
   'Suas buscas': 'Hoobladoos',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Gerbits e fuffas plopa sha da plumbit.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Gerbits e fuffas plopa sha da plumbit.',
   'Apagar histórico': 'Flazz gerbits',
   'Apagar histórico?': 'Flazz da gerbits?',
-  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Zibbadoo nerbles woobee e hoobladoos. Fuffas e grubbaflays plopa.',
+  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.':
+      'Zibbadoo nerbles woobee e hoobladoos. Fuffas e grubbaflays plopa.',
   'Cancelar': 'Nooba',
   'Apagar': 'Flazz',
   'aprendendo seu gosto': 'zib fuffa woo',
@@ -66,15 +72,18 @@ const qsmStrings = <String, String>{
   'Climas no Spotify': 'Moodlies sha Spotify',
   'Climas': 'Moodlies',
   'Sua biblioteca está vazia': 'Libbaboo nooba',
-  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.': 'Flib moodlie bopa woobee sha Spotify\no grubba sooblies sha plumbit.',
+  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.':
+      'Flib moodlie bopa woobee sha Spotify\no grubba sooblies sha plumbit.',
   'Adicionar músicas': 'Grubba sooblies',
   'Adicionar pasta': 'Grubba boxeeboo',
   'Escolhas rápidas': 'Zippity fuffas',
   'Misturar tudo': 'Shmoosh blarg',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Flib da fuffaheart di soobly e hoob sha.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Flib da fuffaheart di soobly e hoob sha.',
   'Toque uma musiquinha e ela aparece aqui.': 'Woobee soobly e hoob sha.',
   'Suas playlists': 'Grubbaflays woo',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Grubbaflay sha Libbaboo o soobly zib.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Grubbaflay sha Libbaboo o soobly zib.',
   'O que vamos ouvir hoje?': 'Woobee wa nooba?',
   'Oi, coelhinho': 'Sul sul, bunbun',
   'Adicionar músicas do aparelho': 'Grubba sooblies di plumbit',
@@ -85,14 +94,18 @@ const qsmStrings = <String, String>{
   'Playlists ({n})': 'Grubbaflays ({n})',
   'Artistas ({n})': 'Sooblidoos ({n})',
   'Nenhum artista ainda': 'Nooba sooblidoos',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Sha sooblidoo, flib Floop! e hoob sha.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Sha sooblidoo, flib Floop! e hoob sha.',
   'Nova playlist': 'Nooba grubbaflay',
   'Nenhuma playlist': 'Nooba grubbaflays',
-  'Crie a primeira e encha de músicas fofas!': 'Grubbaflay nooba e flib sooblies shmooshy!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Grubbaflay nooba e flib sooblies shmooshy!',
   'Nenhuma música ainda': 'Nooba sooblies',
   'Nenhuma curtida ainda': 'Nooba fuffas',
-  'Toque em "Adicionar músicas" para começar.': 'Flib "Grubba sooblies" e woobee.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Flib fuffaheart di soobly e hoob sha.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Flib "Grubba sooblies" e woobee.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Flib fuffaheart di soobly e hoob sha.',
   'Tocar tudo': 'Woobee blarg',
   'Voltar': 'Blib',
   'Registro': 'Gerbit',
@@ -100,12 +113,14 @@ const qsmStrings = <String, String>{
   'Copiar': 'Zibbit',
   'Copiado!': 'Zibbit!',
   'Limpar': 'Flazz',
-  'Nada ainda. Toque uma música e volte aqui.': 'Nooba. Woobee soobly e blib sha.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Nooba. Woobee soobly e blib sha.',
   'Procurando a letra…': 'Hoobla wordlies…',
   'Não consegui buscar a letra agora.': 'Nagoo wordlies hoobla.',
   '♪  Música instrumental  ♪': '♪  Soobly nooba wordlies  ♪',
   'Ainda não achei a letra desta música.': 'Nooba wordlies di soobly.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Fibba zib: grubba .lrc wa gai soobly e plopa.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Fibba zib: grubba .lrc wa gai soobly e plopa.',
   'Fechar letra': 'Flazz wordlies',
   'Letra: {source}': 'Wordlies: {source}',
   'Guardada em "{name}"!': 'Plopa sha "{name}"!',
@@ -134,8 +149,10 @@ const qsmStrings = <String, String>{
   'Renomear playlist': 'Gai grubbaflay',
   'Apagar playlist': 'Flazz grubbaflay',
   'Playlist vazinha': 'Grubbaflay nooboo',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Hoobla sha Spotify o Libbaboo e flib + grubba sooblies.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Flib + grubba sooblies di Libbaboo.',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Hoobla sha Spotify o Libbaboo e flib + grubba sooblies.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Flib + grubba sooblies di Libbaboo.',
   'Arrastar para mudar a ordem': 'Shoopa zibba',
   '{m} min': '{m} mibs',
   '{h} h {m} min': '{h} hoobs {m} mibs',
@@ -143,7 +160,8 @@ const qsmStrings = <String, String>{
   'Sugestões para esta playlist': 'Zibbers wa grubbaflay',
   'Outras sugestões': 'Nooba zibbers',
   'Parecidas com o que já está aqui.': 'Fuffa wa woo plopa sha.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Nooba noo. Flib ↻ e zib zab.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Nooba noo. Flib ↻ e zib zab.',
   'Tirar da playlist': 'Flazz di grubbaflay',
   'Pôr na playlist': 'Grubba sha grubbaflay',
   'Suas curtidas': 'Fuffas',
@@ -155,16 +173,19 @@ const qsmStrings = <String, String>{
   'Pronto': 'Plopa!',
   'Procurar na biblioteca': 'Hoobla Libbaboo',
   'Procurar música ou artista': 'Hoobla soobly o sooblidoo',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Spotify hoobla nooba. Zib zab!',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Spotify hoobla nooba. Zib zab!',
   'Digite o nome de uma música ou artista.': 'Zibba gai di soobly o sooblidoo.',
   'Nada encontrado.': 'Nooba hoobla.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Nagoo Spotify. Fritz wooboo e zib zab.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Nagoo Spotify. Fritz wooboo e zib zab.',
   'Buscar': 'Hoobla',
   'no Spotify e nas suas músicas': 'sha Spotify e sooblies woo',
   'Um pedacinho da letra…': 'Wordlie flib…',
   'Músicas, álbuns, artistas…': 'Sooblies, grubbadoos, sooblidoos…',
   'Lembra só de um pedaço?': 'Flib wordlie sha noggin?',
-  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.': 'Zibba wordlie sha noggin, wa woobee. Hoobla e plopa!',
+  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.':
+      'Zibba wordlie sha noggin, wa woobee. Hoobla e plopa!',
   'Buscas recentes': 'Hoobladoos nooboo',
   'Ideias': 'Fibba zibs',
   'O que vamos ouvir?': 'Woobee wa?',
@@ -175,8 +196,10 @@ const qsmStrings = <String, String>{
   'Ver tudo': 'Hoob blarg',
   'Digite um pouquinho mais da letra…': 'Zibba fibba wordlies…',
   'Procurando e conferindo as letras…': 'Hoobla e flib wordlies…',
-  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Nooba wordlie. Zib flib, o woobee wa soobly.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Nagoo wordlies, sha hoobla plopa:',
+  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
+      'Nooba wordlie. Zib flib, o woobee wa soobly.',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Nagoo wordlies, sha hoobla plopa:',
   'Talvez seja uma destas': 'Zib flib wa',
   'Ajustes': 'Grubbazibs',
   'temas, idioma e som': 'moodlies, gabba e boomboom',
@@ -193,12 +216,15 @@ const qsmStrings = <String, String>{
   'Porque você curte {artist}': 'Fuffa {artist}',
   'Parecida com a sua busca "{q}"': 'Wa hoobla "{q}"',
   'Combina com várias que você ouve': 'Fuffa wa sooblies woo',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Sooblies Spotify woobee sha Android, wa Spotify.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Sooblies Spotify woobee sha Android, wa Spotify.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Nooba Client ID di Spotify. Grubba sha Grubbazibs (hoob docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Nooba Spotify sha fonebop.',
+  'O app do Spotify não está instalado neste celular.':
+      'Nooba Spotify sha fonebop.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify nagoo. Flib Spotify e gerbit; hoob Client ID e e-mail sha "Users" (hoob docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Nooba "{title}" sha Spotify.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify nagoo woobee. Soobly zib = Spotify Premium.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify nagoo woobee. Soobly zib = Spotify Premium.',
   'O login do Spotify foi cancelado.': 'Gerbit Spotify nooba.',
   'O Spotify não respondeu. Tente de novo.': 'Spotify nooba. Zib zab!',
   'Coelhinha dançando': 'Bunbun shoobidoo',
@@ -209,13 +235,16 @@ const qsmStrings = <String, String>{
   'Curtida ♡': 'Fuffa ♡',
   'Tirada das curtidas': 'Flazz di fuffas',
   'Adicionada à fila!': 'Hoobladoo!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Flazz di Libbaboo (grubba plopa sha plumbit).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Flazz di Libbaboo (grubba plopa sha plumbit).',
   'Tocar depois': 'Woobee nerb',
   'Tirar desta playlist': 'Flazz di grubbaflay',
   'Tirar da biblioteca': 'Flazz di Libbaboo',
   'Tema: {name}': 'Moodlie: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Moodlie zib (noo: {name}). Floopa e flib',
-  'Trocar tema (clique com o botão direito para escolher)': 'Moodlie zib (flib flib e flib)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Moodlie zib (noo: {name}). Floopa e flib',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Moodlie zib (flib flib e flib)',
   'Tema': 'Moodlie',
   'Escolha o tema': 'Flib moodlie',
   'Sonecas fofas': 'Snoozla shmooshy',
@@ -237,16 +266,19 @@ const qsmStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} sooblies nooba plopa!',
   'Ops! Não consegui importar: {error}': 'Ooh boo! Nagoo grubba: {error}',
   'equalizador': 'boomboom',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Fonebop nooba boomboom. Soobly woobee wa noo.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Fonebop nooba boomboom. Soobly woobee wa noo.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Boomboom woobee sha Android. Sha Windows, flib boomboom di plumbit (Grubbazibs → Boomboom).',
   'Ligado': 'Woobee',
   'Desligado (som original)': 'Nooba (soobly fibba)',
   'Do meu jeito': 'Wa woo',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Boomboom fibbas plopa wa woobee soobly.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Boomboom fibbas plopa wa woobee soobly.',
   'Abrir letra inteira': 'Hoob wordlies blarg',
   'letrinha · ao vivo': 'wordlies · woobee',
   'letrinha': 'wordlies',
-  'Letra sem tempos · toque para ver inteira': 'Wordlies nooba tik-tok · flib e hoob blarg',
+  'Letra sem tempos · toque para ver inteira':
+      'Wordlies nooba tik-tok · flib e hoob blarg',
   'Ver artista': 'Hoob sooblidoo',
   'Melhor resultado': 'Fibba hoobla',
   'Abrir': 'Flib',
@@ -265,12 +297,14 @@ const qsmStrings = <String, String>{
   'Volume': 'Boomba',
   'Volume {n}%': 'Boomba {n}%',
   'tocando agora': 'woobee noo',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Nooba woobee.\nHoobla sha Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Nooba woobee.\nHoobla sha Spotify?',
   'A seguir': 'Nerb noo',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Sooblies woobee wa Spotify, wa gerbit Spotify. Premium: nooba blibbers e soobly blarg. Spotify Free: Spotify fibbas (blibbers e shmoosh).',
   'Client ID do Spotify': 'Client ID di Spotify',
   'do painel do Spotify (veja o guia)': 'di Spotify fibbaboard (hoob gibbadoo)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Gerbit wa flib, nooba moolah: docs/SPOTIFY.md sha GitHub.',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Gerbit wa flib, nooba moolah: docs/SPOTIFY.md sha GitHub.',
   'Ver registro (log)': 'Hoob gerbit',
   'Conectado ao Spotify: {name}': 'Plopa sha Spotify: {name}',
   'Conectado ao Spotify: {name} ({plan})': 'Plopa sha Spotify: {name} ({plan})',
@@ -279,7 +313,8 @@ const qsmStrings = <String, String>{
   'Entrar com Spotify': 'Gerbit wa Spotify',
   'Entrar de novo': 'Gerbit zib',
   'Sair': 'Dag dag',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'Plopa noo, nooba flazz; gerbit zib wa woo.',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'Plopa noo, nooba flazz; gerbit zib wa woo.',
   'Lo-fi fofinho': 'Lo-fi shmooshy',
   'J-pop': 'J-pop',
   'K-pop': 'K-pop',
@@ -287,15 +322,18 @@ const qsmStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Pop di Brazibboo',
   'Morango com Leite': 'Fluffaberry Milkshoo',
-  'Rosa pastel, creme e bochechas coradas.': 'Pinkoo pastel, kreema e blushies.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Pinkoo pastel, kreema e blushies.',
   'Lavanda Sonhadora': 'Lavendoo Dreamazoo',
   'Lilás, azul-bebê e nuvens.': 'Lilazoo, blooboo e floofies.',
   'Menta & Pêssego': 'Mintoo e Peachaloo',
-  'Verde-menta fresquinho com toques de pêssego.': 'Mintoo fresha wa peachaloo.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Mintoo fresha wa peachaloo.',
   'Bolinho de Mel': 'Honeybun Cakaloo',
   'Amarelo-manteiga, mel e pêssego.': 'Butterboo e honeyloo.',
   'Coelhinho da Meia-Noite': 'Moonybun Midnoo',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Moodlie nooba: lilazoo, starbops e pinkoo neon.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Moodlie nooba: lilazoo, starbops e pinkoo neon.',
   'Normal': 'Plopa',
   'Grave fofinho': 'Boomba shmooshy',
   'Voz clarinha': 'Gabba fibba',
@@ -351,21 +389,27 @@ const qsmStrings = <String, String>{
   'sindarin': 'Sindaroo',
   'mandaloriano': 'Mandaloo',
   'simlish': 'Simlish!',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Nagoo woobee "{title}". Fritz wooboo e zib zab.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Nagoo woobee "{title}". Grubba plopa noo?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'Nagoo woobee "{title}". Fritz wooboo e zib zab.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Nagoo woobee "{title}". Grubba plopa noo?',
   'Repetir ou seguir?': 'Zib zab o nerb?',
   'Seguir com parecidas': 'Nerb wa sooblies fuffa',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Hoobladoo blarg? Nerb wa sooblies fuffa.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Hoobladoo blarg? Nerb wa sooblies fuffa.',
   'Parar no fim': 'Snoozla wa blarg',
   'Toca a fila uma vez e para.': 'Hoobladoo flib e snoozla.',
   'Repetir a fila': 'Zib zab hoobladoo',
-  'Quando a fila acabar, volta para a primeira.': 'Hoobladoo blarg? Blib sha flib.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Hoobladoo blarg? Blib sha flib.',
   'Repetir esta música': 'Zib zab soobly woo',
   'A mesma música, de novo e de novo.': 'Soobly woo, zib zab e zib zab.',
   'Marshmallow de Unicórnio': 'Unicorny Marshmalloo',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Rainboo pastel, floofies e sparkly blarg.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Rainboo pastel, floofies e sparkly blarg.',
   'Céu de Algodão': 'Cottony Skyboo',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Blooboo, floofies e sunnybop blushy.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Blooboo, floofies e sunnybop blushy.',
   'Conchinha de Sereia': 'Mermy Shellaboo',
   'Água-marinha, conchinhas e pérolas.': 'Seawoo, shellies e pearlies.',
   'Algodão-Doce': 'Cottony Sugaboo',
@@ -377,29 +421,40 @@ const qsmStrings = <String, String>{
   'Limonada Rosa': 'Pinkoo Lemonoo',
   'Limão-siciliano com morango.': 'Lemonoo wa fluffaberry.',
   'Galáxia de Bolso': 'Galaxoo di Gumbop',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Moodlie nooba: blooboo nightie, planetoos e cyanoo.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Moodlie nooba: blooboo nightie, planetoos e cyanoo.',
   'Matcha Latte': 'Matcha Lattoo',
-  'Verde matcha, leitinho e doce de feijão.': 'Greeny matcha, milkshoo e beanoo.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Greeny matcha, milkshoo e beanoo.',
   'Morceguinho Fofo': 'Battaboo Shmooshy',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Moodlie nooba: lilazoo, pumpkaboo e shmooshy blarg.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Moodlie nooba: lilazoo, pumpkaboo e shmooshy blarg.',
   '{n} temas': '{n} moodlies',
   'Toque para ver os temas': 'Flib e hoob moodlies',
   'Dragãozinho de Fogo': 'Dragoobaloo Fizzy',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Moodlie nooba: blackoo, fizzy redoo e goldy, wa dragoobaloo.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Moodlie nooba: blackoo, fizzy redoo e goldy, wa dragoobaloo.',
   'Floresta que Brilha': 'Glowly Woodsoo',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Moodlie nooba: blooboo shmooshies e planty glowly sha nightie.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Moodlie nooba: blooboo shmooshies e planty glowly sha nightie.',
   'Rosa Gótica': 'Rosey Gothoo',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Moodlie nooba: winoo, blackoo e silvoo, wa rosies e battaboos.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Moodlie nooba: winoo, blackoo e silvoo, wa rosies e battaboos.',
   'Galáxia Bem Distante': 'Galaxoo Farfaroo',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Moodlie nooba: spacey blarg, starbops e neon glowly.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Moodlie nooba: spacey blarg, starbops e neon glowly.',
   'Escola de Magia': 'Magicoo Schooloo',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Paperoo, winoo e goldy, wa owlies e starbops.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Paperoo, winoo e goldy, wa owlies e starbops.',
   'Coelhinha Rebelde': 'Bunbun Rebelloo',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lilazoo grayboo, wa blackoo e pinkoo.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Lilazoo grayboo, wa blackoo e pinkoo.',
   'Capuzinho Rosa': 'Pinkoo Hoodaloo',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Whitey e pinkoo, wa bunbun hoodaloo e floofy flowee.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Whitey e pinkoo, wa bunbun hoodaloo e floofy flowee.',
   'Sapinho do Lago': 'Froggaloo Pondoo',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Greeny froggoo, whitey e pondoo blooboo, wa froggaloo blushy.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Greeny froggoo, whitey e pondoo blooboo, wa froggaloo blushy.',
   'Ver álbum': 'Hoob grubbadoo',
   'Não achei o álbum desta música.': 'Nooba grubbadoo di soobly.',
 };

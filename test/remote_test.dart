@@ -93,9 +93,13 @@ class FakeBridge implements SpotifyBridge {
   /// Quantos pedidos de tocar o Spotify vai "perder" (aceita e não toca).
   int dropPlays = 0;
 
+  /// Chamado quando a gente pede para tocar.
+  void Function()? onPlay;
+
   @override
   Future<void> play(String uri) async {
     log.add('play $uri');
+    onPlay?.call();
     if (dropPlays > 0) {
       dropPlays--;
       return;
@@ -297,6 +301,36 @@ void main() {
       await r.play(song);
       expect(sent, hasLength(1));
     });
+
+    test(
+      'o Spotify abriu por cima do app: o app volta para a frente',
+      () async {
+        for (final (startsInFront, expected) in [(true, 1), (false, 0)]) {
+          var front = startsInFront;
+          var pulled = 0;
+          final r = SpotifyRemote(
+            startTimeout: const Duration(milliseconds: 50),
+            clientId: () => 'cid',
+            bridge: bridge,
+            client: MockClient(
+              (req) async =>
+                  http.Response.bytes(utf8.encode(jsonEncode(reply)), 200),
+            ),
+            inFront: () => front,
+            toFront: () async {
+              pulled++;
+              front = true;
+            },
+          );
+          // A tela do Spotify aparece quando a gente pede para tocar.
+          bridge.onPlay = () => front = false;
+          await r.play(song);
+          await Future<void>.delayed(const Duration(milliseconds: 1400));
+          // Só puxa de volta se o app estava na frente quando a pessoa tocou.
+          expect(pulled, expected);
+        }
+      },
+    );
 
     test('o "repetir" ligado no Spotify é desligado (uma vez)', () async {
       reply = searchJson([

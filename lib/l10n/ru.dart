@@ -5,7 +5,8 @@ const ruStrings = <String, String>{
   '{n} músicas': 'Песен: {n}',
   '1 música': '1 песня',
   'Ops!': 'Ой!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Не получилось открыть. Проверь интернет и попробуй ещё раз.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Не получилось открыть. Проверь интернет и попробуй ещё раз.',
   'Tentar de novo': 'Попробовать ещё раз',
   'Populares': 'Популярное',
   'Ver menos': 'Свернуть',
@@ -13,14 +14,16 @@ const ruStrings = <String, String>{
   'Discografia': 'Дискография',
   'Aparece em': 'Участвует в',
   'Nada por aqui': 'Здесь пусто',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify не показал песен на этой странице.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify не показал песен на этой странице.',
   'Álbuns': 'Альбомы',
   'Singles e EPs': 'Синглы и EP',
   'Coletâneas': 'Сборники',
   '{n} seguidores': 'Подписчиков: {n}',
   'Seguindo': 'Подписка',
   'Seguir': 'Подписаться',
-  'Seguindo {name}! Fica na Biblioteca.': 'Ты подписан(а) на {name}! Ищи в Библиотеке.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Ты подписан(а) на {name}! Ищи в Библиотеке.',
   'Misturar': 'Перемешать',
   'Tocar': 'Слушать',
   'Músicas que você curtiu': 'Песни, которые тебе понравились',
@@ -36,13 +39,15 @@ const ruStrings = <String, String>{
   'Feito pra você': 'Специально для тебя',
   'Tocar mix': 'Слушать микс',
   'Procurando músicas com a sua cara…': 'Ищу песни в твоём вкусе…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Пока подборок нет. Послушай ещё пару песен и нажми «обновить».',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Пока подборок нет. Послушай ещё пару песен и нажми «обновить».',
   'Entendido! Vou sugerir menos assim.': 'Поняла! Буду предлагать такое реже.',
   'Ouvidas recentemente': 'Недавно слушали',
   'tocou 1 vez': 'звучала 1 раз',
   'tocou {n} vezes': 'звучала раз: {n}',
   'Suas buscas': 'Твои поиски',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'История и твой вкус хранятся только на этом устройстве.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'История и твой вкус хранятся только на этом устройстве.',
   'Apagar histórico': 'Очистить историю',
   'Apagar histórico?': 'Очистить историю?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': '«Открытия» забудут, что ты слушал(а) и искал(а). Лайки и плейлисты останутся.',
@@ -54,7 +59,8 @@ const ruStrings = <String, String>{
   'seu gosto': 'твой вкус',
   'Artistas que você mais ouve': 'Исполнители, которых ты слушаешь чаще всего',
   'Você procura muito': 'Ты часто ищешь',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Слушай дальше, а я буду учиться ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Слушай дальше, а я буду учиться ♡',
   'Boa madrugada!': 'Не спится?',
   'Bom dia!': 'Доброе утро!',
   'Boa tarde!': 'Добрый день!',
@@ -71,10 +77,13 @@ const ruStrings = <String, String>{
   'Adicionar pasta': 'Добавить папку',
   'Escolhas rápidas': 'Быстрый выбор',
   'Misturar tudo': 'Перемешать всё',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Нажми на сердечко у песни, чтобы она появилась здесь.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Включи песенку, и она появится здесь.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Нажми на сердечко у песни, чтобы она появилась здесь.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Включи песенку, и она появится здесь.',
   'Suas playlists': 'Твои плейлисты',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Создавай плейлисты в Библиотеке или в меню каждой песни.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Создавай плейлисты в Библиотеке или в меню каждой песни.',
   'O que vamos ouvir hoje?': 'Что послушаем сегодня?',
   'Oi, coelhinho': 'Привет, зайчик',
   'Adicionar músicas do aparelho': 'Добавить песни с устройства',
@@ -85,14 +94,18 @@ const ruStrings = <String, String>{
   'Playlists ({n})': 'Плейлисты ({n})',
   'Artistas ({n})': 'Исполнители ({n})',
   'Nenhum artista ainda': 'Пока нет исполнителей',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'На странице исполнителя нажми «Подписаться», чтобы сохранить его здесь.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'На странице исполнителя нажми «Подписаться», чтобы сохранить его здесь.',
   'Nova playlist': 'Новый плейлист',
   'Nenhuma playlist': 'Нет плейлистов',
-  'Crie a primeira e encha de músicas fofas!': 'Создай первый и наполни его милыми песнями!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Создай первый и наполни его милыми песнями!',
   'Nenhuma música ainda': 'Пока нет песен',
   'Nenhuma curtida ainda': 'Пока нет лайков',
-  'Toque em "Adicionar músicas" para começar.': 'Нажми «Добавить песни», чтобы начать.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Нажми на сердечко у песни, чтобы сохранить её здесь.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Нажми «Добавить песни», чтобы начать.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Нажми на сердечко у песни, чтобы сохранить её здесь.',
   'Tocar tudo': 'Слушать всё',
   'Voltar': 'Назад',
   'Registro': 'Журнал',
@@ -100,12 +113,14 @@ const ruStrings = <String, String>{
   'Copiar': 'Копировать',
   'Copiado!': 'Скопировано!',
   'Limpar': 'Очистить',
-  'Nada ainda. Toque uma música e volte aqui.': 'Пока ничего. Включи песню и вернись сюда.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Пока ничего. Включи песню и вернись сюда.',
   'Procurando a letra…': 'Ищу текст…',
   'Não consegui buscar a letra agora.': 'Не получилось найти текст.',
   '♪  Música instrumental  ♪': '♪  Инструментальная музыка  ♪',
   'Ainda não achei a letra desta música.': 'Я пока не нашла текст этой песни.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Совет: положи рядом с песней файл .lrc с тем же именем.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Совет: положи рядом с песней файл .lrc с тем же именем.',
   'Fechar letra': 'Закрыть текст',
   'Letra: {source}': 'Текст: {source}',
   'Guardada em "{name}"!': 'Сохранено в «{name}»!',
@@ -128,14 +143,16 @@ const ruStrings = <String, String>{
   'Timer de soneca': 'Таймер сна',
   'Pôr numa playlist': 'Добавить в плейлист',
   'Apagar "{name}"?': 'Удалить «{name}»?',
-  'As músicas continuam na sua biblioteca.': 'Песни останутся в твоей библиотеке.',
+  'As músicas continuam na sua biblioteca.':
+      'Песни останутся в твоей библиотеке.',
   'Tirada de "{name}".': 'Убрано из «{name}».',
   'Desfazer': 'Отменить',
   'Renomear playlist': 'Переименовать плейлист',
   'Apagar playlist': 'Удалить плейлист',
   'Playlist vazinha': 'Пустой плейлистик',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Найди песни в Spotify или в своей библиотеке и нажми +, чтобы добавить их сюда.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Нажми +, чтобы добавить сюда песни из библиотеки.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Нажми +, чтобы добавить сюда песни из библиотеки.',
   'Arrastar para mudar a ordem': 'Перетащи, чтобы изменить порядок',
   '{m} min': '{m} мин',
   '{h} h {m} min': '{h} ч {m} мин',
@@ -143,7 +160,8 @@ const ruStrings = <String, String>{
   'Sugestões para esta playlist': 'Советы для этого плейлиста',
   'Outras sugestões': 'Другие советы',
   'Parecidas com o que já está aqui.': 'Похоже на то, что уже здесь.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Пока ничего. Нажми ↻, чтобы попробовать ещё раз.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Пока ничего. Нажми ↻, чтобы попробовать ещё раз.',
   'Tirar da playlist': 'Убрать из плейлиста',
   'Pôr na playlist': 'Добавить в плейлист',
   'Suas curtidas': 'Твои лайки',
@@ -155,10 +173,13 @@ const ruStrings = <String, String>{
   'Pronto': 'Готово',
   'Procurar na biblioteca': 'Искать в библиотеке',
   'Procurar música ou artista': 'Найти песню или исполнителя',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Поиск Spotify не ответил. Попробуй ещё раз.',
-  'Digite o nome de uma música ou artista.': 'Введи название песни или имя исполнителя.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Поиск Spotify не ответил. Попробуй ещё раз.',
+  'Digite o nome de uma música ou artista.':
+      'Введи название песни или имя исполнителя.',
   'Nada encontrado.': 'Ничего не найдено.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Не удалось связаться со Spotify. Проверь интернет и попробуй ещё раз.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Не удалось связаться со Spotify. Проверь интернет и попробуй ещё раз.',
   'Buscar': 'Поиск',
   'no Spotify e nas suas músicas': 'в Spotify и в твоих песнях',
   'Um pedacinho da letra…': 'Кусочек текста…',
@@ -168,15 +189,18 @@ const ruStrings = <String, String>{
   'Buscas recentes': 'Недавние поиски',
   'Ideias': 'Идеи',
   'O que vamos ouvir?': 'Что послушаем?',
-  'Busque na sua biblioteca e no Spotify.': 'Ищи в своей библиотеке и в Spotify.',
+  'Busque na sua biblioteca e no Spotify.':
+      'Ищи в своей библиотеке и в Spotify.',
   'Aparece na letra': 'Есть в тексте',
   'Nadinha encontrado': 'Совсем ничего не нашлось',
-  'Nada com "{q}". Tente outro nome?': 'По запросу «{q}» ничего. Попробуем другое название?',
+  'Nada com "{q}". Tente outro nome?':
+      'По запросу «{q}» ничего. Попробуем другое название?',
   'Ver tudo': 'Показать всё',
   'Digite um pouquinho mais da letra…': 'Напиши ещё немного текста…',
   'Procurando e conferindo as letras…': 'Ищу и проверяю тексты…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Я не нашла этот текст. Попробуй другой кусочек или так, как поётся в песне.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Не получилось проверить тексты, но поиск нашёл вот это:',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Не получилось проверить тексты, но поиск нашёл вот это:',
   'Talvez seja uma destas': 'Может, это одна из этих',
   'Ajustes': 'Настройки',
   'temas, idioma e som': 'темы, язык и звук',
@@ -194,13 +218,17 @@ const ruStrings = <String, String>{
   'Parecida com a sua busca "{q}"': 'Похоже на твой поиск «{q}»',
   'Combina com várias que você ouve': 'Подходит ко многому, что ты слушаешь',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Песни из Spotify играют только на Android с установленным приложением Spotify.',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Нет Client ID Spotify. Укажи его в Настройках (см. docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Приложение Spotify не установлено на этом телефоне.',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Нет Client ID Spotify. Укажи его в Настройках (см. docs/SPOTIFY.md).',
+  'O app do Spotify não está instalado neste celular.':
+      'Приложение Spotify не установлено на этом телефоне.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify не разрешил подключение. Открой Spotify и войди в аккаунт; проверь также Client ID и что твой e-mail есть в «Users» в панели Spotify (см. docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Я не нашла «{title}» в Spotify.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify не включил песню. Чтобы выбирать песню, нужен Spotify Premium.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify не включил песню. Чтобы выбирать песню, нужен Spotify Premium.',
   'O login do Spotify foi cancelado.': 'Вход в Spotify отменён.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify не ответил. Попробуй ещё раз.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify не ответил. Попробуй ещё раз.',
   'Coelhinha dançando': 'Танцующая зайка',
   'Coelhinha do KawaiiSongs': 'Зайка KawaiiSongs',
   'Online': 'Онлайн',
@@ -209,13 +237,16 @@ const ruStrings = <String, String>{
   'Curtida ♡': 'Нравится ♡',
   'Tirada das curtidas': 'Убрано из лайков',
   'Adicionada à fila!': 'Добавлено в очередь!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Убрано из библиотеки (файл остался на месте).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Убрано из библиотеки (файл остался на месте).',
   'Tocar depois': 'Слушать позже',
   'Tirar desta playlist': 'Убрать из этого плейлиста',
   'Tirar da biblioteca': 'Убрать из библиотеки',
   'Tema: {name}': 'Тема: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Сменить тему (сейчас: {name}). Удерживай, чтобы выбрать',
-  'Trocar tema (clique com o botão direito para escolher)': 'Сменить тему (правый клик, чтобы выбрать)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Сменить тему (сейчас: {name}). Удерживай, чтобы выбрать',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Сменить тему (правый клик, чтобы выбрать)',
   'Tema': 'Тема',
   'Escolha o tema': 'Выбери тему',
   'Sonecas fofas': 'Уютный сон',
@@ -235,18 +266,22 @@ const ruStrings = <String, String>{
   'Já está nesta playlist': 'Уже в этом плейлисте',
   'Uma música nova chegou!': 'Пришла новая песня!',
   '{n} músicas novas chegaram!': 'Пришло новых песен: {n}!',
-  'Ops! Não consegui importar: {error}': 'Ой! Не получилось импортировать: {error}',
+  'Ops! Não consegui importar: {error}':
+      'Ой! Не получилось импортировать: {error}',
   'equalizador': 'эквалайзер',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Этот телефон не разрешил эквалайзер. Музыка играет как обычно.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Этот телефон не разрешил эквалайзер. Музыка играет как обычно.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Пока эквалайзер работает на Android. В Windows можно использовать системный (Параметры → Звук).',
   'Ligado': 'Вкл.',
   'Desligado (som original)': 'Выкл. (оригинальный звук)',
   'Do meu jeito': 'По-моему',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Полосы твоего телефона появятся, когда заиграет первая песня.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Полосы твоего телефона появятся, когда заиграет первая песня.',
   'Abrir letra inteira': 'Открыть весь текст',
   'letrinha · ao vivo': 'текст · вживую',
   'letrinha': 'текст',
-  'Letra sem tempos · toque para ver inteira': 'Текст без таймингов · нажми, чтобы увидеть весь',
+  'Letra sem tempos · toque para ver inteira':
+      'Текст без таймингов · нажми, чтобы увидеть весь',
   'Ver artista': 'К исполнителю',
   'Melhor resultado': 'Лучший результат',
   'Abrir': 'Открыть',
@@ -265,15 +300,18 @@ const ruStrings = <String, String>{
   'Volume': 'Громкость',
   'Volume {n}%': 'Громкость {n}%',
   'tocando agora': 'сейчас играет',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Пока ничего не играет.\nМожет, поищем что-нибудь в Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Пока ничего не играет.\nМожет, поищем что-нибудь в Spotify?',
   'A seguir': 'Далее',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Песни играют через приложение Spotify, с его аккаунтом. С Premium: без рекламы и любая песня. В Spotify Free действуют его правила (реклама и случайный порядок).',
   'Client ID do Spotify': 'Client ID Spotify',
   'do painel do Spotify (veja o guia)': 'из панели Spotify (см. инструкцию)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Один раз и бесплатно: docs/SPOTIFY.md на GitHub приложения.',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Один раз и бесплатно: docs/SPOTIFY.md на GitHub приложения.',
   'Ver registro (log)': 'Открыть журнал (log)',
   'Conectado ao Spotify: {name}': 'Подключено к Spotify: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Подключено к Spotify: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Подключено к Spotify: {name} ({plan})',
   'Grátis': 'Бесплатный',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Этот аккаунт Spotify бесплатный: Spotify сам выбирает песни (случайный порядок). Чтобы включать нужную песню, войди в приложение Spotify с аккаунтом Premium и нажми «Войти снова».',
   'Entrar com Spotify': 'Войти через Spotify',
@@ -287,15 +325,18 @@ const ruStrings = <String, String>{
   'City pop': 'Сити-поп',
   'Pop BR': 'Бразильский поп',
   'Morango com Leite': 'Клубничное молоко',
-  'Rosa pastel, creme e bochechas coradas.': 'Пастельно-розовый, сливочный и румяные щёчки.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Пастельно-розовый, сливочный и румяные щёчки.',
   'Lavanda Sonhadora': 'Мечтательная лаванда',
   'Lilás, azul-bebê e nuvens.': 'Сиреневый, нежно-голубой и облака.',
   'Menta & Pêssego': 'Мята и персик',
-  'Verde-menta fresquinho com toques de pêssego.': 'Свежий мятный с персиковыми нотками.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Свежий мятный с персиковыми нотками.',
   'Bolinho de Mel': 'Медовый кексик',
   'Amarelo-manteiga, mel e pêssego.': 'Сливочно-жёлтый, мёд и персик.',
   'Coelhinho da Meia-Noite': 'Полуночный зайчик',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Тёмная тема: фиолетовое небо, звёздочки и неоново-розовый.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Тёмная тема: фиолетовое небо, звёздочки и неоново-розовый.',
   'Normal': 'Обычный',
   'Grave fofinho': 'Мягкий бас',
   'Voz clarinha': 'Чистый голос',
@@ -351,21 +392,27 @@ const ruStrings = <String, String>{
   'sindarin': 'синдарин',
   'mandaloriano': 'мандалорский',
   'simlish': 'симлиш',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Не получилось включить «{title}». Проверь интернет и попробуй ещё раз.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Не получилось включить «{title}». Файл ещё существует?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'Не получилось включить «{title}». Проверь интернет и попробуй ещё раз.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Не получилось включить «{title}». Файл ещё существует?',
   'Repetir ou seguir?': 'Повторять или дальше?',
   'Seguir com parecidas': 'Дальше — похожие',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Когда очередь закончится, заиграют похожие песни.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Когда очередь закончится, заиграют похожие песни.',
   'Parar no fim': 'Остановиться в конце',
   'Toca a fila uma vez e para.': 'Очередь играет один раз, потом стоп.',
   'Repetir a fila': 'Повторять очередь',
-  'Quando a fila acabar, volta para a primeira.': 'Когда очередь закончится, начнётся с первой песни.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Когда очередь закончится, начнётся с первой песни.',
   'Repetir esta música': 'Повторять эту песню',
   'A mesma música, de novo e de novo.': 'Одна и та же песня, снова и снова.',
   'Marshmallow de Unicórnio': 'Единорожий зефир',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Пастельная радуга, облачка и много блёсток.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Пастельная радуга, облачка и много блёсток.',
   'Céu de Algodão': 'Ватное небо',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Нежно-голубой, пушистые облака и застенчивое солнышко.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Нежно-голубой, пушистые облака и застенчивое солнышко.',
   'Conchinha de Sereia': 'Ракушка русалки',
   'Água-marinha, conchinhas e pérolas.': 'Аквамарин, ракушки и жемчуг.',
   'Algodão-Doce': 'Сахарная вата',
@@ -377,29 +424,40 @@ const ruStrings = <String, String>{
   'Limonada Rosa': 'Розовый лимонад',
   'Limão-siciliano com morango.': 'Лимон с клубникой.',
   'Galáxia de Bolso': 'Карманная галактика',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Тёмный режим: ночной синий, планетки и циан.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Тёмный режим: ночной синий, планетки и циан.',
   'Matcha Latte': 'Матча латте',
-  'Verde matcha, leitinho e doce de feijão.': 'Зелёный матча, молоко и сладкая фасоль.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Зелёный матча, молоко и сладкая фасоль.',
   'Morceguinho Fofo': 'Милая летучая мышка',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Тёмный режим: фиолетовый, тыква и много милоты.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Тёмный режим: фиолетовый, тыква и много милоты.',
   '{n} temas': 'Тем: {n}',
   'Toque para ver os temas': 'Нажмите, чтобы увидеть темы',
   'Dragãozinho de Fogo': 'Огненный дракончик',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Тёмный режим: чёрный, огненно-красный и золотой, с дракончиком.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Тёмный режим: чёрный, огненно-красный и золотой, с дракончиком.',
   'Floresta que Brilha': 'Светящийся лес',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Тёмный режим: голубые зверушки и растения, которые светятся в темноте.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Тёмный режим: голубые зверушки и растения, которые светятся в темноте.',
   'Rosa Gótica': 'Готическая роза',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Тёмный режим: бордовый, чёрный и серебро, с розами и летучими мышками.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Тёмный режим: бордовый, чёрный и серебро, с розами и летучими мышками.',
   'Galáxia Bem Distante': 'Далёкая галактика',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Тёмный режим: бесконечный космос, звёздочки и неоновое сияние.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Тёмный режим: бесконечный космос, звёздочки и неоновое сияние.',
   'Escola de Magia': 'Школа магии',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Пергамент, бордовый и золото, с совушками и звёздочками.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Пергамент, бордовый и золото, с совушками и звёздочками.',
   'Coelhinha Rebelde': 'Зайка-бунтарка',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Серовато-сиреневый, с чёрными и розовыми деталями.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Серовато-сиреневый, с чёрными и розовыми деталями.',
   'Capuzinho Rosa': 'Розовый капюшончик',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Белый и розовый, с зайкой в капюшоне и цветочком.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Белый и розовый, с зайкой в капюшоне и цветочком.',
   'Sapinho do Lago': 'Лягушонок из пруда',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Лягушачий зелёный, белый и цвет пруда, с румяным лягушонком.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Лягушачий зелёный, белый и цвет пруда, с румяным лягушонком.',
   'Ver álbum': 'Открыть альбом',
   'Não achei o álbum desta música.': 'Не удалось найти альбом этой песни.',
 };

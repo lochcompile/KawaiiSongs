@@ -5,7 +5,8 @@ const hyStrings = <String, String>{
   '{n} músicas': '{n} երգ',
   '1 música': '1 երգ',
   'Ops!': 'Վա՜յ',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Հիմա չստացվեց բացել։ Ստուգիր ինտերնետը և նորից փորձիր։',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Հիմա չստացվեց բացել։ Ստուգիր ինտերնետը և նորից փորձիր։',
   'Tentar de novo': 'Նորից փորձել',
   'Populares': 'Հայտնի',
   'Ver menos': 'Ցույց տալ ավելի քիչ',
@@ -13,14 +14,16 @@ const hyStrings = <String, String>{
   'Discografia': 'Դիսկոգրաֆիա',
   'Aparece em': 'Հանդիպում է նաև',
   'Nada por aqui': 'Այստեղ ոչինչ չկա',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify-ն այս էջում ոչ մի երգ ցույց չտվեց։',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify-ն այս էջում ոչ մի երգ ցույց չտվեց։',
   'Álbuns': 'Ալբոմներ',
   'Singles e EPs': 'Սինգլներ և EP-ներ',
   'Coletâneas': 'Ժողովածուներ',
   '{n} seguidores': '{n} հետևորդ',
   'Seguindo': 'Հետևում ես',
   'Seguir': 'Հետևել',
-  'Seguindo {name}! Fica na Biblioteca.': 'Հիմա հետևում ես {name}-ին։ Կգտնես Գրադարանում։',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Հիմա հետևում ես {name}-ին։ Կգտնես Գրադարանում։',
   'Misturar': 'Խառը',
   'Tocar': 'Նվագել',
   'Músicas que você curtiu': 'Հավանած երգեր',
@@ -36,13 +39,16 @@ const hyStrings = <String, String>{
   'Feito pra você': 'Քեզ համար',
   'Tocar mix': 'Նվագել միքսը',
   'Procurando músicas com a sua cara…': 'Փնտրում եմ քեզ նման երգեր…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Դեռ առաջարկներ չկան։ Լսիր ևս մի քանի երգ և սեղմիր թարմացնել։',
-  'Entendido! Vou sugerir menos assim.': 'Հասկացա։ Նման երգեր ավելի քիչ կառաջարկեմ։',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Դեռ առաջարկներ չկան։ Լսիր ևս մի քանի երգ և սեղմիր թարմացնել։',
+  'Entendido! Vou sugerir menos assim.':
+      'Հասկացա։ Նման երգեր ավելի քիչ կառաջարկեմ։',
   'Ouvidas recentemente': 'Վերջերս լսած',
   'tocou 1 vez': 'լսվել է մեկ անգամ',
   'tocou {n} vezes': 'լսվել է {n} անգամ',
   'Suas buscas': 'Քո որոնումները',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Քո պատմությունն ու ճաշակը մնում են միայն այս սարքում։',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Քո պատմությունն ու ճաշակը մնում են միայն այս սարքում։',
   'Apagar histórico': 'Մաքրել պատմությունը',
   'Apagar histórico?': 'Մաքրե՞լ պատմությունը',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': '«Բացահայտիր»-ը կմոռանա, թե ինչ ես լսել և որոնել։ Հավանածներն ու երգացանկերը կմնան։',
@@ -54,7 +60,8 @@ const hyStrings = <String, String>{
   'seu gosto': 'քո ճաշակը',
   'Artistas que você mais ouve': 'Ամենաշատ լսած արտիստները',
   'Você procura muito': 'Հաճախ որոնում ես',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Լսիր, իսկ ես կշարունակեմ սովորել ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Լսիր, իսկ ես կշարունակեմ սովորել ♡',
   'Boa madrugada!': 'Դեռ արթո՞ւն ես',
   'Bom dia!': 'Բարի լույս։',
   'Boa tarde!': 'Բարի օր։',
@@ -71,10 +78,13 @@ const hyStrings = <String, String>{
   'Adicionar pasta': 'Ավելացնել թղթապանակ',
   'Escolhas rápidas': 'Արագ ընտրանի',
   'Misturar tudo': 'Ամբողջը խառը',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Սեղմիր երգի սրտիկը, որ այն այստեղ երևա։',
-  'Toque uma musiquinha e ela aparece aqui.': 'Միացրու մի փոքրիկ երգ, և այն այստեղ կհայտնվի։',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Սեղմիր երգի սրտիկը, որ այն այստեղ երևա։',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Միացրու մի փոքրիկ երգ, և այն այստեղ կհայտնվի։',
   'Suas playlists': 'Քո երգացանկերը',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Ստեղծիր երգացանկեր Գրադարանում կամ յուրաքանչյուր երգի ընտրացանկից։',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Ստեղծիր երգացանկեր Գրադարանում կամ յուրաքանչյուր երգի ընտրացանկից։',
   'O que vamos ouvir hoje?': 'Ի՞նչ լսենք այսօր',
   'Oi, coelhinho': 'Բարև, նապաստակիկ',
   'Adicionar músicas do aparelho': 'Ավելացնել երգեր այս սարքից',
@@ -85,14 +95,18 @@ const hyStrings = <String, String>{
   'Playlists ({n})': 'Երգացանկեր ({n})',
   'Artistas ({n})': 'Արտիստներ ({n})',
   'Nenhum artista ainda': 'Դեռ արտիստներ չկան',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Արտիստի էջում սեղմիր «Հետևել», որ նա այստեղ մնա։',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Արտիստի էջում սեղմիր «Հետևել», որ նա այստեղ մնա։',
   'Nova playlist': 'Նոր երգացանկ',
   'Nenhuma playlist': 'Երգացանկեր չկան',
-  'Crie a primeira e encha de músicas fofas!': 'Ստեղծիր առաջինը և լցրու այն սիրունիկ երգերով։',
+  'Crie a primeira e encha de músicas fofas!':
+      'Ստեղծիր առաջինը և լցրու այն սիրունիկ երգերով։',
   'Nenhuma música ainda': 'Դեռ երգեր չկան',
   'Nenhuma curtida ainda': 'Դեռ հավանածներ չկան',
-  'Toque em "Adicionar músicas" para começar.': 'Սկսելու համար սեղմիր «Ավելացնել երգեր»։',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Սեղմիր երգի փոքրիկ սրտիկը, որ այն այստեղ պահես։',
+  'Toque em "Adicionar músicas" para começar.':
+      'Սկսելու համար սեղմիր «Ավելացնել երգեր»։',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Սեղմիր երգի փոքրիկ սրտիկը, որ այն այստեղ պահես։',
   'Tocar tudo': 'Նվագել բոլորը',
   'Voltar': 'Հետ',
   'Registro': 'Մատյան',
@@ -100,12 +114,14 @@ const hyStrings = <String, String>{
   'Copiar': 'Պատճենել',
   'Copiado!': 'Պատճենվեց։',
   'Limpar': 'Մաքրել',
-  'Nada ainda. Toque uma música e volte aqui.': 'Դեռ ոչինչ։ Միացրու երգ և վերադարձիր այստեղ։',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Դեռ ոչինչ։ Միացրու երգ և վերադարձիր այստեղ։',
   'Procurando a letra…': 'Փնտրում եմ բառերը…',
   'Não consegui buscar a letra agora.': 'Հիմա չկարողացա բառերը ստանալ։',
   '♪  Música instrumental  ♪': '♪  Գործիքային  ♪',
   'Ainda não achei a letra desta música.': 'Այս երգի բառերը դեռ չեմ գտել։',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Խորհուրդ՝ երգի կողքին դիր նույն անունով .lrc ֆայլ։',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Խորհուրդ՝ երգի կողքին դիր նույն անունով .lrc ֆայլ։',
   'Fechar letra': 'Փակել բառերը',
   'Letra: {source}': 'Բառեր՝ {source}',
   'Guardada em "{name}"!': 'Պահվեց «{name}»-ում։',
@@ -135,7 +151,8 @@ const hyStrings = <String, String>{
   'Apagar playlist': 'Ջնջել երգացանկը',
   'Playlist vazinha': 'Դատարկ երգացանկիկ',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Որոնիր Spotify-ում կամ գրադարանում և սեղմիր +՝ այստեղ երգեր ավելացնելու համար։',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Սեղմիր +՝ գրադարանից այստեղ երգեր ավելացնելու համար։',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Սեղմիր +՝ գրադարանից այստեղ երգեր ավելացնելու համար։',
   'Arrastar para mudar a ordem': 'Քաշիր՝ հերթականությունը փոխելու համար',
   '{m} min': '{m} ր',
   '{h} h {m} min': '{h} ժ {m} ր',
@@ -143,7 +160,8 @@ const hyStrings = <String, String>{
   'Sugestões para esta playlist': 'Առաջարկներ այս երգացանկի համար',
   'Outras sugestões': 'Այլ առաջարկներ',
   'Parecidas com o que já está aqui.': 'Նման են նրան, ինչ արդեն այստեղ է։',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Հիմա ոչինչ։ Սեղմիր ↻՝ նորից փորձելու համար։',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Հիմա ոչինչ։ Սեղմիր ↻՝ նորից փորձելու համար։',
   'Tirar da playlist': 'Հանել երգացանկից',
   'Pôr na playlist': 'Ավելացնել երգացանկին',
   'Suas curtidas': 'Քո հավանածները',
@@ -155,10 +173,12 @@ const hyStrings = <String, String>{
   'Pronto': 'Պատրաստ է',
   'Procurar na biblioteca': 'Որոնել գրադարանում',
   'Procurar música ou artista': 'Որոնիր երգ կամ արտիստ',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Spotify-ի որոնումը չպատասխանեց։ Նորից փորձիր։',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Spotify-ի որոնումը չպատասխանեց։ Նորից փորձիր։',
   'Digite o nome de uma música ou artista.': 'Գրիր երգի կամ արտիստի անունը։',
   'Nada encontrado.': 'Ոչինչ չգտնվեց։',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Չհաջողվեց հասնել Spotify-ին։ Ստուգիր ինտերնետը և նորից փորձիր։',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Չհաջողվեց հասնել Spotify-ին։ Ստուգիր ինտերնետը և նորից փորձիր։',
   'Buscar': 'Որոնում',
   'no Spotify e nas suas músicas': 'Spotify-ում և քո երգերում',
   'Um pedacinho da letra…': 'Բառերից մի փոքրիկ կտոր…',
@@ -171,12 +191,14 @@ const hyStrings = <String, String>{
   'Busque na sua biblioteca e no Spotify.': 'Որոնիր գրադարանում և Spotify-ում։',
   'Aparece na letra': 'Գտնվել է բառերում',
   'Nadinha encontrado': 'Ոչինչ չգտնվեց',
-  'Nada com "{q}". Tente outro nome?': '«{q}»-ի համար ոչինչ չկա։ Փորձե՞նք այլ անուն',
+  'Nada com "{q}". Tente outro nome?':
+      '«{q}»-ի համար ոչինչ չկա։ Փորձե՞նք այլ անուն',
   'Ver tudo': 'Տեսնել բոլորը',
   'Digite um pouquinho mais da letra…': 'Գրիր բառերից մի քիչ էլ…',
   'Procurando e conferindo as letras…': 'Փնտրում և ստուգում եմ բառերը…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Այդ բառերը չգտա։ Փորձիր մեկ այլ կտոր կամ այնպես, ինչպես երգվում է երգում։',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Չկարողացա ստուգել բառերը, բայց որոնումը գտավ սրանք՝',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Չկարողացա ստուգել բառերը, բայց որոնումը գտավ սրանք՝',
   'Talvez seja uma destas': 'Գուցե սրանցից մեկն է',
   'Ajustes': 'Կարգավորումներ',
   'temas, idioma e som': 'թեմաներ, լեզու և ձայն',
@@ -195,12 +217,15 @@ const hyStrings = <String, String>{
   'Combina com várias que você ouve': 'Համընկնում է քո լսածներից շատերի հետ',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify-ի երգերը հնչում են միայն Android-ում՝ տեղադրված Spotify հավելվածով։',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Spotify Client ID-ն բացակայում է։ Ավելացրու այն Կարգավորումներում (տես docs/SPOTIFY.md)։',
-  'O app do Spotify não está instalado neste celular.': 'Spotify հավելվածը տեղադրված չէ այս հեռախոսում։',
+  'O app do Spotify não está instalado neste celular.':
+      'Spotify հավելվածը տեղադրված չէ այս հեռախոսում։',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify-ը թույլ չտվեց միանալ։ Բացիր Spotify-ը և մուտք գործիր․ ստուգիր նաև Client ID-ն և որ քո էլ. փոստը լինի Spotify-ի վահանակի «Users» բաժնում (տես docs/SPOTIFY.md)։',
   'Não achei "{title}" no Spotify.': '«{title}»-ը Spotify-ում չգտա։',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify-ը չնվագեց։ Կոնկրետ երգ ընտրելու համար պետք է Spotify Premium։',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify-ը չնվագեց։ Կոնկրետ երգ ընտրելու համար պետք է Spotify Premium։',
   'O login do Spotify foi cancelado.': 'Spotify մուտքը չեղարկվեց։',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify-ը չպատասխանեց։ Նորից փորձիր։',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify-ը չպատասխանեց։ Նորից փորձիր։',
   'Coelhinha dançando': 'Պարող նապաստակիկ',
   'Coelhinha do KawaiiSongs': 'KawaiiSongs-ի նապաստակիկը',
   'Online': 'Առցանց',
@@ -209,13 +234,16 @@ const hyStrings = <String, String>{
   'Curtida ♡': 'Հավանած ♡',
   'Tirada das curtidas': 'Հանվեց հավանածներից',
   'Adicionada à fila!': 'Ավելացվեց հերթին։',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Հանվեց գրադարանից (ֆայլը մնում է իր տեղում)։',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Հանվեց գրադարանից (ֆայլը մնում է իր տեղում)։',
   'Tocar depois': 'Նվագել ավելի ուշ',
   'Tirar desta playlist': 'Հանել այս երգացանկից',
   'Tirar da biblioteca': 'Հանել գրադարանից',
   'Tema: {name}': 'Թեմա՝ {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Փոխել թեման (հիմա՝ {name})։ Պահիր՝ ընտրելու համար',
-  'Trocar tema (clique com o botão direito para escolher)': 'Փոխել թեման (աջ սեղմիր՝ ընտրելու համար)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Փոխել թեման (հիմա՝ {name})։ Պահիր՝ ընտրելու համար',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Փոխել թեման (աջ սեղմիր՝ ընտրելու համար)',
   'Tema': 'Թեմա',
   'Escolha o tema': 'Ընտրիր թեմա',
   'Sonecas fofas': 'Հաճելի նինջեր',
@@ -242,11 +270,13 @@ const hyStrings = <String, String>{
   'Ligado': 'Միացված',
   'Desligado (som original)': 'Անջատված (բնօրինակ ձայն)',
   'Do meu jeito': 'Իմ ձևով',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Քո հեռախոսի շերտերը կհայտնվեն, երբ առաջին երգը հնչի։',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Քո հեռախոսի շերտերը կհայտնվեն, երբ առաջին երգը հնչի։',
   'Abrir letra inteira': 'Բացել ամբողջ բառերը',
   'letrinha · ao vivo': 'բառեր · ուղիղ',
   'letrinha': 'բառեր',
-  'Letra sem tempos · toque para ver inteira': 'Չհամաժամեցված բառեր · սեղմիր՝ բոլորը տեսնելու համար',
+  'Letra sem tempos · toque para ver inteira':
+      'Չհամաժամեցված բառեր · սեղմիր՝ բոլորը տեսնելու համար',
   'Ver artista': 'Տեսնել արտիստին',
   'Melhor resultado': 'Լավագույն արդյունքը',
   'Abrir': 'Բացել',
@@ -265,15 +295,18 @@ const hyStrings = <String, String>{
   'Volume': 'Ձայնի ուժգնություն',
   'Volume {n}%': 'Ձայնը՝ {n}%',
   'tocando agora': 'հիմա հնչում է',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Դեռ ոչինչ չի հնչում։\nԳուցե որոնե՞ս Spotify-ում',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Դեռ ոչինչ չի հնչում։\nԳուցե որոնե՞ս Spotify-ում',
   'A seguir': 'Հաջորդը',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Երգերը հնչում են Spotify հավելվածի միջոցով՝ նրա հաշվով։ Premium-ով՝ առանց գովազդի և ցանկացած երգ։ Spotify Free-ում գործում են նրա կանոնները (գովազդ և խառը)։',
   'Client ID do Spotify': 'Spotify Client ID',
   'do painel do Spotify (veja o guia)': 'Spotify-ի վահանակից (տես ուղեցույցը)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Մեկանգամյա անվճար կարգավորում՝ docs/SPOTIFY.md հավելվածի GitHub-ում։',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Մեկանգամյա անվճար կարգավորում՝ docs/SPOTIFY.md հավելվածի GitHub-ում։',
   'Ver registro (log)': 'Տեսնել մատյանը',
   'Conectado ao Spotify: {name}': 'Միացված է Spotify-ին՝ {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Միացված է Spotify-ին՝ {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Միացված է Spotify-ին՝ {name} ({plan})',
   'Grátis': 'Free',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Այս Spotify հաշիվը Free է․ Spotify-ն ինքն է ընտրում երգերը (խառը)։ Ճիշտ երգը լսելու համար մուտք գործիր Spotify հավելված Premium հաշվով և սեղմիր «Նորից մուտք գործել»։',
   'Entrar com Spotify': 'Մուտք գործել Spotify-ով',
@@ -287,15 +320,18 @@ const hyStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Բրազիլական փոփ',
   'Morango com Leite': 'Ելակով Կաթ',
-  'Rosa pastel, creme e bochechas coradas.': 'Պաստելային վարդագույն, կրեմ և վարդագույն այտեր։',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Պաստելային վարդագույն, կրեմ և վարդագույն այտեր։',
   'Lavanda Sonhadora': 'Երազկոտ Նարդոս',
   'Lilás, azul-bebê e nuvens.': 'Յասամանագույն, բաց կապույտ և ամպեր։',
   'Menta & Pêssego': 'Անանուխ և Դեղձ',
-  'Verde-menta fresquinho com toques de pêssego.': 'Թարմ անանուխի կանաչ՝ դեղձի երանգներով։',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Թարմ անանուխի կանաչ՝ դեղձի երանգներով։',
   'Bolinho de Mel': 'Մեղրով Տորթ',
   'Amarelo-manteiga, mel e pêssego.': 'Կարագի դեղին, մեղր և դեղձ։',
   'Coelhinho da Meia-Noite': 'Կեսգիշերային Նապաստակ',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Մուգ ռեժիմ՝ մանուշակագույն երկինք, աստղիկներ և նեոնային վարդագույն։',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Մուգ ռեժիմ՝ մանուշակագույն երկինք, աստղիկներ և նեոնային վարդագույն։',
   'Normal': 'Սովորական',
   'Grave fofinho': 'Փափուկ բաս',
   'Voz clarinha': 'Հստակ ձայն',
@@ -351,25 +387,32 @@ const hyStrings = <String, String>{
   'sindarin': 'սինդարին',
   'mandaloriano': 'մանդալորերեն',
   'simlish': 'սիմլիշ',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Չկարողացա նվագել «{title}»-ը։ Ստուգիր ինտերնետը և նորից փորձիր։',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Չկարողացա նվագել «{title}»-ը։ Ֆայլը դեռ կա՞',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'Չկարողացա նվագել «{title}»-ը։ Ստուգիր ինտերնետը և նորից փորձիր։',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Չկարողացա նվագել «{title}»-ը։ Ֆայլը դեռ կա՞',
   'Repetir ou seguir?': 'Կրկնե՞լ, թե՞ շարունակել',
   'Seguir com parecidas': 'Շարունակել նման երգերով',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Երբ հերթը վերջանում է, շարունակում է նման երգերով։',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Երբ հերթը վերջանում է, շարունակում է նման երգերով։',
   'Parar no fim': 'Կանգնել վերջում',
   'Toca a fila uma vez e para.': 'Մեկ անգամ նվագում է հերթը և կանգնում։',
   'Repetir a fila': 'Կրկնել հերթը',
-  'Quando a fila acabar, volta para a primeira.': 'Երբ հերթը վերջանում է, վերադառնում է առաջին երգին։',
+  'Quando a fila acabar, volta para a primeira.':
+      'Երբ հերթը վերջանում է, վերադառնում է առաջին երգին։',
   'Repetir esta música': 'Կրկնել այս երգը',
   'A mesma música, de novo e de novo.': 'Նույն երգը՝ նորից ու նորից։',
   'Marshmallow de Unicórnio': 'Միաեղջյուր Մարշմելոու',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Պաստելային ծիածան, ամպիկներ և շատ փայլ։',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Պաստելային ծիածան, ամպիկներ և շատ փայլ։',
   'Céu de Algodão': 'Բամբակե Երկինք',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Բաց կապույտ, փափուկ ամպեր և ամաչկոտ արևիկ։',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Բաց կապույտ, փափուկ ամպեր և ամաչկոտ արևիկ։',
   'Conchinha de Sereia': 'Ջրահարսի Խեցի',
   'Água-marinha, conchinhas e pérolas.': 'Ակվամարին, խեցիկներ և մարգարիտներ։',
   'Algodão-Doce': 'Շաքարավաթ',
-  'Rosa e azul, como no parquinho.': 'Վարդագույն և կապույտ, ինչպես տոնավաճառում։',
+  'Rosa e azul, como no parquinho.':
+      'Վարդագույն և կապույտ, ինչպես տոնավաճառում։',
   'Chuva de Sakura': 'Սակուրայի Անձրև',
   'Pétalas de cerejeira e chá verde.': 'Բալենու թերթիկներ և կանաչ թեյ։',
   'Chocolate Quente': 'Տաք Կակաո',
@@ -377,29 +420,39 @@ const hyStrings = <String, String>{
   'Limonada Rosa': 'Վարդագույն Լիմոնադ',
   'Limão-siciliano com morango.': 'Կիտրոն ելակով։',
   'Galáxia de Bolso': 'Գրպանի Գալակտիկա',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Մուգ ռեժիմ՝ կեսգիշերային կապույտ, մոլորակիկներ և ցիան։',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Մուգ ռեժիմ՝ կեսգիշերային կապույտ, մոլորակիկներ և ցիան։',
   'Matcha Latte': 'Մաչա Լատտե',
-  'Verde matcha, leitinho e doce de feijão.': 'Մաչայի կանաչ, կաթ և քաղցր կարմիր լոբի։',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Մաչայի կանաչ, կաթ և քաղցր կարմիր լոբի։',
   'Morceguinho Fofo': 'Սիրունիկ Չղջիկ',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Մուգ ռեժիմ՝ մանուշակագույն, դդում և շատ սիրունություն։',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Մուգ ռեժիմ՝ մանուշակագույն, դդում և շատ սիրունություն։',
   '{n} temas': '{n} թեմա',
   'Toque para ver os temas': 'Սեղմիր՝ թեմաները տեսնելու համար',
   'Dragãozinho de Fogo': 'Կրակե վիշապիկ',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Մուգ ռեժիմ՝ սև, կրակե կարմիր և ոսկեգույն, փոքրիկ վիշապով։',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Մուգ ռեժիմ՝ սև, կրակե կարմիր և ոսկեգույն, փոքրիկ վիշապով։',
   'Floresta que Brilha': 'Լուսավոր անտառ',
   'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Մուգ ռեժիմ՝ կապույտ կենդանիկներ և բույսեր, որոնք փայլում են մթության մեջ։',
   'Rosa Gótica': 'Գոթական վարդ',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Մուգ ռեժիմ՝ գինեգույն, սև և արծաթ, վարդերով և չղջիկներով։',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Մուգ ռեժիմ՝ գինեգույն, սև և արծաթ, վարդերով և չղջիկներով։',
   'Galáxia Bem Distante': 'Հեռավոր գալակտիկա',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Մուգ ռեժիմ՝ անվերջ տիեզերք, աստղիկներ և նեոնային փայլ։',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Մուգ ռեժիմ՝ անվերջ տիեզերք, աստղիկներ և նեոնային փայլ։',
   'Escola de Magia': 'Կախարդանքի դպրոց',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Մագաղաթ, գինեգույն և ոսկի, բվիկներով և աստղիկներով։',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Մագաղաթ, գինեգույն և ոսկի, բվիկներով և աստղիկներով։',
   'Coelhinha Rebelde': 'Ըմբոստ նապաստակ',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Մոխրագույն յասամանագույն, սև և վարդագույն մանրուքներով։',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Մոխրագույն յասամանագույն, սև և վարդագույն մանրուքներով։',
   'Capuzinho Rosa': 'Վարդագույն գլխարկիկ',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Սպիտակ և վարդագույն, գլխարկով նապաստակով և ծաղկիկով։',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Սպիտակ և վարդագույն, գլխարկով նապաստակով և ծաղկիկով։',
   'Sapinho do Lago': 'Լճակի գորտիկ',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Գորտի կանաչ, սպիտակ և լճակի կապույտ, վարդագույն այտերով գորտիկով։',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Գորտի կանաչ, սպիտակ և լճակի կապույտ, վարդագույն այտերով գորտիկով։',
   'Ver álbum': 'Տեսնել ալբոմը',
   'Não achei o álbum desta música.': 'Այս երգի ալբոմը չգտա։',
 };

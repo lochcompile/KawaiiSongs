@@ -5,7 +5,8 @@ const enStrings = <String, String>{
   '{n} músicas': '{n} songs',
   '1 música': '1 song',
   'Ops!': 'Oops!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Couldn\'t open it right now. Check your internet and try again.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Couldn\'t open it right now. Check your internet and try again.',
   'Tentar de novo': 'Try again',
   'Populares': 'Popular',
   'Ver menos': 'See less',
@@ -13,14 +14,16 @@ const enStrings = <String, String>{
   'Discografia': 'Discography',
   'Aparece em': 'Appears on',
   'Nada por aqui': 'Nothing here',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify didn\'t show any songs on this page.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify didn\'t show any songs on this page.',
   'Álbuns': 'Albums',
   'Singles e EPs': 'Singles and EPs',
   'Coletâneas': 'Compilations',
   '{n} seguidores': '{n} followers',
   'Seguindo': 'Following',
   'Seguir': 'Follow',
-  'Seguindo {name}! Fica na Biblioteca.': 'Following {name}! Find them in your Library.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Following {name}! Find them in your Library.',
   'Misturar': 'Shuffle',
   'Tocar': 'Play',
   'Músicas que você curtiu': 'Songs you\'ve liked',
@@ -36,13 +39,16 @@ const enStrings = <String, String>{
   'Feito pra você': 'Made for you',
   'Tocar mix': 'Play mix',
   'Procurando músicas com a sua cara…': 'Finding songs that feel like you…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'No suggestions yet. Listen to a few more songs and tap refresh.',
-  'Entendido! Vou sugerir menos assim.': 'Got it! I\'ll suggest fewer like this.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'No suggestions yet. Listen to a few more songs and tap refresh.',
+  'Entendido! Vou sugerir menos assim.':
+      'Got it! I\'ll suggest fewer like this.',
   'Ouvidas recentemente': 'Recently played',
   'tocou 1 vez': 'played once',
   'tocou {n} vezes': 'played {n} times',
   'Suas buscas': 'Your searches',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Your history and taste stay on this device only.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Your history and taste stay on this device only.',
   'Apagar histórico': 'Clear history',
   'Apagar histórico?': 'Clear history?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Discover forgets what you played and searched. Likes and playlists stay.',
@@ -54,7 +60,8 @@ const enStrings = <String, String>{
   'seu gosto': 'your taste',
   'Artistas que você mais ouve': 'Artists you play the most',
   'Você procura muito': 'You search a lot for',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Keep listening and I\'ll keep learning ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Keep listening and I\'ll keep learning ♡',
   'Boa madrugada!': 'Up late?',
   'Bom dia!': 'Good morning!',
   'Boa tarde!': 'Good afternoon!',
@@ -71,10 +78,13 @@ const enStrings = <String, String>{
   'Adicionar pasta': 'Add folder',
   'Escolhas rápidas': 'Quick picks',
   'Misturar tudo': 'Shuffle all',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Tap a song\'s heart to see it here.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Play a little song and it shows up here.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Tap a song\'s heart to see it here.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Play a little song and it shows up here.',
   'Suas playlists': 'Your playlists',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Create playlists in the Library or from each song\'s menu.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Create playlists in the Library or from each song\'s menu.',
   'O que vamos ouvir hoje?': 'What shall we listen to today?',
   'Oi, coelhinho': 'Hi, little bunny',
   'Adicionar músicas do aparelho': 'Add songs from this device',
@@ -85,14 +95,17 @@ const enStrings = <String, String>{
   'Playlists ({n})': 'Playlists ({n})',
   'Artistas ({n})': 'Artists ({n})',
   'Nenhum artista ainda': 'No artists yet',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'On an artist\'s page, tap Follow to keep them here.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'On an artist\'s page, tap Follow to keep them here.',
   'Nova playlist': 'New playlist',
   'Nenhuma playlist': 'No playlists',
-  'Crie a primeira e encha de músicas fofas!': 'Create the first one and fill it with cute songs!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Create the first one and fill it with cute songs!',
   'Nenhuma música ainda': 'No songs yet',
   'Nenhuma curtida ainda': 'No likes yet',
   'Toque em "Adicionar músicas" para começar.': 'Tap "Add songs" to start.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Tap a song\'s little heart to keep it here.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Tap a song\'s little heart to keep it here.',
   'Tocar tudo': 'Play all',
   'Voltar': 'Back',
   'Registro': 'Log',
@@ -100,12 +113,15 @@ const enStrings = <String, String>{
   'Copiar': 'Copy',
   'Copiado!': 'Copied!',
   'Limpar': 'Clear',
-  'Nada ainda. Toque uma música e volte aqui.': 'Nothing yet. Play a song and come back here.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Nothing yet. Play a song and come back here.',
   'Procurando a letra…': 'Looking for the lyrics…',
   'Não consegui buscar a letra agora.': 'I couldn\'t get the lyrics right now.',
   '♪  Música instrumental  ♪': '♪  Instrumental  ♪',
-  'Ainda não achei a letra desta música.': 'I haven\'t found the lyrics for this song yet.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Tip: put a .lrc file with the same name next to the song.',
+  'Ainda não achei a letra desta música.':
+      'I haven\'t found the lyrics for this song yet.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Tip: put a .lrc file with the same name next to the song.',
   'Fechar letra': 'Close lyrics',
   'Letra: {source}': 'Lyrics: {source}',
   'Guardada em "{name}"!': 'Saved to "{name}"!',
@@ -134,8 +150,10 @@ const enStrings = <String, String>{
   'Renomear playlist': 'Rename playlist',
   'Apagar playlist': 'Delete playlist',
   'Playlist vazinha': 'Empty little playlist',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Search Spotify or your library and tap + to add songs here.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Tap + to add songs from your library here.',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Search Spotify or your library and tap + to add songs here.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Tap + to add songs from your library here.',
   'Arrastar para mudar a ordem': 'Drag to reorder',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} h {m} min',
@@ -143,7 +161,8 @@ const enStrings = <String, String>{
   'Sugestões para esta playlist': 'Suggestions for this playlist',
   'Outras sugestões': 'Other suggestions',
   'Parecidas com o que já está aqui.': 'Similar to what\'s already here.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Nothing right now. Tap ↻ to try again.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Nothing right now. Tap ↻ to try again.',
   'Tirar da playlist': 'Remove from playlist',
   'Pôr na playlist': 'Add to playlist',
   'Suas curtidas': 'Your likes',
@@ -155,10 +174,13 @@ const enStrings = <String, String>{
   'Pronto': 'Done',
   'Procurar na biblioteca': 'Search your library',
   'Procurar música ou artista': 'Search a song or artist',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Spotify search didn\'t respond. Try again.',
-  'Digite o nome de uma música ou artista.': 'Type the name of a song or artist.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Spotify search didn\'t respond. Try again.',
+  'Digite o nome de uma música ou artista.':
+      'Type the name of a song or artist.',
   'Nada encontrado.': 'Nothing found.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Couldn\'t reach Spotify. Check your internet and try again.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Couldn\'t reach Spotify. Check your internet and try again.',
   'Buscar': 'Search',
   'no Spotify e nas suas músicas': 'on Spotify and in your songs',
   'Um pedacinho da letra…': 'A little piece of the lyrics…',
@@ -176,7 +198,8 @@ const enStrings = <String, String>{
   'Digite um pouquinho mais da letra…': 'Type a little more of the lyrics…',
   'Procurando e conferindo as letras…': 'Searching and checking the lyrics…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'I couldn\'t find those lyrics. Try another bit, or the way the song sings it.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Couldn\'t check the lyrics, but the search found these:',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Couldn\'t check the lyrics, but the search found these:',
   'Talvez seja uma destas': 'Maybe it\'s one of these',
   'Ajustes': 'Settings',
   'temas, idioma e som': 'themes, language and sound',
@@ -193,14 +216,18 @@ const enStrings = <String, String>{
   'Porque você curte {artist}': 'Because you like {artist}',
   'Parecida com a sua busca "{q}"': 'Like your search "{q}"',
   'Combina com várias que você ouve': 'Goes with lots of what you play',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify songs only play on Android, with the Spotify app installed.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Spotify songs only play on Android, with the Spotify app installed.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'The Spotify Client ID is missing. Add it in Settings (see docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'The Spotify app is not installed on this phone.',
+  'O app do Spotify não está instalado neste celular.':
+      'The Spotify app is not installed on this phone.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify did not allow the connection. Open Spotify and sign in; also check the Client ID and that your e-mail is in "Users" on the Spotify dashboard (see docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'I couldn\'t find "{title}" on Spotify.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify did not play. Choosing a specific song needs Spotify Premium.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify did not play. Choosing a specific song needs Spotify Premium.',
   'O login do Spotify foi cancelado.': 'The Spotify login was cancelled.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify did not answer. Try again.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify did not answer. Try again.',
   'Coelhinha dançando': 'Dancing bunny',
   'Coelhinha do KawaiiSongs': 'KawaiiSongs bunny',
   'Online': 'Online',
@@ -209,13 +236,16 @@ const enStrings = <String, String>{
   'Curtida ♡': 'Liked ♡',
   'Tirada das curtidas': 'Removed from likes',
   'Adicionada à fila!': 'Added to queue!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Removed from library (the file stays where it is).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Removed from library (the file stays where it is).',
   'Tocar depois': 'Play later',
   'Tirar desta playlist': 'Remove from this playlist',
   'Tirar da biblioteca': 'Remove from library',
   'Tema: {name}': 'Theme: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Change theme (now: {name}). Hold to choose',
-  'Trocar tema (clique com o botão direito para escolher)': 'Change theme (right-click to choose)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Change theme (now: {name}). Hold to choose',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Change theme (right-click to choose)',
   'Tema': 'Theme',
   'Escolha o tema': 'Choose a theme',
   'Sonecas fofas': 'Cozy naps',
@@ -224,7 +254,8 @@ const enStrings = <String, String>{
   'Estudando': 'Studying',
   'Favoritas da semana': 'Weekly faves',
   'Dê um nome para a playlist.': 'Give the playlist a name.',
-  'Já existe uma playlist com esse nome.': 'There\'s already a playlist with that name.',
+  'Já existe uma playlist com esse nome.':
+      'There\'s already a playlist with that name.',
   'Ex.: Sonecas fofas': 'E.g.: Cozy naps',
   'Ideias:': 'Ideas:',
   'Criar': 'Create',
@@ -237,16 +268,19 @@ const enStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} new songs arrived!',
   'Ops! Não consegui importar: {error}': 'Oops! I couldn\'t import: {error}',
   'equalizador': 'equalizer',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'This phone didn\'t allow the equalizer. Music keeps playing normally.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'This phone didn\'t allow the equalizer. Music keeps playing normally.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'For now the equalizer works on Android. On Windows, you can use the system one (Settings → Sound).',
   'Ligado': 'On',
   'Desligado (som original)': 'Off (original sound)',
   'Do meu jeito': 'My way',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Your phone\'s bands show up once the first song plays.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Your phone\'s bands show up once the first song plays.',
   'Abrir letra inteira': 'Open full lyrics',
   'letrinha · ao vivo': 'lyrics · live',
   'letrinha': 'lyrics',
-  'Letra sem tempos · toque para ver inteira': 'Unsynced lyrics · tap to see all',
+  'Letra sem tempos · toque para ver inteira':
+      'Unsynced lyrics · tap to see all',
   'Ver artista': 'See artist',
   'Melhor resultado': 'Top result',
   'Abrir': 'Open',
@@ -265,15 +299,19 @@ const enStrings = <String, String>{
   'Volume': 'Volume',
   'Volume {n}%': 'Volume {n}%',
   'tocando agora': 'now playing',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Nothing playing yet.\nHow about searching Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Nothing playing yet.\nHow about searching Spotify?',
   'A seguir': 'Up next',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Songs play through the Spotify app, with its account. With Premium: no ads and any song. On Spotify Free its rules apply (ads and shuffle).',
   'Client ID do Spotify': 'Spotify Client ID',
-  'do painel do Spotify (veja o guia)': 'from the Spotify dashboard (see the guide)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'One-time free setup: docs/SPOTIFY.md on the app\'s GitHub.',
+  'do painel do Spotify (veja o guia)':
+      'from the Spotify dashboard (see the guide)',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'One-time free setup: docs/SPOTIFY.md on the app\'s GitHub.',
   'Ver registro (log)': 'View log',
   'Conectado ao Spotify: {name}': 'Connected to Spotify: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Connected to Spotify: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Connected to Spotify: {name} ({plan})',
   'Grátis': 'Free',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'This Spotify account is Free: Spotify picks the songs (shuffle mode). To play the right song, sign in to the Spotify app with the Premium account and tap Sign in again.',
   'Entrar com Spotify': 'Sign in with Spotify',
@@ -287,15 +325,18 @@ const enStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Brazilian pop',
   'Morango com Leite': 'Strawberry Milk',
-  'Rosa pastel, creme e bochechas coradas.': 'Pastel pink, cream and rosy cheeks.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Pastel pink, cream and rosy cheeks.',
   'Lavanda Sonhadora': 'Dreamy Lavender',
   'Lilás, azul-bebê e nuvens.': 'Lilac, baby blue and clouds.',
   'Menta & Pêssego': 'Mint & Peach',
-  'Verde-menta fresquinho com toques de pêssego.': 'Fresh mint green with touches of peach.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Fresh mint green with touches of peach.',
   'Bolinho de Mel': 'Honey Cake',
   'Amarelo-manteiga, mel e pêssego.': 'Butter yellow, honey and peach.',
   'Coelhinho da Meia-Noite': 'Midnight Bunny',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Dark mode: purple sky, little stars and neon pink.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Dark mode: purple sky, little stars and neon pink.',
   'Normal': 'Normal',
   'Grave fofinho': 'Fluffy bass',
   'Voz clarinha': 'Clear vocals',
@@ -351,23 +392,30 @@ const enStrings = <String, String>{
   'sindarin': 'Sindarin (Elvish)',
   'mandaloriano': 'Mandalorian (Mando\'a)',
   'simlish': 'Simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'I couldn\'t play "{title}". Check your internet and try again.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'I couldn\'t play "{title}". Does the file still exist?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'I couldn\'t play "{title}". Check your internet and try again.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'I couldn\'t play "{title}". Does the file still exist?',
   'Repetir ou seguir?': 'Repeat or keep going?',
   'Seguir com parecidas': 'Keep going with similar songs',
-  'Quando a fila acabar, continua com músicas parecidas.': 'When the queue ends, it keeps going with similar songs.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'When the queue ends, it keeps going with similar songs.',
   'Parar no fim': 'Stop at the end',
   'Toca a fila uma vez e para.': 'Plays the queue once and stops.',
   'Repetir a fila': 'Repeat the queue',
-  'Quando a fila acabar, volta para a primeira.': 'When the queue ends, it goes back to the first song.',
+  'Quando a fila acabar, volta para a primeira.':
+      'When the queue ends, it goes back to the first song.',
   'Repetir esta música': 'Repeat this song',
   'A mesma música, de novo e de novo.': 'The same song, again and again.',
   'Marshmallow de Unicórnio': 'Unicorn Marshmallow',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Pastel rainbow, little clouds and lots of sparkle.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastel rainbow, little clouds and lots of sparkle.',
   'Céu de Algodão': 'Cotton Sky',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Baby blue, fluffy clouds and a shy little sun.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Baby blue, fluffy clouds and a shy little sun.',
   'Conchinha de Sereia': 'Mermaid Seashell',
-  'Água-marinha, conchinhas e pérolas.': 'Aquamarine, little shells and pearls.',
+  'Água-marinha, conchinhas e pérolas.':
+      'Aquamarine, little shells and pearls.',
   'Algodão-Doce': 'Cotton Candy',
   'Rosa e azul, como no parquinho.': 'Pink and blue, like at the fair.',
   'Chuva de Sakura': 'Sakura Shower',
@@ -377,29 +425,40 @@ const enStrings = <String, String>{
   'Limonada Rosa': 'Pink Lemonade',
   'Limão-siciliano com morango.': 'Lemon with strawberry.',
   'Galáxia de Bolso': 'Pocket Galaxy',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Dark mode: midnight blue, little planets and cyan.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Dark mode: midnight blue, little planets and cyan.',
   'Matcha Latte': 'Matcha Latte',
-  'Verde matcha, leitinho e doce de feijão.': 'Matcha green, milk and sweet red bean.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matcha green, milk and sweet red bean.',
   'Morceguinho Fofo': 'Cute Little Bat',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Dark mode: purple, pumpkin and lots of cuteness.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Dark mode: purple, pumpkin and lots of cuteness.',
   '{n} temas': '{n} themes',
   'Toque para ver os temas': 'Tap to see the themes',
   'Dragãozinho de Fogo': 'Little Fire Dragon',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Dark mode: black, fire red and gold, with a little dragon.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Dark mode: black, fire red and gold, with a little dragon.',
   'Floresta que Brilha': 'Glowing Forest',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Dark mode: blue critters and little plants that glow in the dark.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Dark mode: blue critters and little plants that glow in the dark.',
   'Rosa Gótica': 'Gothic Rose',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Dark mode: wine, black and silver, with roses and little bats.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Dark mode: wine, black and silver, with roses and little bats.',
   'Galáxia Bem Distante': 'A Galaxy Far Away',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Dark mode: endless space, little stars and neon glow.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Dark mode: endless space, little stars and neon glow.',
   'Escola de Magia': 'School of Magic',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Parchment, wine and gold, with little owls and stars.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Parchment, wine and gold, with little owls and stars.',
   'Coelhinha Rebelde': 'Rebel Bunny',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Grayish lilac, with black and pink touches.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Grayish lilac, with black and pink touches.',
   'Capuzinho Rosa': 'Little Pink Hood',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'White and pink, with a hooded bunny and a little flower.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'White and pink, with a hooded bunny and a little flower.',
   'Sapinho do Lago': 'Pond Froggy',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Froggy green, white and pond blue, with a rosy-cheeked frog.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Froggy green, white and pond blue, with a rosy-cheeked frog.',
   'Ver álbum': 'See album',
   'Não achei o álbum desta música.': 'I couldn\'t find this song\'s album.',
 };

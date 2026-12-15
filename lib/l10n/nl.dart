@@ -5,7 +5,8 @@ const nlStrings = <String, String>{
   '{n} músicas': '{n} nummers',
   '1 música': '1 nummer',
   'Ops!': 'Oeps!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Kon het nu niet openen. Controleer je internet en probeer het opnieuw.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Kon het nu niet openen. Controleer je internet en probeer het opnieuw.',
   'Tentar de novo': 'Opnieuw proberen',
   'Populares': 'Populair',
   'Ver menos': 'Minder tonen',
@@ -13,14 +14,16 @@ const nlStrings = <String, String>{
   'Discografia': 'Discografie',
   'Aparece em': 'Komt voor op',
   'Nada por aqui': 'Niets te zien',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify liet geen nummers zien op deze pagina.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify liet geen nummers zien op deze pagina.',
   'Álbuns': 'Albums',
   'Singles e EPs': 'Singles en EP\'s',
   'Coletâneas': 'Compilaties',
   '{n} seguidores': '{n} volgers',
   'Seguindo': 'Volgend',
   'Seguir': 'Volgen',
-  'Seguindo {name}! Fica na Biblioteca.': 'Je volgt {name}! Staat in je Bibliotheek.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Je volgt {name}! Staat in je Bibliotheek.',
   'Misturar': 'Shuffle',
   'Tocar': 'Afspelen',
   'Músicas que você curtiu': 'Nummers die je leuk vond',
@@ -35,14 +38,18 @@ const nlStrings = <String, String>{
   'Novas sugestões': 'Nieuwe suggesties',
   'Feito pra você': 'Speciaal voor jou',
   'Tocar mix': 'Mix afspelen',
-  'Procurando músicas com a sua cara…': 'Op zoek naar nummers die bij je passen…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Nog geen suggesties. Luister nog een paar nummers en tik op vernieuwen.',
-  'Entendido! Vou sugerir menos assim.': 'Begrepen! Ik stel er minder zoals deze voor.',
+  'Procurando músicas com a sua cara…':
+      'Op zoek naar nummers die bij je passen…',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Nog geen suggesties. Luister nog een paar nummers en tik op vernieuwen.',
+  'Entendido! Vou sugerir menos assim.':
+      'Begrepen! Ik stel er minder zoals deze voor.',
   'Ouvidas recentemente': 'Onlangs beluisterd',
   'tocou 1 vez': '1 keer gespeeld',
   'tocou {n} vezes': '{n} keer gespeeld',
   'Suas buscas': 'Jouw zoekopdrachten',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Je geschiedenis en smaak blijven alleen op dit apparaat.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Je geschiedenis en smaak blijven alleen op dit apparaat.',
   'Apagar histórico': 'Geschiedenis wissen',
   'Apagar histórico?': 'Geschiedenis wissen?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Ontdekken vergeet wat je hebt geluisterd en gezocht. Likes en playlists blijven.',
@@ -54,7 +61,8 @@ const nlStrings = <String, String>{
   'seu gosto': 'jouw smaak',
   'Artistas que você mais ouve': 'Artiesten die je het meest luistert',
   'Você procura muito': 'Je zoekt vaak naar',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Blijf luisteren, ik leer ondertussen ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Blijf luisteren, ik leer ondertussen ♡',
   'Boa madrugada!': 'Nog wakker?',
   'Bom dia!': 'Goedemorgen!',
   'Boa tarde!': 'Goedemiddag!',
@@ -71,10 +79,13 @@ const nlStrings = <String, String>{
   'Adicionar pasta': 'Map toevoegen',
   'Escolhas rápidas': 'Snelle keuzes',
   'Misturar tudo': 'Alles shuffelen',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Tik op het hartje van een nummer om het hier te zien.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Speel een liedje en het verschijnt hier.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Tik op het hartje van een nummer om het hier te zien.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Speel een liedje en het verschijnt hier.',
   'Suas playlists': 'Jouw playlists',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Maak playlists in de Bibliotheek of via het menu van elk nummer.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Maak playlists in de Bibliotheek of via het menu van elk nummer.',
   'O que vamos ouvir hoje?': 'Wat gaan we vandaag luisteren?',
   'Oi, coelhinho': 'Hoi, konijntje',
   'Adicionar músicas do aparelho': 'Nummers van dit apparaat toevoegen',
@@ -85,14 +96,18 @@ const nlStrings = <String, String>{
   'Playlists ({n})': 'Playlists ({n})',
   'Artistas ({n})': 'Artiesten ({n})',
   'Nenhum artista ainda': 'Nog geen artiesten',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Tik op de pagina van een artiest op Volgen om hem hier te bewaren.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Tik op de pagina van een artiest op Volgen om hem hier te bewaren.',
   'Nova playlist': 'Nieuwe playlist',
   'Nenhuma playlist': 'Geen playlists',
-  'Crie a primeira e encha de músicas fofas!': 'Maak de eerste en vul hem met schattige nummers!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Maak de eerste en vul hem met schattige nummers!',
   'Nenhuma música ainda': 'Nog geen nummers',
   'Nenhuma curtida ainda': 'Nog geen likes',
-  'Toque em "Adicionar músicas" para começar.': 'Tik op "Nummers toevoegen" om te beginnen.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Tik op het hartje van een nummer om het hier te bewaren.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Tik op "Nummers toevoegen" om te beginnen.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Tik op het hartje van een nummer om het hier te bewaren.',
   'Tocar tudo': 'Alles afspelen',
   'Voltar': 'Terug',
   'Registro': 'Logboek',
@@ -100,12 +115,15 @@ const nlStrings = <String, String>{
   'Copiar': 'Kopiëren',
   'Copiado!': 'Gekopieerd!',
   'Limpar': 'Wissen',
-  'Nada ainda. Toque uma música e volte aqui.': 'Nog niets. Speel een nummer en kom hier terug.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Nog niets. Speel een nummer en kom hier terug.',
   'Procurando a letra…': 'Songtekst zoeken…',
   'Não consegui buscar a letra agora.': 'Kon de songtekst nu niet ophalen.',
   '♪  Música instrumental  ♪': '♪  Instrumentaal  ♪',
-  'Ainda não achei a letra desta música.': 'Ik heb de tekst van dit nummer nog niet gevonden.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Tip: zet een .lrc-bestand met dezelfde naam naast het nummer.',
+  'Ainda não achei a letra desta música.':
+      'Ik heb de tekst van dit nummer nog niet gevonden.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Tip: zet een .lrc-bestand met dezelfde naam naast het nummer.',
   'Fechar letra': 'Songtekst sluiten',
   'Letra: {source}': 'Songtekst: {source}',
   'Guardada em "{name}"!': 'Bewaard in "{name}"!',
@@ -128,14 +146,16 @@ const nlStrings = <String, String>{
   'Timer de soneca': 'Slaaptimer',
   'Pôr numa playlist': 'Aan playlist toevoegen',
   'Apagar "{name}"?': '"{name}" verwijderen?',
-  'As músicas continuam na sua biblioteca.': 'De nummers blijven in je bibliotheek.',
+  'As músicas continuam na sua biblioteca.':
+      'De nummers blijven in je bibliotheek.',
   'Tirada de "{name}".': 'Uit "{name}" gehaald.',
   'Desfazer': 'Ongedaan maken',
   'Renomear playlist': 'Playlist hernoemen',
   'Apagar playlist': 'Playlist verwijderen',
   'Playlist vazinha': 'Leeg playlistje',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Zoek nummers op Spotify of in je bibliotheek en tik op + om ze hier te zetten.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Tik op + om nummers uit je bibliotheek hier te zetten.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Tik op + om nummers uit je bibliotheek hier te zetten.',
   'Arrastar para mudar a ordem': 'Sleep om de volgorde te veranderen',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} u {m} min',
@@ -143,7 +163,8 @@ const nlStrings = <String, String>{
   'Sugestões para esta playlist': 'Suggesties voor deze playlist',
   'Outras sugestões': 'Andere suggesties',
   'Parecidas com o que já está aqui.': 'Lijkt op wat er al in staat.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Nu even niets. Tik op ↻ om het opnieuw te proberen.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Nu even niets. Tik op ↻ om het opnieuw te proberen.',
   'Tirar da playlist': 'Uit de playlist halen',
   'Pôr na playlist': 'In de playlist zetten',
   'Suas curtidas': 'Jouw likes',
@@ -155,8 +176,10 @@ const nlStrings = <String, String>{
   'Pronto': 'Klaar',
   'Procurar na biblioteca': 'Zoeken in bibliotheek',
   'Procurar música ou artista': 'Zoek een nummer of artiest',
-  'A busca no Spotify não respondeu. Tente de novo.': 'De zoekfunctie van Spotify reageerde niet. Probeer het opnieuw.',
-  'Digite o nome de uma música ou artista.': 'Typ de naam van een nummer of artiest.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'De zoekfunctie van Spotify reageerde niet. Probeer het opnieuw.',
+  'Digite o nome de uma música ou artista.':
+      'Typ de naam van een nummer of artiest.',
   'Nada encontrado.': 'Niets gevonden.',
   'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Kon Spotify niet bereiken. Controleer je internet en probeer het opnieuw.',
   'Buscar': 'Zoeken',
@@ -168,15 +191,18 @@ const nlStrings = <String, String>{
   'Buscas recentes': 'Recente zoekopdrachten',
   'Ideias': 'Ideeën',
   'O que vamos ouvir?': 'Wat gaan we luisteren?',
-  'Busque na sua biblioteca e no Spotify.': 'Zoek in je bibliotheek en op Spotify.',
+  'Busque na sua biblioteca e no Spotify.':
+      'Zoek in je bibliotheek en op Spotify.',
   'Aparece na letra': 'Staat in de tekst',
   'Nadinha encontrado': 'Helemaal niets gevonden',
-  'Nada com "{q}". Tente outro nome?': 'Niets voor "{q}". Een andere naam proberen?',
+  'Nada com "{q}". Tente outro nome?':
+      'Niets voor "{q}". Een andere naam proberen?',
   'Ver tudo': 'Alles bekijken',
   'Digite um pouquinho mais da letra…': 'Typ nog een stukje meer van de tekst…',
   'Procurando e conferindo as letras…': 'Zoeken en teksten controleren…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Ik vond die tekst niet. Probeer een ander stuk, of zoals het nummer het zingt.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Kon de teksten niet controleren, maar de zoekopdracht vond deze:',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Kon de teksten niet controleren, maar de zoekopdracht vond deze:',
   'Talvez seja uma destas': 'Misschien is het een van deze',
   'Ajustes': 'Instellingen',
   'temas, idioma e som': 'thema\'s, taal en geluid',
@@ -195,12 +221,15 @@ const nlStrings = <String, String>{
   'Combina com várias que você ouve': 'Past bij veel van wat je luistert',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify-nummers spelen alleen op Android, met de Spotify-app geïnstalleerd.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'De Spotify Client ID ontbreekt. Zet hem in Instellingen (zie docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'De Spotify-app is niet geïnstalleerd op deze telefoon.',
+  'O app do Spotify não está instalado neste celular.':
+      'De Spotify-app is niet geïnstalleerd op deze telefoon.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify liet geen verbinding toe. Open Spotify en log in; controleer ook de Client ID en of je e-mail bij "Users" staat in het Spotify-dashboard (zie docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Ik vond "{title}" niet op Spotify.',
   'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify speelde niet af. Om het nummer te kiezen heb je Spotify Premium nodig.',
-  'O login do Spotify foi cancelado.': 'Het inloggen bij Spotify is geannuleerd.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify reageerde niet. Probeer het opnieuw.',
+  'O login do Spotify foi cancelado.':
+      'Het inloggen bij Spotify is geannuleerd.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify reageerde niet. Probeer het opnieuw.',
   'Coelhinha dançando': 'Dansend konijntje',
   'Coelhinha do KawaiiSongs': 'KawaiiSongs-konijntje',
   'Online': 'Online',
@@ -209,13 +238,16 @@ const nlStrings = <String, String>{
   'Curtida ♡': 'Leuk gevonden ♡',
   'Tirada das curtidas': 'Uit je likes gehaald',
   'Adicionada à fila!': 'Aan de wachtrij toegevoegd!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Uit de bibliotheek gehaald (het bestand blijft waar het is).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Uit de bibliotheek gehaald (het bestand blijft waar het is).',
   'Tocar depois': 'Hierna afspelen',
   'Tirar desta playlist': 'Uit deze playlist halen',
   'Tirar da biblioteca': 'Uit de bibliotheek halen',
   'Tema: {name}': 'Thema: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Thema wisselen (nu: {name}). Houd ingedrukt om te kiezen',
-  'Trocar tema (clique com o botão direito para escolher)': 'Thema wisselen (rechtsklik om te kiezen)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Thema wisselen (nu: {name}). Houd ingedrukt om te kiezen',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Thema wisselen (rechtsklik om te kiezen)',
   'Tema': 'Thema',
   'Escolha o tema': 'Kies een thema',
   'Sonecas fofas': 'Knusse dutjes',
@@ -224,7 +256,8 @@ const nlStrings = <String, String>{
   'Estudando': 'Studeren',
   'Favoritas da semana': 'Favorieten van de week',
   'Dê um nome para a playlist.': 'Geef de playlist een naam.',
-  'Já existe uma playlist com esse nome.': 'Er is al een playlist met die naam.',
+  'Já existe uma playlist com esse nome.':
+      'Er is al een playlist met die naam.',
   'Ex.: Sonecas fofas': 'Bijv.: Knusse dutjes',
   'Ideias:': 'Ideeën:',
   'Criar': 'Maken',
@@ -237,16 +270,19 @@ const nlStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} nieuwe nummers zijn er!',
   'Ops! Não consegui importar: {error}': 'Oeps! Importeren lukte niet: {error}',
   'equalizador': 'equalizer',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Deze telefoon liet de equalizer niet toe. De muziek speelt gewoon door.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Deze telefoon liet de equalizer niet toe. De muziek speelt gewoon door.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Voorlopig werkt de equalizer op Android. Op Windows kun je die van het systeem gebruiken (Instellingen → Geluid).',
   'Ligado': 'Aan',
   'Desligado (som original)': 'Uit (origineel geluid)',
   'Do meu jeito': 'Op mijn manier',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'De banden van je telefoon verschijnen zodra het eerste nummer speelt.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'De banden van je telefoon verschijnen zodra het eerste nummer speelt.',
   'Abrir letra inteira': 'Hele tekst openen',
   'letrinha · ao vivo': 'tekstje · live',
   'letrinha': 'tekstje',
-  'Letra sem tempos · toque para ver inteira': 'Tekst zonder tijden · tik om alles te zien',
+  'Letra sem tempos · toque para ver inteira':
+      'Tekst zonder tijden · tik om alles te zien',
   'Ver artista': 'Artiest bekijken',
   'Melhor resultado': 'Beste resultaat',
   'Abrir': 'Openen',
@@ -265,15 +301,19 @@ const nlStrings = <String, String>{
   'Volume': 'Volume',
   'Volume {n}%': 'Volume {n}%',
   'tocando agora': 'speelt nu',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Er speelt nog niets.\nZoek je iets op Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Er speelt nog niets.\nZoek je iets op Spotify?',
   'A seguir': 'Hierna',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'De nummers spelen via de Spotify-app, met dat account. Met Premium: geen reclame en elk nummer. Bij Spotify Free gelden de regels daarvan (reclame en shufflemodus).',
   'Client ID do Spotify': 'Spotify Client ID',
-  'do painel do Spotify (veja o guia)': 'uit het Spotify-dashboard (zie de handleiding)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Eenmalig en gratis instellen: docs/SPOTIFY.md op de GitHub van de app.',
+  'do painel do Spotify (veja o guia)':
+      'uit het Spotify-dashboard (zie de handleiding)',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Eenmalig en gratis instellen: docs/SPOTIFY.md op de GitHub van de app.',
   'Ver registro (log)': 'Logboek bekijken (log)',
   'Conectado ao Spotify: {name}': 'Verbonden met Spotify: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Verbonden met Spotify: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Verbonden met Spotify: {name} ({plan})',
   'Grátis': 'Gratis',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Dit Spotify-account is Free: Spotify kiest de nummers (shufflemodus). Om het juiste nummer te spelen, log in de Spotify-app in met het Premium-account en tik op Opnieuw inloggen.',
   'Entrar com Spotify': 'Inloggen met Spotify',
@@ -287,15 +327,18 @@ const nlStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Braziliaanse pop',
   'Morango com Leite': 'Aardbeienmelk',
-  'Rosa pastel, creme e bochechas coradas.': 'Pastelroze, crème en blozende wangen.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Pastelroze, crème en blozende wangen.',
   'Lavanda Sonhadora': 'Dromerige Lavendel',
   'Lilás, azul-bebê e nuvens.': 'Lila, babyblauw en wolken.',
   'Menta & Pêssego': 'Munt & Perzik',
-  'Verde-menta fresquinho com toques de pêssego.': 'Fris muntgroen met een vleugje perzik.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Fris muntgroen met een vleugje perzik.',
   'Bolinho de Mel': 'Honingcakeje',
   'Amarelo-manteiga, mel e pêssego.': 'Botergeel, honing en perzik.',
   'Coelhinho da Meia-Noite': 'Middernachtkonijntje',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Donkere modus: paarse lucht, sterretjes en neonroze.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Donkere modus: paarse lucht, sterretjes en neonroze.',
   'Normal': 'Normaal',
   'Grave fofinho': 'Zachte bas',
   'Voz clarinha': 'Heldere stem',
@@ -352,20 +395,25 @@ const nlStrings = <String, String>{
   'mandaloriano': 'Mandaloriaans',
   'simlish': 'Simlish',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Kon "{title}" niet afspelen. Controleer je internet en probeer het opnieuw.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Kon "{title}" niet afspelen. Bestaat het bestand nog?',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Kon "{title}" niet afspelen. Bestaat het bestand nog?',
   'Repetir ou seguir?': 'Herhalen of doorgaan?',
   'Seguir com parecidas': 'Doorgaan met vergelijkbare',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Als de wachtrij op is, gaat het verder met vergelijkbare nummers.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Als de wachtrij op is, gaat het verder met vergelijkbare nummers.',
   'Parar no fim': 'Stoppen aan het eind',
   'Toca a fila uma vez e para.': 'Speelt de wachtrij één keer en stopt.',
   'Repetir a fila': 'Wachtrij herhalen',
-  'Quando a fila acabar, volta para a primeira.': 'Als de wachtrij op is, begint het weer bij de eerste.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Als de wachtrij op is, begint het weer bij de eerste.',
   'Repetir esta música': 'Dit nummer herhalen',
   'A mesma música, de novo e de novo.': 'Hetzelfde nummer, steeds opnieuw.',
   'Marshmallow de Unicórnio': 'Eenhoornmarshmallow',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Pastelregenboog, wolkjes en heel veel glitter.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastelregenboog, wolkjes en heel veel glitter.',
   'Céu de Algodão': 'Wattenhemel',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Babyblauw, zachte wolkjes en een verlegen zonnetje.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Babyblauw, zachte wolkjes en een verlegen zonnetje.',
   'Conchinha de Sereia': 'Zeemeerminschelp',
   'Água-marinha, conchinhas e pérolas.': 'Aquamarijn, schelpjes en parels.',
   'Algodão-Doce': 'Suikerspin',
@@ -377,29 +425,41 @@ const nlStrings = <String, String>{
   'Limonada Rosa': 'Roze Limonade',
   'Limão-siciliano com morango.': 'Citroen met aardbei.',
   'Galáxia de Bolso': 'Zakgalaxie',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Donkere modus: nachtblauw, planeetjes en cyaan.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Donkere modus: nachtblauw, planeetjes en cyaan.',
   'Matcha Latte': 'Matcha Latte',
-  'Verde matcha, leitinho e doce de feijão.': 'Matchagroen, melk en zoete rode bonen.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matchagroen, melk en zoete rode bonen.',
   'Morceguinho Fofo': 'Schattig Vleermuisje',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Donkere modus: paars, pompoen en heel veel schattigheid.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Donkere modus: paars, pompoen en heel veel schattigheid.',
   '{n} temas': '{n} thema’s',
   'Toque para ver os temas': 'Tik om de thema’s te zien',
   'Dragãozinho de Fogo': 'Klein Vuurdraakje',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Donkere modus: zwart, vuurrood en goud, met een draakje.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Donkere modus: zwart, vuurrood en goud, met een draakje.',
   'Floresta que Brilha': 'Lichtend Bos',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Donkere modus: blauwe diertjes en plantjes die in het donker gloeien.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Donkere modus: blauwe diertjes en plantjes die in het donker gloeien.',
   'Rosa Gótica': 'Gotische Roos',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Donkere modus: wijnrood, zwart en zilver, met rozen en vleermuisjes.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Donkere modus: wijnrood, zwart en zilver, met rozen en vleermuisjes.',
   'Galáxia Bem Distante': 'Verre Melkweg',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Donkere modus: eindeloze ruimte, sterretjes en neongloed.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Donkere modus: eindeloze ruimte, sterretjes en neongloed.',
   'Escola de Magia': 'Toverschool',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Perkament, wijnrood en goud, met uiltjes en sterretjes.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Perkament, wijnrood en goud, met uiltjes en sterretjes.',
   'Coelhinha Rebelde': 'Rebels Konijntje',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Grijzig lila, met zwarte en roze details.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Grijzig lila, met zwarte en roze details.',
   'Capuzinho Rosa': 'Roze Kapje',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Wit en roze, met een konijntje met capuchon en een bloemetje.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Wit en roze, met een konijntje met capuchon en een bloemetje.',
   'Sapinho do Lago': 'Vijverkikkertje',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Kikkergroen, wit en vijverblauw, met een kikkertje met roze wangetjes.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Kikkergroen, wit en vijverblauw, met een kikkertje met roze wangetjes.',
   'Ver álbum': 'Album bekijken',
-  'Não achei o álbum desta música.': 'Ik kon het album van dit nummer niet vinden.',
+  'Não achei o álbum desta música.':
+      'Ik kon het album van dit nummer niet vinden.',
 };

@@ -5,7 +5,8 @@ const qnaStrings = <String, String>{
   '{n} músicas': '{n} tìrol',
   '1 música': '\'awa tìrol',
   'Ops!': 'Skxawng!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Set ke tsun tse\'a. Internet-it tse\'a sì fpivìl nìmun.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Set ke tsun tse\'a. Internet-it tse\'a sì fpivìl nìmun.',
   'Tentar de novo': 'Nìmun',
   'Populares': 'Sunu frapor',
   'Ver menos': 'Nì\'it tse\'a',
@@ -13,14 +14,16 @@ const qnaStrings = <String, String>{
   'Discografia': 'Fratìrol',
   'Aparece em': 'Fìtseng lu',
   'Nada por aqui': 'Fìtseng ke\'u',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify ke wìntxu aysrolit fìtseng.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify ke wìntxu aysrolit fìtseng.',
   'Álbuns': 'Album',
   'Singles e EPs': 'Tìrol \'awve sì EP',
   'Coletâneas': 'Sna\'o tìrolä',
   '{n} seguidores': '{n} kameyu',
   'Seguindo': 'Kame',
   'Seguir': 'Kame',
-  'Seguindo {name}! Fica na Biblioteca.': 'Set nga kame {name}-it! Kelku tìrolä tse\'a.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Set nga kame {name}-it! Kelku tìrolä tse\'a.',
   'Misturar': 'Nìlahe',
   'Tocar': 'Rol',
   'Músicas que você curtiu': 'Aysrol a sunu ngaru',
@@ -36,16 +39,19 @@ const qnaStrings = <String, String>{
   'Feito pra você': 'Ngaru',
   'Tocar mix': 'Sna\'o rol',
   'Procurando músicas com a sua cara…': 'Fwew aysrolit a ngaru sunu…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Ke\'u. Aysrolit nì\'ul stawm sì tse\'a nìmun.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Ke\'u. Aysrolit nì\'ul stawm sì tse\'a nìmun.',
   'Entendido! Vou sugerir menos assim.': 'Srane! Nì\'it fìfya.',
   'Ouvidas recentemente': 'Aysrol asok',
   'tocou 1 vez': '\'awlo rol',
   'tocou {n} vezes': '{n}lo rol',
   'Suas buscas': 'Fwew lengar',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Tìfmetok sì tìsunu lengar fìtseng nìngay.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Tìfmetok sì tìsunu lengar fìtseng nìngay.',
   'Apagar histórico': 'Ska\'a tìfmetok',
   'Apagar histórico?': 'Ska\'a tìfmetok srak?',
-  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Rìmun tìfmetokit ska\'a. Aysunu sì sna\'o tok nìmun.',
+  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.':
+      'Rìmun tìfmetokit ska\'a. Aysunu sì sna\'o tok nìmun.',
   'Cancelar': 'Tswa\'',
   'Apagar': 'Ska\'a',
   'aprendendo seu gosto': 'tìsunu lengar oe nume',
@@ -66,15 +72,18 @@ const qnaStrings = <String, String>{
   'Climas no Spotify': 'Spotify-ä aysìlpey',
   'Climas': 'Aysìlpey',
   'Sua biblioteca está vazia': 'Kelku tìrolä lu ke\'u',
-  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.': 'Sìlpeyit ftxey fte Spotify-ìl stawm\nfu aysrolit sung.',
+  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.':
+      'Sìlpeyit ftxey fte Spotify-ìl stawm\nfu aysrolit sung.',
   'Adicionar músicas': 'Aysrolit sung',
   'Adicionar pasta': 'Sna\'ot sung',
   'Escolhas rápidas': 'Ftxey nìhawng',
   'Misturar tudo': 'Fratìrol nìlahe',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Txe\'lanit tìrolä tìng fte fìtseng tse\'a.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Txe\'lanit tìrolä tìng fte fìtseng tse\'a.',
   'Toque uma musiquinha e ela aparece aqui.': 'Tìrolit rol, sì fìtseng pähem.',
   'Suas playlists': 'Sna\'o lengar',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Sna\'ot ngop: Kelku tìrolä fu tìrolä sìftxey.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Sna\'ot ngop: Kelku tìrolä fu tìrolä sìftxey.',
   'O que vamos ouvir hoje?': 'Set fpi stawm tupe?',
   'Oi, coelhinho': 'Kaltxì, ioang hì\'i',
   'Adicionar músicas do aparelho': 'Aysrolit fìtsengta sung',
@@ -85,18 +94,22 @@ const qnaStrings = <String, String>{
   'Playlists ({n})': 'Sna\'o ({n})',
   'Artistas ({n})': 'Ayrolyu ({n})',
   'Nenhum artista ainda': 'Rolyu ke\'u',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Rolyuä tsengta, Kame-it tìng fte fìtseng.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Rolyuä tsengta, Kame-it tìng fte fìtseng.',
   'Nova playlist': 'Sna\'o mipa',
   'Nenhuma playlist': 'Sna\'o ke\'u',
-  'Crie a primeira e encha de músicas fofas!': 'Sna\'ot a\'awve ngop sì aysrolit lor sung!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Sna\'ot a\'awve ngop sì aysrolit lor sung!',
   'Nenhuma música ainda': 'Tìrol ke\'u',
   'Nenhuma curtida ainda': 'Sunu ke\'u',
   'Toque em "Adicionar músicas" para começar.': '"Aysrolit sung"-it tìng.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Txe\'lanit hì\'i tìng fte fìtseng zerok.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Txe\'lanit hì\'i tìng fte fìtseng zerok.',
   'Tocar tudo': 'Fratìrol rol',
   'Voltar': 'Tätxaw',
   'Registro': 'Pamrel',
-  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.': 'Fwa sami (mipa mì lut). Ngop nìmun sì kxeyeyit wìntxu.',
+  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.':
+      'Fwa sami (mipa mì lut). Ngop nìmun sì kxeyeyit wìntxu.',
   'Copiar': 'Ngop nìmun',
   'Copiado!': 'Ngop nìmun!',
   'Limpar': 'Ska\'a',
@@ -105,7 +118,8 @@ const qnaStrings = <String, String>{
   'Não consegui buscar a letra agora.': 'Set aylì\'ut ke rìmun.',
   '♪  Música instrumental  ♪': '♪  Lì\'u ke\'u  ♪',
   'Ainda não achei a letra desta música.': 'Aylì\'ut fìtìrolä ke rìmun.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Srung: pamrel .lrc a tstxo lu teng sung.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Srung: pamrel .lrc a tstxo lu teng sung.',
   'Fechar letra': 'Aylì\'ut hum',
   'Letra: {source}': 'Aylì\'u: {source}',
   'Guardada em "{name}"!': '"{name}"-ìri zerok!',
@@ -134,8 +148,10 @@ const qnaStrings = <String, String>{
   'Renomear playlist': 'Tstxot leykatem',
   'Apagar playlist': 'Sna\'ot ska\'a',
   'Playlist vazinha': 'Sna\'o hì\'i ke\'u',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Spotify fu Kelku tìrolä fwew sì +-it tìng.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': '+-it tìng fte Kelku tìrolä aysrolit sung.',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Spotify fu Kelku tìrolä fwew sì +-it tìng.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      '+-it tìng fte Kelku tìrolä aysrolit sung.',
   'Arrastar para mudar a ordem': 'Leykatem tìkenong',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} h {m} min',
@@ -143,7 +159,8 @@ const qnaStrings = <String, String>{
   'Sugestões para esta playlist': 'Fìsna\'ori aysrol',
   'Outras sugestões': 'Lahea aysrol',
   'Parecidas com o que já está aqui.': 'Fìtsengit ngam.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Set ke\'u. ↻-it tìng sì nìmun.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Set ke\'u. ↻-it tìng sì nìmun.',
   'Tirar da playlist': 'Sna\'ota ska\'a',
   'Pôr na playlist': 'Sna\'oru sung',
   'Suas curtidas': 'Aysunu lengar',
@@ -155,16 +172,20 @@ const qnaStrings = <String, String>{
   'Pronto': 'Lok',
   'Procurar na biblioteca': 'Kelku tìrolä fwew',
   'Procurar música ou artista': 'Tìrolit fu rolyut fwew',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Spotify ke plltxe. Nìmun.',
-  'Digite o nome de uma música ou artista.': 'Tstxot tìrolä fu rolyuä pamrel si.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Spotify ke plltxe. Nìmun.',
+  'Digite o nome de uma música ou artista.':
+      'Tstxot tìrolä fu rolyuä pamrel si.',
   'Nada encontrado.': 'Ke rìmun.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Spotify ke pähem. Internet-it tse\'a sì nìmun.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Spotify ke pähem. Internet-it tse\'a sì nìmun.',
   'Buscar': 'Fwew',
   'no Spotify e nas suas músicas': 'Spotify-ìl sì aysrolìl lengar',
   'Um pedacinho da letra…': 'Lì\'u hì\'i…',
   'Músicas, álbuns, artistas…': 'Aysrol, album, ayrolyu…',
   'Lembra só de um pedaço?': 'Nì\'it ngal omum srak?',
-  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.': 'Aylì\'ut a nga omum pamrel si, fwa nga rol. Oe fwew sì wìntxu.',
+  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.':
+      'Aylì\'ut a nga omum pamrel si, fwa nga rol. Oe fwew sì wìntxu.',
   'Buscas recentes': 'Fwew asok',
   'Ideias': 'Aysìlpey',
   'O que vamos ouvir?': 'Fpi stawm tupe?',
@@ -175,8 +196,10 @@ const qnaStrings = <String, String>{
   'Ver tudo': 'Fra\'ut tse\'a',
   'Digite um pouquinho mais da letra…': 'Aylì\'ut nì\'ul pamrel si…',
   'Procurando e conferindo as letras…': 'Fwew sì tse\'a…',
-  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Aylì\'ut ke rìmun. Lahea fpivìl.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Aylì\'ut ke tsun tse\'a, slä rìmun:',
+  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
+      'Aylì\'ut ke rìmun. Lahea fpivìl.',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Aylì\'ut ke tsun tse\'a, slä rìmun:',
   'Talvez seja uma destas': 'Pxan srak?',
   'Ajustes': 'Sìftxey',
   'temas, idioma e som': 'tìlam, lì\'fya sì pam',
@@ -193,12 +216,16 @@ const qnaStrings = <String, String>{
   'Porque você curte {artist}': 'Taweyka sunu ngaru {artist}',
   'Parecida com a sua busca "{q}"': 'Ngam fwew lengar "{q}"',
   'Combina com várias que você ouve': 'Ngam aysrolit lengar',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify-ä aysrol rol Android-ìl nìngay, Spotify-ä app sì.',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Client ID ke\'u. Sìftxeyìl sung (docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Spotify-ä app ke lu fìtseng.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Spotify-ä aysrol rol Android-ìl nìngay, Spotify-ä app sì.',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Client ID ke\'u. Sìftxeyìl sung (docs/SPOTIFY.md).',
+  'O app do Spotify não está instalado neste celular.':
+      'Spotify-ä app ke lu fìtseng.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify ke tung. Spotify-it tse\'a sì fpxäkìm; Client ID sì "Users" tse\'a (docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': '"{title}"-it Spotify-ìl ke rìmun.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify ke rol. Tìftxeyri zene Spotify Premium.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify ke rol. Tìftxeyri zene Spotify Premium.',
   'O login do Spotify foi cancelado.': 'Fpxäkìm tswa\'.',
   'O Spotify não respondeu. Tente de novo.': 'Spotify ke plltxe. Nìmun.',
   'Coelhinha dançando': 'Ioang hì\'i a uvan si',
@@ -209,12 +236,14 @@ const qnaStrings = <String, String>{
   'Curtida ♡': 'Sunu ♡',
   'Tirada das curtidas': 'Aysunuta ska\'a',
   'Adicionada à fila!': 'Sna\'oru sung!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Kelku tìrolä ska\'a (pamrel tok nìmun).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Kelku tìrolä ska\'a (pamrel tok nìmun).',
   'Tocar depois': 'Mawkrr rol',
   'Tirar desta playlist': 'Fìsna\'ota ska\'a',
   'Tirar da biblioteca': 'Kelku tìrolä ska\'a',
   'Tema: {name}': 'Tìlam: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Tìlamit leykatem (set: {name}). Ftxey',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Tìlamit leykatem (set: {name}). Ftxey',
   'Trocar tema (clique com o botão direito para escolher)': 'Tìlamit leykatem',
   'Tema': 'Tìlam',
   'Escolha o tema': 'Tìlamit ftxey',
@@ -237,12 +266,15 @@ const qnaStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} aysrol mipa pähem!',
   'Ops! Não consegui importar: {error}': 'Skxawng! {error}',
   'equalizador': 'pam leykatem',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Pam leykatem ke tung. Pamtseo rol nìmun.',
-  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Set Android-ìl. Windows-ìl: Sìftxey → Pam.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Pam leykatem ke tung. Pamtseo rol nìmun.',
+  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).':
+      'Set Android-ìl. Windows-ìl: Sìftxey → Pam.',
   'Ligado': 'Srane',
   'Desligado (som original)': 'Kehe (pam a lu)',
   'Do meu jeito': 'Fya\'o oeyä',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Tìrol a\'awve rol, tsakrr pähem.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Tìrol a\'awve rol, tsakrr pähem.',
   'Abrir letra inteira': 'Fra\'ut aylì\'u tse\'a',
   'letrinha · ao vivo': 'aylì\'u · set',
   'letrinha': 'aylì\'u',
@@ -265,21 +297,25 @@ const qnaStrings = <String, String>{
   'Volume': 'Pam',
   'Volume {n}%': 'Pam {n}%',
   'tocando agora': 'set rol',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Ke\'u rol.\nSpotify-ìl fwew!',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Ke\'u rol.\nSpotify-ìl fwew!',
   'A seguir': 'Ye\'rìn',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Aysrol rol Spotify-ä app-ìl. Premium: fra\'u. Spotify Free: Spotify ftxey.',
   'Client ID do Spotify': 'Spotify Client ID',
   'do painel do Spotify (veja o guia)': 'Spotify-ta (srung)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': '\'awlo: docs/SPOTIFY.md (GitHub).',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      '\'awlo: docs/SPOTIFY.md (GitHub).',
   'Ver registro (log)': 'Pamrelit tse\'a',
   'Conectado ao Spotify: {name}': 'Spotify: {name}',
   'Conectado ao Spotify: {name} ({plan})': 'Spotify: {name} ({plan})',
   'Grátis': 'Free',
-  'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Spotify Free: Spotify ftxey aysrolit. Spotify Premium-ìl fpxäkìm nìmun.',
+  'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.':
+      'Spotify Free: Spotify ftxey aysrolit. Spotify Premium-ìl fpxäkìm nìmun.',
   'Entrar com Spotify': 'Spotify-ìl fpxäkìm',
   'Entrar de novo': 'Fpxäkìm nìmun',
   'Sair': 'Hum',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'Nìfrakrr fpxäkìm lu.',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'Nìfrakrr fpxäkìm lu.',
   'Lo-fi fofinho': 'Lo-fi lor',
   'J-pop': 'J-pop',
   'K-pop': 'K-pop',
@@ -295,7 +331,8 @@ const qnaStrings = <String, String>{
   'Bolinho de Mel': 'Ayning Lor',
   'Amarelo-manteiga, mel e pêssego.': 'Ayning, eana sì rìk.',
   'Coelhinho da Meia-Noite': 'Ioang Hì\'i Txonä',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Txon: tanhì hì\'i sì txep.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Txon: tanhì hì\'i sì txep.',
   'Normal': 'Ngay',
   'Grave fofinho': 'Pam txur',
   'Voz clarinha': 'Pam ngay',
@@ -351,15 +388,19 @@ const qnaStrings = <String, String>{
   'sindarin': 'lì\'fya Sindarin',
   'mandaloriano': 'lì\'fya Mandalor',
   'simlish': 'lì\'fya Simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': '"{title}"-it ke tsun rol. Internet-it tse\'a sì nìmun.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': '"{title}"-it ke tsun rol. Pamrel lu srak?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      '"{title}"-it ke tsun rol. Internet-it tse\'a sì nìmun.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      '"{title}"-it ke tsun rol. Pamrel lu srak?',
   'Repetir ou seguir?': 'Nìmun fu kä?',
   'Seguir com parecidas': 'Kä: aysrol a ngam',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Sna\'o lok, tsakrr aysrol a ngam.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Sna\'o lok, tsakrr aysrol a ngam.',
   'Parar no fim': 'Ftang',
   'Toca a fila uma vez e para.': 'Sna\'ot \'awlo rol sì ftang.',
   'Repetir a fila': 'Sna\'ot nìmun',
-  'Quando a fila acabar, volta para a primeira.': 'Sna\'o lok, tsakrr tìrol a\'awve.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Sna\'o lok, tsakrr tìrol a\'awve.',
   'Repetir esta música': 'Fìtìrolit nìmun',
   'A mesma música, de novo e de novo.': 'Fìtìrol, nìmun sì nìmun.',
   'Marshmallow de Unicórnio': 'Ioang Lor',
@@ -385,21 +426,29 @@ const qnaStrings = <String, String>{
   '{n} temas': '{n} tìlam',
   'Toque para ver os temas': 'Aytìlamit tse\'a',
   'Dragãozinho de Fogo': 'Toruk Ìlvan',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Tsrul: layu, tusaw kxe\'u, toruk hì\'i.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Tsrul: layu, tusaw kxe\'u, toruk hì\'i.',
   'Floresta que Brilha': 'Na\'rìng Tsakrr Ìlva',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Tsrul: ioang buvä ean, pumtsyo ìlva ro txon.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Tsrul: ioang buvä ean, pumtsyo ìlva ro txon.',
   'Rosa Gótica': 'Vrrtep Swizaw',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Tsrul: layu, hu tusaw, vrrtep swizaw.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Tsrul: layu, hu tusaw, vrrtep swizaw.',
   'Galáxia Bem Distante': 'Vozsìtsìng Txantewng',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Tsrul: tseng Tsahey, tanhì hì\'i, neon ìlva.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Tsrul: tseng Tsahey, tanhì hì\'i, neon ìlva.',
   'Escola de Magia': 'Ftxozä Tsahìk',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pepa, tusaw, hu tanhì hì\'i.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Pepa, tusaw, hu tanhì hì\'i.',
   'Coelhinha Rebelde': 'Skxawng Hì\'i',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Ean ìlva, layu, txampay.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Ean ìlva, layu, txampay.',
   'Capuzinho Rosa': 'Tsko Lanu',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Ìlva, ean, ioang hì\'i, pumtsyo.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Ìlva, ean, ioang hì\'i, pumtsyo.',
   'Sapinho do Lago': 'Tsko Payfya',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Ean, ìlva, payfya ean; tsko hì\'i.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Ean, ìlva, payfya ean; tsko hì\'i.',
   'Ver álbum': 'Album-it tse\'a',
   'Não achei o álbum desta música.': 'Album-it fìtìrolä ke rìmun.',
 };

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -23,10 +24,21 @@ bool get _playerOpen => _playerRoute?.isActive ?? false;
 
 /// Tocaram na notificação da música: abre a tela "Tocando agora" (com a
 /// letra), se ela ainda não estiver aberta.
-void openPlayerFromNotification() {
+///
+/// Se o app ainda está abrindo (aberto pela própria notificação), espera
+/// ele ficar pronto, por até uns 8 segundos.
+void openPlayerFromNotification([int tries = 0]) {
   final ctx = appNavigator.currentContext;
-  if (ctx == null || _playerOpen) return;
-  if (ctx.read<PlayerService>().current == null) return;
+  if (_playerOpen) return;
+  if (ctx == null || ctx.read<PlayerService>().current == null) {
+    if (tries < 40) {
+      Timer(
+        const Duration(milliseconds: 200),
+        () => openPlayerFromNotification(tries + 1),
+      );
+    }
+    return;
+  }
   openPlayer(ctx);
 }
 

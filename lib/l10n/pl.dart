@@ -5,7 +5,8 @@ const plStrings = <String, String>{
   '{n} músicas': '{n} utworów',
   '1 música': '1 utwór',
   'Ops!': 'Ups!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Nie udało się teraz otworzyć. Sprawdź internet i spróbuj jeszcze raz.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Nie udało się teraz otworzyć. Sprawdź internet i spróbuj jeszcze raz.',
   'Tentar de novo': 'Spróbuj ponownie',
   'Populares': 'Popularne',
   'Ver menos': 'Pokaż mniej',
@@ -13,14 +14,16 @@ const plStrings = <String, String>{
   'Discografia': 'Dyskografia',
   'Aparece em': 'Występuje na',
   'Nada por aqui': 'Nic tu nie ma',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify nie pokazało żadnych utworów na tej stronie.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify nie pokazało żadnych utworów na tej stronie.',
   'Álbuns': 'Albumy',
   'Singles e EPs': 'Single i EP',
   'Coletâneas': 'Kompilacje',
   '{n} seguidores': '{n} obserwujących',
   'Seguindo': 'Obserwujesz',
   'Seguir': 'Obserwuj',
-  'Seguindo {name}! Fica na Biblioteca.': 'Obserwujesz {name}! Znajdziesz w Bibliotece.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Obserwujesz {name}! Znajdziesz w Bibliotece.',
   'Misturar': 'Losowo',
   'Tocar': 'Odtwórz',
   'Músicas que você curtiu': 'Polubione utwory',
@@ -36,13 +39,15 @@ const plStrings = <String, String>{
   'Feito pra você': 'Dla ciebie',
   'Tocar mix': 'Odtwórz miks',
   'Procurando músicas com a sua cara…': 'Szukam utworów w twoim klimacie…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Jeszcze nie ma propozycji. Posłuchaj kilku utworów i odśwież.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Jeszcze nie ma propozycji. Posłuchaj kilku utworów i odśwież.',
   'Entendido! Vou sugerir menos assim.': 'Jasne! Będę proponować mniej takich.',
   'Ouvidas recentemente': 'Ostatnio słuchane',
   'tocou 1 vez': 'odtworzone raz',
   'tocou {n} vezes': 'odtworzone {n} razy',
   'Suas buscas': 'Twoje wyszukiwania',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Twoja historia i gust zostają tylko na tym urządzeniu.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Twoja historia i gust zostają tylko na tym urządzeniu.',
   'Apagar histórico': 'Wyczyść historię',
   'Apagar histórico?': 'Wyczyścić historię?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Odkrywaj zapomni, czego słuchasz i szukasz. Polubienia i playlisty zostają.',
@@ -54,7 +59,8 @@ const plStrings = <String, String>{
   'seu gosto': 'twój gust',
   'Artistas que você mais ouve': 'Najczęściej słuchani artyści',
   'Você procura muito': 'Często szukasz',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Słuchaj dalej, a ja dalej się uczę ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Słuchaj dalej, a ja dalej się uczę ♡',
   'Boa madrugada!': 'Nie śpisz?',
   'Bom dia!': 'Dzień dobry!',
   'Boa tarde!': 'Miłego popołudnia!',
@@ -71,10 +77,13 @@ const plStrings = <String, String>{
   'Adicionar pasta': 'Dodaj folder',
   'Escolhas rápidas': 'Szybki wybór',
   'Misturar tudo': 'Wszystko losowo',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Dotknij serduszka przy utworze, żeby go tu zobaczyć.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Puść jakąś piosenkę, a pojawi się tutaj.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Dotknij serduszka przy utworze, żeby go tu zobaczyć.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Puść jakąś piosenkę, a pojawi się tutaj.',
   'Suas playlists': 'Twoje playlisty',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Twórz playlisty w Bibliotece albo z menu utworu.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Twórz playlisty w Bibliotece albo z menu utworu.',
   'O que vamos ouvir hoje?': 'Czego dziś posłuchamy?',
   'Oi, coelhinho': 'Cześć, króliczku',
   'Adicionar músicas do aparelho': 'Dodaj utwory z tego urządzenia',
@@ -85,14 +94,18 @@ const plStrings = <String, String>{
   'Playlists ({n})': 'Playlisty ({n})',
   'Artistas ({n})': 'Artyści ({n})',
   'Nenhum artista ainda': 'Brak artystów',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Na stronie artysty dotknij Obserwuj, żeby był tutaj.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Na stronie artysty dotknij Obserwuj, żeby był tutaj.',
   'Nova playlist': 'Nowa playlista',
   'Nenhuma playlist': 'Brak playlist',
-  'Crie a primeira e encha de músicas fofas!': 'Stwórz pierwszą i wypełnij ją słodkimi piosenkami!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Stwórz pierwszą i wypełnij ją słodkimi piosenkami!',
   'Nenhuma música ainda': 'Brak utworów',
   'Nenhuma curtida ainda': 'Brak polubień',
-  'Toque em "Adicionar músicas" para começar.': 'Dotknij „Dodaj utwory”, żeby zacząć.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Dotknij serduszka przy utworze, żeby go tu zachować.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Dotknij „Dodaj utwory”, żeby zacząć.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Dotknij serduszka przy utworze, żeby go tu zachować.',
   'Tocar tudo': 'Odtwórz wszystko',
   'Voltar': 'Wstecz',
   'Registro': 'Dziennik',
@@ -100,12 +113,15 @@ const plStrings = <String, String>{
   'Copiar': 'Kopiuj',
   'Copiado!': 'Skopiowano!',
   'Limpar': 'Wyczyść',
-  'Nada ainda. Toque uma música e volte aqui.': 'Jeszcze nic. Puść piosenkę i wróć tutaj.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Jeszcze nic. Puść piosenkę i wróć tutaj.',
   'Procurando a letra…': 'Szukam tekstu…',
   'Não consegui buscar a letra agora.': 'Nie udało się teraz pobrać tekstu.',
   '♪  Música instrumental  ♪': '♪  Instrumentalny  ♪',
-  'Ainda não achei a letra desta música.': 'Nie znalazłam jeszcze tekstu tej piosenki.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Wskazówka: połóż plik .lrc o tej samej nazwie obok utworu.',
+  'Ainda não achei a letra desta música.':
+      'Nie znalazłam jeszcze tekstu tej piosenki.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Wskazówka: połóż plik .lrc o tej samej nazwie obok utworu.',
   'Fechar letra': 'Zamknij tekst',
   'Letra: {source}': 'Tekst: {source}',
   'Guardada em "{name}"!': 'Zapisano w „{name}”!',
@@ -128,14 +144,17 @@ const plStrings = <String, String>{
   'Timer de soneca': 'Wyłącznik czasowy',
   'Pôr numa playlist': 'Dodaj do playlisty',
   'Apagar "{name}"?': 'Usunąć „{name}”?',
-  'As músicas continuam na sua biblioteca.': 'Utwory zostają w twojej bibliotece.',
+  'As músicas continuam na sua biblioteca.':
+      'Utwory zostają w twojej bibliotece.',
   'Tirada de "{name}".': 'Usunięto z „{name}”.',
   'Desfazer': 'Cofnij',
   'Renomear playlist': 'Zmień nazwę playlisty',
   'Apagar playlist': 'Usuń playlistę',
   'Playlist vazinha': 'Pusta playlistka',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Szukaj na Spotify lub w bibliotece i dotknij +, żeby dodać tu utwory.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Dotknij +, żeby dodać tu utwory z biblioteki.',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Szukaj na Spotify lub w bibliotece i dotknij +, żeby dodać tu utwory.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Dotknij +, żeby dodać tu utwory z biblioteki.',
   'Arrastar para mudar a ordem': 'Przeciągnij, żeby zmienić kolejność',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} godz. {m} min',
@@ -143,7 +162,8 @@ const plStrings = <String, String>{
   'Sugestões para esta playlist': 'Propozycje do tej playlisty',
   'Outras sugestões': 'Inne propozycje',
   'Parecidas com o que já está aqui.': 'Podobne do tego, co już tu jest.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Teraz nic. Dotknij ↻, żeby spróbować ponownie.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Teraz nic. Dotknij ↻, żeby spróbować ponownie.',
   'Tirar da playlist': 'Usuń z playlisty',
   'Pôr na playlist': 'Dodaj do playlisty',
   'Suas curtidas': 'Twoje polubienia',
@@ -155,10 +175,12 @@ const plStrings = <String, String>{
   'Pronto': 'Gotowe',
   'Procurar na biblioteca': 'Szukaj w bibliotece',
   'Procurar música ou artista': 'Szukaj utworu lub artysty',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Wyszukiwanie Spotify nie odpowiedziało. Spróbuj ponownie.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Wyszukiwanie Spotify nie odpowiedziało. Spróbuj ponownie.',
   'Digite o nome de uma música ou artista.': 'Wpisz nazwę utworu lub artysty.',
   'Nada encontrado.': 'Nic nie znaleziono.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Nie udało się połączyć ze Spotify. Sprawdź internet i spróbuj ponownie.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Nie udało się połączyć ze Spotify. Sprawdź internet i spróbuj ponownie.',
   'Buscar': 'Szukaj',
   'no Spotify e nas suas músicas': 'na Spotify i w twoich utworach',
   'Um pedacinho da letra…': 'Kawałek tekstu…',
@@ -176,7 +198,8 @@ const plStrings = <String, String>{
   'Digite um pouquinho mais da letra…': 'Wpisz jeszcze trochę tekstu…',
   'Procurando e conferindo as letras…': 'Szukam i sprawdzam teksty…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Nie znalazłam tego tekstu. Spróbuj innego kawałka albo tak, jak śpiewa piosenka.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Nie udało się sprawdzić tekstów, ale wyszukiwanie znalazło to:',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Nie udało się sprawdzić tekstów, ale wyszukiwanie znalazło to:',
   'Talvez seja uma destas': 'Może to któraś z tych',
   'Ajustes': 'Ustawienia',
   'temas, idioma e som': 'motywy, język i dźwięk',
@@ -192,15 +215,20 @@ const plStrings = <String, String>{
   'Porque você ouviu "{title}"': 'Bo słuchasz „{title}”',
   'Porque você curte {artist}': 'Bo lubisz {artist}',
   'Parecida com a sua busca "{q}"': 'Jak twoje wyszukiwanie „{q}”',
-  'Combina com várias que você ouve': 'Pasuje do wielu rzeczy, których słuchasz',
+  'Combina com várias que você ouve':
+      'Pasuje do wielu rzeczy, których słuchasz',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Utwory ze Spotify grają tylko na Androidzie, z zainstalowaną aplikacją Spotify.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Brakuje Client ID Spotify. Dodaj go w Ustawieniach (zobacz docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Aplikacja Spotify nie jest zainstalowana na tym telefonie.',
+  'O app do Spotify não está instalado neste celular.':
+      'Aplikacja Spotify nie jest zainstalowana na tym telefonie.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify nie pozwoliło się połączyć. Otwórz Spotify i zaloguj się; sprawdź też Client ID i czy twój e-mail jest w „Users” w panelu Spotify (zobacz docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Nie znalazłam „{title}” na Spotify.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify nie zagrało. Wybór konkretnego utworu wymaga Spotify Premium.',
-  'O login do Spotify foi cancelado.': 'Logowanie do Spotify zostało anulowane.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify nie odpowiedziało. Spróbuj ponownie.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify nie zagrało. Wybór konkretnego utworu wymaga Spotify Premium.',
+  'O login do Spotify foi cancelado.':
+      'Logowanie do Spotify zostało anulowane.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify nie odpowiedziało. Spróbuj ponownie.',
   'Coelhinha dançando': 'Tańczący króliczek',
   'Coelhinha do KawaiiSongs': 'Króliczek KawaiiSongs',
   'Online': 'Online',
@@ -209,13 +237,16 @@ const plStrings = <String, String>{
   'Curtida ♡': 'Polubiono ♡',
   'Tirada das curtidas': 'Usunięto z polubionych',
   'Adicionada à fila!': 'Dodano do kolejki!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Usunięto z biblioteki (plik zostaje na miejscu).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Usunięto z biblioteki (plik zostaje na miejscu).',
   'Tocar depois': 'Odtwórz później',
   'Tirar desta playlist': 'Usuń z tej playlisty',
   'Tirar da biblioteca': 'Usuń z biblioteki',
   'Tema: {name}': 'Motyw: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Zmień motyw (teraz: {name}). Przytrzymaj, żeby wybrać',
-  'Trocar tema (clique com o botão direito para escolher)': 'Zmień motyw (prawy przycisk, żeby wybrać)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Zmień motyw (teraz: {name}). Przytrzymaj, żeby wybrać',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Zmień motyw (prawy przycisk, żeby wybrać)',
   'Tema': 'Motyw',
   'Escolha o tema': 'Wybierz motyw',
   'Sonecas fofas': 'Przytulne drzemki',
@@ -224,7 +255,8 @@ const plStrings = <String, String>{
   'Estudando': 'Nauka',
   'Favoritas da semana': 'Ulubione tygodnia',
   'Dê um nome para a playlist.': 'Nadaj playliście nazwę.',
-  'Já existe uma playlist com esse nome.': 'Playlista o tej nazwie już istnieje.',
+  'Já existe uma playlist com esse nome.':
+      'Playlista o tej nazwie już istnieje.',
   'Ex.: Sonecas fofas': 'Np.: Przytulne drzemki',
   'Ideias:': 'Pomysły:',
   'Criar': 'Utwórz',
@@ -235,18 +267,22 @@ const plStrings = <String, String>{
   'Já está nesta playlist': 'Już jest w tej playliście',
   'Uma música nova chegou!': 'Przyszedł nowy utwór!',
   '{n} músicas novas chegaram!': 'Przyszło {n} nowych utworów!',
-  'Ops! Não consegui importar: {error}': 'Ups! Nie udało się zaimportować: {error}',
+  'Ops! Não consegui importar: {error}':
+      'Ups! Nie udało się zaimportować: {error}',
   'equalizador': 'korektor',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Ten telefon nie pozwolił na korektor. Muzyka gra normalnie dalej.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Ten telefon nie pozwolił na korektor. Muzyka gra normalnie dalej.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Na razie korektor działa na Androidzie. Na Windowsie możesz użyć systemowego (Ustawienia → Dźwięk).',
   'Ligado': 'Włączony',
   'Desligado (som original)': 'Wyłączony (oryginalny dźwięk)',
   'Do meu jeito': 'Po mojemu',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Pasma twojego telefonu pojawią się, gdy zagra pierwszy utwór.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Pasma twojego telefonu pojawią się, gdy zagra pierwszy utwór.',
   'Abrir letra inteira': 'Otwórz pełny tekst',
   'letrinha · ao vivo': 'tekst · na żywo',
   'letrinha': 'tekst',
-  'Letra sem tempos · toque para ver inteira': 'Tekst bez synchronizacji · dotknij, żeby zobaczyć całość',
+  'Letra sem tempos · toque para ver inteira':
+      'Tekst bez synchronizacji · dotknij, żeby zobaczyć całość',
   'Ver artista': 'Zobacz artystę',
   'Melhor resultado': 'Najlepszy wynik',
   'Abrir': 'Otwórz',
@@ -265,7 +301,8 @@ const plStrings = <String, String>{
   'Volume': 'Głośność',
   'Volume {n}%': 'Głośność {n}%',
   'tocando agora': 'teraz gra',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Jeszcze nic nie gra.\nMoże poszukasz czegoś na Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Jeszcze nic nie gra.\nMoże poszukasz czegoś na Spotify?',
   'A seguir': 'Następne',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Utwory grają przez aplikację Spotify, z jej kontem. Z Premium: bez reklam i dowolny utwór. W Spotify Free obowiązują jego zasady (reklamy i losowe odtwarzanie).',
   'Client ID do Spotify': 'Client ID Spotify',
@@ -273,7 +310,8 @@ const plStrings = <String, String>{
   'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Jednorazowa darmowa konfiguracja: docs/SPOTIFY.md na GitHubie aplikacji.',
   'Ver registro (log)': 'Zobacz dziennik',
   'Conectado ao Spotify: {name}': 'Połączono ze Spotify: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Połączono ze Spotify: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Połączono ze Spotify: {name} ({plan})',
   'Grátis': 'Free',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'To konto Spotify jest Free: Spotify wybiera utwory (losowo). Żeby grał właściwy utwór, zaloguj się w aplikacji Spotify kontem Premium i dotknij Zaloguj ponownie.',
   'Entrar com Spotify': 'Zaloguj przez Spotify',
@@ -287,15 +325,18 @@ const plStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Brazylijski pop',
   'Morango com Leite': 'Truskawkowe Mleko',
-  'Rosa pastel, creme e bochechas coradas.': 'Pastelowy róż, krem i różowe policzki.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Pastelowy róż, krem i różowe policzki.',
   'Lavanda Sonhadora': 'Senna Lawenda',
   'Lilás, azul-bebê e nuvens.': 'Liliowy, błękit i chmurki.',
   'Menta & Pêssego': 'Mięta i Brzoskwinia',
-  'Verde-menta fresquinho com toques de pêssego.': 'Świeża mięta z odrobiną brzoskwini.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Świeża mięta z odrobiną brzoskwini.',
   'Bolinho de Mel': 'Miodowe Ciasto',
   'Amarelo-manteiga, mel e pêssego.': 'Maślana żółć, miód i brzoskwinia.',
   'Coelhinho da Meia-Noite': 'Króliczek o Północy',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Tryb ciemny: fioletowe niebo, gwiazdki i neonowy róż.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Tryb ciemny: fioletowe niebo, gwiazdki i neonowy róż.',
   'Normal': 'Normalny',
   'Grave fofinho': 'Puszysty bas',
   'Voz clarinha': 'Czysty wokal',
@@ -351,21 +392,27 @@ const plStrings = <String, String>{
   'sindarin': 'sindarin',
   'mandaloriano': 'mandaloriański',
   'simlish': 'simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Nie udało się odtworzyć „{title}”. Sprawdź internet i spróbuj ponownie.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Nie udało się odtworzyć „{title}”. Czy plik nadal istnieje?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'Nie udało się odtworzyć „{title}”. Sprawdź internet i spróbuj ponownie.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Nie udało się odtworzyć „{title}”. Czy plik nadal istnieje?',
   'Repetir ou seguir?': 'Powtarzać czy grać dalej?',
   'Seguir com parecidas': 'Graj dalej podobne utwory',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Gdy kolejka się skończy, gra dalej podobne utwory.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Gdy kolejka się skończy, gra dalej podobne utwory.',
   'Parar no fim': 'Zatrzymaj na końcu',
   'Toca a fila uma vez e para.': 'Odtwarza kolejkę raz i się zatrzymuje.',
   'Repetir a fila': 'Powtarzaj kolejkę',
-  'Quando a fila acabar, volta para a primeira.': 'Gdy kolejka się skończy, wraca do pierwszego utworu.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Gdy kolejka się skończy, wraca do pierwszego utworu.',
   'Repetir esta música': 'Powtarzaj ten utwór',
   'A mesma música, de novo e de novo.': 'Ten sam utwór, w kółko.',
   'Marshmallow de Unicórnio': 'Jednorożcowa Pianka',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Pastelowa tęcza, chmurki i mnóstwo blasku.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastelowa tęcza, chmurki i mnóstwo blasku.',
   'Céu de Algodão': 'Bawełniane Niebo',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Błękit, puszyste chmurki i nieśmiałe słoneczko.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Błękit, puszyste chmurki i nieśmiałe słoneczko.',
   'Conchinha de Sereia': 'Muszelka Syrenki',
   'Água-marinha, conchinhas e pérolas.': 'Akwamaryna, muszelki i perły.',
   'Algodão-Doce': 'Wata Cukrowa',
@@ -377,29 +424,39 @@ const plStrings = <String, String>{
   'Limonada Rosa': 'Różowa Lemoniada',
   'Limão-siciliano com morango.': 'Cytryna z truskawką.',
   'Galáxia de Bolso': 'Kieszonkowa Galaktyka',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Tryb ciemny: granat nocy, planetki i cyjan.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Tryb ciemny: granat nocy, planetki i cyjan.',
   'Matcha Latte': 'Matcha Latte',
-  'Verde matcha, leitinho e doce de feijão.': 'Zieleń matchy, mleko i słodka czerwona fasolka.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Zieleń matchy, mleko i słodka czerwona fasolka.',
   'Morceguinho Fofo': 'Słodki Nietoperzyk',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Tryb ciemny: fiolet, dynia i mnóstwo słodkości.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Tryb ciemny: fiolet, dynia i mnóstwo słodkości.',
   '{n} temas': '{n} motywów',
   'Toque para ver os temas': 'Dotknij, żeby zobaczyć motywy',
   'Dragãozinho de Fogo': 'Mały Ognisty Smok',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Tryb ciemny: czerń, ognista czerwień i złoto, z małym smokiem.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Tryb ciemny: czerń, ognista czerwień i złoto, z małym smokiem.',
   'Floresta que Brilha': 'Świecący Las',
   'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Tryb ciemny: niebieskie zwierzątka i roślinki, które świecą w ciemności.',
   'Rosa Gótica': 'Gotycka Róża',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Tryb ciemny: bordo, czerń i srebro, z różami i nietoperkami.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Tryb ciemny: bordo, czerń i srebro, z różami i nietoperkami.',
   'Galáxia Bem Distante': 'Odległa Galaktyka',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Tryb ciemny: nieskończony kosmos, gwiazdki i neonowy blask.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Tryb ciemny: nieskończony kosmos, gwiazdki i neonowy blask.',
   'Escola de Magia': 'Szkoła Magii',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamin, bordo i złoto, z sówkami i gwiazdkami.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Pergamin, bordo i złoto, z sówkami i gwiazdkami.',
   'Coelhinha Rebelde': 'Buntownicza Króliczka',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Szaroliliowy, z czarnymi i różowymi detalami.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Szaroliliowy, z czarnymi i różowymi detalami.',
   'Capuzinho Rosa': 'Różowy Kapturek',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Biel i róż, z króliczką w kapturku i kwiatuszkiem.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Biel i róż, z króliczką w kapturku i kwiatuszkiem.',
   'Sapinho do Lago': 'Żabka ze Stawu',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Żabia zieleń, biel i błękit stawu, z żabką o różowych policzkach.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Żabia zieleń, biel i błękit stawu, z żabką o różowych policzkach.',
   'Ver álbum': 'Zobacz album',
   'Não achei o álbum desta música.': 'Nie znalazłam albumu tego utworu.',
 };

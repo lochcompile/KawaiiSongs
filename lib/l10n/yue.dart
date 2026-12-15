@@ -5,7 +5,8 @@ const yueStrings = <String, String>{
   '{n} músicas': '{n} 首歌',
   '1 música': '1 首歌',
   'Ops!': '哎呀！',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': '而家開唔到。檢查吓網絡再試多次啦。',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      '而家開唔到。檢查吓網絡再試多次啦。',
   'Tentar de novo': '再試多次',
   'Populares': '熱門',
   'Ver menos': '收埋',
@@ -36,7 +37,8 @@ const yueStrings = <String, String>{
   'Feito pra você': '為你而做',
   'Tocar mix': '播放合集',
   'Procurando músicas com a sua cara…': '搵緊啱你口味嘅歌…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': '仲未有推介。聽多幾首歌，再撳重新整理啦。',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      '仲未有推介。聽多幾首歌，再撳重新整理啦。',
   'Entendido! Vou sugerir menos assim.': '明白！之後少啲推呢類。',
   'Ouvidas recentemente': '最近聽過',
   'tocou 1 vez': '播過 1 次',
@@ -45,12 +47,14 @@ const yueStrings = <String, String>{
   'O histórico e o seu gosto ficam só neste aparelho.': '播放紀錄同你嘅口味只會留喺呢部機。',
   'Apagar histórico': '清除紀錄',
   'Apagar histórico?': '清除紀錄？',
-  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': '「發掘」會忘記你聽過同搵過嘅嘢。鍾意嘅歌同歌單會保留。',
+  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.':
+      '「發掘」會忘記你聽過同搵過嘅嘢。鍾意嘅歌同歌單會保留。',
   'Cancelar': '取消',
   'Apagar': '刪除',
   'aprendendo seu gosto': '學緊你嘅口味',
   'Ainda não sei do que você gosta!': '我仲未知你鍾意乜！',
-  'Ouça, curta e pesquise algumas músicas. Eu presto atenção no que você repete, no que pula e no que procura, e monto sugestões com a sua cara aqui.': '聽吓、撳鍾意、搵吓幾首歌啦。我會留意你重複聽乜、飛走乜、搵乜，然後喺度為你準備啱口味嘅推介。',
+  'Ouça, curta e pesquise algumas músicas. Eu presto atenção no que você repete, no que pula e no que procura, e monto sugestões com a sua cara aqui.':
+      '聽吓、撳鍾意、搵吓幾首歌啦。我會留意你重複聽乜、飛走乜、搵乜，然後喺度為你準備啱口味嘅推介。',
   'seu gosto': '你嘅口味',
   'Artistas que você mais ouve': '你最常聽嘅歌手',
   'Você procura muito': '你成日搵',
@@ -66,7 +70,8 @@ const yueStrings = <String, String>{
   'Climas no Spotify': 'Spotify 心情',
   'Climas': '心情',
   'Sua biblioteca está vazia': '你嘅音樂庫係空嘅',
-  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.': '撳上面嘅心情喺 Spotify 聽，\n或者匯入部機入面嘅歌。',
+  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.':
+      '撳上面嘅心情喺 Spotify 聽，\n或者匯入部機入面嘅歌。',
   'Adicionar músicas': '加歌',
   'Adicionar pasta': '加資料夾',
   'Escolhas rápidas': '快速精選',
@@ -74,7 +79,8 @@ const yueStrings = <String, String>{
   'Toque no coração de uma música para ela aparecer aqui.': '撳一首歌嘅心心，佢就會喺度出現。',
   'Toque uma musiquinha e ela aparece aqui.': '播一首小歌，佢就會喺度出現。',
   'Suas playlists': '你嘅歌單',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': '喺音樂庫或者每首歌嘅選單度開歌單。',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      '喺音樂庫或者每首歌嘅選單度開歌單。',
   'O que vamos ouvir hoje?': '今日聽乜好？',
   'Oi, coelhinho': '你好，小兔仔',
   'Adicionar músicas do aparelho': '加部機入面嘅歌',
@@ -85,7 +91,8 @@ const yueStrings = <String, String>{
   'Playlists ({n})': '歌單（{n}）',
   'Artistas ({n})': '歌手（{n}）',
   'Nenhum artista ainda': '仲未有歌手',
-  'Na página de um artista, toque em Seguir para guardar aqui.': '喺歌手頁面撳「追蹤」，就會儲喺度。',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      '喺歌手頁面撳「追蹤」，就會儲喺度。',
   'Nova playlist': '新歌單',
   'Nenhuma playlist': '冇歌單',
   'Crie a primeira e encha de músicas fofas!': '開第一個歌單，裝滿可愛嘅歌啦！',
@@ -96,7 +103,8 @@ const yueStrings = <String, String>{
   'Tocar tudo': '全部播放',
   'Voltar': '返回',
   'Registro': '日誌',
-  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.': '個 app 啱啱做咗乜（最新嘅喺上面）。撳「複製」再貼落對話度，就可以顯示問題。',
+  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.':
+      '個 app 啱啱做咗乜（最新嘅喺上面）。撳「複製」再貼落對話度，就可以顯示問題。',
   'Copiar': '複製',
   'Copiado!': '複製咗！',
   'Limpar': '清除',
@@ -105,7 +113,8 @@ const yueStrings = <String, String>{
   'Não consegui buscar a letra agora.': '而家搵唔到歌詞。',
   '♪  Música instrumental  ♪': '♪  純音樂  ♪',
   'Ainda não achei a letra desta música.': '仲未搵到呢首歌嘅歌詞。',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': '小貼士：喺首歌隔籬放個同名嘅 .lrc 檔案。',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      '小貼士：喺首歌隔籬放個同名嘅 .lrc 檔案。',
   'Fechar letra': '閂歌詞',
   'Letra: {source}': '歌詞：{source}',
   'Guardada em "{name}"!': '儲咗落「{name}」！',
@@ -134,7 +143,8 @@ const yueStrings = <String, String>{
   'Renomear playlist': '改歌單名',
   'Apagar playlist': '刪除歌單',
   'Playlist vazinha': '空空嘅小歌單',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': '喺 Spotify 或者音樂庫搵歌，撳 + 放入嚟。',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      '喺 Spotify 或者音樂庫搵歌，撳 + 放入嚟。',
   'Toque no + para pôr músicas da sua biblioteca aqui.': '撳 + 將音樂庫啲歌放入嚟。',
   'Arrastar para mudar a ordem': '拖嚟改次序',
   '{m} min': '{m} 分鐘',
@@ -158,13 +168,15 @@ const yueStrings = <String, String>{
   'A busca no Spotify não respondeu. Tente de novo.': 'Spotify 搜尋冇回應。再試多次啦。',
   'Digite o nome de uma música ou artista.': '打歌名或者歌手名。',
   'Nada encontrado.': '乜都搵唔到。',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': '連唔到 Spotify。檢查吓網絡再試多次啦。',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      '連唔到 Spotify。檢查吓網絡再試多次啦。',
   'Buscar': '搜尋',
   'no Spotify e nas suas músicas': '喺 Spotify 同你啲歌度',
   'Um pedacinho da letra…': '一小段歌詞…',
   'Músicas, álbuns, artistas…': '歌、專輯、歌手…',
   'Lembra só de um pedaço?': '淨係記得一小段？',
-  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.': '將你記得嘅歌詞照你唱嘅樣打出嚟。我幫你搵，再話你知喺歌詞邊度。',
+  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.':
+      '將你記得嘅歌詞照你唱嘅樣打出嚟。我幫你搵，再話你知喺歌詞邊度。',
   'Buscas recentes': '最近搜尋',
   'Ideias': '靈感',
   'O que vamos ouvir?': '聽乜好？',
@@ -175,8 +187,10 @@ const yueStrings = <String, String>{
   'Ver tudo': '睇晒',
   'Digite um pouquinho mais da letra…': '再打多少少歌詞…',
   'Procurando e conferindo as letras…': '搵緊同核對緊歌詞…',
-  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': '搵唔到呢段歌詞。試吓第二段，或者照首歌唱嘅樣打。',
-  'Não consegui conferir nas letras, mas a busca achou estas:': '核對唔到歌詞，不過搜尋搵到呢啲：',
+  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
+      '搵唔到呢段歌詞。試吓第二段，或者照首歌唱嘅樣打。',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      '核對唔到歌詞，不過搜尋搵到呢啲：',
   'Talvez seja uma destas': '可能係其中一首',
   'Ajustes': '設定',
   'temas, idioma e som': '主題、語言同聲音',
@@ -193,12 +207,15 @@ const yueStrings = <String, String>{
   'Porque você curte {artist}': '因為你鍾意 {artist}',
   'Parecida com a sua busca "{q}"': '同你搵嘅「{q}」好似',
   'Combina com várias que você ouve': '同你成日聽嘅歌好夾',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify 啲歌淨係可以喺裝咗 Spotify app 嘅 Android 度播。',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': '欠 Spotify Client ID。喺設定度填（睇 docs/SPOTIFY.md）。',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Spotify 啲歌淨係可以喺裝咗 Spotify app 嘅 Android 度播。',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      '欠 Spotify Client ID。喺設定度填（睇 docs/SPOTIFY.md）。',
   'O app do Spotify não está instalado neste celular.': '呢部電話冇裝 Spotify app。',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify 唔俾連接。打開 Spotify 登入；亦都檢查吓 Client ID，同埋你個電郵係咪喺 Spotify 控制台嘅「Users」度（睇 docs/SPOTIFY.md）。',
   'Não achei "{title}" no Spotify.': '喺 Spotify 搵唔到「{title}」。',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify 冇播。要揀歌就要 Spotify Premium。',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify 冇播。要揀歌就要 Spotify Premium。',
   'O login do Spotify foi cancelado.': '取消咗 Spotify 登入。',
   'O Spotify não respondeu. Tente de novo.': 'Spotify 冇回應。再試多次啦。',
   'Coelhinha dançando': '跳舞嘅小兔',
@@ -237,12 +254,15 @@ const yueStrings = <String, String>{
   '{n} músicas novas chegaram!': '有 {n} 首新歌嚟咗！',
   'Ops! Não consegui importar: {error}': '哎呀！匯入唔到：{error}',
   'equalizador': '等化器',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': '呢部電話唔俾用等化器。啲歌照常播。',
-  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': '暫時等化器淨係喺 Android 用得。喺 Windows 可以用系統嗰個（設定 → 聲音）。',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      '呢部電話唔俾用等化器。啲歌照常播。',
+  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).':
+      '暫時等化器淨係喺 Android 用得。喺 Windows 可以用系統嗰個（設定 → 聲音）。',
   'Ligado': '開',
   'Desligado (som original)': '閂（原聲）',
   'Do meu jeito': '我嘅風格',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': '第一首歌開始播之後，就會顯示你部電話嘅頻段。',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      '第一首歌開始播之後，就會顯示你部電話嘅頻段。',
   'Abrir letra inteira': '打開成份歌詞',
   'letrinha · ao vivo': '歌詞 · 即時',
   'letrinha': '歌詞',
@@ -265,12 +285,14 @@ const yueStrings = <String, String>{
   'Volume': '音量',
   'Volume {n}%': '音量 {n}%',
   'tocando agora': '播緊',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': '仲未有嘢播緊。\n去 Spotify 搵吓嘢聽？',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      '仲未有嘢播緊。\n去 Spotify 搵吓嘢聽？',
   'A seguir': '跟住落嚟',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': '啲歌會喺 Spotify app 度用佢個帳戶播。有 Premium：冇廣告，想聽邊首就邊首。Spotify 免費版就跟佢嘅規矩（廣告同隨機模式）。',
   'Client ID do Spotify': 'Spotify Client ID',
   'do painel do Spotify (veja o guia)': '嚟自 Spotify 控制台（睇指南）',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': '免費設定一次就得：app GitHub 上面嘅 docs/SPOTIFY.md。',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      '免費設定一次就得：app GitHub 上面嘅 docs/SPOTIFY.md。',
   'Ver registro (log)': '睇日誌（log）',
   'Conectado ao Spotify: {name}': '連咗 Spotify：{name}',
   'Conectado ao Spotify: {name} ({plan})': '連咗 Spotify：{name}（{plan}）',
@@ -279,7 +301,8 @@ const yueStrings = <String, String>{
   'Entrar com Spotify': '用 Spotify 登入',
   'Entrar de novo': '重新登入',
   'Sair': '登出',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': '閂咗個 app 都會保持連接；登入會自動續期。',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      '閂咗個 app 都會保持連接；登入會自動續期。',
   'Lo-fi fofinho': '可愛 Lo-fi',
   'J-pop': '日本流行',
   'K-pop': '韓國流行',
@@ -351,8 +374,10 @@ const yueStrings = <String, String>{
   'sindarin': '辛達林語',
   'mandaloriano': '曼達洛話',
   'simlish': '模擬市民話',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': '播唔到「{title}」。檢查吓網絡再試多次啦。',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': '播唔到「{title}」。個檔案仲喺度嗎？',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      '播唔到「{title}」。檢查吓網絡再試多次啦。',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      '播唔到「{title}」。個檔案仲喺度嗎？',
   'Repetir ou seguir?': '重複定繼續？',
   'Seguir com parecidas': '用相似嘅歌繼續',
   'Quando a fila acabar, continua com músicas parecidas.': '播放隊列播完之後，繼續播相似嘅歌。',
@@ -385,21 +410,28 @@ const yueStrings = <String, String>{
   '{n} temas': '{n} 個主題',
   'Toque para ver os temas': '撳一下睇主題',
   'Dragãozinho de Fogo': '細火龍',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': '深色模式：黑色、火紅同金色，仲有隻細龍。',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      '深色模式：黑色、火紅同金色，仲有隻細龍。',
   'Floresta que Brilha': '發光森林',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': '深色模式：藍色嘅小動物同喺黑暗入面發光嘅小植物。',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      '深色模式：藍色嘅小動物同喺黑暗入面發光嘅小植物。',
   'Rosa Gótica': '哥德玫瑰',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': '深色模式：酒紅、黑色同銀色，仲有玫瑰同小蝙蝠。',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      '深色模式：酒紅、黑色同銀色，仲有玫瑰同小蝙蝠。',
   'Galáxia Bem Distante': '好遠好遠嘅銀河',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': '深色模式：無邊無際嘅太空、小星星同霓虹光。',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      '深色模式：無邊無際嘅太空、小星星同霓虹光。',
   'Escola de Magia': '魔法學校',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': '羊皮紙、酒紅同金色，仲有小貓頭鷹同小星星。',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      '羊皮紙、酒紅同金色，仲有小貓頭鷹同小星星。',
   'Coelhinha Rebelde': '反叛小兔',
   'Lilás-acinzentado, com detalhes pretos e rosinha.': '灰調淡紫，加啲黑色同粉紅。',
   'Capuzinho Rosa': '粉紅小頭巾',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': '白色同粉紅，仲有戴頭巾嘅小兔同小花。',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      '白色同粉紅，仲有戴頭巾嘅小兔同小花。',
   'Sapinho do Lago': '池塘細青蛙',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': '青蛙綠、白色同池塘藍，仲有隻粉紅面珠嘅細青蛙。',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      '青蛙綠、白色同池塘藍，仲有隻粉紅面珠嘅細青蛙。',
   'Ver álbum': '睇專輯',
   'Não achei o álbum desta música.': '搵唔到呢首歌嘅專輯。',
 };

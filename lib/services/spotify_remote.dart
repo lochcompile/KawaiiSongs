@@ -168,6 +168,8 @@ class SpotifyRemote extends TrackingRemote {
     this._prefs,
     super.clock,
     this.startTimeout = const Duration(seconds: 6),
+    this.inFront,
+    this.toFront,
   }) : _bridge = bridge ?? SdkSpotifyBridge(),
        _http = client ?? http.Client() {
     _loadSession();
@@ -178,6 +180,28 @@ class SpotifyRemote extends TrackingRemote {
   final http.Client _http;
   final SharedPreferences? _prefs;
   bool _connected = false;
+
+  /// O KawaiiSongs está na frente (aberto na tela)?
+  final bool Function()? inFront;
+
+  /// Traz o KawaiiSongs de volta para a frente.
+  final Future<void> Function()? toFront;
+
+  /// O Spotify só toca por trás: se a tela dele abriu por cima do
+  /// KawaiiSongs enquanto a gente pedia para tocar, o KawaiiSongs volta.
+  Future<void> _keepFront(bool wasFront) async {
+    final check = inFront, back = toFront;
+    if (!wasFront || check == null || back == null) return;
+    // A tela do Spotify às vezes aparece um instantinho depois.
+    for (final wait in const [Duration.zero, Duration(milliseconds: 1200)]) {
+      if (wait > Duration.zero) await Future<void>.delayed(wait);
+      if (!check()) {
+        appLog.add('Spotify', 'o Spotify abriu por cima; voltando ao app');
+        await back();
+        return;
+      }
+    }
+  }
 
   // A sessão do Spotify, guardada no aparelho para não pedir login toda vez:
   // a chave (vale 1 hora) e a chave de renovar (dura até a pessoa sair).
@@ -252,6 +276,7 @@ class SpotifyRemote extends TrackingRemote {
   Future<void> play(Song song) async {
     final mine = ++_playing;
     final id = _id();
+    final wasFront = inFront?.call() ?? false;
     await _connect(id);
     appLog.add('Spotify', 'pedido: ${song.title} — ${song.artist}');
     final uri = await find(song, id);
@@ -266,11 +291,13 @@ class SpotifyRemote extends TrackingRemote {
     appLog.add('Spotify', 'mandei tocar $uri');
     try {
       await _bridge.play(uri);
+      unawaited(_keepFront(wasFront));
     } catch (e) {
       if (mine != _playing) return;
       appLog.add('Spotify', 'erro ao tocar: ${_short(e)}; tentando de novo');
       // A conexão pode ter caído (o Spotify foi fechado): tenta mais uma vez.
       await _reconnectAndPlay(id, uri);
+      unawaited(_keepFront(wasFront));
       return;
     }
     // O Spotify às vezes aceita o pedido e não toca (o app dele estava

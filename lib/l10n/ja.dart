@@ -5,7 +5,8 @@ const jaStrings = <String, String>{
   '{n} músicas': '{n}曲',
   '1 música': '1曲',
   'Ops!': 'あれれ！',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'いまは開けませんでした。インターネットを確認して、もう一度ためしてね。',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'いまは開けませんでした。インターネットを確認して、もう一度ためしてね。',
   'Tentar de novo': 'もう一度',
   'Populares': '人気',
   'Ver menos': '閉じる',
@@ -36,7 +37,8 @@ const jaStrings = <String, String>{
   'Feito pra você': 'あなたへのおすすめ',
   'Tocar mix': 'ミックスを再生',
   'Procurando músicas com a sua cara…': 'あなたにぴったりの曲を探しています…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'まだおすすめが見つかりません。もう少し曲を聴いてから更新してね。',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'まだおすすめが見つかりません。もう少し曲を聴いてから更新してね。',
   'Entendido! Vou sugerir menos assim.': 'わかった！こういうのは少なめにするね。',
   'Ouvidas recentemente': '最近聴いた曲',
   'tocou 1 vez': '1回再生',
@@ -45,7 +47,8 @@ const jaStrings = <String, String>{
   'O histórico e o seu gosto ficam só neste aparelho.': '履歴と好みはこの端末だけに保存されます。',
   'Apagar histórico': '履歴を消す',
   'Apagar histórico?': '履歴を消しますか？',
-  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': '「みつける」が聴いた曲と検索を忘れます。お気に入りとプレイリストはそのままです。',
+  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.':
+      '「みつける」が聴いた曲と検索を忘れます。お気に入りとプレイリストはそのままです。',
   'Cancelar': 'キャンセル',
   'Apagar': '削除',
   'aprendendo seu gosto': '好みをおぼえ中',
@@ -66,15 +69,18 @@ const jaStrings = <String, String>{
   'Climas no Spotify': 'Spotifyの気分',
   'Climas': '気分',
   'Sua biblioteca está vazia': 'ライブラリはからっぽです',
-  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.': '上の気分をタップしてSpotifyで聴くか、\n端末の曲を追加してね。',
+  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.':
+      '上の気分をタップしてSpotifyで聴くか、\n端末の曲を追加してね。',
   'Adicionar músicas': '曲を追加',
   'Adicionar pasta': 'フォルダを追加',
   'Escolhas rápidas': 'クイックピック',
   'Misturar tudo': 'ぜんぶシャッフル',
-  'Toque no coração de uma música para ela aparecer aqui.': '曲のハートをタップすると、ここに出てくるよ。',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      '曲のハートをタップすると、ここに出てくるよ。',
   'Toque uma musiquinha e ela aparece aqui.': '曲を再生すると、ここに出てくるよ。',
   'Suas playlists': 'あなたのプレイリスト',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'プレイリストはライブラリか、各曲のメニューから作れます。',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'プレイリストはライブラリか、各曲のメニューから作れます。',
   'O que vamos ouvir hoje?': '今日はなにを聴く？',
   'Oi, coelhinho': 'やっほー、うさぎさん',
   'Adicionar músicas do aparelho': '端末から曲を追加',
@@ -85,18 +91,21 @@ const jaStrings = <String, String>{
   'Playlists ({n})': 'プレイリスト ({n})',
   'Artistas ({n})': 'アーティスト（{n}）',
   'Nenhum artista ainda': 'アーティストはまだいません',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'アーティストのページで「フォロー」を押すとここに保存されます。',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'アーティストのページで「フォロー」を押すとここに保存されます。',
   'Nova playlist': '新しいプレイリスト',
   'Nenhuma playlist': 'プレイリストはまだありません',
   'Crie a primeira e encha de músicas fofas!': '最初のひとつを作って、かわいい曲でいっぱいにしよう！',
   'Nenhuma música ainda': 'まだ曲がありません',
   'Nenhuma curtida ainda': 'まだお気に入りがありません',
   'Toque em "Adicionar músicas" para começar.': '「曲を追加」をタップしてはじめよう。',
-  'Toque no coraçãozinho de uma música para guardar aqui.': '曲のハートをタップすると、ここにしまえるよ。',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      '曲のハートをタップすると、ここにしまえるよ。',
   'Tocar tudo': 'ぜんぶ再生',
   'Voltar': 'もどる',
   'Registro': 'ログ',
-  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.': 'アプリが今したこと（新しい順）。問題を伝えるには「コピー」を押してチャットに貼り付けてね。',
+  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.':
+      'アプリが今したこと（新しい順）。問題を伝えるには「コピー」を押してチャットに貼り付けてね。',
   'Copiar': 'コピー',
   'Copiado!': 'コピーしました！',
   'Limpar': 'クリア',
@@ -105,7 +114,8 @@ const jaStrings = <String, String>{
   'Não consegui buscar a letra agora.': 'いまは歌詞を取ってこられませんでした。',
   '♪  Música instrumental  ♪': '♪  インストゥルメンタル  ♪',
   'Ainda não achei a letra desta música.': 'この曲の歌詞はまだ見つかりません。',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'ヒント：曲と同じ名前の .lrc ファイルを、曲のとなりに置いてね。',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'ヒント：曲と同じ名前の .lrc ファイルを、曲のとなりに置いてね。',
   'Fechar letra': '歌詞を閉じる',
   'Letra: {source}': '歌詞：{source}',
   'Guardada em "{name}"!': '「{name}」に入れたよ！',
@@ -134,7 +144,8 @@ const jaStrings = <String, String>{
   'Renomear playlist': 'プレイリストの名前を変える',
   'Apagar playlist': 'プレイリストを削除',
   'Playlist vazinha': 'からっぽのプレイリスト',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Spotifyやライブラリで曲を探して、＋でここに入れよう。',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Spotifyやライブラリで曲を探して、＋でここに入れよう。',
   'Toque no + para pôr músicas da sua biblioteca aqui.': '＋でライブラリの曲をここに入れよう。',
   'Arrastar para mudar a ordem': 'ドラッグで順番を変える',
   '{m} min': '{m}分',
@@ -155,16 +166,19 @@ const jaStrings = <String, String>{
   'Pronto': '完了',
   'Procurar na biblioteca': 'ライブラリを検索',
   'Procurar música ou artista': '曲やアーティストを検索',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Spotifyの検索が応答しませんでした。もう一度試してね。',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Spotifyの検索が応答しませんでした。もう一度試してね。',
   'Digite o nome de uma música ou artista.': '曲名かアーティスト名を入力してね。',
   'Nada encontrado.': '見つかりませんでした。',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Spotifyにつながりませんでした。インターネットを確認して、もう一度試してね。',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Spotifyにつながりませんでした。インターネットを確認して、もう一度試してね。',
   'Buscar': 'さがす',
   'no Spotify e nas suas músicas': 'Spotifyとあなたの曲から',
   'Um pedacinho da letra…': '歌詞のひとかけら…',
   'Músicas, álbuns, artistas…': '曲、アルバム、アーティスト…',
   'Lembra só de um pedaço?': 'ちょっとしか覚えてない？',
-  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.': '覚えている歌詞を、歌うときのまま入力してね。探して、歌詞のどこに出てくるか見せるよ。',
+  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.':
+      '覚えている歌詞を、歌うときのまま入力してね。探して、歌詞のどこに出てくるか見せるよ。',
   'Buscas recentes': '最近の検索',
   'Ideias': 'アイデア',
   'O que vamos ouvir?': 'なにを聴く？',
@@ -175,8 +189,10 @@ const jaStrings = <String, String>{
   'Ver tudo': 'すべて見る',
   'Digite um pouquinho mais da letra…': 'もう少し歌詞を入力してね…',
   'Procurando e conferindo as letras…': '歌詞を探して、確かめています…',
-  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'その歌詞は見つかりませんでした。ほかの部分か、曲で歌われているとおりにためしてね。',
-  'Não consegui conferir nas letras, mas a busca achou estas:': '歌詞は確認できなかったけど、検索で見つかった曲：',
+  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
+      'その歌詞は見つかりませんでした。ほかの部分か、曲で歌われているとおりにためしてね。',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      '歌詞は確認できなかったけど、検索で見つかった曲：',
   'Talvez seja uma destas': 'このどれかかも',
   'Ajustes': '設定',
   'temas, idioma e som': 'テーマ・言語・サウンド',
@@ -193,12 +209,16 @@ const jaStrings = <String, String>{
   'Porque você curte {artist}': '{artist}が好きなあなたに',
   'Parecida com a sua busca "{q}"': '「{q}」の検索に似ている曲',
   'Combina com várias que você ouve': 'よく聴く曲たちにぴったり',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotifyの曲は、Spotifyアプリが入ったAndroidでだけ再生できます。',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Spotify の Client ID がありません。設定に入れてください（docs/SPOTIFY.md を参照）。',
-  'O app do Spotify não está instalado neste celular.': 'このスマホに Spotify アプリが入っていません。',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Spotifyの曲は、Spotifyアプリが入ったAndroidでだけ再生できます。',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Spotify の Client ID がありません。設定に入れてください（docs/SPOTIFY.md を参照）。',
+  'O app do Spotify não está instalado neste celular.':
+      'このスマホに Spotify アプリが入っていません。',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify に接続できませんでした。Spotify を開いてログインしてください。Client ID と、Spotify のダッシュボードの「Users」にメールアドレスがあるかも確認してください（docs/SPOTIFY.md を参照）。',
   'Não achei "{title}" no Spotify.': 'Spotify で「{title}」が見つかりませんでした。',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify で再生できませんでした。曲を選んで再生するには Spotify Premium が必要です。',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify で再生できませんでした。曲を選んで再生するには Spotify Premium が必要です。',
   'O login do Spotify foi cancelado.': 'Spotifyのログインがキャンセルされました。',
   'O Spotify não respondeu. Tente de novo.': 'Spotify から応答がありません。もう一度どうぞ。',
   'Coelhinha dançando': 'おどるうさぎ',
@@ -209,13 +229,16 @@ const jaStrings = <String, String>{
   'Curtida ♡': 'お気に入りにしたよ ♡',
   'Tirada das curtidas': 'お気に入りからはずしたよ',
   'Adicionada à fila!': '再生キューに入れたよ！',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'ライブラリからはずしたよ（ファイルはそのまま）。',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'ライブラリからはずしたよ（ファイルはそのまま）。',
   'Tocar depois': 'あとで再生',
   'Tirar desta playlist': 'このプレイリストからはずす',
   'Tirar da biblioteca': 'ライブラリからはずす',
   'Tema: {name}': 'テーマ：{name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'テーマを変える（いま：{name}）。長押しで選べるよ',
-  'Trocar tema (clique com o botão direito para escolher)': 'テーマを変える（右クリックで選べるよ）',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'テーマを変える（いま：{name}）。長押しで選べるよ',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'テーマを変える（右クリックで選べるよ）',
   'Tema': 'テーマ',
   'Escolha o tema': 'テーマを選ぶ',
   'Sonecas fofas': 'ふわふわお昼寝',
@@ -237,12 +260,15 @@ const jaStrings = <String, String>{
   '{n} músicas novas chegaram!': '新しい曲が{n}曲とどいたよ！',
   'Ops! Não consegui importar: {error}': 'あれれ！読みこめませんでした：{error}',
   'equalizador': 'イコライザー',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'このスマホではイコライザーが使えませんでした。音楽はふつうに再生できます。',
-  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'いまのところイコライザーはAndroidだけで使えます。Windowsではシステムのもの（設定 → サウンド）を使ってね。',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'このスマホではイコライザーが使えませんでした。音楽はふつうに再生できます。',
+  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).':
+      'いまのところイコライザーはAndroidだけで使えます。Windowsではシステムのもの（設定 → サウンド）を使ってね。',
   'Ligado': 'オン',
   'Desligado (som original)': 'オフ（もとの音）',
   'Do meu jeito': 'じぶん好み',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'スマホの帯域は、最初の曲を再生すると出てきます。',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'スマホの帯域は、最初の曲を再生すると出てきます。',
   'Abrir letra inteira': '歌詞をぜんぶ見る',
   'letrinha · ao vivo': '歌詞 · リアルタイム',
   'letrinha': '歌詞',
@@ -265,12 +291,14 @@ const jaStrings = <String, String>{
   'Volume': '音量',
   'Volume {n}%': '音量 {n}%',
   'tocando agora': '再生中',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'まだ何も再生していません。\nSpotifyで探してみる？',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'まだ何も再生していません。\nSpotifyで探してみる？',
   'A seguir': '次の曲',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': '曲はSpotifyアプリで、そのアカウントで再生されます。Premiumなら広告なしでどの曲でも。Spotify無料プランではSpotifyのルール（広告とシャッフル）になります。',
   'Client ID do Spotify': 'Spotify の Client ID',
   'do painel do Spotify (veja o guia)': 'Spotify のダッシュボードから（ガイドを参照）',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': '無料の登録は一度だけ：アプリの GitHub の docs/SPOTIFY.md。',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      '無料の登録は一度だけ：アプリの GitHub の docs/SPOTIFY.md。',
   'Ver registro (log)': 'ログを見る',
   'Conectado ao Spotify: {name}': 'Spotify に接続済み：{name}',
   'Conectado ao Spotify: {name} ({plan})': 'Spotifyに接続中：{name}（{plan}）',
@@ -279,7 +307,8 @@ const jaStrings = <String, String>{
   'Entrar com Spotify': 'Spotify でログイン',
   'Entrar de novo': 'もう一度ログイン',
   'Sair': 'ログアウト',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'アプリを閉じてもつながったまま。ログインは自動で更新されます。',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'アプリを閉じてもつながったまま。ログインは自動で更新されます。',
   'Lo-fi fofinho': 'ゆるかわLo-fi',
   'J-pop': 'J-POP',
   'K-pop': 'K-POP',
@@ -295,7 +324,8 @@ const jaStrings = <String, String>{
   'Bolinho de Mel': 'はちみつケーキ',
   'Amarelo-manteiga, mel e pêssego.': 'バターイエロー、はちみつ、ピーチ。',
   'Coelhinho da Meia-Noite': 'まよなかうさぎ',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'ダークモード：むらさきの空、小さな星、ネオンピンク。',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'ダークモード：むらさきの空、小さな星、ネオンピンク。',
   'Normal': 'ノーマル',
   'Grave fofinho': 'ふわふわ低音',
   'Voz clarinha': 'くっきりボーカル',
@@ -351,11 +381,14 @@ const jaStrings = <String, String>{
   'sindarin': 'シンダリン（エルフ語）',
   'mandaloriano': 'マンダロリアン語',
   'simlish': 'シムリッシュ',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': '「{title}」を再生できませんでした。ネット接続を確認してもう一度どうぞ。',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': '「{title}」を再生できませんでした。ファイルはまだありますか？',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      '「{title}」を再生できませんでした。ネット接続を確認してもう一度どうぞ。',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      '「{title}」を再生できませんでした。ファイルはまだありますか？',
   'Repetir ou seguir?': 'くりかえす？つづける？',
   'Seguir com parecidas': 'にている曲でつづける',
-  'Quando a fila acabar, continua com músicas parecidas.': 'キューがおわったら、にている曲でつづけます。',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'キューがおわったら、にている曲でつづけます。',
   'Parar no fim': 'さいごでとめる',
   'Toca a fila uma vez e para.': 'キューを1回ながして、とまります。',
   'Repetir a fila': 'キューをくりかえす',
@@ -365,7 +398,8 @@ const jaStrings = <String, String>{
   'Marshmallow de Unicórnio': 'ユニコーンマシュマロ',
   'Arco-íris pastel, nuvenzinhas e muito brilho.': 'パステルのにじ、ちいさな雲、キラキラいっぱい。',
   'Céu de Algodão': 'わたぐもの空',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'ベビーブルー、ふわふわの雲、はずかしがりのお日さま。',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'ベビーブルー、ふわふわの雲、はずかしがりのお日さま。',
   'Conchinha de Sereia': '人魚のかいがら',
   'Água-marinha, conchinhas e pérolas.': 'アクアマリン、かいがら、しんじゅ。',
   'Algodão-Doce': 'わたあめ',
@@ -385,21 +419,29 @@ const jaStrings = <String, String>{
   '{n} temas': '{n}このテーマ',
   'Toque para ver os temas': 'タップしてテーマを見る',
   'Dragãozinho de Fogo': 'ちびほのおドラゴン',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'ダークモード：黒、ほのおの赤、金色、ちいさなドラゴンといっしょ。',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'ダークモード：黒、ほのおの赤、金色、ちいさなドラゴンといっしょ。',
   'Floresta que Brilha': 'ひかる森',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'ダークモード：青い動物たちと、暗やみでひかる草花。',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'ダークモード：青い動物たちと、暗やみでひかる草花。',
   'Rosa Gótica': 'ゴシックローズ',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'ダークモード：ワインレッド、黒、銀色、バラとちびコウモリ。',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'ダークモード：ワインレッド、黒、銀色、バラとちびコウモリ。',
   'Galáxia Bem Distante': 'はるかかなたの銀河',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'ダークモード：はてしない宇宙、ちいさな星、ネオンのひかり。',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'ダークモード：はてしない宇宙、ちいさな星、ネオンのひかり。',
   'Escola de Magia': '魔法の学校',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': '羊皮紙、ワインレッド、金色、ちびフクロウと星。',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      '羊皮紙、ワインレッド、金色、ちびフクロウと星。',
   'Coelhinha Rebelde': 'はんこううさぎ',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'グレーがかったライラックに、黒とピンクのアクセント。',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'グレーがかったライラックに、黒とピンクのアクセント。',
   'Capuzinho Rosa': 'ピンクずきん',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': '白とピンク、ずきんをかぶったうさぎと小さなお花。',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      '白とピンク、ずきんをかぶったうさぎと小さなお花。',
   'Sapinho do Lago': 'いけのカエルちゃん',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'カエルのみどり、白、池のブルー、ほっぺがピンクのカエル。',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'カエルのみどり、白、池のブルー、ほっぺがピンクのカエル。',
   'Ver álbum': 'アルバムを見る',
   'Não achei o álbum desta música.': 'この曲のアルバムが見つかりませんでした。',
 };

@@ -5,7 +5,8 @@ const laStrings = <String, String>{
   '{n} músicas': '{n} cantica',
   '1 música': '1 canticum',
   'Ops!': 'Eheu!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Nunc aperire non potui. Conexum interretialem inspice et iterum conare.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Nunc aperire non potui. Conexum interretialem inspice et iterum conare.',
   'Tentar de novo': 'Iterum conare',
   'Populares': 'Celeberrima',
   'Ver menos': 'Minus ostende',
@@ -13,14 +14,16 @@ const laStrings = <String, String>{
   'Discografia': 'Discographia',
   'Aparece em': 'Apparet in',
   'Nada por aqui': 'Nihil hic',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify nulla cantica in hac pagina ostendit.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify nulla cantica in hac pagina ostendit.',
   'Álbuns': 'Albumina',
   'Singles e EPs': 'Singularia et EP',
   'Coletâneas': 'Collectanea',
   '{n} seguidores': '{n} sectatores',
   'Seguindo': 'Sequeris',
   'Seguir': 'Sequi',
-  'Seguindo {name}! Fica na Biblioteca.': '{name} sequeris! In Bibliotheca tua est.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      '{name} sequeris! In Bibliotheca tua est.',
   'Misturar': 'Miscere',
   'Tocar': 'Canere',
   'Músicas que você curtiu': 'Cantica quae tibi placuerunt',
@@ -36,13 +39,15 @@ const laStrings = <String, String>{
   'Feito pra você': 'Tibi factum',
   'Tocar mix': 'Mixturam canere',
   'Procurando músicas com a sua cara…': 'Cantica tibi apta quaero…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Nondum consilia inveni. Plura cantica audi et «renovare» tange.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Nondum consilia inveni. Plura cantica audi et «renovare» tange.',
   'Entendido! Vou sugerir menos assim.': 'Intellexi! Pauciora talia suadebo.',
   'Ouvidas recentemente': 'Nuper audita',
   'tocou 1 vez': 'semel cantatum',
   'tocou {n} vezes': '{n} cantatum',
   'Suas buscas': 'Quaesita tua',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Historia et gustus tuus in hoc instrumento tantum manent.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Historia et gustus tuus in hoc instrumento tantum manent.',
   'Apagar histórico': 'Historiam delere',
   'Apagar histórico?': 'Historiamne delere?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': '«Invenire» obliviscitur quae audivisti et quaesivisti. Placita et indices manent.',
@@ -54,7 +59,8 @@ const laStrings = <String, String>{
   'seu gosto': 'gustus tuus',
   'Artistas que você mais ouve': 'Artifices quos maxime audis',
   'Você procura muito': 'Saepe quaeris',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Audire perge et ego discere pergam ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Audire perge et ego discere pergam ♡',
   'Boa madrugada!': 'Adhuc vigilas?',
   'Bom dia!': 'Bonum mane!',
   'Boa tarde!': 'Bonam post meridiem!',
@@ -71,10 +77,13 @@ const laStrings = <String, String>{
   'Adicionar pasta': 'Plicam addere',
   'Escolhas rápidas': 'Electiones celeres',
   'Misturar tudo': 'Omnia miscere',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Cor cantici tange ut hic appareat.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Canticulum cane et hic apparebit.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Cor cantici tange ut hic appareat.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Canticulum cane et hic apparebit.',
   'Suas playlists': 'Indices tui',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Indices in Bibliotheca crea vel ex indice cuiusque cantici.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Indices in Bibliotheca crea vel ex indice cuiusque cantici.',
   'O que vamos ouvir hoje?': 'Quid hodie audiemus?',
   'Oi, coelhinho': 'Salve, cuniculule',
   'Adicionar músicas do aparelho': 'Cantica ex instrumento addere',
@@ -85,14 +94,18 @@ const laStrings = <String, String>{
   'Playlists ({n})': 'Indices ({n})',
   'Artistas ({n})': 'Artifices ({n})',
   'Nenhum artista ainda': 'Nondum artifices',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'In pagina artificis «Sequi» tange ut eum hic serves.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'In pagina artificis «Sequi» tange ut eum hic serves.',
   'Nova playlist': 'Novus index',
   'Nenhuma playlist': 'Nulli indices',
-  'Crie a primeira e encha de músicas fofas!': 'Primum crea et canticis bellis imple!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Primum crea et canticis bellis imple!',
   'Nenhuma música ainda': 'Nondum cantica',
   'Nenhuma curtida ainda': 'Nondum placita',
-  'Toque em "Adicionar músicas" para começar.': '«Cantica addere» tange ut incipias.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Corculum cantici tange ut hic servetur.',
+  'Toque em "Adicionar músicas" para começar.':
+      '«Cantica addere» tange ut incipias.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Corculum cantici tange ut hic servetur.',
   'Tocar tudo': 'Omnia canere',
   'Voltar': 'Redire',
   'Registro': 'Acta',
@@ -100,12 +113,14 @@ const laStrings = <String, String>{
   'Copiar': 'Exscribere',
   'Copiado!': 'Exscriptum!',
   'Limpar': 'Purgare',
-  'Nada ainda. Toque uma música e volte aqui.': 'Nihil adhuc. Canticum cane et huc redi.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Nihil adhuc. Canticum cane et huc redi.',
   'Procurando a letra…': 'Verba quaero…',
   'Não consegui buscar a letra agora.': 'Verba nunc quaerere non potui.',
   '♪  Música instrumental  ♪': '♪  Musica instrumentalis  ♪',
   'Ainda não achei a letra desta música.': 'Verba huius cantici nondum inveni.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Consilium: fasciculum .lrc eodem nomine iuxta canticum pone.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Consilium: fasciculum .lrc eodem nomine iuxta canticum pone.',
   'Fechar letra': 'Verba claudere',
   'Letra: {source}': 'Verba: {source}',
   'Guardada em "{name}"!': 'In «{name}» servatum!',
@@ -128,14 +143,16 @@ const laStrings = <String, String>{
   'Timer de soneca': 'Horologium somni',
   'Pôr numa playlist': 'Indici addere',
   'Apagar "{name}"?': '«{name}» delere?',
-  'As músicas continuam na sua biblioteca.': 'Cantica in bibliotheca tua manent.',
+  'As músicas continuam na sua biblioteca.':
+      'Cantica in bibliotheca tua manent.',
   'Tirada de "{name}".': 'Ex «{name}» remotum.',
   'Desfazer': 'Revocare',
   'Renomear playlist': 'Indicem renominare',
   'Apagar playlist': 'Indicem delere',
   'Playlist vazinha': 'Index vacuus',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Cantica in Spotify vel in bibliotheca tua quaere et + tange ut hic ponas.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': '+ tange ut cantica bibliothecae tuae hic ponas.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      '+ tange ut cantica bibliothecae tuae hic ponas.',
   'Arrastar para mudar a ordem': 'Trahe ut ordinem mutes',
   '{m} min': '{m} min.',
   '{h} h {m} min': '{h} h. {m} min.',
@@ -143,7 +160,8 @@ const laStrings = <String, String>{
   'Sugestões para esta playlist': 'Consilia huic indici',
   'Outras sugestões': 'Alia consilia',
   'Parecidas com o que já está aqui.': 'Similia iis quae iam hic sunt.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Nihil nunc. ↻ tange ut iterum conaris.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Nihil nunc. ↻ tange ut iterum conaris.',
   'Tirar da playlist': 'Ex indice removere',
   'Pôr na playlist': 'In indicem ponere',
   'Suas curtidas': 'Placita tua',
@@ -155,10 +173,13 @@ const laStrings = <String, String>{
   'Pronto': 'Factum',
   'Procurar na biblioteca': 'In bibliotheca quaerere',
   'Procurar música ou artista': 'Canticum vel artificem quaere',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Quaestio Spotify non respondit. Iterum conare.',
-  'Digite o nome de uma música ou artista.': 'Nomen cantici vel artificis scribe.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Quaestio Spotify non respondit. Iterum conare.',
+  'Digite o nome de uma música ou artista.':
+      'Nomen cantici vel artificis scribe.',
   'Nada encontrado.': 'Nihil inventum.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Spotify attingere non potui. Conexum inspice et iterum conare.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Spotify attingere non potui. Conexum inspice et iterum conare.',
   'Buscar': 'Quaerere',
   'no Spotify e nas suas músicas': 'in Spotify et in canticis tuis',
   'Um pedacinho da letra…': 'Particula verborum…',
@@ -168,15 +189,18 @@ const laStrings = <String, String>{
   'Buscas recentes': 'Quaestiones recentes',
   'Ideias': 'Notiones',
   'O que vamos ouvir?': 'Quid audiemus?',
-  'Busque na sua biblioteca e no Spotify.': 'In bibliotheca tua et in Spotify quaere.',
+  'Busque na sua biblioteca e no Spotify.':
+      'In bibliotheca tua et in Spotify quaere.',
   'Aparece na letra': 'In verbis apparet',
   'Nadinha encontrado': 'Nihil omnino inventum',
   'Nada com "{q}". Tente outro nome?': 'Nihil pro «{q}». Aliud nomen temptas?',
   'Ver tudo': 'Omnia videre',
   'Digite um pouquinho mais da letra…': 'Paulo plus verborum scribe…',
   'Procurando e conferindo as letras…': 'Verba quaero et inspicio…',
-  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Haec verba non inveni. Aliam partem tempta, vel ut canticum ea canit.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Verba inspicere non potui, sed quaestio haec invenit:',
+  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
+      'Haec verba non inveni. Aliam partem tempta, vel ut canticum ea canit.',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Verba inspicere non potui, sed quaestio haec invenit:',
   'Talvez seja uma destas': 'Fortasse unum ex his est',
   'Ajustes': 'Optiones',
   'temas, idioma e som': 'themata, lingua et sonus',
@@ -194,13 +218,17 @@ const laStrings = <String, String>{
   'Parecida com a sua busca "{q}"': 'Simile quaestioni tuae «{q}»',
   'Combina com várias que você ouve': 'Convenit multis quae audis',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Cantica Spotify in Android tantum canuntur, applicatione Spotify instituta.',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Client ID Spotify deest. In Optionibus pone (vide docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Applicatio Spotify in hoc telephono non instituta est.',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Client ID Spotify deest. In Optionibus pone (vide docs/SPOTIFY.md).',
+  'O app do Spotify não está instalado neste celular.':
+      'Applicatio Spotify in hoc telephono non instituta est.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify conexum non permisit. Spotify aperi et inscribe te; inspice etiam Client ID et num inscriptio electronica tua in «Users» in tabula Spotify sit (vide docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': '«{title}» in Spotify non inveni.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify non cecinit. Ut canticum eligas, Spotify Premium opus est.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify non cecinit. Ut canticum eligas, Spotify Premium opus est.',
   'O login do Spotify foi cancelado.': 'Inscriptio in Spotify abiecta est.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify non respondit. Iterum conare.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify non respondit. Iterum conare.',
   'Coelhinha dançando': 'Cunicula saltans',
   'Coelhinha do KawaiiSongs': 'Cunicula KawaiiSongs',
   'Online': 'Interrete',
@@ -209,13 +237,16 @@ const laStrings = <String, String>{
   'Curtida ♡': 'Placet ♡',
   'Tirada das curtidas': 'Ex placitis remotum',
   'Adicionada à fila!': 'Seriei additum!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Ex bibliotheca remotum (fasciculus suo loco manet).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Ex bibliotheca remotum (fasciculus suo loco manet).',
   'Tocar depois': 'Postea canere',
   'Tirar desta playlist': 'Ex hoc indice removere',
   'Tirar da biblioteca': 'Ex bibliotheca removere',
   'Tema: {name}': 'Thema: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Thema mutare (nunc: {name}). Preme diu ut eligas',
-  'Trocar tema (clique com o botão direito para escolher)': 'Thema mutare (dextro clicca ut eligas)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Thema mutare (nunc: {name}). Preme diu ut eligas',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Thema mutare (dextro clicca ut eligas)',
   'Tema': 'Thema',
   'Escolha o tema': 'Thema elige',
   'Sonecas fofas': 'Somni molles',
@@ -237,16 +268,19 @@ const laStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} nova cantica advenerunt!',
   'Ops! Não consegui importar: {error}': 'Eheu! Importare non potui: {error}',
   'equalizador': 'aequalizator',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Hoc telephonum aequalizatorem non permisit. Musica solito more canitur.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Hoc telephonum aequalizatorem non permisit. Musica solito more canitur.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Nunc aequalizator in Android operatur. In Windows systematis aequalizatore uti potes (Optiones → Sonus).',
   'Ligado': 'Accensum',
   'Desligado (som original)': 'Exstinctum (sonus originalis)',
   'Do meu jeito': 'Meo modo',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Zonae telephoni tui apparent cum primum canticum canitur.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Zonae telephoni tui apparent cum primum canticum canitur.',
   'Abrir letra inteira': 'Tota verba aperire',
   'letrinha · ao vivo': 'verba · vivide',
   'letrinha': 'verba',
-  'Letra sem tempos · toque para ver inteira': 'Verba sine temporibus · tange ut omnia videas',
+  'Letra sem tempos · toque para ver inteira':
+      'Verba sine temporibus · tange ut omnia videas',
   'Ver artista': 'Artificem videre',
   'Melhor resultado': 'Optimum inventum',
   'Abrir': 'Aperire',
@@ -265,12 +299,14 @@ const laStrings = <String, String>{
   'Volume': 'Volumen',
   'Volume {n}%': 'Volumen {n}%',
   'tocando agora': 'nunc canitur',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Nihil adhuc canitur.\nQuidni in Spotify quaeras?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Nihil adhuc canitur.\nQuidni in Spotify quaeras?',
   'A seguir': 'Deinde',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Cantica per applicationem Spotify canuntur, eius ratione. Cum Premium: sine praeconiis et quodvis canticum. In Spotify Free eius regulae valent (praeconia et modus mixtus).',
   'Client ID do Spotify': 'Client ID Spotify',
   'do painel do Spotify (veja o guia)': 'ex tabula Spotify (vide ductorem)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Semel tantum et gratis: docs/SPOTIFY.md in GitHub applicationis.',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Semel tantum et gratis: docs/SPOTIFY.md in GitHub applicationis.',
   'Ver registro (log)': 'Acta videre (log)',
   'Conectado ao Spotify: {name}': 'Spotify conexum: {name}',
   'Conectado ao Spotify: {name} ({plan})': 'Spotify conexum: {name} ({plan})',
@@ -279,7 +315,8 @@ const laStrings = <String, String>{
   'Entrar com Spotify': 'Intrare per Spotify',
   'Entrar de novo': 'Iterum intrare',
   'Sair': 'Exire',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'Conexus manes etiam applicatione clausa; aditus sua sponte renovatur.',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'Conexus manes etiam applicatione clausa; aditus sua sponte renovatur.',
   'Lo-fi fofinho': 'Lo-fi bellum',
   'J-pop': 'J-pop',
   'K-pop': 'K-pop',
@@ -287,15 +324,18 @@ const laStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Pop Brasiliense',
   'Morango com Leite': 'Lac Fragorum',
-  'Rosa pastel, creme e bochechas coradas.': 'Roseum pallidum, cremor et genae rubentes.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Roseum pallidum, cremor et genae rubentes.',
   'Lavanda Sonhadora': 'Lavandula Somnians',
   'Lilás, azul-bebê e nuvens.': 'Lilacinum, caeruleum infantile et nubes.',
   'Menta & Pêssego': 'Mentha & Persicum',
-  'Verde-menta fresquinho com toques de pêssego.': 'Viride menthae recens cum tactu persici.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Viride menthae recens cum tactu persici.',
   'Bolinho de Mel': 'Placenta Mellis',
   'Amarelo-manteiga, mel e pêssego.': 'Flavum butyri, mel et persicum.',
   'Coelhinho da Meia-Noite': 'Cuniculus Mediae Noctis',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Modus obscurus: caelum purpureum, stellulae et roseum neonicum.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Modus obscurus: caelum purpureum, stellulae et roseum neonicum.',
   'Normal': 'Normale',
   'Grave fofinho': 'Gravis mollis',
   'Voz clarinha': 'Vox clara',
@@ -351,23 +391,30 @@ const laStrings = <String, String>{
   'sindarin': 'Sindarin',
   'mandaloriano': 'Mandaloriana',
   'simlish': 'Simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': '«{title}» canere non potui. Conexum inspice et iterum conare.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': '«{title}» canere non potui. Exstatne adhuc fasciculus?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      '«{title}» canere non potui. Conexum inspice et iterum conare.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      '«{title}» canere non potui. Exstatne adhuc fasciculus?',
   'Repetir ou seguir?': 'Iterare an pergere?',
   'Seguir com parecidas': 'Pergere cum similibus',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Ordine finito, cum carminibus similibus pergit.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Ordine finito, cum carminibus similibus pergit.',
   'Parar no fim': 'In fine consistere',
   'Toca a fila uma vez e para.': 'Ordinem semel canit et consistit.',
   'Repetir a fila': 'Ordinem iterare',
-  'Quando a fila acabar, volta para a primeira.': 'Ordine finito, ad primum carmen redit.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Ordine finito, ad primum carmen redit.',
   'Repetir esta música': 'Hoc carmen iterare',
   'A mesma música, de novo e de novo.': 'Idem carmen, iterum atque iterum.',
   'Marshmallow de Unicórnio': 'Mollicellum Monocerotis',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Iris pastellus, nubeculae et multum splendoris.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Iris pastellus, nubeculae et multum splendoris.',
   'Céu de Algodão': 'Caelum Gossypinum',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Caeruleum infantile, nubes molles et sol timidulus.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Caeruleum infantile, nubes molles et sol timidulus.',
   'Conchinha de Sereia': 'Concha Sirenis',
-  'Água-marinha, conchinhas e pérolas.': 'Color aquae marinae, conchulae et margaritae.',
+  'Água-marinha, conchinhas e pérolas.':
+      'Color aquae marinae, conchulae et margaritae.',
   'Algodão-Doce': 'Saccharum Gossypinum',
   'Rosa e azul, como no parquinho.': 'Roseum et caeruleum, ut in nundinis.',
   'Chuva de Sakura': 'Imber Sakurae',
@@ -377,29 +424,39 @@ const laStrings = <String, String>{
   'Limonada Rosa': 'Limonata Rosea',
   'Limão-siciliano com morango.': 'Citreum cum fragis.',
   'Galáxia de Bolso': 'Galaxia Peralis',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Modus obscurus: caeruleum nocturnum, planetulae et cyaneum.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Modus obscurus: caeruleum nocturnum, planetulae et cyaneum.',
   'Matcha Latte': 'Matcha cum Lacte',
-  'Verde matcha, leitinho e doce de feijão.': 'Viride matcha, lacticulum et faba rubra dulcis.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Viride matcha, lacticulum et faba rubra dulcis.',
   'Morceguinho Fofo': 'Vespertilio Bellulus',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Modus obscurus: purpureum, cucurbita et multa bellitudo.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Modus obscurus: purpureum, cucurbita et multa bellitudo.',
   '{n} temas': '{n} themata',
   'Toque para ver os temas': 'Tange ut themata videas',
   'Dragãozinho de Fogo': 'Draco Igneus Parvulus',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Modus obscurus: niger, ruber igneus et aureus, cum dracunculo.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Modus obscurus: niger, ruber igneus et aureus, cum dracunculo.',
   'Floresta que Brilha': 'Silva Lucens',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Modus obscurus: bestiolae caeruleae et herbulae in tenebris lucentes.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Modus obscurus: bestiolae caeruleae et herbulae in tenebris lucentes.',
   'Rosa Gótica': 'Rosa Gothica',
   'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Modus obscurus: vinosus, niger et argenteus, cum rosis et vespertilionibus.',
   'Galáxia Bem Distante': 'Galaxia Longinqua',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Modus obscurus: spatium infinitum, stellulae et fulgor neonius.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Modus obscurus: spatium infinitum, stellulae et fulgor neonius.',
   'Escola de Magia': 'Schola Magiae',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Membrana, vinosus et aureus, cum noctuis parvulis et stellulis.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Membrana, vinosus et aureus, cum noctuis parvulis et stellulis.',
   'Coelhinha Rebelde': 'Cunicula Rebellis',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lilacinus canescens, cum notis nigris et roseis.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Lilacinus canescens, cum notis nigris et roseis.',
   'Capuzinho Rosa': 'Cucullus Roseus',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Albus et roseus, cum cunicula cucullata et flosculo.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Albus et roseus, cum cunicula cucullata et flosculo.',
   'Sapinho do Lago': 'Ranula Stagni',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Viridis ranae, albus et caeruleus stagni, cum ranula genis roseis.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Viridis ranae, albus et caeruleus stagni, cum ranula genis roseis.',
   'Ver álbum': 'Album vide',
   'Não achei o álbum desta música.': 'Album huius carminis non inveni.',
 };

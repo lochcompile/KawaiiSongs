@@ -15,6 +15,8 @@ class MainActivity : AudioServiceActivity() {
             .setMethodCallHandler(KawaiiEqualizer::handle)
         MethodChannel(messenger, SpotifyLogin.CHANNEL)
             .setMethodCallHandler { call, result -> SpotifyLogin.handle(this, call, result) }
+        MethodChannel(messenger, AppFront.CHANNEL)
+            .setMethodCallHandler { call, result -> AppFront.handle(this, call, result) }
     }
 
     // A resposta do login do Spotify (SpotifyLogin.kt) volta por aqui.

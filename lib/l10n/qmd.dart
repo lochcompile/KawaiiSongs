@@ -5,7 +5,8 @@ const qmdStrings = <String, String>{
   '{n} músicas': '{n} laare',
   '1 música': '1 laar',
   'Ops!': 'Wayii!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Ni nu liser tenn bic jii. Ke sur\'ulur haar HoloNet bal kebbur tug\'yc.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Ni nu liser tenn bic jii. Ke sur\'ulur haar HoloNet bal kebbur tug\'yc.',
   'Tentar de novo': 'Kebbur tug\'yc',
   'Populares': 'Cyare',
   'Ver menos': 'Haa\'taylir kih\'shya',
@@ -13,14 +14,16 @@ const qmdStrings = <String, String>{
   'Discografia': 'Laar\'aliite',
   'Aparece em': 'Olar o\'r',
   'Nada por aqui': 'Naas olar',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify nu tengaan laare olar.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify nu tengaan laare olar.',
   'Álbuns': 'Laar\'aliite',
   'Singles e EPs': 'Solus laare bal EP',
   'Coletâneas': 'Laar\'joruure',
   '{n} seguidores': '{n} shekem\'ade',
   'Seguindo': 'Gar shekem',
   'Seguir': 'Shekemir',
-  'Seguindo {name}! Fica na Biblioteca.': 'Jii gar shekem {name}! Ke mar\'eyir bic o\'r Laar\'yaim.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Jii gar shekem {name}! Ke mar\'eyir bic o\'r Laar\'yaim.',
   'Misturar': 'Shuk\'la',
   'Tocar': 'Laararir',
   'Músicas que você curtiu': 'Cyare laare',
@@ -36,13 +39,16 @@ const qmdStrings = <String, String>{
   'Feito pra você': 'Gotal par gar',
   'Tocar mix': 'Laararir shuk\'la',
   'Procurando músicas com a sua cara…': 'Echoylir laare sa gar…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Naas riye su. Ke sushir kisol laare bal kebbur tug\'yc.',
-  'Entendido! Vou sugerir menos assim.': 'Elek, ni suvari! Ni ven dinu kih\'shya sa bic.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Naas riye su. Ke sushir kisol laare bal kebbur tug\'yc.',
+  'Entendido! Vou sugerir menos assim.':
+      'Elek, ni suvari! Ni ven dinu kih\'shya sa bic.',
   'Ouvidas recentemente': 'Dajor sushi\'ad',
   'tocou 1 vez': 'laarar 1 tug\'yc',
   'tocou {n} vezes': 'laarar {n} tug\'yc',
   'Suas buscas': 'Gar echoye',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Gar ruyot bal gar mir\'am taylir shi o\'r ibic gota.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Gar ruyot bal gar mir\'am taylir shi o\'r ibic gota.',
   'Apagar histórico': 'Utre\'la ruyot',
   'Apagar histórico?': 'Utre\'la haar ruyot?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Mar\'eyir digu megin gar sushi bal echoy. Cyare laare bal laar\'tsade taylir.',
@@ -71,10 +77,13 @@ const qmdStrings = <String, String>{
   'Adicionar pasta': 'Majycir tsad\'gaid',
   'Escolhas rápidas': 'Jiila gaanade',
   'Misturar tudo': 'Shuk\'la an',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Ke gaanader kar\'ta be laar par haa\'taylir bic olar.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Ke laararir laar bal bic olaror olar.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Ke gaanader kar\'ta be laar par haa\'taylir bic olar.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Ke laararir laar bal bic olaror olar.',
   'Suas playlists': 'Gar laar\'tsade',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Gotal\'ur laar\'tsade o\'r Laar\'yaim ra o\'r gaanade be laar.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Gotal\'ur laar\'tsade o\'r Laar\'yaim ra o\'r gaanade be laar.',
   'O que vamos ouvir hoje?': 'Me\'copaani ibi\'tuur?',
   'Oi, coelhinho': 'Su cuy\'gar, ad\'ika',
   'Adicionar músicas do aparelho': 'Majycir laare teh ibic gota',
@@ -85,14 +94,18 @@ const qmdStrings = <String, String>{
   'Playlists ({n})': 'Laar\'tsade ({n})',
   'Artistas ({n})': 'Laar\'ade ({n})',
   'Nenhum artista ainda': 'Naas laar\'ade su',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'O\'r laar\'ad, ke gaanader Shekemir par taylir bic olar.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'O\'r laar\'ad, ke gaanader Shekemir par taylir bic olar.',
   'Nova playlist': 'Evaar\'la laar\'tsad',
   'Nenhuma playlist': 'Naas laar\'tsade',
-  'Crie a primeira e encha de músicas fofas!': 'Gotal\'ur haar sol\'yc bal majycir copikla laare!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Gotal\'ur haar sol\'yc bal majycir copikla laare!',
   'Nenhuma música ainda': 'Naas laare su',
   'Nenhuma curtida ainda': 'Naas cyare su',
-  'Toque em "Adicionar músicas" para começar.': 'Ke gaanader "Majycir laare" par slanar.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Ke gaanader kar\'ta\'ika be laar par taylir bic olar.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Ke gaanader "Majycir laare" par slanar.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Ke gaanader kar\'ta\'ika be laar par taylir bic olar.',
   'Tocar tudo': 'Laararir an',
   'Voltar': 'Yaimpar',
   'Registro': 'Tome\'tayl',
@@ -100,12 +113,15 @@ const qmdStrings = <String, String>{
   'Copiar': 'Gotatur',
   'Copiado!': 'Ani!',
   'Limpar': 'Utre\'la',
-  'Nada ainda. Toque uma música e volte aqui.': 'Naas su. Ke laararir laar bal yaimpar olar.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Naas su. Ke laararir laar bal yaimpar olar.',
   'Procurando a letra…': 'Echoylir laar\'miit…',
   'Não consegui buscar a letra agora.': 'Ni nu mar\'eyi laar\'miit jii.',
   '♪  Música instrumental  ♪': '♪  Bes\'laar ures miit  ♪',
-  'Ainda não achei a letra desta música.': 'Ni nu mar\'eyi laar\'miit be ibic laar su.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Riye: majycir .lrc miit\'gaid ti haar sosol gai juaan haar laar.',
+  'Ainda não achei a letra desta música.':
+      'Ni nu mar\'eyi laar\'miit be ibic laar su.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Riye: majycir .lrc miit\'gaid ti haar sosol gai juaan haar laar.',
   'Fechar letra': 'Kyrdir laar\'miit',
   'Letra: {source}': 'Laar\'miit: {source}',
   'Guardada em "{name}"!': 'Taylir o\'r "{name}"!',
@@ -128,14 +144,16 @@ const qmdStrings = <String, String>{
   'Timer de soneca': 'Nuhoy\'ca\'nara',
   'Pôr numa playlist': 'Majycir o\'r laar\'tsad',
   'Apagar "{name}"?': 'Te\'habir "{name}"?',
-  'As músicas continuam na sua biblioteca.': 'Laare su taylir o\'r gar laar\'yaim.',
+  'As músicas continuam na sua biblioteca.':
+      'Laare su taylir o\'r gar laar\'yaim.',
   'Tirada de "{name}".': 'Te\'habi teh "{name}".',
   'Desfazer': 'Yaimpar',
   'Renomear playlist': 'Amir gai be laar\'tsad',
   'Apagar playlist': 'Te\'habir laar\'tsad',
   'Playlist vazinha': 'Laar\'tsad ut\'reeyah',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Ke echoylir o\'r Spotify ra o\'r laar\'yaim bal ke gaanader + par majycir laare olar.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Ke gaanader + par majycir laare teh gar laar\'yaim olar.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Ke gaanader + par majycir laare teh gar laar\'yaim olar.',
   'Arrastar para mudar a ordem': 'Hiibir par amir haar tsad',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} h {m} min',
@@ -143,7 +161,8 @@ const qmdStrings = <String, String>{
   'Sugestões para esta playlist': 'Riye par ibic laar\'tsad',
   'Outras sugestões': 'Ashi riye',
   'Parecidas com o que já está aqui.': 'Sa meg su olar.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Naas jii. Ke gaanader ↻ par kebbur tug\'yc.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Naas jii. Ke gaanader ↻ par kebbur tug\'yc.',
   'Tirar da playlist': 'Te\'habir teh laar\'tsad',
   'Pôr na playlist': 'Majycir o\'r laar\'tsad',
   'Suas curtidas': 'Cyare laare',
@@ -155,8 +174,10 @@ const qmdStrings = <String, String>{
   'Pronto': 'Ani',
   'Procurar na biblioteca': 'Echoylir o\'r laar\'yaim',
   'Procurar música ou artista': 'Echoylir laar ra laar\'ad',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Echoy be Spotify nu jorhaa\'i. Kebbur tug\'yc.',
-  'Digite o nome de uma música ou artista.': 'Ke miit\'gaanar gai be laar ra laar\'ad.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Echoy be Spotify nu jorhaa\'i. Kebbur tug\'yc.',
+  'Digite o nome de uma música ou artista.':
+      'Ke miit\'gaanar gai be laar ra laar\'ad.',
   'Nada encontrado.': 'Naas mar\'eyce.',
   'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Ni nu jorhaa\'i ti Spotify. Ke sur\'ulur haar HoloNet bal kebbur tug\'yc.',
   'Buscar': 'Echoylir',
@@ -168,7 +189,8 @@ const qmdStrings = <String, String>{
   'Buscas recentes': 'Dajor echoye',
   'Ideias': 'Riye',
   'O que vamos ouvir?': 'Me\'copaani sushir?',
-  'Busque na sua biblioteca e no Spotify.': 'Echoylir o\'r gar laar\'yaim bal o\'r Spotify.',
+  'Busque na sua biblioteca e no Spotify.':
+      'Echoylir o\'r gar laar\'yaim bal o\'r Spotify.',
   'Aparece na letra': 'Cuyi o\'r laar\'miit',
   'Nadinha encontrado': 'Naas mar\'eyce',
   'Nada com "{q}". Tente outro nome?': 'Naas ti "{q}". Kebbur ashi gai?',
@@ -176,7 +198,8 @@ const qmdStrings = <String, String>{
   'Digite um pouquinho mais da letra…': 'Ke miit\'gaanar ori\'shya laar\'miit…',
   'Procurando e conferindo as letras…': 'Echoylir bal haa\'taylir laar\'miit…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Ni nu mar\'eyi ibic laar\'miit. Kebbur ashi miit, ra sa haar laar laarari bic.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Ni nu liser haa\'taylir laar\'miit, al echoy mar\'eyi ibac:',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Ni nu liser haa\'taylir laar\'miit, al echoy mar\'eyi ibac:',
   'Talvez seja uma destas': 'Ret\' solus be ibac',
   'Ajustes': 'Ame',
   'temas, idioma e som': 'sale, joha bal kaab',
@@ -193,14 +216,18 @@ const qmdStrings = <String, String>{
   'Porque você curte {artist}': 'Jorcu gar guur {artist}',
   'Parecida com a sua busca "{q}"': 'Sa gar echoy "{q}"',
   'Combina com várias que você ouve': 'Sa ori\'sol laare gar sushi',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Laare be Spotify laarar shi o\'r Android, ti haar gota be Spotify.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Laare be Spotify laarar shi o\'r Android, ti haar gota be Spotify.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Naas Client ID be Spotify. Ke majycir bic o\'r Ame (haa\'taylir docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Naas gota be Spotify o\'r ibic gota.',
+  'O app do Spotify não está instalado neste celular.':
+      'Naas gota be Spotify o\'r ibic gota.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify nu jorhaa\'i. Ke tenn Spotify bal slanar o\'r gar gai; balyc ke sur\'ulur haar Client ID bal meh gar e-mail cuyi o\'r "Users" o\'r Spotify (haa\'taylir docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Ni nu mar\'eyi "{title}" o\'r Spotify.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify nu laarari. Par gaanader haar laar, linibar Spotify Premium.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify nu laarari. Par gaanader haar laar, linibar Spotify Premium.',
   'O login do Spotify foi cancelado.': 'Slanar o\'r Spotify kyrdi.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify nu jorhaa\'i. Kebbur tug\'yc.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify nu jorhaa\'i. Kebbur tug\'yc.',
   'Coelhinha dançando': 'Bun\'ika redalur',
   'Coelhinha do KawaiiSongs': 'Bun\'ika be KawaiiSongs',
   'Online': 'O\'r HoloNet',
@@ -209,13 +236,16 @@ const qmdStrings = <String, String>{
   'Curtida ♡': 'Gar guur ♡',
   'Tirada das curtidas': 'Te\'habi teh cyare',
   'Adicionada à fila!': 'Majycir o\'r tsad\'laar!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Te\'habi teh laar\'yaim (miit\'gaid su taylir).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Te\'habi teh laar\'yaim (miit\'gaid su taylir).',
   'Tocar depois': 'Laararir projor',
   'Tirar desta playlist': 'Te\'habir teh ibic laar\'tsad',
   'Tirar da biblioteca': 'Te\'habir teh laar\'yaim',
   'Tema: {name}': 'Sal: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Amir sal (jii: {name}). Taylir par gaanader',
-  'Trocar tema (clique com o botão direito para escolher)': 'Amir sal (staabi par gaanader)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Amir sal (jii: {name}). Taylir par gaanader',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Amir sal (staabi par gaanader)',
   'Tema': 'Sal',
   'Escolha o tema': 'Gaanader haar sal',
   'Sonecas fofas': 'Udes copikla',
@@ -237,16 +267,19 @@ const qmdStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} evaar\'la laare olaror!',
   'Ops! Não consegui importar: {error}': 'Wayii! Ni nu liser hiibir: {error}',
   'equalizador': 'kaab\'gota',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Ibic gota nu dinu haar kaab\'gota. Bes\'laar su jate.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Ibic gota nu dinu haar kaab\'gota. Bes\'laar su jate.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Jii haar kaab\'gota borar shi o\'r Android. O\'r Windows, ke hiibir haar kaab\'gota be haar gota (Ame → Kaab).',
   'Ligado': 'Nau',
   'Desligado (som original)': 'Dha (maan kaab)',
   'Do meu jeito': 'Sa ner',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Kaab\'gaide be gar gota olaror meh haar sol\'yc laar laarar.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Kaab\'gaide be gar gota olaror meh haar sol\'yc laar laarar.',
   'Abrir letra inteira': 'Tenn an laar\'miit',
   'letrinha · ao vivo': 'laar\'miit · jii',
   'letrinha': 'laar\'miit',
-  'Letra sem tempos · toque para ver inteira': 'Laar\'miit ures ca\'nara · gaanader par haa\'taylir an',
+  'Letra sem tempos · toque para ver inteira':
+      'Laar\'miit ures ca\'nara · gaanader par haa\'taylir an',
   'Ver artista': 'Haa\'taylir laar\'ad',
   'Melhor resultado': 'Jatnese',
   'Abrir': 'Tenn',
@@ -265,12 +298,15 @@ const qmdStrings = <String, String>{
   'Volume': 'Kaab',
   'Volume {n}%': 'Kaab {n}%',
   'tocando agora': 'laarar jii',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Naas laarar su.\nEchoylir o\'r Spotify, tion?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Naas laarar su.\nEchoylir o\'r Spotify, tion?',
   'A seguir': 'Projor',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Laare laarar ti haar gota be Spotify, ti gar gai. Ti Premium: ures akaan\'kaab bal an laare. O\'r Spotify Free, Spotify gaanade (akaan\'kaab bal shuk\'la).',
   'Client ID do Spotify': 'Client ID be Spotify',
-  'do painel do Spotify (veja o guia)': 'teh haar kajir be Spotify (haa\'taylir haar havey\'ad)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Solus tug\'yc, mav: docs/SPOTIFY.md o\'r GitHub be haar gota.',
+  'do painel do Spotify (veja o guia)':
+      'teh haar kajir be Spotify (haa\'taylir haar havey\'ad)',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Solus tug\'yc, mav: docs/SPOTIFY.md o\'r GitHub be haar gota.',
   'Ver registro (log)': 'Haa\'taylir tome\'tayl',
   'Conectado ao Spotify: {name}': 'Ti Spotify: {name}',
   'Conectado ao Spotify: {name} ({plan})': 'Ti Spotify: {name} ({plan})',
@@ -279,7 +315,8 @@ const qmdStrings = <String, String>{
   'Entrar com Spotify': 'Slanar ti Spotify',
   'Entrar de novo': 'Slanar tug\'yc',
   'Sair': 'Ba\'slanar',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'Gar su ti Spotify meh gar kyrdi haar gota; slanar amiri bic par gar.',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'Gar su ti Spotify meh gar kyrdi haar gota; slanar amiri bic par gar.',
   'Lo-fi fofinho': 'Lo-fi copikla',
   'J-pop': 'J-pop',
   'K-pop': 'K-pop',
@@ -287,15 +324,18 @@ const qmdStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Pop be Brasil',
   'Morango com Leite': 'Papurgaat\'ika ti Gal\'ika',
-  'Rosa pastel, creme e bochechas coradas.': 'Ge\'tal\'ika, uj\'ayl bal shi\'yayc\'ika.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Ge\'tal\'ika, uj\'ayl bal shi\'yayc\'ika.',
   'Lavanda Sonhadora': 'Saviin Nuhoy',
   'Lilás, azul-bebê e nuvens.': 'Saviin, kebiin\'ika bal kebii\'tra.',
   'Menta & Pêssego': 'Vorpan bal Papurgaat',
-  'Verde-menta fresquinho com toques de pêssego.': 'Vorpan evaar\'la ti kih papurgaat.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Vorpan evaar\'la ti kih papurgaat.',
   'Bolinho de Mel': 'Uj\'alayi',
   'Amarelo-manteiga, mel e pêssego.': 'Shi\'yayc, uj\'ayl bal papurgaat.',
   'Coelhinho da Meia-Noite': 'Bun\'ika be Ca',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Dha sal: saviin ca\'tra, kara\'ika bal ge\'tal dral.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Dha sal: saviin ca\'tra, kara\'ika bal ge\'tal dral.',
   'Normal': 'Hayc',
   'Grave fofinho': 'Kaab chur copikla',
   'Voz clarinha': 'Jorad utre\'la',
@@ -352,24 +392,31 @@ const qmdStrings = <String, String>{
   'mandaloriano': 'Mando\'a',
   'simlish': 'Simlish',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Ni nu liser laararir "{title}". Ke sur\'ulur haar HoloNet bal kebbur tug\'yc.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Ni nu liser laararir "{title}". Haar miit\'gaid su cuyi, tion?',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Ni nu liser laararir "{title}". Haar miit\'gaid su cuyi, tion?',
   'Repetir ou seguir?': 'Tatugir ra slanar?',
   'Seguir com parecidas': 'Slanar ti laare sa ibic',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Meh tsad\'laar kyrdi, slanar ti laare sa ibic.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Meh tsad\'laar kyrdi, slanar ti laare sa ibic.',
   'Parar no fim': 'Gev o\'r kyr',
   'Toca a fila uma vez e para.': 'Laararir tsad\'laar solus tug\'yc bal gev.',
   'Repetir a fila': 'Tatugir tsad\'laar',
-  'Quando a fila acabar, volta para a primeira.': 'Meh tsad\'laar kyrdi, yaimpar o\'r sol\'yc.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Meh tsad\'laar kyrdi, yaimpar o\'r sol\'yc.',
   'Repetir esta música': 'Tatugir ibic laar',
   'A mesma música, de novo e de novo.': 'Haar sosol laar, tug\'yc bal tug\'yc.',
   'Marshmallow de Unicórnio': 'Uniko\'ika be Uj\'ayl',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Kih sale, kebii\'tra\'ika bal ori dral.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Kih sale, kebii\'tra\'ika bal ori dral.',
   'Céu de Algodão': 'Kebii\'tra Copikla',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Kebiin\'ika, kebii\'tra udesla bal tranyc\'ika.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Kebiin\'ika, kebii\'tra udesla bal tranyc\'ika.',
   'Conchinha de Sereia': 'Shonar\'ika',
-  'Água-marinha, conchinhas e pérolas.': 'Pirun be shonar, gaide\'ika bal kara\'ika be pirun.',
+  'Água-marinha, conchinhas e pérolas.':
+      'Pirun be shonar, gaide\'ika bal kara\'ika be pirun.',
   'Algodão-Doce': 'Uj\'ayl\'ika',
-  'Rosa e azul, como no parquinho.': 'Ge\'tal\'ika bal kebiin, sa o\'r briikasak.',
+  'Rosa e azul, como no parquinho.':
+      'Ge\'tal\'ika bal kebiin, sa o\'r briikasak.',
   'Chuva de Sakura': 'Pitat be Sarad',
   'Pétalas de cerejeira e chá verde.': 'Sarad\'ika bal vorpan shig.',
   'Chocolate Quente': 'Shig be Uj',
@@ -377,29 +424,40 @@ const qmdStrings = <String, String>{
   'Limonada Rosa': 'Shig be Ge\'tal\'ika',
   'Limão-siciliano com morango.': 'Shi\'yayc papurgaat ti ge\'tal\'ika.',
   'Galáxia de Bolso': 'Tra be Alayi',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Dha sal: kebiin be ca, me\'suum\'ika bal kebiin dral.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Dha sal: kebiin be ca, me\'suum\'ika bal kebiin dral.',
   'Matcha Latte': 'Vorpan Shig',
   'Verde matcha, leitinho e doce de feijão.': 'Vorpan shig, gal\'ika bal uj.',
   'Morceguinho Fofo': 'Ca\'senaar Copikla',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Dha sal: saviin, papurgaat ori bal ori copikla.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Dha sal: saviin, papurgaat ori bal ori copikla.',
   '{n} temas': '{n} sale',
   'Toque para ver os temas': 'Gaanader par haa\'taylir sale',
   'Dragãozinho de Fogo': 'Kar\'ta Tracyn\'ika',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Dha sal: ne\'tra, ge\'tal be tracyn bal shi\'yayc, ti kih tracyn\'ika.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Dha sal: ne\'tra, ge\'tal be tracyn bal shi\'yayc, ti kih tracyn\'ika.',
   'Floresta que Brilha': 'Kurshi be Dral',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Dha sal: kebiin copikla bal sarad\'ika dral o\'r werde.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Dha sal: kebiin copikla bal sarad\'ika dral o\'r werde.',
   'Rosa Gótica': 'Sarad Dha',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Dha sal: ge\'tal, ne\'tra bal genet, ti sarad bal ca\'senaar\'ika.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Dha sal: ge\'tal, ne\'tra bal genet, ti sarad bal ca\'senaar\'ika.',
   'Galáxia Bem Distante': 'Tra Haara',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Dha sal: tra ures kyr, kara\'ika bal dral.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Dha sal: tra ures kyr, kara\'ika bal dral.',
   'Escola de Magia': 'Bajur be Haa\'it',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Gaid be miit, ge\'tal bal shi\'yayc, ti senaar\'ika bal kara\'ika.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Gaid be miit, ge\'tal bal shi\'yayc, ti senaar\'ika bal kara\'ika.',
   'Coelhinha Rebelde': 'Bun\'ika Verd\'yc',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Saviin genet, ti ne\'tra bal ge\'tal\'ika.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Saviin genet, ti ne\'tra bal ge\'tal\'ika.',
   'Capuzinho Rosa': 'Buy\'ce Ge\'tal\'ika',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Cin bal ge\'tal\'ika, ti bun\'ika ti buy\'ce bal sarad\'ika.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Cin bal ge\'tal\'ika, ti bun\'ika ti buy\'ce bal sarad\'ika.',
   'Sapinho do Lago': 'Kih Pirun\'ad',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Vorpan, cin bal kebiin be pirun, ti kih pirun\'ad ge\'tal\'ika.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Vorpan, cin bal kebiin be pirun, ti kih pirun\'ad ge\'tal\'ika.',
   'Ver álbum': 'Haa\'taylir laar\'aliit',
-  'Não achei o álbum desta música.': 'Ni nu mar\'eyi haar laar\'aliit be ibic laar.',
+  'Não achei o álbum desta música.':
+      'Ni nu mar\'eyi haar laar\'aliit be ibic laar.',
 };

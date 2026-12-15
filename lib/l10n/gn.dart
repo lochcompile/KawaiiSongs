@@ -5,7 +5,8 @@ const gnStrings = <String, String>{
   '{n} músicas': '{n} purahéi',
   '1 música': '1 purahéi',
   'Ops!': 'Áke!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Ndaikatúi aipe\'a ko\'ág̃a. Ehecha ne ñanduti ha eha\'ã jey.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Ndaikatúi aipe\'a ko\'ág̃a. Ehecha ne ñanduti ha eha\'ã jey.',
   'Tentar de novo': 'Eha\'ã jey',
   'Populares': 'Ojehayhuvéva',
   'Ver menos': 'Ehecha\'ive',
@@ -13,14 +14,16 @@ const gnStrings = <String, String>{
   'Discografia': 'Tembiapo',
   'Aparece em': 'Oĩ avei ko\'ápe',
   'Nada por aqui': 'Ndaipóri mba\'eve ko\'ápe',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify ndohechaukái purahéi ko kuatiaroguépe.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify ndohechaukái purahéi ko kuatiaroguépe.',
   'Álbuns': 'Álbum-kuéra',
   'Singles e EPs': 'Single ha EP',
   'Coletâneas': 'Ñembyaty',
   '{n} seguidores': '{n} oikuaaséva',
   'Seguindo': 'Ehapykuerereíma',
   'Seguir': 'Ehapykueho',
-  'Seguindo {name}! Fica na Biblioteca.': 'Ehapykueho {name}! Oĩ ne Aranduka\'ápe.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Ehapykueho {name}! Oĩ ne Aranduka\'ápe.',
   'Misturar': 'Jehe\'a',
   'Tocar': 'Ñembopu',
   'Músicas que você curtiu': 'Purahéi nde rehayhúva',
@@ -36,13 +39,15 @@ const gnStrings = <String, String>{
   'Feito pra você': 'Nde rehegua',
   'Tocar mix': 'Embopu mix',
   'Procurando músicas com a sua cara…': 'Aheka purahéi nde ojoguáva…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Ndaipóri gueteri temiandu. Ehendu mbovymi purahéi ha ejopy embopyahu.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Ndaipóri gueteri temiandu. Ehendu mbovymi purahéi ha ejopy embopyahu.',
   'Entendido! Vou sugerir menos assim.': 'Ahechakuaa! Amombe\'umi\'ive kóicha.',
   'Ouvidas recentemente': 'Rehendu ramóva',
   'tocou 1 vez': 'ojehendu peteĩ jey',
   'tocou {n} vezes': 'ojehendu {n} jey',
   'Suas buscas': 'Ne jeheka',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Ne rembiasakue ha ne rembipota opyta ko mba\'e\'atã\'ípe añoite.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Ne rembiasakue ha ne rembipota opyta ko mba\'e\'atã\'ípe añoite.',
   'Apagar histórico': 'Embogue tembiasakue',
   'Apagar histórico?': 'Embogue tembiasakue?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Jeheka pyahu hesarái umi rehendu ha reheka vaekue. Rehayhúva ha playlist opyta.',
@@ -71,10 +76,13 @@ const gnStrings = <String, String>{
   'Adicionar pasta': 'Emoĩ ryru',
   'Escolhas rápidas': 'Jeporavo pya\'e',
   'Misturar tudo': 'Ehe\'a opavave',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Ejopy peteĩ purahéi korasõ ojehecha hag̃ua ko\'ápe.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Embopu peteĩ purahéi\'i ha ojehecháta ko\'ápe.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Ejopy peteĩ purahéi korasõ ojehecha hag̃ua ko\'ápe.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Embopu peteĩ purahéi\'i ha ojehecháta ko\'ápe.',
   'Suas playlists': 'Ne playlist-kuéra',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Ejapo playlist Aranduka\'ápe térã purahéi ñemoñe\'ẽ\'atãgui.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Ejapo playlist Aranduka\'ápe térã purahéi ñemoñe\'ẽ\'atãgui.',
   'O que vamos ouvir hoje?': 'Mba\'épa rohendúta ko árape?',
   'Oi, coelhinho': 'Mba\'éichapa, tapiti\'i',
   'Adicionar músicas do aparelho': 'Emoĩ purahéi ne mba\'e\'atã\'ígui',
@@ -85,14 +93,18 @@ const gnStrings = <String, String>{
   'Playlists ({n})': 'Playlist ({n})',
   'Artistas ({n})': 'Opurahéiva ({n})',
   'Nenhum artista ainda': 'Ndaipóri gueteri opurahéiva',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Opurahéiva kuatiaroguépe, ejopy Ehapykueho eñongatu hag̃ua ko\'ápe.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Opurahéiva kuatiaroguépe, ejopy Ehapykueho eñongatu hag̃ua ko\'ápe.',
   'Nova playlist': 'Playlist pyahu',
   'Nenhuma playlist': 'Ndaipóri playlist',
-  'Crie a primeira e encha de músicas fofas!': 'Ejapo peteĩha ha emyenyhẽ purahéi porãgui!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Ejapo peteĩha ha emyenyhẽ purahéi porãgui!',
   'Nenhuma música ainda': 'Ndaipóri gueteri purahéi',
   'Nenhuma curtida ainda': 'Ndaipóri gueteri rehayhúva',
-  'Toque em "Adicionar músicas" para começar.': 'Ejopy "Emoĩ purahéi" eñepyrũ hag̃ua.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Ejopy purahéi korasõ\'i eñongatu hag̃ua ko\'ápe.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Ejopy "Emoĩ purahéi" eñepyrũ hag̃ua.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Ejopy purahéi korasõ\'i eñongatu hag̃ua ko\'ápe.',
   'Tocar tudo': 'Embopu opavave',
   'Voltar': 'Eju jey',
   'Registro': 'Kuatia',
@@ -100,12 +112,15 @@ const gnStrings = <String, String>{
   'Copiar': 'Embojoguapy',
   'Copiado!': 'Ojembojoguapyma!',
   'Limpar': 'Emopotĩ',
-  'Nada ainda. Toque uma música e volte aqui.': 'Ndaipóri gueteri mba\'eve. Embopu peteĩ purahéi ha eju jey ko\'ápe.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Ndaipóri gueteri mba\'eve. Embopu peteĩ purahéi ha eju jey ko\'ápe.',
   'Procurando a letra…': 'Aheka purahéi ñe\'ẽ…',
-  'Não consegui buscar a letra agora.': 'Ndaikatúi ajuhu purahéi ñe\'ẽ ko\'ág̃a.',
+  'Não consegui buscar a letra agora.':
+      'Ndaikatúi ajuhu purahéi ñe\'ẽ ko\'ág̃a.',
   '♪  Música instrumental  ♪': '♪  Purahéi ñe\'ẽ\'ỹre  ♪',
   'Ainda não achei a letra desta música.': 'Ndajuhúi gueteri ko purahéi ñe\'ẽ.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Ñemoñe\'ẽ: emoĩ peteĩ kuatia .lrc héra joguáva purahéi ykére.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Ñemoñe\'ẽ: emoĩ peteĩ kuatia .lrc héra joguáva purahéi ykére.',
   'Fechar letra': 'Emboty purahéi ñe\'ẽ',
   'Letra: {source}': 'Purahéi ñe\'ẽ: {source}',
   'Guardada em "{name}"!': 'Oñeñongatu "{name}"-pe!',
@@ -128,14 +143,16 @@ const gnStrings = <String, String>{
   'Timer de soneca': 'Aravo\'i keha',
   'Pôr numa playlist': 'Emoĩ playlist-pe',
   'Apagar "{name}"?': 'Embogue "{name}"?',
-  'As músicas continuam na sua biblioteca.': 'Umi purahéi opyta ne Aranduka\'ápe.',
+  'As músicas continuam na sua biblioteca.':
+      'Umi purahéi opyta ne Aranduka\'ápe.',
   'Tirada de "{name}".': 'Oñembogue "{name}"-gui.',
   'Desfazer': 'Ejapo\'ỹ',
   'Renomear playlist': 'Emoambue playlist réra',
   'Apagar playlist': 'Embogue playlist',
   'Playlist vazinha': 'Playlist\'i nandi',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Eheka purahéi Spotify-pe térã ne Aranduka\'ápe ha ejopy + emoĩ hag̃ua ko\'ápe.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Ejopy + emoĩ hag̃ua ne Aranduka\'a purahéi ko\'ápe.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Ejopy + emoĩ hag̃ua ne Aranduka\'a purahéi ko\'ápe.',
   'Arrastar para mudar a ordem': 'Egueraha emoambue hag̃ua ñemohenda',
   '{m} min': '{m} aravo\'i',
   '{h} h {m} min': '{h} aravo {m} aravo\'i',
@@ -143,7 +160,8 @@ const gnStrings = <String, String>{
   'Sugestões para esta playlist': 'Temiandu ko playlist-pe g̃uarã',
   'Outras sugestões': 'Ambue temiandu',
   'Parecidas com o que já está aqui.': 'Ojogua umi oĩmavape ko\'ápe.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Mba\'eve ko\'ág̃a. Ejopy ↻ eha\'ã jey hag̃ua.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Mba\'eve ko\'ág̃a. Ejopy ↻ eha\'ã jey hag̃ua.',
   'Tirar da playlist': 'Enohẽ playlist-gui',
   'Pôr na playlist': 'Emoĩ playlist-pe',
   'Suas curtidas': 'Ne rehayhúva',
@@ -155,10 +173,13 @@ const gnStrings = <String, String>{
   'Pronto': 'Oĩma',
   'Procurar na biblioteca': 'Eheka Aranduka\'ápe',
   'Procurar música ou artista': 'Eheka purahéi térã opurahéiva',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Spotify jeheka ndombohovái. Eha\'ã jey.',
-  'Digite o nome de uma música ou artista.': 'Ehai purahéi térã opurahéiva réra.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Spotify jeheka ndombohovái. Eha\'ã jey.',
+  'Digite o nome de uma música ou artista.':
+      'Ehai purahéi térã opurahéiva réra.',
   'Nada encontrado.': 'Ndojejuhúi mba\'eve.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Ndaikatúi añemongeta Spotify ndive. Ehecha ne ñanduti ha eha\'ã jey.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Ndaikatúi añemongeta Spotify ndive. Ehecha ne ñanduti ha eha\'ã jey.',
   'Buscar': 'Eheka',
   'no Spotify e nas suas músicas': 'Spotify-pe ha ne purahéikuérape',
   'Um pedacinho da letra…': 'Peteĩ purahéi ñe\'ẽ pehẽ\'i…',
@@ -168,15 +189,18 @@ const gnStrings = <String, String>{
   'Buscas recentes': 'Jeheka ramóva',
   'Ideias': 'Temiandu',
   'O que vamos ouvir?': 'Mba\'épa rohendúta?',
-  'Busque na sua biblioteca e no Spotify.': 'Eheka ne Aranduka\'ápe ha Spotify-pe.',
+  'Busque na sua biblioteca e no Spotify.':
+      'Eheka ne Aranduka\'ápe ha Spotify-pe.',
   'Aparece na letra': 'Oĩ purahéi ñe\'ẽme',
   'Nadinha encontrado': 'Ndojejuhúi mba\'eve\'i',
-  'Nada com "{q}". Tente outro nome?': 'Mba\'eve "{q}" rehegua. Eha\'ã ambue téra?',
+  'Nada com "{q}". Tente outro nome?':
+      'Mba\'eve "{q}" rehegua. Eha\'ã ambue téra?',
   'Ver tudo': 'Ehecha opavave',
   'Digite um pouquinho mais da letra…': 'Ehai michĩmi purahéi ñe\'ẽve…',
   'Procurando e conferindo as letras…': 'Aheka ha ahecha purahéi ñe\'ẽ…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Ndajuhúi ko purahéi ñe\'ẽ. Eha\'ã ambue pehẽ, térã purahéi opurahéiháicha.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Ndaikatúi ahecha purahéi ñe\'ẽme, ha katu jeheka ojuhu ko\'ãva:',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Ndaikatúi ahecha purahéi ñe\'ẽme, ha katu jeheka ojuhu ko\'ãva:',
   'Talvez seja uma destas': 'Ikatu peteĩ ko\'ãvagui',
   'Ajustes': 'Ñemboheko',
   'temas, idioma e som': 'sa\'y, ñe\'ẽ ha pu',
@@ -193,9 +217,12 @@ const gnStrings = <String, String>{
   'Porque você curte {artist}': 'Rehayhu haguére {artist}',
   'Parecida com a sua busca "{q}"': 'Ojogua ne jeheka "{q}"',
   'Combina com várias que você ouve': 'Ojogua heta rehendúvare',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify purahéi oñembopu Android-pe añoite, Spotify app oĩramo.',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Ofalta Spotify Client ID. Emoĩ Ñembohekópe (ehecha docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Spotify app ndaipóri ko pumbyrýpe.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Spotify purahéi oñembopu Android-pe añoite, Spotify app oĩramo.',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Ofalta Spotify Client ID. Emoĩ Ñembohekópe (ehecha docs/SPOTIFY.md).',
+  'O app do Spotify não está instalado neste celular.':
+      'Spotify app ndaipóri ko pumbyrýpe.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify nomoneĩri ñembojoaju. Eipe\'a Spotify ha eike ne kuénta-pe; ehecha avei Client ID ha ne correo oĩpa "Users"-pe Spotify ñembohekohápe (ehecha docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Ndajuhúi "{title}" Spotify-pe.',
   'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify noñembopúi. Eiporavo hag̃ua peteĩ purahéi oñeikotevẽ Spotify Premium.',
@@ -209,13 +236,16 @@ const gnStrings = <String, String>{
   'Curtida ♡': 'Rehayhu ♡',
   'Tirada das curtidas': 'Oñenohẽ rehayhúvagui',
   'Adicionada à fila!': 'Oñemoĩ jerekuápe!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Oñenohẽ Aranduka\'águi (kuatia opyta hendápe).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Oñenohẽ Aranduka\'águi (kuatia opyta hendápe).',
   'Tocar depois': 'Embopu upéi',
   'Tirar desta playlist': 'Enohẽ ko playlist-gui',
   'Tirar da biblioteca': 'Enohẽ Aranduka\'águi',
   'Tema: {name}': 'Sa\'y: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Emoambue sa\'y (ko\'ág̃a: {name}). Ejopy are eiporavo hag̃ua',
-  'Trocar tema (clique com o botão direito para escolher)': 'Emoambue sa\'y (ejopy akatúa gotyo eiporavo hag̃ua)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Emoambue sa\'y (ko\'ág̃a: {name}). Ejopy are eiporavo hag̃ua',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Emoambue sa\'y (ejopy akatúa gotyo eiporavo hag̃ua)',
   'Tema': 'Sa\'y',
   'Escolha o tema': 'Eiporavo sa\'y',
   'Sonecas fofas': 'Ke porã',
@@ -237,16 +267,19 @@ const gnStrings = <String, String>{
   '{n} músicas novas chegaram!': 'Oguahẽ {n} purahéi pyahu!',
   'Ops! Não consegui importar: {error}': 'Áke! Ndaikatúi agueru: {error}',
   'equalizador': 'ñembojoja',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Ko pumbyry nomoneĩri ñembojoja. Purahéi oñembopu jepiveguáicha.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Ko pumbyry nomoneĩri ñembojoja. Purahéi oñembopu jepiveguáicha.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Ko\'ág̃a ñembojoja oiko Android-pe. Windows-pe eipuru sistema mba\'éva (Settings → Sound).',
   'Ligado': 'Hendy',
   'Desligado (som original)': 'Oguepa (pu ypyguáva)',
   'Do meu jeito': 'Che reko',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Ne pumbyry pu\'ãkuéra ojehecháta oñembopu vove purahéi peteĩha.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Ne pumbyry pu\'ãkuéra ojehecháta oñembopu vove purahéi peteĩha.',
   'Abrir letra inteira': 'Eipe\'a purahéi ñe\'ẽ henyhẽva',
   'letrinha · ao vivo': 'purahéi ñe\'ẽ · ko\'ág̃aite',
   'letrinha': 'purahéi ñe\'ẽ',
-  'Letra sem tempos · toque para ver inteira': 'Purahéi ñe\'ẽ aravo\'ỹre · ejopy ehecha hag̃ua opavave',
+  'Letra sem tempos · toque para ver inteira':
+      'Purahéi ñe\'ẽ aravo\'ỹre · ejopy ehecha hag̃ua opavave',
   'Ver artista': 'Ehecha opurahéiva',
   'Melhor resultado': 'Tembiapo iporãvéva',
   'Abrir': 'Eipe\'a',
@@ -265,21 +298,26 @@ const gnStrings = <String, String>{
   'Volume': 'Pu tuichakue',
   'Volume {n}%': 'Pu tuichakue {n}%',
   'tocando agora': 'oñembopu ko\'ág̃a',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Mba\'eve noñembopúi gueteri.\nEheka piko mba\'e Spotify-pe?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Mba\'eve noñembopúi gueteri.\nEheka piko mba\'e Spotify-pe?',
   'A seguir': 'Upéi',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Purahéi oñembopu Spotify app rupive, hembiporu kuénta ndive. Premium ndive: marandu\'ỹre ha oimeraẽ purahéi. Spotify Free-pe oiko hekombo\'e (marandu ha jehe\'a).',
   'Client ID do Spotify': 'Spotify Client ID',
-  'do painel do Spotify (veja o guia)': 'Spotify ñembohekohágui (ehecha tape\'ỹ)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Peteĩ jey añoite, rei: docs/SPOTIFY.md app GitHub-pe.',
+  'do painel do Spotify (veja o guia)':
+      'Spotify ñembohekohágui (ehecha tape\'ỹ)',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Peteĩ jey añoite, rei: docs/SPOTIFY.md app GitHub-pe.',
   'Ver registro (log)': 'Ehecha kuatia (log)',
   'Conectado ao Spotify: {name}': 'Ojoaju Spotify ndive: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Ojoaju Spotify ndive: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Ojoaju Spotify ndive: {name} ({plan})',
   'Grátis': 'Rei',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Ko Spotify kuénta ha\'e Free: Spotify oiporavo purahéi (jehe\'a). Embopu hag̃ua purahéi rejaposéva, eike Spotify app-pe Premium kuénta ndive ha ejopy "Eike jey".',
   'Entrar com Spotify': 'Eike Spotify ndive',
   'Entrar de novo': 'Eike jey',
   'Sair': 'Esẽ',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'Repyta ojoajúvo emboty jepe app; jeike oñembopyahu ijehegui.',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'Repyta ojoajúvo emboty jepe app; jeike oñembopyahu ijehegui.',
   'Lo-fi fofinho': 'Lo-fi porã',
   'J-pop': 'J-pop',
   'K-pop': 'K-pop',
@@ -287,15 +325,18 @@ const gnStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Pop Brasil',
   'Morango com Leite': 'Kamby frutílla',
-  'Rosa pastel, creme e bochechas coradas.': 'Pytã\'i pastel, crema ha tova pytã.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Pytã\'i pastel, crema ha tova pytã.',
   'Lavanda Sonhadora': 'Lavanda ohéva',
   'Lilás, azul-bebê e nuvens.': 'Lila, hovy\'i ha arai.',
   'Menta & Pêssego': 'Menta ha duraznu',
-  'Verde-menta fresquinho com toques de pêssego.': 'Menta hovy pyahu duraznu ndive.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Menta hovy pyahu duraznu ndive.',
   'Bolinho de Mel': 'Mbeju eíra',
   'Amarelo-manteiga, mel e pêssego.': 'Sa\'yju manteca, eíra ha duraznu.',
   'Coelhinho da Meia-Noite': 'Tapiti pyhareve mbyte',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Pytũ: yvága lila, mbyja\'i ha pytã\'i neón.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Pytũ: yvága lila, mbyja\'i ha pytã\'i neón.',
   'Normal': 'Jepiguáva',
   'Grave fofinho': 'Pu karapã\'i',
   'Voz clarinha': 'Ñe\'ẽ potĩ',
@@ -351,21 +392,27 @@ const gnStrings = <String, String>{
   'sindarin': 'sindarin',
   'mandaloriano': 'mandaloriano',
   'simlish': 'simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Ndaikatúi ambopu "{title}". Ehecha ne ñanduti ha eha\'ã jey.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Ndaikatúi ambopu "{title}". Kuatia oĩ gueteri piko?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'Ndaikatúi ambopu "{title}". Ehecha ne ñanduti ha eha\'ã jey.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Ndaikatúi ambopu "{title}". Kuatia oĩ gueteri piko?',
   'Repetir ou seguir?': 'Embopujey térã eho tenonde?',
   'Seguir com parecidas': 'Eho tenonde purahéi ojoguáva ndive',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Jerekua opávo, oho tenonde purahéi ojoguáva ndive.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Jerekua opávo, oho tenonde purahéi ojoguáva ndive.',
   'Parar no fim': 'Epyta opahápe',
   'Toca a fila uma vez e para.': 'Ombopu jerekua peteĩ jey ha opyta.',
   'Repetir a fila': 'Embopujey jerekua',
-  'Quando a fila acabar, volta para a primeira.': 'Jerekua opávo, ojevy purahéi peteĩháme.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Jerekua opávo, ojevy purahéi peteĩháme.',
   'Repetir esta música': 'Embopujey ko purahéi',
   'A mesma música, de novo e de novo.': 'Upe purahéi voi, jey ha jey.',
   'Marshmallow de Unicórnio': 'Unicornio mbujape morotĩ',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Yvága sa\'y pastel, arai\'i ha heta mimbi.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Yvága sa\'y pastel, arai\'i ha heta mimbi.',
   'Céu de Algodão': 'Yvága mandyju',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Hovy\'i, arai hu\'ũ ha kuarahy\'i otĩva.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Hovy\'i, arai hu\'ũ ha kuarahy\'i otĩva.',
   'Conchinha de Sereia': 'Ypo\'a jatyta',
   'Água-marinha, conchinhas e pérolas.': 'Hovy yguasu, jatyta\'i ha perla.',
   'Algodão-Doce': 'Mandyju he\'ẽ',
@@ -377,29 +424,40 @@ const gnStrings = <String, String>{
   'Limonada Rosa': 'Limonada pytã\'i',
   'Limão-siciliano com morango.': 'Sidra frutílla ndive.',
   'Galáxia de Bolso': 'Mbyja atyguasu vosápe',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Pytũ: hovy pyhare, planeta\'i ha hovy.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Pytũ: hovy pyhare, planeta\'i ha hovy.',
   'Matcha Latte': 'Matcha kamby ndive',
-  'Verde matcha, leitinho e doce de feijão.': 'Matcha hovy, kamby ha kumanda pytã he\'ẽ.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matcha hovy, kamby ha kumanda pytã he\'ẽ.',
   'Morceguinho Fofo': 'Mbopi\'i porã',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Pytũ: lila, andai ha heta porã.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Pytũ: lila, andai ha heta porã.',
   '{n} temas': '{n} sa\'y',
   'Toque para ver os temas': 'Ejopy ehecha hag̃ua sa\'ykuéra',
   'Dragãozinho de Fogo': 'Mbói tata\'i',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Pytũ: hũ, pytã tata ha kuarepotiju, mbói tata\'i ndive.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Pytũ: hũ, pytã tata ha kuarepotiju, mbói tata\'i ndive.',
   'Floresta que Brilha': 'Ka\'aguy hesapéva',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Pytũ: mymba\'i hovy ha ka\'avo\'i ohesapéva pytũmbýpe.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Pytũ: mymba\'i hovy ha ka\'avo\'i ohesapéva pytũmbýpe.',
   'Rosa Gótica': 'Rósa gótika',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Pytũ: vino, hũ ha kuarepoti, rósa ha mbopi\'i ndive.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Pytũ: vino, hũ ha kuarepoti, rósa ha mbopi\'i ndive.',
   'Galáxia Bem Distante': 'Mbyja atyguasu mombyry',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Pytũ: yvága opa\'ỹva, mbyja\'i ha neón hesape.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Pytũ: yvága opa\'ỹva, mbyja\'i ha neón hesape.',
   'Escola de Magia': 'Mbo\'ehao paje',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamino, vino ha kuarepotiju, urukure\'a\'i ha mbyja\'i ndive.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Pergamino, vino ha kuarepotiju, urukure\'a\'i ha mbyja\'i ndive.',
   'Coelhinha Rebelde': 'Tapiti\'i Ñembohory',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lila hũngy, hũ ha pytã\'i ndive.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Lila hũngy, hũ ha pytã\'i ndive.',
   'Capuzinho Rosa': 'Akãngao Pytã\'i',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Morotĩ ha pytã\'i, tapiti\'i akãngao ha poty\'i ndive.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Morotĩ ha pytã\'i, tapiti\'i akãngao ha poty\'i ndive.',
   'Sapinho do Lago': 'Ju\'i Ypa\'ũmegua',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Hovy ju\'i, morotĩ ha hovy ypa\'ũ, ju\'i tova pytã\'i ndive.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Hovy ju\'i, morotĩ ha hovy ypa\'ũ, ju\'i tova pytã\'i ndive.',
   'Ver álbum': 'Ehecha álbum',
   'Não achei o álbum desta música.': 'Ndajuhúi ko purahéi álbum.',
 };

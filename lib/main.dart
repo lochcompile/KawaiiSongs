@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -56,6 +57,13 @@ Future<void> main() async {
   if (android) {
     spotify = SpotifyRemote(
       prefs: prefs,
+      inFront: () =>
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
+      toFront: () async {
+        try {
+          await const MethodChannel('kawaii/app').invokeMethod('toFront');
+        } catch (_) {}
+      },
       clientId: () {
         final id = SettingsService.spotifyClientIdIn(prefs);
         return id.isNotEmpty ? id : spotifyDefaultClientId;

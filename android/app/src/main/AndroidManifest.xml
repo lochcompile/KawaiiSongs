@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Tocar com a tela apagada: serviço de mídia em primeiro plano. -->
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <!-- Trazer o app de volta para a frente se o Spotify abrir por cima. -->
+    <uses-permission android:name="android.permission.REORDER_TASKS"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>

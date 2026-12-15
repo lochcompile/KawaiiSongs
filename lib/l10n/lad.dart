@@ -5,7 +5,8 @@ const ladStrings = <String, String>{
   '{n} músicas': '{n} kantikas',
   '1 música': '1 kantika',
   'Ops!': 'Ay!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'No pude avrirlo agora. Mira el internet i prova otra vez.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'No pude avrirlo agora. Mira el internet i prova otra vez.',
   'Tentar de novo': 'Prova otra vez',
   'Populares': 'Popolares',
   'Ver menos': 'Ver manko',
@@ -13,14 +14,16 @@ const ladStrings = <String, String>{
   'Discografia': 'Diskografia',
   'Aparece em': 'Aparese en',
   'Nada por aqui': 'Nada aki',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify no amostro kantikas en esta pajina.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify no amostro kantikas en esta pajina.',
   'Álbuns': 'Albumes',
   'Singles e EPs': 'Singles i EPs',
   'Coletâneas': 'Koleksiones',
   '{n} seguidores': '{n} segidores',
   'Seguindo': 'Sigiendo',
   'Seguir': 'Segir',
-  'Seguindo {name}! Fica na Biblioteca.': 'Agora sigues a {name}! Lo topas en la Biblioteka.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Agora sigues a {name}! Lo topas en la Biblioteka.',
   'Misturar': 'Mesklar',
   'Tocar': 'Tanyer',
   'Músicas que você curtiu': 'Kantikas ke te plazen',
@@ -37,12 +40,14 @@ const ladStrings = <String, String>{
   'Tocar mix': 'Tanyer miks',
   'Procurando músicas com a sua cara…': 'Bushkando kantikas kon tu kara…',
   'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Ainda no ay sujestiones. Sinti unas kuantas kantikas mas i toka refreskar.',
-  'Entendido! Vou sugerir menos assim.': 'Entendido! Vo a sujerir manko ansina.',
+  'Entendido! Vou sugerir menos assim.':
+      'Entendido! Vo a sujerir manko ansina.',
   'Ouvidas recentemente': 'Sintidas resientemente',
   'tocou 1 vez': 'tanyida 1 vez',
   'tocou {n} vezes': 'tanyida {n} vezes',
   'Suas buscas': 'Tus bushkedas',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Tu istoria i tu gusto kedan solo en este aparato.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Tu istoria i tu gusto kedan solo en este aparato.',
   'Apagar histórico': 'Efasar istoria',
   'Apagar histórico?': 'Efasar la istoria?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Deskuvrir se olvida de lo ke sintites i bushkates. Las ke te plazen i las listas kedan.',
@@ -54,7 +59,8 @@ const ladStrings = <String, String>{
   'seu gosto': 'tu gusto',
   'Artistas que você mais ouve': 'Artistos ke mas sientes',
   'Você procura muito': 'Bushkas muncho',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Sigue sintiendo, ke yo sigo ambezando ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Sigue sintiendo, ke yo sigo ambezando ♡',
   'Boa madrugada!': 'Ainda despierto?',
   'Bom dia!': 'Buenos dias!',
   'Boa tarde!': 'Buenas tadres!',
@@ -71,10 +77,13 @@ const ladStrings = <String, String>{
   'Adicionar pasta': 'Adjustar karpeta',
   'Escolhas rápidas': 'Eskojidas rapidas',
   'Misturar tudo': 'Mesklar todo',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Toka el korason de una kantika para verla aki.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Tanye una kantikika i aparese aki.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Toka el korason de una kantika para verla aki.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Tanye una kantikika i aparese aki.',
   'Suas playlists': 'Tus listas',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Kria listas en la Biblioteka o en el menu de kada kantika.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Kria listas en la Biblioteka o en el menu de kada kantika.',
   'O que vamos ouvir hoje?': 'Ke vamos a sintir oy?',
   'Oi, coelhinho': 'Ola, konejiko',
   'Adicionar músicas do aparelho': 'Adjustar kantikas de este aparato',
@@ -85,14 +94,18 @@ const ladStrings = <String, String>{
   'Playlists ({n})': 'Listas ({n})',
   'Artistas ({n})': 'Artistos ({n})',
   'Nenhum artista ainda': 'Ainda no ay artistos',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'En la pajina de un artisto, toka Segir para guadrarlo aki.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'En la pajina de un artisto, toka Segir para guadrarlo aki.',
   'Nova playlist': 'Mueva lista',
   'Nenhuma playlist': 'No ay listas',
-  'Crie a primeira e encha de músicas fofas!': 'Kria la primera i inchela de kantikas dulses!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Kria la primera i inchela de kantikas dulses!',
   'Nenhuma música ainda': 'Ainda no ay kantikas',
   'Nenhuma curtida ainda': 'Ainda no ay "me plaze"',
-  'Toque em "Adicionar músicas" para começar.': 'Toka "Adjustar kantikas" para empesar.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Toka el korasoniko de una kantika para guadrarla aki.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Toka "Adjustar kantikas" para empesar.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Toka el korasoniko de una kantika para guadrarla aki.',
   'Tocar tudo': 'Tanyer todo',
   'Voltar': 'Atras',
   'Registro': 'Rejistro',
@@ -100,12 +113,15 @@ const ladStrings = <String, String>{
   'Copiar': 'Kopiar',
   'Copiado!': 'Kopiado!',
   'Limpar': 'Alimpiar',
-  'Nada ainda. Toque uma música e volte aqui.': 'Ainda nada. Tanye una kantika i torna aki.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Ainda nada. Tanye una kantika i torna aki.',
   'Procurando a letra…': 'Bushkando la letra…',
   'Não consegui buscar a letra agora.': 'No pude topar la letra agora.',
   '♪  Música instrumental  ♪': '♪  Muzika sin palavras  ♪',
-  'Ainda não achei a letra desta música.': 'Ainda no topi la letra de esta kantika.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Konsejo: mete un dosie .lrc kon el mizmo nombre al lado de la kantika.',
+  'Ainda não achei a letra desta música.':
+      'Ainda no topi la letra de esta kantika.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Konsejo: mete un dosie .lrc kon el mizmo nombre al lado de la kantika.',
   'Fechar letra': 'Serrar letra',
   'Letra: {source}': 'Letra: {source}',
   'Guardada em "{name}"!': 'Guadrada en "{name}"!',
@@ -128,14 +144,17 @@ const ladStrings = <String, String>{
   'Timer de soneca': 'Relodj de durmir',
   'Pôr numa playlist': 'Meter en lista',
   'Apagar "{name}"?': 'Efasar "{name}"?',
-  'As músicas continuam na sua biblioteca.': 'Las kantikas kedan en tu biblioteka.',
+  'As músicas continuam na sua biblioteca.':
+      'Las kantikas kedan en tu biblioteka.',
   'Tirada de "{name}".': 'Kitada de "{name}".',
   'Desfazer': 'Deshazer',
   'Renomear playlist': 'Trokar nombre de la lista',
   'Apagar playlist': 'Efasar lista',
   'Playlist vazinha': 'Lista vaziika',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Bushka en Spotify o en tu biblioteka i toka + para meter kantikas aki.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Toka + para meter aki kantikas de tu biblioteka.',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Bushka en Spotify o en tu biblioteka i toka + para meter kantikas aki.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Toka + para meter aki kantikas de tu biblioteka.',
   'Arrastar para mudar a ordem': 'Arrastar para trokar el orden',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} o {m} min',
@@ -143,7 +162,8 @@ const ladStrings = <String, String>{
   'Sugestões para esta playlist': 'Sujestiones para esta lista',
   'Outras sugestões': 'Otras sujestiones',
   'Parecidas com o que já está aqui.': 'Komo lo ke ya esta aki.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Nada por agora. Toka ↻ para provar otra vez.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Nada por agora. Toka ↻ para provar otra vez.',
   'Tirar da playlist': 'Kitar de la lista',
   'Pôr na playlist': 'Meter en lista',
   'Suas curtidas': 'Las ke te plazen',
@@ -155,10 +175,13 @@ const ladStrings = <String, String>{
   'Pronto': 'Pronto',
   'Procurar na biblioteca': 'Bushkar en la biblioteka',
   'Procurar música ou artista': 'Bushka kantika o artisto',
-  'A busca no Spotify não respondeu. Tente de novo.': 'La bushkeda de Spotify no respondio. Prova otra vez.',
-  'Digite o nome de uma música ou artista.': 'Eskrive el nombre de una kantika o artisto.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'La bushkeda de Spotify no respondio. Prova otra vez.',
+  'Digite o nome de uma música ou artista.':
+      'Eskrive el nombre de una kantika o artisto.',
   'Nada encontrado.': 'No se topo nada.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'No pude avlar kon Spotify. Mira el internet i prova otra vez.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'No pude avlar kon Spotify. Mira el internet i prova otra vez.',
   'Buscar': 'Bushkar',
   'no Spotify e nas suas músicas': 'en Spotify i en tus kantikas',
   'Um pedacinho da letra…': 'Un pedasiko de la letra…',
@@ -168,15 +191,18 @@ const ladStrings = <String, String>{
   'Buscas recentes': 'Bushkedas resientes',
   'Ideias': 'Ideas',
   'O que vamos ouvir?': 'Ke vamos a sintir?',
-  'Busque na sua biblioteca e no Spotify.': 'Bushka en tu biblioteka i en Spotify.',
+  'Busque na sua biblioteca e no Spotify.':
+      'Bushka en tu biblioteka i en Spotify.',
   'Aparece na letra': 'Aparese en la letra',
   'Nadinha encontrado': 'Nada topado',
   'Nada com "{q}". Tente outro nome?': 'Nada kon "{q}". Provas otro nombre?',
   'Ver tudo': 'Ver todo',
   'Digite um pouquinho mais da letra…': 'Eskrive un poko mas de la letra…',
   'Procurando e conferindo as letras…': 'Bushkando i mirando las letras…',
-  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'No topi esta letra. Prova otro pedaso, o komo la kanta la kantika.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'No pude mirar las letras, ama la bushkeda topo estas:',
+  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
+      'No topi esta letra. Prova otro pedaso, o komo la kanta la kantika.',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'No pude mirar las letras, ama la bushkeda topo estas:',
   'Talvez seja uma destas': 'Puede ser una de estas',
   'Ajustes': 'Adjustamientos',
   'temas, idioma e som': 'temas, lingua i son',
@@ -195,12 +221,15 @@ const ladStrings = <String, String>{
   'Combina com várias que você ouve': 'Va kon munchas de las ke sientes',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Las kantikas de Spotify solo se tanyen en Android, kon la aplikasion de Spotify.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Falta el Client ID de Spotify. Metelo en Adjustamientos (mira docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'La aplikasion de Spotify no esta en este telefon.',
+  'O app do Spotify não está instalado neste celular.':
+      'La aplikasion de Spotify no esta en este telefon.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify no desho konektar. Avre Spotify i entra en el konto; mira tambien el Client ID i si tu e-mail esta en "Users" en el panel de Spotify (mira docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'No topi "{title}" en Spotify.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify no tanyo. Para eskojer la kantika ay ke tener Spotify Premium.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify no tanyo. Para eskojer la kantika ay ke tener Spotify Premium.',
   'O login do Spotify foi cancelado.': 'La entrada en Spotify fue anulada.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify no respondio. Prova otra vez.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify no respondio. Prova otra vez.',
   'Coelhinha dançando': 'Konejika baylando',
   'Coelhinha do KawaiiSongs': 'Konejika de KawaiiSongs',
   'Online': 'Online',
@@ -209,13 +238,16 @@ const ladStrings = <String, String>{
   'Curtida ♡': 'Te plaze ♡',
   'Tirada das curtidas': 'Kitada de las ke te plazen',
   'Adicionada à fila!': 'Metida en la fila!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Kitada de la biblioteka (el dosie keda en su lugar).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Kitada de la biblioteka (el dosie keda en su lugar).',
   'Tocar depois': 'Tanyer despues',
   'Tirar desta playlist': 'Kitar de esta lista',
   'Tirar da biblioteca': 'Kitar de la biblioteka',
   'Tema: {name}': 'Tema: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Trokar tema (agora: {name}). Aprieta para eskojer',
-  'Trocar tema (clique com o botão direito para escolher)': 'Trokar tema (klik a la derecha para eskojer)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Trokar tema (agora: {name}). Aprieta para eskojer',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Trokar tema (klik a la derecha para eskojer)',
   'Tema': 'Tema',
   'Escolha o tema': 'Eskoje el tema',
   'Sonecas fofas': 'Siestas dulses',
@@ -237,16 +269,19 @@ const ladStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} kantikas muevas vinieron!',
   'Ops! Não consegui importar: {error}': 'Ay! No pude importar: {error}',
   'equalizador': 'ekualizador',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Este telefon no desho uzar el ekualizador. La muzika sige normal.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Este telefon no desho uzar el ekualizador. La muzika sige normal.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Por agora el ekualizador anda en Android. En Windows, uza el del sistema (Konfigurasiones → Son).',
   'Ligado': 'Ensendido',
   'Desligado (som original)': 'Amatado (son orijinal)',
   'Do meu jeito': 'A mi manera',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Las bandas de tu telefon aparesen kuando se tanye la primera kantika.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Las bandas de tu telefon aparesen kuando se tanye la primera kantika.',
   'Abrir letra inteira': 'Avrir toda la letra',
   'letrinha · ao vivo': 'letra · en bivo',
   'letrinha': 'letra',
-  'Letra sem tempos · toque para ver inteira': 'Letra sin tiempos · toka para verla entera',
+  'Letra sem tempos · toque para ver inteira':
+      'Letra sin tiempos · toka para verla entera',
   'Ver artista': 'Ver artisto',
   'Melhor resultado': 'Mijor rezultado',
   'Abrir': 'Avrir',
@@ -265,7 +300,8 @@ const ladStrings = <String, String>{
   'Volume': 'Volumen',
   'Volume {n}%': 'Volumen {n}%',
   'tocando agora': 'tanyendo agora',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Ainda nada se tanye.\nKe tal bushkar en Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Ainda nada se tanye.\nKe tal bushkar en Spotify?',
   'A seguir': 'Lo sigiente',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Las kantikas se tanyen por la aplikasion de Spotify, kon su konto. Kon Premium: sin reklamas i kualunke kantika. En Spotify Free valen sus reglas (reklamas i mesklado).',
   'Client ID do Spotify': 'Client ID de Spotify',
@@ -273,13 +309,15 @@ const ladStrings = <String, String>{
   'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Rejistro una sola vez, de baldes: docs/SPOTIFY.md en el GitHub de la aplikasion.',
   'Ver registro (log)': 'Ver rejistro',
   'Conectado ao Spotify: {name}': 'Konektado a Spotify: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Konektado a Spotify: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Konektado a Spotify: {name} ({plan})',
   'Grátis': 'Free',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Este konto de Spotify es Free: Spotify eskoje las kantikas (mesklado). Para tanyer la kantika djusta, entra en la aplikasion de Spotify kon el konto Premium i toka Entrar otra vez.',
   'Entrar com Spotify': 'Entrar kon Spotify',
   'Entrar de novo': 'Entrar otra vez',
   'Sair': 'Salir',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'Kedas konektado aun serrando la aplikasion; la entrada se renova sola.',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'Kedas konektado aun serrando la aplikasion; la entrada se renova sola.',
   'Lo-fi fofinho': 'Lo-fi dulse',
   'J-pop': 'J-pop',
   'K-pop': 'K-pop',
@@ -287,15 +325,18 @@ const ladStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Pop brazilyano',
   'Morango com Leite': 'Frola kon Leche',
-  'Rosa pastel, creme e bochechas coradas.': 'Roza pastel, krema i karas koloradas.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Roza pastel, krema i karas koloradas.',
   'Lavanda Sonhadora': 'Lavanda Sonyadora',
   'Lilás, azul-bebê e nuvens.': 'Lila, azul klaro i nuves.',
   'Menta & Pêssego': 'Menta i Durazno',
-  'Verde-menta fresquinho com toques de pêssego.': 'Verde menta fresko kon un poko de durazno.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Verde menta fresko kon un poko de durazno.',
   'Bolinho de Mel': 'Torta de Miel',
   'Amarelo-manteiga, mel e pêssego.': 'Amariyo manteka, miel i durazno.',
   'Coelhinho da Meia-Noite': 'Konejiko de la Medianoche',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Modo eskuro: sielo lila, estreyikas i roza neon.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Modo eskuro: sielo lila, estreyikas i roza neon.',
   'Normal': 'Normal',
   'Grave fofinho': 'Grave dulse',
   'Voz clarinha': 'Boz klara',
@@ -351,21 +392,28 @@ const ladStrings = <String, String>{
   'sindarin': 'sindarin',
   'mandaloriano': 'mandaloriano',
   'simlish': 'simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'No pude tanyer "{title}". Mira el internet i prova otra vez.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'No pude tanyer "{title}". El dosie ainda egziste?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'No pude tanyer "{title}". Mira el internet i prova otra vez.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'No pude tanyer "{title}". El dosie ainda egziste?',
   'Repetir ou seguir?': 'Repetir o segir?',
   'Seguir com parecidas': 'Segir kon kantikas paresidas',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Kuando se eskapa la fila, sige kon kantikas paresidas.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Kuando se eskapa la fila, sige kon kantikas paresidas.',
   'Parar no fim': 'Pararse al kavo',
   'Toca a fila uma vez e para.': 'Tanye la fila una vez i se para.',
   'Repetir a fila': 'Repetir la fila',
-  'Quando a fila acabar, volta para a primeira.': 'Kuando se eskapa la fila, torna a la primera.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Kuando se eskapa la fila, torna a la primera.',
   'Repetir esta música': 'Repetir esta kantika',
-  'A mesma música, de novo e de novo.': 'La mizma kantika, otra vez i otra vez.',
+  'A mesma música, de novo e de novo.':
+      'La mizma kantika, otra vez i otra vez.',
   'Marshmallow de Unicórnio': 'Marshmallow de Unikornio',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Arko de sielo pastel, nuvezikas i muncho briyo.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Arko de sielo pastel, nuvezikas i muncho briyo.',
   'Céu de Algodão': 'Sielo de Koton',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Azul klaro, nuves dulses i un sol vergonyozo.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Azul klaro, nuves dulses i un sol vergonyozo.',
   'Conchinha de Sereia': 'Kokiya de Sirena',
   'Água-marinha, conchinhas e pérolas.': 'Agua de mar, kokiyas i perlas.',
   'Algodão-Doce': 'Koton de Asukar',
@@ -377,27 +425,37 @@ const ladStrings = <String, String>{
   'Limonada Rosa': 'Limonada Roza',
   'Limão-siciliano com morango.': 'Limon kon frola.',
   'Galáxia de Bolso': 'Galaksia de Aldikera',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Modo eskuro: azul de noche, planetikos i siano.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Modo eskuro: azul de noche, planetikos i siano.',
   'Matcha Latte': 'Matcha Latte',
-  'Verde matcha, leitinho e doce de feijão.': 'Verde matcha, leche i dulse de fijon.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Verde matcha, leche i dulse de fijon.',
   'Morceguinho Fofo': 'Morseguiziko Dulse',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Modo eskuro: lila, kalavasa i muncha dulsura.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Modo eskuro: lila, kalavasa i muncha dulsura.',
   '{n} temas': '{n} temas',
   'Toque para ver os temas': 'Toka para ver los temas',
   'Dragãozinho de Fogo': 'Dragoniko de Fuego',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Modo eskuro: preto, kolorado de fuego i oro, kon un dragoniko.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Modo eskuro: preto, kolorado de fuego i oro, kon un dragoniko.',
   'Floresta que Brilha': 'Mato ke Briya',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Modo eskuro: animalikos azules i plantikas ke briyan en la eskuridad.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Modo eskuro: animalikos azules i plantikas ke briyan en la eskuridad.',
   'Rosa Gótica': 'Roza Gotika',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Modo eskuro: vino, preto i plata, kon rozas i morseguikos.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Modo eskuro: vino, preto i plata, kon rozas i morseguikos.',
   'Galáxia Bem Distante': 'Galaksia Muy Leshana',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Modo eskuro: espasio sin kavo, estreyikas i briyo de neon.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Modo eskuro: espasio sin kavo, estreyikas i briyo de neon.',
   'Escola de Magia': 'Eskola de Majia',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamino, vino i oro, kon bukikos i estreyikas.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Pergamino, vino i oro, kon bukikos i estreyikas.',
   'Coelhinha Rebelde': 'Konejika Rebelde',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lila grizo, kon detalyos pretos i rozikas.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Lila grizo, kon detalyos pretos i rozikas.',
   'Capuzinho Rosa': 'Kapuchiko Roza',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Blanko i roza, kon una konejika de kapucho i una floriziko.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Blanko i roza, kon una konejika de kapucho i una floriziko.',
   'Sapinho do Lago': 'Kurbagika del Lago',
   'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Verde de kurbaga, blanko i azul de lago, kon una kurbagika de karas rozas.',
   'Ver álbum': 'Ver album',

@@ -5,7 +5,8 @@ const svStrings = <String, String>{
   '{n} músicas': '{n} låtar',
   '1 música': '1 låt',
   'Ops!': 'Hoppsan!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Kunde inte öppna just nu. Kolla internet och försök igen.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Kunde inte öppna just nu. Kolla internet och försök igen.',
   'Tentar de novo': 'Försök igen',
   'Populares': 'Populära',
   'Ver menos': 'Visa mindre',
@@ -13,14 +14,16 @@ const svStrings = <String, String>{
   'Discografia': 'Diskografi',
   'Aparece em': 'Medverkar på',
   'Nada por aqui': 'Inget här',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify visade inga låtar på den här sidan.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify visade inga låtar på den här sidan.',
   'Álbuns': 'Album',
   'Singles e EPs': 'Singlar och EP',
   'Coletâneas': 'Samlingar',
   '{n} seguidores': '{n} följare',
   'Seguindo': 'Följer',
   'Seguir': 'Följ',
-  'Seguindo {name}! Fica na Biblioteca.': 'Du följer {name}! Finns i ditt Bibliotek.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Du följer {name}! Finns i ditt Bibliotek.',
   'Misturar': 'Blanda',
   'Tocar': 'Spela',
   'Músicas que você curtiu': 'Låtar du har gillat',
@@ -36,13 +39,16 @@ const svStrings = <String, String>{
   'Feito pra você': 'Gjort för dig',
   'Tocar mix': 'Spela mixen',
   'Procurando músicas com a sua cara…': 'Letar efter låtar som passar dig…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Inga förslag än. Lyssna på några låtar till och tryck på uppdatera.',
-  'Entendido! Vou sugerir menos assim.': 'Uppfattat! Jag föreslår färre sådana.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Inga förslag än. Lyssna på några låtar till och tryck på uppdatera.',
+  'Entendido! Vou sugerir menos assim.':
+      'Uppfattat! Jag föreslår färre sådana.',
   'Ouvidas recentemente': 'Nyligen spelade',
   'tocou 1 vez': 'spelad 1 gång',
   'tocou {n} vezes': 'spelad {n} gånger',
   'Suas buscas': 'Dina sökningar',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Historiken och din smak stannar bara på den här enheten.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Historiken och din smak stannar bara på den här enheten.',
   'Apagar histórico': 'Rensa historik',
   'Apagar histórico?': 'Rensa historik?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Upptäck glömmer vad du har lyssnat på och sökt efter. Gillade låtar och spellistor finns kvar.',
@@ -54,7 +60,8 @@ const svStrings = <String, String>{
   'seu gosto': 'din smak',
   'Artistas que você mais ouve': 'Artister du lyssnar mest på',
   'Você procura muito': 'Du söker ofta efter',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Fortsätt lyssna så lär jag mig ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Fortsätt lyssna så lär jag mig ♡',
   'Boa madrugada!': 'Uppe sent?',
   'Bom dia!': 'God morgon!',
   'Boa tarde!': 'God eftermiddag!',
@@ -71,10 +78,13 @@ const svStrings = <String, String>{
   'Adicionar pasta': 'Lägg till mapp',
   'Escolhas rápidas': 'Snabbval',
   'Misturar tudo': 'Blanda allt',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Tryck på hjärtat på en låt så syns den här.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Spela en liten låt så dyker den upp här.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Tryck på hjärtat på en låt så syns den här.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Spela en liten låt så dyker den upp här.',
   'Suas playlists': 'Dina spellistor',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Skapa spellistor i Biblioteket eller från menyn på varje låt.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Skapa spellistor i Biblioteket eller från menyn på varje låt.',
   'O que vamos ouvir hoje?': 'Vad ska vi lyssna på i dag?',
   'Oi, coelhinho': 'Hej, lilla kanin',
   'Adicionar músicas do aparelho': 'Lägg till låtar från enheten',
@@ -85,14 +95,18 @@ const svStrings = <String, String>{
   'Playlists ({n})': 'Spellistor ({n})',
   'Artistas ({n})': 'Artister ({n})',
   'Nenhum artista ainda': 'Inga artister än',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'På en artists sida, tryck på Följ för att spara den här.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'På en artists sida, tryck på Följ för att spara den här.',
   'Nova playlist': 'Ny spellista',
   'Nenhuma playlist': 'Inga spellistor',
-  'Crie a primeira e encha de músicas fofas!': 'Skapa den första och fyll den med söta låtar!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Skapa den första och fyll den med söta låtar!',
   'Nenhuma música ainda': 'Inga låtar än',
   'Nenhuma curtida ainda': 'Inga gillade än',
-  'Toque em "Adicionar músicas" para começar.': 'Tryck på ”Lägg till låtar” för att börja.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Tryck på det lilla hjärtat på en låt för att spara den här.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Tryck på ”Lägg till låtar” för att börja.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Tryck på det lilla hjärtat på en låt för att spara den här.',
   'Tocar tudo': 'Spela allt',
   'Voltar': 'Tillbaka',
   'Registro': 'Logg',
@@ -100,12 +114,15 @@ const svStrings = <String, String>{
   'Copiar': 'Kopiera',
   'Copiado!': 'Kopierat!',
   'Limpar': 'Rensa',
-  'Nada ainda. Toque uma música e volte aqui.': 'Inget än. Spela en låt och kom tillbaka hit.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Inget än. Spela en låt och kom tillbaka hit.',
   'Procurando a letra…': 'Letar efter låttexten…',
   'Não consegui buscar a letra agora.': 'Kunde inte hämta låttexten just nu.',
   '♪  Música instrumental  ♪': '♪  Instrumental  ♪',
-  'Ainda não achei a letra desta música.': 'Jag har inte hittat texten till den här låten än.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Tips: lägg en .lrc-fil med samma namn bredvid låten.',
+  'Ainda não achei a letra desta música.':
+      'Jag har inte hittat texten till den här låten än.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Tips: lägg en .lrc-fil med samma namn bredvid låten.',
   'Fechar letra': 'Stäng låttext',
   'Letra: {source}': 'Låttext: {source}',
   'Guardada em "{name}"!': 'Sparad i ”{name}”!',
@@ -128,14 +145,16 @@ const svStrings = <String, String>{
   'Timer de soneca': 'Insomningstimer',
   'Pôr numa playlist': 'Lägg till i spellista',
   'Apagar "{name}"?': 'Radera ”{name}”?',
-  'As músicas continuam na sua biblioteca.': 'Låtarna finns kvar i ditt bibliotek.',
+  'As músicas continuam na sua biblioteca.':
+      'Låtarna finns kvar i ditt bibliotek.',
   'Tirada de "{name}".': 'Borttagen från ”{name}”.',
   'Desfazer': 'Ångra',
   'Renomear playlist': 'Byt namn på spellistan',
   'Apagar playlist': 'Radera spellistan',
   'Playlist vazinha': 'Tom liten spellista',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Sök låtar på Spotify eller i ditt bibliotek och tryck på + för att lägga dem här.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Tryck på + för att lägga låtar från ditt bibliotek här.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Tryck på + för att lägga låtar från ditt bibliotek här.',
   'Arrastar para mudar a ordem': 'Dra för att ändra ordningen',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} h {m} min',
@@ -143,7 +162,8 @@ const svStrings = <String, String>{
   'Sugestões para esta playlist': 'Förslag till den här spellistan',
   'Outras sugestões': 'Andra förslag',
   'Parecidas com o que já está aqui.': 'Liknar det som redan finns här.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Inget just nu. Tryck på ↻ för att försöka igen.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Inget just nu. Tryck på ↻ för att försöka igen.',
   'Tirar da playlist': 'Ta bort från spellistan',
   'Pôr na playlist': 'Lägg i spellistan',
   'Suas curtidas': 'Dina gillade',
@@ -155,10 +175,13 @@ const svStrings = <String, String>{
   'Pronto': 'Klar',
   'Procurar na biblioteca': 'Sök i biblioteket',
   'Procurar música ou artista': 'Sök en låt eller artist',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Spotifys sökning svarade inte. Försök igen.',
-  'Digite o nome de uma música ou artista.': 'Skriv namnet på en låt eller artist.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Spotifys sökning svarade inte. Försök igen.',
+  'Digite o nome de uma música ou artista.':
+      'Skriv namnet på en låt eller artist.',
   'Nada encontrado.': 'Inget hittades.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Kunde inte nå Spotify. Kolla internet och försök igen.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Kunde inte nå Spotify. Kolla internet och försök igen.',
   'Buscar': 'Sök',
   'no Spotify e nas suas músicas': 'på Spotify och i dina låtar',
   'Um pedacinho da letra…': 'En liten bit av texten…',
@@ -168,7 +191,8 @@ const svStrings = <String, String>{
   'Buscas recentes': 'Senaste sökningar',
   'Ideias': 'Idéer',
   'O que vamos ouvir?': 'Vad ska vi lyssna på?',
-  'Busque na sua biblioteca e no Spotify.': 'Sök i ditt bibliotek och på Spotify.',
+  'Busque na sua biblioteca e no Spotify.':
+      'Sök i ditt bibliotek och på Spotify.',
   'Aparece na letra': 'Finns i texten',
   'Nadinha encontrado': 'Hittade ingenting',
   'Nada com "{q}". Tente outro nome?': 'Inget för ”{q}”. Pröva ett annat namn?',
@@ -176,7 +200,8 @@ const svStrings = <String, String>{
   'Digite um pouquinho mais da letra…': 'Skriv lite till av texten…',
   'Procurando e conferindo as letras…': 'Söker och kollar låttexterna…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Jag hittade inte den texten. Pröva en annan bit, eller som låten sjunger den.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Kunde inte kolla texterna, men sökningen hittade de här:',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Kunde inte kolla texterna, men sökningen hittade de här:',
   'Talvez seja uma destas': 'Kanske är det en av de här',
   'Ajustes': 'Inställningar',
   'temas, idioma e som': 'teman, språk och ljud',
@@ -193,14 +218,18 @@ const svStrings = <String, String>{
   'Porque você curte {artist}': 'För att du gillar {artist}',
   'Parecida com a sua busca "{q}"': 'Liknar din sökning ”{q}”',
   'Combina com várias que você ouve': 'Passar med mycket du lyssnar på',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify-låtar spelas bara på Android, med Spotify-appen installerad.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Spotify-låtar spelas bara på Android, med Spotify-appen installerad.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Spotify Client ID saknas. Lägg in det i Inställningar (se docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Spotify-appen är inte installerad på den här telefonen.',
+  'O app do Spotify não está instalado neste celular.':
+      'Spotify-appen är inte installerad på den här telefonen.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify tillät inte anslutningen. Öppna Spotify och logga in; kolla också Client ID och att din e-post finns under ”Users” i Spotifys instrumentpanel (se docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Jag hittade inte ”{title}” på Spotify.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify spelade inte. För att välja låten behövs Spotify Premium.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify spelade inte. För att välja låten behövs Spotify Premium.',
   'O login do Spotify foi cancelado.': 'Inloggningen till Spotify avbröts.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify svarade inte. Försök igen.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify svarade inte. Försök igen.',
   'Coelhinha dançando': 'Dansande kanin',
   'Coelhinha do KawaiiSongs': 'KawaiiSongs-kanin',
   'Online': 'Online',
@@ -209,13 +238,16 @@ const svStrings = <String, String>{
   'Curtida ♡': 'Gillad ♡',
   'Tirada das curtidas': 'Borttagen från gillade',
   'Adicionada à fila!': 'Tillagd i kön!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Borttagen från biblioteket (filen ligger kvar).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Borttagen från biblioteket (filen ligger kvar).',
   'Tocar depois': 'Spela senare',
   'Tirar desta playlist': 'Ta bort från den här spellistan',
   'Tirar da biblioteca': 'Ta bort från biblioteket',
   'Tema: {name}': 'Tema: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Byt tema (nu: {name}). Håll in för att välja',
-  'Trocar tema (clique com o botão direito para escolher)': 'Byt tema (högerklicka för att välja)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Byt tema (nu: {name}). Håll in för att välja',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Byt tema (högerklicka för att välja)',
   'Tema': 'Tema',
   'Escolha o tema': 'Välj ett tema',
   'Sonecas fofas': 'Mysiga tupplurar',
@@ -224,7 +256,8 @@ const svStrings = <String, String>{
   'Estudando': 'Pluggar',
   'Favoritas da semana': 'Veckans favoriter',
   'Dê um nome para a playlist.': 'Ge spellistan ett namn.',
-  'Já existe uma playlist com esse nome.': 'Det finns redan en spellista med det namnet.',
+  'Já existe uma playlist com esse nome.':
+      'Det finns redan en spellista med det namnet.',
   'Ex.: Sonecas fofas': 'T.ex.: Mysiga tupplurar',
   'Ideias:': 'Idéer:',
   'Criar': 'Skapa',
@@ -235,18 +268,22 @@ const svStrings = <String, String>{
   'Já está nesta playlist': 'Finns redan i den här spellistan',
   'Uma música nova chegou!': 'En ny låt har kommit!',
   '{n} músicas novas chegaram!': '{n} nya låtar har kommit!',
-  'Ops! Não consegui importar: {error}': 'Hoppsan! Kunde inte importera: {error}',
+  'Ops! Não consegui importar: {error}':
+      'Hoppsan! Kunde inte importera: {error}',
   'equalizador': 'equalizer',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Den här telefonen tillät inte equalizern. Musiken spelar som vanligt.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Den här telefonen tillät inte equalizern. Musiken spelar som vanligt.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Än så länge fungerar equalizern på Android. På Windows kan du använda systemets (Inställningar → Ljud).',
   'Ligado': 'På',
   'Desligado (som original)': 'Av (originalljud)',
   'Do meu jeito': 'På mitt sätt',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Telefonens band visas när första låten spelas.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Telefonens band visas när första låten spelas.',
   'Abrir letra inteira': 'Öppna hela texten',
   'letrinha · ao vivo': 'text · live',
   'letrinha': 'text',
-  'Letra sem tempos · toque para ver inteira': 'Text utan tider · tryck för att se allt',
+  'Letra sem tempos · toque para ver inteira':
+      'Text utan tider · tryck för att se allt',
   'Ver artista': 'Visa artist',
   'Melhor resultado': 'Bästa resultat',
   'Abrir': 'Öppna',
@@ -265,15 +302,19 @@ const svStrings = <String, String>{
   'Volume': 'Volym',
   'Volume {n}%': 'Volym {n} %',
   'tocando agora': 'spelas nu',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Inget spelas än.\nVad sägs om att söka på Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Inget spelas än.\nVad sägs om att söka på Spotify?',
   'A seguir': 'Härnäst',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Låtarna spelas i Spotify-appen, med dess konto. Med Premium: utan reklam och vilken låt som helst. Med Spotify Free gäller dess regler (reklam och blandat läge).',
   'Client ID do Spotify': 'Spotify Client ID',
-  'do painel do Spotify (veja o guia)': 'från Spotifys instrumentpanel (se guiden)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Registrering bara en gång, gratis: docs/SPOTIFY.md på appens GitHub.',
+  'do painel do Spotify (veja o guia)':
+      'från Spotifys instrumentpanel (se guiden)',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Registrering bara en gång, gratis: docs/SPOTIFY.md på appens GitHub.',
   'Ver registro (log)': 'Visa logg',
   'Conectado ao Spotify: {name}': 'Ansluten till Spotify: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Ansluten till Spotify: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Ansluten till Spotify: {name} ({plan})',
   'Grátis': 'Gratis',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Det här Spotify-kontot är Free: Spotify väljer låtarna (blandat läge). För att spela rätt låt, logga in i Spotify-appen med Premium-kontot och tryck på Logga in igen.',
   'Entrar com Spotify': 'Logga in med Spotify',
@@ -287,15 +328,18 @@ const svStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Brasiliansk pop',
   'Morango com Leite': 'Jordgubbsmjölk',
-  'Rosa pastel, creme e bochechas coradas.': 'Pastellrosa, grädde och rosiga kinder.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Pastellrosa, grädde och rosiga kinder.',
   'Lavanda Sonhadora': 'Drömsk Lavendel',
   'Lilás, azul-bebê e nuvens.': 'Lila, babyblått och moln.',
   'Menta & Pêssego': 'Mynta & Persika',
-  'Verde-menta fresquinho com toques de pêssego.': 'Fräsch myntagrönt med inslag av persika.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Fräsch myntagrönt med inslag av persika.',
   'Bolinho de Mel': 'Honungskaka',
   'Amarelo-manteiga, mel e pêssego.': 'Smörgult, honung och persika.',
   'Coelhinho da Meia-Noite': 'Midnattskanin',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Mörkt läge: lila himmel, små stjärnor och neonrosa.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Mörkt läge: lila himmel, små stjärnor och neonrosa.',
   'Normal': 'Normal',
   'Grave fofinho': 'Fluffig bas',
   'Voz clarinha': 'Klar röst',
@@ -351,21 +395,27 @@ const svStrings = <String, String>{
   'sindarin': 'sindarin',
   'mandaloriano': 'mandalorianska',
   'simlish': 'simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Kunde inte spela ”{title}”. Kolla internet och försök igen.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Kunde inte spela ”{title}”. Finns filen kvar?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'Kunde inte spela ”{title}”. Kolla internet och försök igen.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Kunde inte spela ”{title}”. Finns filen kvar?',
   'Repetir ou seguir?': 'Upprepa eller fortsätta?',
   'Seguir com parecidas': 'Fortsätt med liknande',
-  'Quando a fila acabar, continua com músicas parecidas.': 'När kön tar slut fortsätter det med liknande låtar.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'När kön tar slut fortsätter det med liknande låtar.',
   'Parar no fim': 'Stanna i slutet',
   'Toca a fila uma vez e para.': 'Spelar kön en gång och stannar.',
   'Repetir a fila': 'Upprepa kön',
-  'Quando a fila acabar, volta para a primeira.': 'När kön tar slut börjar den om från första låten.',
+  'Quando a fila acabar, volta para a primeira.':
+      'När kön tar slut börjar den om från första låten.',
   'Repetir esta música': 'Upprepa den här låten',
   'A mesma música, de novo e de novo.': 'Samma låt, om och om igen.',
   'Marshmallow de Unicórnio': 'Enhörningsmarshmallow',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Pastellregnbåge, små moln och massor av glitter.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastellregnbåge, små moln och massor av glitter.',
   'Céu de Algodão': 'Bomullshimmel',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Babyblått, fluffiga moln och en blyg liten sol.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Babyblått, fluffiga moln och en blyg liten sol.',
   'Conchinha de Sereia': 'Sjöjungfruns snäcka',
   'Água-marinha, conchinhas e pérolas.': 'Akvamarin, små snäckor och pärlor.',
   'Algodão-Doce': 'Sockervadd',
@@ -377,29 +427,41 @@ const svStrings = <String, String>{
   'Limonada Rosa': 'Rosa lemonad',
   'Limão-siciliano com morango.': 'Citron med jordgubb.',
   'Galáxia de Bolso': 'Fickgalax',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Mörkt läge: nattblått, små planeter och cyan.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Mörkt läge: nattblått, små planeter och cyan.',
   'Matcha Latte': 'Matcha latte',
-  'Verde matcha, leitinho e doce de feijão.': 'Matchagrönt, mjölk och söta röda bönor.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matchagrönt, mjölk och söta röda bönor.',
   'Morceguinho Fofo': 'Gullig liten fladdermus',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Mörkt läge: lila, pumpa och massor av gullighet.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Mörkt läge: lila, pumpa och massor av gullighet.',
   '{n} temas': '{n} teman',
   'Toque para ver os temas': 'Tryck för att se teman',
   'Dragãozinho de Fogo': 'Liten eldrake',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Mörkt läge: svart, eldrött och guld, med en liten drake.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Mörkt läge: svart, eldrött och guld, med en liten drake.',
   'Floresta que Brilha': 'Glödande skog',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Mörkt läge: blå små djur och växter som lyser i mörkret.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Mörkt läge: blå små djur och växter som lyser i mörkret.',
   'Rosa Gótica': 'Gotisk ros',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Mörkt läge: vinrött, svart och silver, med rosor och små fladdermöss.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Mörkt läge: vinrött, svart och silver, med rosor och små fladdermöss.',
   'Galáxia Bem Distante': 'En galax långt borta',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Mörkt läge: oändlig rymd, små stjärnor och neonsken.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Mörkt läge: oändlig rymd, små stjärnor och neonsken.',
   'Escola de Magia': 'Trollkarlsskola',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, vinrött och guld, med små ugglor och stjärnor.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Pergament, vinrött och guld, med små ugglor och stjärnor.',
   'Coelhinha Rebelde': 'Rebellisk kanin',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Gråaktigt lila, med svarta och rosa detaljer.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Gråaktigt lila, med svarta och rosa detaljer.',
   'Capuzinho Rosa': 'Lilla rosa luvan',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Vitt och rosa, med en kanin i luva och en liten blomma.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Vitt och rosa, med en kanin i luva och en liten blomma.',
   'Sapinho do Lago': 'Dammens grodbarn',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Grodgrönt, vitt och dammblått, med en groda med rosa kinder.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Grodgrönt, vitt och dammblått, med en groda med rosa kinder.',
   'Ver álbum': 'Visa album',
-  'Não achei o álbum desta música.': 'Jag hittade inte albumet till den här låten.',
+  'Não achei o álbum desta música.':
+      'Jag hittade inte albumet till den här låten.',
 };

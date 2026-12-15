@@ -13,14 +13,16 @@ const yiStrings = <String, String>{
   'Discografia': 'דיסקאָגראַפֿיע',
   'Aparece em': 'באַוויַיזט זיך אויף',
   'Nada por aqui': 'דאָ איז גאָרנישט',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify האָט נישט געוויזן קיין לידער אויף דעם בלאַט.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify האָט נישט געוויזן קיין לידער אויף דעם בלאַט.',
   'Álbuns': 'אַלבאָמען',
   'Singles e EPs': 'סינגלס און EP-ס',
   'Coletâneas': 'זאַמלונגען',
   '{n} seguidores': '{n} נאָכפֿאָלגער',
   'Seguindo': 'נאָכגעפֿאָלגט',
   'Seguir': 'נאָכפֿאָלגן',
-  'Seguindo {name}! Fica na Biblioteca.': 'דו פֿאָלגסט נאָך {name}! געפֿינט זיך אין דער ביבליאָטעק.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'דו פֿאָלגסט נאָך {name}! געפֿינט זיך אין דער ביבליאָטעק.',
   'Misturar': 'אויסמישן',
   'Tocar': 'שפּילן',
   'Músicas que você curtiu': 'לידער וואָס דו האָסט ליב',
@@ -36,13 +38,16 @@ const yiStrings = <String, String>{
   'Feito pra você': 'געמאַכט פֿאַר דיר',
   'Tocar mix': 'שפּיל דעם מיקס',
   'Procurando músicas com a sua cara…': 'כ\'זוך לידער וואָס פּאַסן צו דיר…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'נאָך קיין פֿאָרשלאָגן. הער נאָך עטלעכע לידער און דריק אויף דערפֿרישן.',
-  'Entendido! Vou sugerir menos assim.': 'פֿאַרשטאַנען! כ\'וועל פֿאָרשלאָגן ווייניקער אַזעלכע.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'נאָך קיין פֿאָרשלאָגן. הער נאָך עטלעכע לידער און דריק אויף דערפֿרישן.',
+  'Entendido! Vou sugerir menos assim.':
+      'פֿאַרשטאַנען! כ\'וועל פֿאָרשלאָגן ווייניקער אַזעלכע.',
   'Ouvidas recentemente': 'לעצטנס געהערט',
   'tocou 1 vez': '1 מאָל געשפּילט',
   'tocou {n} vezes': '{n} מאָל געשפּילט',
   'Suas buscas': 'דייַנע זוכונגען',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'די געשיכטע און דייַן געשמאַק בלייַבן נאָר אויף דעם מכשיר.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'די געשיכטע און דייַן געשמאַק בלייַבן נאָר אויף דעם מכשיר.',
   'Apagar histórico': 'אויסמעקן די געשיכטע',
   'Apagar histórico?': 'אויסמעקן די געשיכטע?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': '„אַנטדעקן“ פֿאַרגעסט וואָס דו האָסט געהערט און געזוכט. ליבלינגען און פּלייליסטן בלייַבן.',
@@ -54,7 +59,8 @@ const yiStrings = <String, String>{
   'seu gosto': 'דייַן געשמאַק',
   'Artistas que você mais ouve': 'קינסטלער וואָס דו הערסט דאָס מערסטע',
   'Você procura muito': 'דו זוכסט אָפֿט',
-  'Continue ouvindo que eu vou aprendendo ♡': 'הער ווייַטער, און כ\'וועל זיך ווייַטער לערנען ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'הער ווייַטער, און כ\'וועל זיך ווייַטער לערנען ♡',
   'Boa madrugada!': 'נאָך וואַך?',
   'Bom dia!': 'גוט מאָרגן!',
   'Boa tarde!': 'גוטן נאָכמיטאָג!',
@@ -71,10 +77,13 @@ const yiStrings = <String, String>{
   'Adicionar pasta': 'צולייגן אַ טעקע',
   'Escolhas rápidas': 'גיכע אויסקלייַבן',
   'Misturar tudo': 'אויסמישן אַלץ',
-  'Toque no coração de uma música para ela aparecer aqui.': 'דריק אויף אַ ליד\'ס האַרץ, און עס וועט זיך באַווייַזן דאָ.',
-  'Toque uma musiquinha e ela aparece aqui.': 'שפּיל אַ ליד\'ל, און עס וועט זיך באַווייַזן דאָ.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'דריק אויף אַ ליד\'ס האַרץ, און עס וועט זיך באַווייַזן דאָ.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'שפּיל אַ ליד\'ל, און עס וועט זיך באַווייַזן דאָ.',
   'Suas playlists': 'דייַנע פּלייליסטן',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'שאַף פּלייליסטן אין דער ביבליאָטעק אָדער פֿון יעדן ליד\'ס מעניו.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'שאַף פּלייליסטן אין דער ביבליאָטעק אָדער פֿון יעדן ליד\'ס מעניו.',
   'O que vamos ouvir hoje?': 'וואָס וועלן מיר הייַנט הערן?',
   'Oi, coelhinho': 'שלום, קיניגל',
   'Adicionar músicas do aparelho': 'צולייגן לידער פֿונעם מכשיר',
@@ -85,14 +94,18 @@ const yiStrings = <String, String>{
   'Playlists ({n})': 'פּלייליסטן ({n})',
   'Artistas ({n})': 'קינסטלער ({n})',
   'Nenhum artista ainda': 'נאָך קיין קינסטלער',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'אויף אַ קינסטלער\'ס בלאַט, דריק „נאָכפֿאָלגן“ צו היטן אים דאָ.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'אויף אַ קינסטלער\'ס בלאַט, דריק „נאָכפֿאָלגן“ צו היטן אים דאָ.',
   'Nova playlist': 'נייַער פּלייליסט',
   'Nenhuma playlist': 'קיין פּלייליסטן',
-  'Crie a primeira e encha de músicas fofas!': 'שאַף דעם ערשטן און פֿיל אים אָן מיט זיסע לידער!',
+  'Crie a primeira e encha de músicas fofas!':
+      'שאַף דעם ערשטן און פֿיל אים אָן מיט זיסע לידער!',
   'Nenhuma música ainda': 'נאָך קיין לידער',
   'Nenhuma curtida ainda': 'נאָך קיין ליבלינגען',
-  'Toque em "Adicionar músicas" para começar.': 'דריק „צולייגן לידער“ כּדי אָנצוהייבן.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'דריק אויף אַ ליד\'ס הערצעלע צו היטן עס דאָ.',
+  'Toque em "Adicionar músicas" para começar.':
+      'דריק „צולייגן לידער“ כּדי אָנצוהייבן.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'דריק אויף אַ ליד\'ס הערצעלע צו היטן עס דאָ.',
   'Tocar tudo': 'שפּילן אַלץ',
   'Voltar': 'צוריק',
   'Registro': 'זשורנאַל',
@@ -100,12 +113,16 @@ const yiStrings = <String, String>{
   'Copiar': 'קאָפּירן',
   'Copiado!': 'קאָפּירט!',
   'Limpar': 'אויסליידיקן',
-  'Nada ainda. Toque uma música e volte aqui.': 'נאָך גאָרנישט. שפּיל אַ ליד און קום צוריק אַהער.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'נאָך גאָרנישט. שפּיל אַ ליד און קום צוריק אַהער.',
   'Procurando a letra…': 'כ\'זוך די ווערטער…',
-  'Não consegui buscar a letra agora.': 'כ\'האָב איצט נישט געקענט קריגן די ווערטער.',
+  'Não consegui buscar a letra agora.':
+      'כ\'האָב איצט נישט געקענט קריגן די ווערטער.',
   '♪  Música instrumental  ♪': '♪  אינסטרומענטאַל  ♪',
-  'Ainda não achei a letra desta música.': 'כ\'האָב נאָך נישט געפֿונען די ווערטער פֿון דעם ליד.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'עצה: לייג אַ ‎.lrc‎ טעקע מיטן זעלבן נאָמען לעבן דעם ליד.',
+  'Ainda não achei a letra desta música.':
+      'כ\'האָב נאָך נישט געפֿונען די ווערטער פֿון דעם ליד.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'עצה: לייג אַ ‎.lrc‎ טעקע מיטן זעלבן נאָמען לעבן דעם ליד.',
   'Fechar letra': 'פֿאַרמאַכן די ווערטער',
   'Letra: {source}': 'ווערטער: {source}',
   'Guardada em "{name}"!': 'געהיט אין „{name}“!',
@@ -128,14 +145,16 @@ const yiStrings = <String, String>{
   'Timer de soneca': 'שלאָף-טײַמער',
   'Pôr numa playlist': 'צולייגן צו אַ פּלייליסט',
   'Apagar "{name}"?': 'אויסמעקן „{name}“?',
-  'As músicas continuam na sua biblioteca.': 'די לידער בלייַבן אין דייַן ביבליאָטעק.',
+  'As músicas continuam na sua biblioteca.':
+      'די לידער בלייַבן אין דייַן ביבליאָטעק.',
   'Tirada de "{name}".': 'אַוועקגענומען פֿון „{name}“.',
   'Desfazer': 'צוריקמאַכן',
   'Renomear playlist': 'איבערנאָמענען דעם פּלייליסט',
   'Apagar playlist': 'אויסמעקן דעם פּלייליסט',
   'Playlist vazinha': 'אַ ליידיק פּלייליסטל',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'זוך לידער אויף Spotify אָדער אין דייַן ביבליאָטעק און דריק + זיי אַרייַנצולייגן.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'דריק + אַרייַנצולייגן לידער פֿון דייַן ביבליאָטעק.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'דריק + אַרייַנצולייגן לידער פֿון דייַן ביבליאָטעק.',
   'Arrastar para mudar a ordem': 'שלעפּ צו בייַטן דעם סדר',
   '{m} min': '{m} מינ׳',
   '{h} h {m} min': '{h} שעה {m} מינ׳',
@@ -143,7 +162,8 @@ const yiStrings = <String, String>{
   'Sugestões para esta playlist': 'פֿאָרשלאָגן פֿאַר דעם פּלייליסט',
   'Outras sugestões': 'אַנדערע פֿאָרשלאָגן',
   'Parecidas com o que já está aqui.': 'ענלעך צו דעם וואָס איז שוין דאָ.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'איצט גאָרנישט. דריק ↻ צו פּרוּוון נאָך אַ מאָל.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'איצט גאָרנישט. דריק ↻ צו פּרוּוון נאָך אַ מאָל.',
   'Tirar da playlist': 'אַוועקנעמען פֿונעם פּלייליסט',
   'Pôr na playlist': 'צולייגן צום פּלייליסט',
   'Suas curtidas': 'דייַנע ליבלינגען',
@@ -155,8 +175,10 @@ const yiStrings = <String, String>{
   'Pronto': 'פֿאַרטיק',
   'Procurar na biblioteca': 'זוכן אין דער ביבליאָטעק',
   'Procurar música ou artista': 'זוך אַ ליד אָדער קינסטלער',
-  'A busca no Spotify não respondeu. Tente de novo.': 'דאָס זוכן אויף Spotify האָט נישט געענטפֿערט. פּרוּוו נאָך אַ מאָל.',
-  'Digite o nome de uma música ou artista.': 'שרייַב דעם נאָמען פֿון אַ ליד אָדער קינסטלער.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'דאָס זוכן אויף Spotify האָט נישט געענטפֿערט. פּרוּוו נאָך אַ מאָל.',
+  'Digite o nome de uma música ou artista.':
+      'שרייַב דעם נאָמען פֿון אַ ליד אָדער קינסטלער.',
   'Nada encontrado.': 'גאָרנישט געפֿונען.',
   'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'כ\'האָב נישט געקענט דערגרייכן Spotify. קוק איבער דעם אינטערנעט און פּרוּוו נאָך אַ מאָל.',
   'Buscar': 'זוכן',
@@ -168,10 +190,12 @@ const yiStrings = <String, String>{
   'Buscas recentes': 'לעצטע זוכונגען',
   'Ideias': 'רעיונות',
   'O que vamos ouvir?': 'וואָס וועלן מיר הערן?',
-  'Busque na sua biblioteca e no Spotify.': 'זוך אין דייַן ביבליאָטעק און אויף Spotify.',
+  'Busque na sua biblioteca e no Spotify.':
+      'זוך אין דייַן ביבליאָטעק און אויף Spotify.',
   'Aparece na letra': 'געפֿונען אין די ווערטער',
   'Nadinha encontrado': 'גאָר גאָרנישט געפֿונען',
-  'Nada com "{q}". Tente outro nome?': 'גאָרנישט פֿאַר „{q}“. פּרוּוו אַן אַנדער נאָמען?',
+  'Nada com "{q}". Tente outro nome?':
+      'גאָרנישט פֿאַר „{q}“. פּרוּוו אַן אַנדער נאָמען?',
   'Ver tudo': 'ווייַז אַלץ',
   'Digite um pouquinho mais da letra…': 'שרייַב נאָך אַ ביסל פֿון די ווערטער…',
   'Procurando e conferindo as letras…': 'כ\'זוך און קוק איבער די ווערטער…',
@@ -195,27 +219,35 @@ const yiStrings = <String, String>{
   'Combina com várias que você ouve': 'פּאַסט צו אַ סך פֿון דעם וואָס דו הערסט',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify לידער שפּילן נאָר אויף Android, ווען דער Spotify אַפּ איז אינסטאַלירט.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'עס פֿעלט דער Spotify Client ID. לייג אים צו אין די אייַנשטעלונגען (זע docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'דער Spotify אַפּ איז נישט אינסטאַלירט אויף דעם טעלעפֿאָן.',
+  'O app do Spotify não está instalado neste celular.':
+      'דער Spotify אַפּ איז נישט אינסטאַלירט אויף דעם טעלעפֿאָן.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify האָט נישט דערלויבט זיך צו פֿאַרבינדן. עפֿן Spotify און לאָג זיך אַרייַן; קוק אויך איבער דעם Client ID און צי דייַן בליצבריוו איז אין „Users“ אויפֿן Spotify פּאַנעל (זע docs/SPOTIFY.md).',
-  'Não achei "{title}" no Spotify.': 'כ\'האָב נישט געפֿונען „{title}“ אויף Spotify.',
+  'Não achei "{title}" no Spotify.':
+      'כ\'האָב נישט געפֿונען „{title}“ אויף Spotify.',
   'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify האָט נישט געשפּילט. צו קלייַבן אַ באַשטימט ליד דאַרף מען Spotify Premium.',
-  'O login do Spotify foi cancelado.': 'דאָס אַרייַנלאָגירן אין Spotify איז אָפּגעזאָגט געוואָרן.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify האָט נישט געענטפֿערט. פּרוּוו נאָך אַ מאָל.',
+  'O login do Spotify foi cancelado.':
+      'דאָס אַרייַנלאָגירן אין Spotify איז אָפּגעזאָגט געוואָרן.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify האָט נישט געענטפֿערט. פּרוּוו נאָך אַ מאָל.',
   'Coelhinha dançando': 'אַ טאַנצנדיק קיניגל',
   'Coelhinha do KawaiiSongs': 'KawaiiSongs קיניגל',
   'Online': 'אָנליין',
-  'Não curti, tirar das sugestões': 'נישט פֿאַר מיר, נעם אַוועק פֿון די פֿאָרשלאָגן',
+  'Não curti, tirar das sugestões':
+      'נישט פֿאַר מיר, נעם אַוועק פֿון די פֿאָרשלאָגן',
   'Mais opções': 'מער ברירות',
   'Curtida ♡': 'ליב ♡',
   'Tirada das curtidas': 'אַוועקגענומען פֿון ליבלינגען',
   'Adicionada à fila!': 'צוגעלייגט צו דער ריי!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'אַוועקגענומען פֿון דער ביבליאָטעק (די טעקע בלייַבט אויפֿן אָרט).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'אַוועקגענומען פֿון דער ביבליאָטעק (די טעקע בלייַבט אויפֿן אָרט).',
   'Tocar depois': 'שפּילן שפּעטער',
   'Tirar desta playlist': 'אַוועקנעמען פֿון דעם פּלייליסט',
   'Tirar da biblioteca': 'אַוועקנעמען פֿון דער ביבליאָטעק',
   'Tema: {name}': 'טעמע: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'בייַטן טעמע (איצט: {name}). האַלט צו קלייַבן',
-  'Trocar tema (clique com o botão direito para escolher)': 'בייַטן טעמע (רעכטס-קליק צו קלייַבן)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'בייַטן טעמע (איצט: {name}). האַלט צו קלייַבן',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'בייַטן טעמע (רעכטס-קליק צו קלייַבן)',
   'Tema': 'טעמע',
   'Escolha o tema': 'קלייַב אַ טעמע',
   'Sonecas fofas': 'ווייכע דרימלען',
@@ -224,7 +256,8 @@ const yiStrings = <String, String>{
   'Estudando': 'לערנען זיך',
   'Favoritas da semana': 'ליבלינגען פֿון דער וואָך',
   'Dê um nome para a playlist.': 'גיב דעם פּלייליסט אַ נאָמען.',
-  'Já existe uma playlist com esse nome.': 'עס איז שוין דאָ אַ פּלייליסט מיט דעם נאָמען.',
+  'Já existe uma playlist com esse nome.':
+      'עס איז שוין דאָ אַ פּלייליסט מיט דעם נאָמען.',
   'Ex.: Sonecas fofas': 'למשל: ווייכע דרימלען',
   'Ideias:': 'רעיונות:',
   'Criar': 'שאַפֿן',
@@ -235,18 +268,21 @@ const yiStrings = <String, String>{
   'Já está nesta playlist': 'שוין אין דעם פּלייליסט',
   'Uma música nova chegou!': 'אַ נייַ ליד איז אָנגעקומען!',
   '{n} músicas novas chegaram!': '{n} נייַע לידער זענען אָנגעקומען!',
-  'Ops! Não consegui importar: {error}': 'אוי! כ\'האָב נישט געקענט אימפּאָרטירן: {error}',
+  'Ops! Não consegui importar: {error}':
+      'אוי! כ\'האָב נישט געקענט אימפּאָרטירן: {error}',
   'equalizador': 'עקוואַלייזער',
   'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'דער טעלעפֿאָן האָט נישט דערלויבט דעם עקוואַלייזער. די מוזיק שפּילט ווייַטער ווי געוויינלעך.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'דערווייַל אַרבעט דער עקוואַלייזער אויף Android. אויף Windows קען מען ניצן דעם פֿון סיסטעם (Settings ← Sound).',
   'Ligado': 'אָן',
   'Desligado (som original)': 'אויס (אָריגינעלער קלאַנג)',
   'Do meu jeito': 'אויף מייַן אופֿן',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'דייַן טעלעפֿאָנס באַנדן באַווייַזן זיך ווען דאָס ערשטע ליד שפּילט.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'דייַן טעלעפֿאָנס באַנדן באַווייַזן זיך ווען דאָס ערשטע ליד שפּילט.',
   'Abrir letra inteira': 'עפֿענען די גאַנצע ווערטער',
   'letrinha · ao vivo': 'ווערטער · לעבעדיק',
   'letrinha': 'ווערטער',
-  'Letra sem tempos · toque para ver inteira': 'ווערטער אָן צייַט · דריק צו זען אַלץ',
+  'Letra sem tempos · toque para ver inteira':
+      'ווערטער אָן צייַט · דריק צו זען אַלץ',
   'Ver artista': 'זען דעם קינסטלער',
   'Melhor resultado': 'בעסטער רעזולטאַט',
   'Abrir': 'עפֿענען',
@@ -265,15 +301,19 @@ const yiStrings = <String, String>{
   'Volume': 'ווילקייט',
   'Volume {n}%': 'ווילקייט {n}%',
   'tocando agora': 'שפּילט איצט',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'נאָך גאָרנישט שפּילט.\nווי וועגן זוכן עפּעס אויף Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'נאָך גאָרנישט שפּילט.\nווי וועגן זוכן עפּעס אויף Spotify?',
   'A seguir': 'ווייַטער',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'די לידער שפּילן דורכן Spotify אַפּ, מיט זייַן קאָנטע. מיט Premium: אָן רעקלאַמעס און יעדעס ליד. אויף Spotify Free גילטן זייַנע כּללים (רעקלאַמעס און אויסמיש-מאָדע).',
   'Client ID do Spotify': 'Spotify Client ID',
-  'do painel do Spotify (veja o guia)': 'פֿונעם Spotify פּאַנעל (זע דעם וועגווייַזער)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'איין מאָל, אומזיסט: docs/SPOTIFY.md אויפֿן אַפּ\'ס GitHub.',
+  'do painel do Spotify (veja o guia)':
+      'פֿונעם Spotify פּאַנעל (זע דעם וועגווייַזער)',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'איין מאָל, אומזיסט: docs/SPOTIFY.md אויפֿן אַפּ\'ס GitHub.',
   'Ver registro (log)': 'זען דעם זשורנאַל (log)',
   'Conectado ao Spotify: {name}': 'פֿאַרבונדן מיט Spotify: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'פֿאַרבונדן מיט Spotify: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'פֿאַרבונדן מיט Spotify: {name} ({plan})',
   'Grátis': 'אומזיסט',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'די Spotify קאָנטע איז Free: Spotify קלייַבט די לידער (אויסמיש-מאָדע). צו שפּילן דאָס ריכטיקע ליד, לאָג זיך אַרייַן אינעם Spotify אַפּ מיט אַ Premium קאָנטע און דריק „אַרייַנלאָגירן ווידער“.',
   'Entrar com Spotify': 'אַרייַנלאָגירן מיט Spotify',
@@ -287,15 +327,18 @@ const yiStrings = <String, String>{
   'City pop': 'סיטי פּאָפּ',
   'Pop BR': 'בראַזיליאַנישער פּאָפּ',
   'Morango com Leite': 'מילך מיט טרוסקאַפֿקעס',
-  'Rosa pastel, creme e bochechas coradas.': 'פּאַסטעל-ראָזע, קרעם און רויטע בעקעלעך.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'פּאַסטעל-ראָזע, קרעם און רויטע בעקעלעך.',
   'Lavanda Sonhadora': 'חלומדיקער לאַוואַנדע',
   'Lilás, azul-bebê e nuvens.': 'לילאַ, בעיבי-בלוי און וואָלקנס.',
   'Menta & Pêssego': 'מינץ און פֿערשקע',
-  'Verde-menta fresquinho com toques de pêssego.': 'פֿרישער מינץ-גרין מיט אַ ביסל פֿערשקע.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'פֿרישער מינץ-גרין מיט אַ ביסל פֿערשקע.',
   'Bolinho de Mel': 'האָניק-לעקעכל',
   'Amarelo-manteiga, mel e pêssego.': 'פּוטער-געל, האָניק און פֿערשקע.',
   'Coelhinho da Meia-Noite': 'האַלבנאַכט-קיניגל',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'טונקעלע מאָדע: לילאַ הימל, שטערנדלעך און נעאָן-ראָזע.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'טונקעלע מאָדע: לילאַ הימל, שטערנדלעך און נעאָן-ראָזע.',
   'Normal': 'נאָרמאַל',
   'Grave fofinho': 'ווייכער באַס',
   'Voz clarinha': 'קלאָרע שטימע',
@@ -352,20 +395,25 @@ const yiStrings = <String, String>{
   'mandaloriano': 'מאַנדאַלאָריש',
   'simlish': 'סימליש',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'כ\'האָב נישט געקענט שפּילן „{title}“. קוק איבער דעם אינטערנעט און פּרוּוו נאָך אַ מאָל.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'כ\'האָב נישט געקענט שפּילן „{title}“. איז די טעקע נאָך דאָ?',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'כ\'האָב נישט געקענט שפּילן „{title}“. איז די טעקע נאָך דאָ?',
   'Repetir ou seguir?': 'איבערחזרן אָדער ווייַטער?',
   'Seguir com parecidas': 'ווייַטער מיט ענלעכע',
-  'Quando a fila acabar, continua com músicas parecidas.': 'ווען די ריי ענדיקט זיך, גייט עס ווייַטער מיט ענלעכע לידער.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'ווען די ריי ענדיקט זיך, גייט עס ווייַטער מיט ענלעכע לידער.',
   'Parar no fim': 'אָפּשטעלן בייַם סוף',
   'Toca a fila uma vez e para.': 'שפּילט די ריי איין מאָל און שטעלט זיך אָפּ.',
   'Repetir a fila': 'איבערחזרן די ריי',
-  'Quando a fila acabar, volta para a primeira.': 'ווען די ריי ענדיקט זיך, גייט עס צוריק צום ערשטן ליד.',
+  'Quando a fila acabar, volta para a primeira.':
+      'ווען די ריי ענדיקט זיך, גייט עס צוריק צום ערשטן ליד.',
   'Repetir esta música': 'איבערחזרן דאָס ליד',
   'A mesma música, de novo e de novo.': 'דאָס זעלבע ליד, ווידער און ווידער.',
   'Marshmallow de Unicórnio': 'אײנהאָרן־מאַרשמעלאָו',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'פּאַסטעל־רעגנבויגן, כמאַרעלעך און אַ סך פֿינקל.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'פּאַסטעל־רעגנבויגן, כמאַרעלעך און אַ סך פֿינקל.',
   'Céu de Algodão': 'וואַטע־הימל',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'בעיבי־בלוי, ווייכע כמאַרעס און אַ שעמעוודיק זונעלע.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'בעיבי־בלוי, ווייכע כמאַרעס און אַ שעמעוודיק זונעלע.',
   'Conchinha de Sereia': 'ים־מיידל־מושל',
   'Água-marinha, conchinhas e pérolas.': 'ים־גרין, מושלעך און פּערל.',
   'Algodão-Doce': 'צוקער־וואַטע',
@@ -377,29 +425,39 @@ const yiStrings = <String, String>{
   'Limonada Rosa': 'ראָזע לימענאַד',
   'Limão-siciliano com morango.': 'לימענע מיט טרוסקאַפֿקע.',
   'Galáxia de Bolso': 'קעשענע־גאַלאַקטיק',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'טונקעלע מאָדע: נאַכט־בלוי, פּלאַנעטעלעך און ציאַן.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'טונקעלע מאָדע: נאַכט־בלוי, פּלאַנעטעלעך און ציאַן.',
   'Matcha Latte': 'מאַטשאַ לאַטע',
-  'Verde matcha, leitinho e doce de feijão.': 'מאַטשאַ־גרין, מילך און זיסע רויטע בעבלעך.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'מאַטשאַ־גרין, מילך און זיסע רויטע בעבלעך.',
   'Morceguinho Fofo': 'זיס פֿלעדערמייַזל',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'טונקעלע מאָדע: לילאַ, קירבעס און אַ סך זיסקייט.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'טונקעלע מאָדע: לילאַ, קירבעס און אַ סך זיסקייט.',
   '{n} temas': '{n} טעמעס',
   'Toque para ver os temas': 'דריק צו זען די טעמעס',
   'Dragãozinho de Fogo': 'פֿײַער־דראַקאָנטשיק',
   'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'טונקעלע מאָדע: שוואַרץ, פֿײַער־רויט און גאָלד, מיט אַ קליין דראַקאָנטשיק.',
   'Floresta que Brilha': 'שײַנענדיקער וואַלד',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'טונקעלע מאָדע: בלויע חיהלעך און פֿלאַנצן וואָס שײַנען אין דער פֿינצטער.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'טונקעלע מאָדע: בלויע חיהלעך און פֿלאַנצן וואָס שײַנען אין דער פֿינצטער.',
   'Rosa Gótica': 'גאָטישע רויז',
   'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'טונקעלע מאָדע: ווײַן־רויט, שוואַרץ און זילבער, מיט רויזן און פֿלעדערמײַזלעך.',
   'Galáxia Bem Distante': 'אַ ווײַטע גאַלאַקטיק',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'טונקעלע מאָדע: אָנעקיקער קאָסמאָס, שטערנדלעך און נעאָן־שײַן.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'טונקעלע מאָדע: אָנעקיקער קאָסמאָס, שטערנדלעך און נעאָן־שײַן.',
   'Escola de Magia': 'שול פֿון כּישוף',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'פּאַרמעט, ווײַן־רויט און גאָלד, מיט סאָוועלעך און שטערנדלעך.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'פּאַרמעט, ווײַן־רויט און גאָלד, מיט סאָוועלעך און שטערנדלעך.',
   'Coelhinha Rebelde': 'בונטאַרישע קיניגל',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'גראָלעכער לילאַ, מיט שוואַרצע און ראָזע פּרטים.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'גראָלעכער לילאַ, מיט שוואַרצע און ראָזע פּרטים.',
   'Capuzinho Rosa': 'ראָזע קאַפּטערל',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'ווײַס און ראָזע, מיט אַ קיניגל אין אַ קאַפּטער און אַ בלימעלע.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'ווײַס און ראָזע, מיט אַ קיניגל אין אַ קאַפּטער און אַ בלימעלע.',
   'Sapinho do Lago': 'זשאַבקעלע פֿון טײַכל',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'זשאַבע־גרין, ווײַס און טײַך־בלוי, מיט אַ זשאַבקעלע מיט ראָזע בעקלעך.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'זשאַבע־גרין, ווײַס און טײַך־בלוי, מיט אַ זשאַבקעלע מיט ראָזע בעקלעך.',
   'Ver álbum': 'זען דעם אַלבאָם',
-  'Não achei o álbum desta música.': 'כ׳האָב נישט געפֿונען דעם אַלבאָם פֿון דעם ליד.',
+  'Não achei o álbum desta música.':
+      'כ׳האָב נישט געפֿונען דעם אַלבאָם פֿון דעם ליד.',
 };

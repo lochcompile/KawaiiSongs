@@ -13,14 +13,16 @@ const gaStrings = <String, String>{
   'Discografia': 'Dioscliosta',
   'Aparece em': 'Le cloisteáil ar',
   'Nada por aqui': 'Faic anseo',
-  'O Spotify não mostrou músicas nesta página.': 'Níor thaispeáin Spotify aon amhrán ar an leathanach seo.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Níor thaispeáin Spotify aon amhrán ar an leathanach seo.',
   'Álbuns': 'Albaim',
   'Singles e EPs': 'Singil agus EPanna',
   'Coletâneas': 'Cnuasaigh',
   '{n} seguidores': '{n} leantóir',
   'Seguindo': 'Á leanúint',
   'Seguir': 'Lean',
-  'Seguindo {name}! Fica na Biblioteca.': 'Tá {name} á leanúint agat! Tá sé i do Leabharlann.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Tá {name} á leanúint agat! Tá sé i do Leabharlann.',
   'Misturar': 'Suaitheadh',
   'Tocar': 'Seinn',
   'Músicas que você curtiu': 'Amhráin a thaitin leat',
@@ -36,13 +38,16 @@ const gaStrings = <String, String>{
   'Feito pra você': 'Déanta duitse',
   'Tocar mix': 'Seinn an meascán',
   'Procurando músicas com a sua cara…': 'Ag cuardach amhráin a oireann duit…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Níl moltaí agam fós. Éist le cúpla amhrán eile agus brúigh athnuaigh.',
-  'Entendido! Vou sugerir menos assim.': 'Tuigim! Molfaidh mé níos lú den chineál sin.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Níl moltaí agam fós. Éist le cúpla amhrán eile agus brúigh athnuaigh.',
+  'Entendido! Vou sugerir menos assim.':
+      'Tuigim! Molfaidh mé níos lú den chineál sin.',
   'Ouvidas recentemente': 'Éiste le gairid',
   'tocou 1 vez': 'seinnte uair amháin',
   'tocou {n} vezes': 'seinnte {n} uair',
   'Suas buscas': 'Do chuardaigh',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Fanann do stair agus do bhlas ar an ngléas seo amháin.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Fanann do stair agus do bhlas ar an ngléas seo amháin.',
   'Apagar histórico': 'Glan an stair',
   'Apagar histórico?': 'An stair a ghlanadh?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Déanann Aimsigh dearmad ar a d\'éist tú leis agus ar a chuardaigh tú. Fanann na hamhráin a thaitin leat agus na seinnliostaí.',
@@ -54,7 +59,8 @@ const gaStrings = <String, String>{
   'seu gosto': 'do bhlas',
   'Artistas que você mais ouve': 'Na healaíontóirí is mó a éisteann tú leo',
   'Você procura muito': 'Is minic a chuardaíonn tú',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Lean ort ag éisteacht agus foghlaimeoidh mé ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Lean ort ag éisteacht agus foghlaimeoidh mé ♡',
   'Boa madrugada!': 'Fós i do dhúiseacht?',
   'Bom dia!': 'Maidin mhaith!',
   'Boa tarde!': 'Tráthnóna maith!',
@@ -71,10 +77,13 @@ const gaStrings = <String, String>{
   'Adicionar pasta': 'Cuir fillteán leis',
   'Escolhas rápidas': 'Roghanna tapa',
   'Misturar tudo': 'Suaith gach rud',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Brúigh croí amhráin chun é a fheiceáil anseo.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Seinn amhrán beag agus beidh sé anseo.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Brúigh croí amhráin chun é a fheiceáil anseo.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Seinn amhrán beag agus beidh sé anseo.',
   'Suas playlists': 'Do sheinnliostaí',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Cruthaigh seinnliostaí sa Leabharlann nó ó roghchlár gach amhráin.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Cruthaigh seinnliostaí sa Leabharlann nó ó roghchlár gach amhráin.',
   'O que vamos ouvir hoje?': 'Cad a éistfimid leis inniu?',
   'Oi, coelhinho': 'Haigh, a choinín bhig',
   'Adicionar músicas do aparelho': 'Cuir amhráin ón ngléas leis',
@@ -85,14 +94,18 @@ const gaStrings = <String, String>{
   'Playlists ({n})': 'Seinnliostaí ({n})',
   'Artistas ({n})': 'Ealaíontóirí ({n})',
   'Nenhum artista ainda': 'Níl ealaíontóirí ann fós',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Ar leathanach ealaíontóra, brúigh Lean chun é a choinneáil anseo.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Ar leathanach ealaíontóra, brúigh Lean chun é a choinneáil anseo.',
   'Nova playlist': 'Seinnliosta nua',
   'Nenhuma playlist': 'Níl aon seinnliosta',
-  'Crie a primeira e encha de músicas fofas!': 'Cruthaigh an chéad cheann agus líon é le hamhráin ghleoite!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Cruthaigh an chéad cheann agus líon é le hamhráin ghleoite!',
   'Nenhuma música ainda': 'Níl amhráin ann fós',
   'Nenhuma curtida ainda': 'Níl aon rud is maith leat fós',
-  'Toque em "Adicionar músicas" para começar.': 'Brúigh “Cuir amhráin leis” chun tosú.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Brúigh croí beag amhráin chun é a choinneáil anseo.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Brúigh “Cuir amhráin leis” chun tosú.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Brúigh croí beag amhráin chun é a choinneáil anseo.',
   'Tocar tudo': 'Seinn gach rud',
   'Voltar': 'Siar',
   'Registro': 'Logleabhar',
@@ -100,12 +113,16 @@ const gaStrings = <String, String>{
   'Copiar': 'Cóipeáil',
   'Copiado!': 'Cóipeáilte!',
   'Limpar': 'Glan',
-  'Nada ainda. Toque uma música e volte aqui.': 'Faic fós. Seinn amhrán agus fill anseo.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Faic fós. Seinn amhrán agus fill anseo.',
   'Procurando a letra…': 'Ag cuardach na liricí…',
-  'Não consegui buscar a letra agora.': 'Níorbh fhéidir na liricí a fháil anois.',
+  'Não consegui buscar a letra agora.':
+      'Níorbh fhéidir na liricí a fháil anois.',
   '♪  Música instrumental  ♪': '♪  Ceol uirlise  ♪',
-  'Ainda não achei a letra desta música.': 'Níor aimsigh mé liricí an amhráin seo fós.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Leid: cuir comhad .lrc leis an ainm céanna in aice leis an amhrán.',
+  'Ainda não achei a letra desta música.':
+      'Níor aimsigh mé liricí an amhráin seo fós.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Leid: cuir comhad .lrc leis an ainm céanna in aice leis an amhrán.',
   'Fechar letra': 'Dún na liricí',
   'Letra: {source}': 'Liricí: {source}',
   'Guardada em "{name}"!': 'Sábháilte i “{name}”!',
@@ -128,14 +145,16 @@ const gaStrings = <String, String>{
   'Timer de soneca': 'Amadóir codlata',
   'Pôr numa playlist': 'Cuir le seinnliosta',
   'Apagar "{name}"?': '“{name}” a scriosadh?',
-  'As músicas continuam na sua biblioteca.': 'Fanann na hamhráin i do leabharlann.',
+  'As músicas continuam na sua biblioteca.':
+      'Fanann na hamhráin i do leabharlann.',
   'Tirada de "{name}".': 'Bainte as “{name}”.',
   'Desfazer': 'Cealaigh é',
   'Renomear playlist': 'Athainmnigh an seinnliosta',
   'Apagar playlist': 'Scrios an seinnliosta',
   'Playlist vazinha': 'Seinnliosta beag folamh',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Cuardaigh amhráin ar Spotify nó i do leabharlann agus brúigh + chun iad a chur anseo.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Brúigh + chun amhráin ó do leabharlann a chur anseo.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Brúigh + chun amhráin ó do leabharlann a chur anseo.',
   'Arrastar para mudar a ordem': 'Tarraing chun an t-ord a athrú',
   '{m} min': '{m} nóim.',
   '{h} h {m} min': '{h} u. {m} nóim.',
@@ -143,7 +162,8 @@ const gaStrings = <String, String>{
   'Sugestões para esta playlist': 'Moltaí don seinnliosta seo',
   'Outras sugestões': 'Moltaí eile',
   'Parecidas com o que já está aqui.': 'Cosúil leis an méid atá anseo cheana.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Faic faoi láthair. Brúigh ↻ chun triail eile a bhaint as.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Faic faoi láthair. Brúigh ↻ chun triail eile a bhaint as.',
   'Tirar da playlist': 'Bain den seinnliosta',
   'Pôr na playlist': 'Cuir sa seinnliosta',
   'Suas curtidas': 'Na cinn is maith leat',
@@ -155,8 +175,10 @@ const gaStrings = <String, String>{
   'Pronto': 'Déanta',
   'Procurar na biblioteca': 'Cuardaigh sa leabharlann',
   'Procurar música ou artista': 'Cuardaigh amhrán nó ealaíontóir',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Níor fhreagair cuardach Spotify. Bain triail eile as.',
-  'Digite o nome de uma música ou artista.': 'Clóscríobh ainm amhráin nó ealaíontóra.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Níor fhreagair cuardach Spotify. Bain triail eile as.',
+  'Digite o nome de uma música ou artista.':
+      'Clóscríobh ainm amhráin nó ealaíontóra.',
   'Nada encontrado.': 'Níor aimsíodh faic.',
   'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Níorbh fhéidir teagmháil a dhéanamh le Spotify. Seiceáil an t-idirlíon agus bain triail eile as.',
   'Buscar': 'Cuardaigh',
@@ -168,13 +190,16 @@ const gaStrings = <String, String>{
   'Buscas recentes': 'Cuardaigh le déanaí',
   'Ideias': 'Smaointe',
   'O que vamos ouvir?': 'Cad a éistfimid leis?',
-  'Busque na sua biblioteca e no Spotify.': 'Cuardaigh i do leabharlann agus ar Spotify.',
+  'Busque na sua biblioteca e no Spotify.':
+      'Cuardaigh i do leabharlann agus ar Spotify.',
   'Aparece na letra': 'Sna liricí',
   'Nadinha encontrado': 'Faic dá laghad',
-  'Nada com "{q}". Tente outro nome?': 'Faic le haghaidh “{q}”. Ainm eile a thriail?',
+  'Nada com "{q}". Tente outro nome?':
+      'Faic le haghaidh “{q}”. Ainm eile a thriail?',
   'Ver tudo': 'Féach ar gach rud',
   'Digite um pouquinho mais da letra…': 'Clóscríobh beagán eile de na liricí…',
-  'Procurando e conferindo as letras…': 'Ag cuardach agus ag seiceáil na liricí…',
+  'Procurando e conferindo as letras…':
+      'Ag cuardach agus ag seiceáil na liricí…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Níor aimsigh mé na liricí sin. Bain triail as blúire eile, nó mar a chanann an t-amhrán é.',
   'Não consegui conferir nas letras, mas a busca achou estas:': 'Níorbh fhéidir na liricí a sheiceáil, ach d\'aimsigh an cuardach iad seo:',
   'Talvez seja uma destas': 'B\'fhéidir gur ceann acu seo é',
@@ -195,12 +220,15 @@ const gaStrings = <String, String>{
   'Combina com várias que você ouve': 'Oireann sé do go leor a éisteann tú leo',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Ní sheinntear amhráin Spotify ach ar Android, le haip Spotify suiteáilte.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Tá Client ID Spotify in easnamh. Cuir sna Socruithe é (féach docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Níl aip Spotify suiteáilte ar an bhfón seo.',
+  'O app do Spotify não está instalado neste celular.':
+      'Níl aip Spotify suiteáilte ar an bhfón seo.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Níor lig Spotify an ceangal. Oscail Spotify agus sínigh isteach; seiceáil freisin an Client ID agus go bhfuil do r-phost faoi “Users” ar dheais Spotify (féach docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Níor aimsigh mé “{title}” ar Spotify.',
   'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Níor sheinn Spotify é. Chun an t-amhrán a roghnú, teastaíonn Spotify Premium.',
-  'O login do Spotify foi cancelado.': 'Cuireadh an síniú isteach i Spotify ar ceal.',
-  'O Spotify não respondeu. Tente de novo.': 'Níor fhreagair Spotify. Bain triail eile as.',
+  'O login do Spotify foi cancelado.':
+      'Cuireadh an síniú isteach i Spotify ar ceal.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Níor fhreagair Spotify. Bain triail eile as.',
   'Coelhinha dançando': 'Coinín ag damhsa',
   'Coelhinha do KawaiiSongs': 'Coinín KawaiiSongs',
   'Online': 'Ar líne',
@@ -209,13 +237,16 @@ const gaStrings = <String, String>{
   'Curtida ♡': 'Is maith liom ♡',
   'Tirada das curtidas': 'Bainte de na cinn is maith leat',
   'Adicionada à fila!': 'Curtha sa chiú!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Bainte den leabharlann (fanann an comhad san áit chéanna).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Bainte den leabharlann (fanann an comhad san áit chéanna).',
   'Tocar depois': 'Seinn níos déanaí',
   'Tirar desta playlist': 'Bain den seinnliosta seo',
   'Tirar da biblioteca': 'Bain den leabharlann',
   'Tema: {name}': 'Téama: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Athraigh téama (anois: {name}). Coinnigh síos chun roghnú',
-  'Trocar tema (clique com o botão direito para escolher)': 'Athraigh téama (deaschliceáil chun roghnú)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Athraigh téama (anois: {name}). Coinnigh síos chun roghnú',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Athraigh téama (deaschliceáil chun roghnú)',
   'Tema': 'Téama',
   'Escolha o tema': 'Roghnaigh téama',
   'Sonecas fofas': 'Néalta compordacha',
@@ -224,7 +255,8 @@ const gaStrings = <String, String>{
   'Estudando': 'Ag staidéar',
   'Favoritas da semana': 'Ceanáin na seachtaine',
   'Dê um nome para a playlist.': 'Tabhair ainm don seinnliosta.',
-  'Já existe uma playlist com esse nome.': 'Tá seinnliosta leis an ainm sin ann cheana.',
+  'Já existe uma playlist com esse nome.':
+      'Tá seinnliosta leis an ainm sin ann cheana.',
   'Ex.: Sonecas fofas': 'M.sh.: Néalta compordacha',
   'Ideias:': 'Smaointe:',
   'Criar': 'Cruthaigh',
@@ -235,18 +267,21 @@ const gaStrings = <String, String>{
   'Já está nesta playlist': 'Sa seinnliosta seo cheana',
   'Uma música nova chegou!': 'Tháinig amhrán nua!',
   '{n} músicas novas chegaram!': 'Tháinig {n} amhrán nua!',
-  'Ops! Não consegui importar: {error}': 'Úps! Níorbh fhéidir iompórtáil: {error}',
+  'Ops! Não consegui importar: {error}':
+      'Úps! Níorbh fhéidir iompórtáil: {error}',
   'equalizador': 'cothromóir',
   'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Níor lig an fón seo an cothromóir. Leanann an ceol ar aghaidh mar is gnáth.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Faoi láthair oibríonn an cothromóir ar Android. Ar Windows, is féidir leat cothromóir an chórais a úsáid (Socruithe → Fuaim).',
   'Ligado': 'Ar siúl',
   'Desligado (som original)': 'Múchta (fuaim bhunaidh)',
   'Do meu jeito': 'Ar mo bhealach féin',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Taispeánfar bandaí an fhóin nuair a sheinnfidh an chéad amhrán.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Taispeánfar bandaí an fhóin nuair a sheinnfidh an chéad amhrán.',
   'Abrir letra inteira': 'Oscail na liricí ar fad',
   'letrinha · ao vivo': 'liricí · beo',
   'letrinha': 'liricí',
-  'Letra sem tempos · toque para ver inteira': 'Liricí gan amanna · brúigh chun gach rud a fheiceáil',
+  'Letra sem tempos · toque para ver inteira':
+      'Liricí gan amanna · brúigh chun gach rud a fheiceáil',
   'Ver artista': 'Féach ar an ealaíontóir',
   'Melhor resultado': 'An toradh is fearr',
   'Abrir': 'Oscail',
@@ -265,15 +300,18 @@ const gaStrings = <String, String>{
   'Volume': 'Airde',
   'Volume {n}%': 'Airde {n}%',
   'tocando agora': 'á sheinm anois',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Faic á sheinm fós.\nCad faoi rud éigin a chuardach ar Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Faic á sheinm fós.\nCad faoi rud éigin a chuardach ar Spotify?',
   'A seguir': 'Ina dhiaidh seo',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Seinntear na hamhráin san aip Spotify, lena cuntas. Le Premium: gan fógraí agus aon amhrán. Le Spotify Free, bíonn a rialacha féin i bhfeidhm (fógraí agus suaitheadh).',
   'Client ID do Spotify': 'Client ID Spotify',
   'do painel do Spotify (veja o guia)': 'ó dheais Spotify (féach an treoir)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Clárú uair amháin, saor in aisce: docs/SPOTIFY.md ar GitHub na haipe.',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Clárú uair amháin, saor in aisce: docs/SPOTIFY.md ar GitHub na haipe.',
   'Ver registro (log)': 'Féach ar an logleabhar (log)',
   'Conectado ao Spotify: {name}': 'Ceangailte le Spotify: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Ceangailte le Spotify: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Ceangailte le Spotify: {name} ({plan})',
   'Grátis': 'Saor in aisce',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Is cuntas Free é an cuntas Spotify seo: roghnaíonn Spotify na hamhráin (suaitheadh). Chun an t-amhrán ceart a sheinm, sínigh isteach san aip Spotify leis an gcuntas Premium agus brúigh Sínigh isteach arís.',
   'Entrar com Spotify': 'Sínigh isteach le Spotify',
@@ -287,15 +325,18 @@ const gaStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Popcheol na Brasaíle',
   'Morango com Leite': 'Bainne Sútha Talún',
-  'Rosa pastel, creme e bochechas coradas.': 'Bándearg pastail, uachtar agus grua dhearga.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Bándearg pastail, uachtar agus grua dhearga.',
   'Lavanda Sonhadora': 'Labhandar Aislingeach',
   'Lilás, azul-bebê e nuvens.': 'Liathchorcra, gormbhán agus scamaill.',
   'Menta & Pêssego': 'Mismín & Péitseog',
-  'Verde-menta fresquinho com toques de pêssego.': 'Glas mismín úr le blas péitseoige.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Glas mismín úr le blas péitseoige.',
   'Bolinho de Mel': 'Cáca Meala',
   'Amarelo-manteiga, mel e pêssego.': 'Buí ime, mil agus péitseog.',
   'Coelhinho da Meia-Noite': 'Coinín Mheán Oíche',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Mód dorcha: spéir chorcra, réaltaí beaga agus bándearg neoin.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Mód dorcha: spéir chorcra, réaltaí beaga agus bándearg neoin.',
   'Normal': 'Gnáth',
   'Grave fofinho': 'Dordfhuaim bhog',
   'Voz clarinha': 'Guth soiléir',
@@ -352,24 +393,31 @@ const gaStrings = <String, String>{
   'mandaloriano': 'Mandalóiris',
   'simlish': 'Simlish',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Níorbh fhéidir “{title}” a sheinm. Seiceáil an t-idirlíon agus bain triail eile as.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Níorbh fhéidir “{title}” a sheinm. An bhfuil an comhad ann fós?',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Níorbh fhéidir “{title}” a sheinm. An bhfuil an comhad ann fós?',
   'Repetir ou seguir?': 'Athsheinm nó lean ar aghaidh?',
   'Seguir com parecidas': 'Lean ar aghaidh le hamhráin cosúla',
   'Quando a fila acabar, continua com músicas parecidas.': 'Nuair a chríochnaíonn an scuaine, leanann sé ar aghaidh le hamhráin cosúla.',
   'Parar no fim': 'Stad ag an deireadh',
-  'Toca a fila uma vez e para.': 'Seinneann sé an scuaine uair amháin agus stadann sé.',
+  'Toca a fila uma vez e para.':
+      'Seinneann sé an scuaine uair amháin agus stadann sé.',
   'Repetir a fila': 'Athsheinn an scuaine',
   'Quando a fila acabar, volta para a primeira.': 'Nuair a chríochnaíonn an scuaine, téann sé ar ais go dtí an chéad cheann.',
   'Repetir esta música': 'Athsheinn an t-amhrán seo',
-  'A mesma música, de novo e de novo.': 'An t-amhrán céanna, arís agus arís eile.',
+  'A mesma música, de novo e de novo.':
+      'An t-amhrán céanna, arís agus arís eile.',
   'Marshmallow de Unicórnio': 'Marshmallow Aonbheannaigh',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Bogha báistí pastail, scamaill bheaga agus a lán drithlíní.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Bogha báistí pastail, scamaill bheaga agus a lán drithlíní.',
   'Céu de Algodão': 'Spéir Chadáis',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Gorm leanbh, scamaill bhoga agus grian bheag chúthail.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Gorm leanbh, scamaill bhoga agus grian bheag chúthail.',
   'Conchinha de Sereia': 'Sliogán Maighdine Mara',
-  'Água-marinha, conchinhas e pérolas.': 'Muirghorm, sliogáin bheaga agus péarlaí.',
+  'Água-marinha, conchinhas e pérolas.':
+      'Muirghorm, sliogáin bheaga agus péarlaí.',
   'Algodão-Doce': 'Candaflas',
-  'Rosa e azul, como no parquinho.': 'Bándearg agus gorm, mar a bhíonn ag an aonach.',
+  'Rosa e azul, como no parquinho.':
+      'Bándearg agus gorm, mar a bhíonn ag an aonach.',
   'Chuva de Sakura': 'Cith Sakura',
   'Pétalas de cerejeira e chá verde.': 'Peitil silíní agus tae glas.',
   'Chocolate Quente': 'Seacláid The',
@@ -377,29 +425,38 @@ const gaStrings = <String, String>{
   'Limonada Rosa': 'Líomanáid Bhándearg',
   'Limão-siciliano com morango.': 'Líomóid le sú talún.',
   'Galáxia de Bolso': 'Réaltra Póca',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Mód dorcha: gorm oíche, pláinéid bheaga agus cian.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Mód dorcha: gorm oíche, pláinéid bheaga agus cian.',
   'Matcha Latte': 'Matcha Latte',
-  'Verde matcha, leitinho e doce de feijão.': 'Glas matcha, bainne agus pónairí dearga milse.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Glas matcha, bainne agus pónairí dearga milse.',
   'Morceguinho Fofo': 'Ialtóg Bheag Ghleoite',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Mód dorcha: corcra, puimcín agus a lán gleoiteachta.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Mód dorcha: corcra, puimcín agus a lán gleoiteachta.',
   '{n} temas': '{n} téama',
   'Toque para ver os temas': 'Tapáil chun na téamaí a fheiceáil',
   'Dragãozinho de Fogo': 'Dragún Beag Tine',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Mód dorcha: dubh, dearg tine agus ór, le dragún beag.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Mód dorcha: dubh, dearg tine agus ór, le dragún beag.',
   'Floresta que Brilha': 'Foraois a Lonraíonn',
   'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Mód dorcha: créatúir bheaga ghorma agus plandaí a lonraíonn sa dorchadas.',
   'Rosa Gótica': 'Rós Ghotach',
   'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Mód dorcha: fíondearg, dubh agus airgead, le rósanna agus ialtóga beaga.',
   'Galáxia Bem Distante': 'Réaltra i bhFad i gCéin',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Mód dorcha: spás gan teorainn, réaltaí beaga agus loinnir neon.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Mód dorcha: spás gan teorainn, réaltaí beaga agus loinnir neon.',
   'Escola de Magia': 'Scoil Draíochta',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pár, fíondearg agus ór, le ulchabháin bheaga agus réaltaí.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Pár, fíondearg agus ór, le ulchabháin bheaga agus réaltaí.',
   'Coelhinha Rebelde': 'Coinín Ceannairceach',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Liathchorcra liathghlas, le mionsonraí dubha agus bándearga.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Liathchorcra liathghlas, le mionsonraí dubha agus bándearga.',
   'Capuzinho Rosa': 'Cochall Beag Bándearg',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Bán agus bándearg, le coinín faoi chochall agus bláthín.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Bán agus bándearg, le coinín faoi chochall agus bláthín.',
   'Sapinho do Lago': 'Froigín an Locháin',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Glas froige, bán agus gorm locháin, le froigín le leicne bándearga.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Glas froige, bán agus gorm locháin, le froigín le leicne bándearga.',
   'Ver álbum': 'Féach ar an albam',
   'Não achei o álbum desta música.': 'Níor aimsigh mé albam an amhráin seo.',
 };

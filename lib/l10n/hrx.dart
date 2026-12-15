@@ -13,14 +13,16 @@ const hrxStrings = <String, String>{
   'Discografia': 'Diskografii',
   'Aparece em': 'Is aach uff',
   'Nada por aqui': 'Hier is nix',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify hot uff tie Seit kee Liider gewiest.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify hot uff tie Seit kee Liider gewiest.',
   'Álbuns': 'Albums',
   'Singles e EPs': 'Singles un EPs',
   'Coletâneas': 'Sammlunge',
   '{n} seguidores': '{n} Folcher',
   'Seguindo': 'Tu folchst',
   'Seguir': 'Folche',
-  'Seguindo {name}! Fica na Biblioteca.': 'Tu folchst yetz {name}! Kuck in tayn Bibliotheek.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Tu folchst yetz {name}! Kuck in tayn Bibliotheek.',
   'Misturar': 'Turichenanner',
   'Tocar': 'Schpiele',
   'Músicas que você curtiu': 'Liider wo tu kut finst',
@@ -36,13 +38,16 @@ const hrxStrings = <String, String>{
   'Feito pra você': 'For tich gemach',
   'Tocar mix': 'Mix schpiele',
   'Procurando músicas com a sua cara…': 'Ich suuch Liider wo zu tich passe…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Noch kee Vorschlääch. Heer noch e paar Liider un trick uff erneiere.',
-  'Entendido! Vou sugerir menos assim.': 'Verstann! Ich schlah wenicher vun tie Sort vor.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Noch kee Vorschlääch. Heer noch e paar Liider un trick uff erneiere.',
+  'Entendido! Vou sugerir menos assim.':
+      'Verstann! Ich schlah wenicher vun tie Sort vor.',
   'Ouvidas recentemente': 'Letzt geheert',
   'tocou 1 vez': 'een mol geschpielt',
   'tocou {n} vezes': '{n} mol geschpielt',
   'Suas buscas': 'Tayn Suuche',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Tayn Geschicht un tayn Kschmack pleiwe nur uff tem Gereet.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Tayn Geschicht un tayn Kschmack pleiwe nur uff tem Gereet.',
   'Apagar histórico': 'Geschicht lösche',
   'Apagar histórico?': 'Geschicht lösche?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Entdecke vergesst, was tu geheert un gesuucht hast. Kut kefun un Playlists pleiwe.',
@@ -54,7 +59,8 @@ const hrxStrings = <String, String>{
   'seu gosto': 'tayn Kschmack',
   'Artistas que você mais ouve': 'Kinstler wo tu am meeste heerst',
   'Você procura muito': 'Tu suuchst oft',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Heer weiter, un ich leer weiter ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Heer weiter, un ich leer weiter ♡',
   'Boa madrugada!': 'Noch wach?',
   'Bom dia!': 'Kuute Morje!',
   'Boa tarde!': 'Kuute Mittach!',
@@ -71,10 +77,13 @@ const hrxStrings = <String, String>{
   'Adicionar pasta': 'Ordner tazu tun',
   'Escolhas rápidas': 'Schnell gewehlt',
   'Misturar tudo': 'Alles turichenanner',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Trick uff\'s Herts vun em Liid for\'s hier zu siehn.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Schpiel e klee Liid, un\'s kommt hier.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Trick uff\'s Herts vun em Liid for\'s hier zu siehn.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Schpiel e klee Liid, un\'s kommt hier.',
   'Suas playlists': 'Tayn Playlists',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Mach Playlists in ter Bibliotheek orrer im Menü vun jedem Liid.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Mach Playlists in ter Bibliotheek orrer im Menü vun jedem Liid.',
   'O que vamos ouvir hoje?': 'Was heere mir hayt?',
   'Oi, coelhinho': 'Hallo, klee Hääsje',
   'Adicionar músicas do aparelho': 'Liider vun tem Gereet tazu tun',
@@ -85,14 +94,18 @@ const hrxStrings = <String, String>{
   'Playlists ({n})': 'Playlists ({n})',
   'Artistas ({n})': 'Kinstler ({n})',
   'Nenhum artista ainda': 'Noch kee Kinstler',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Uff ter Seit vun em Kinstler trick uff Folche, for ne hier zu hon.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Uff ter Seit vun em Kinstler trick uff Folche, for ne hier zu hon.',
   'Nova playlist': 'Noy Playlist',
   'Nenhuma playlist': 'Kee Playlists',
-  'Crie a primeira e encha de músicas fofas!': 'Mach tie eerscht un fill se mit siese Liider!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Mach tie eerscht un fill se mit siese Liider!',
   'Nenhuma música ainda': 'Noch kee Liider',
   'Nenhuma curtida ainda': 'Noch nix kut kefun',
-  'Toque em "Adicionar músicas" para começar.': 'Trick uff „Liider tazu tun“ for aanzufange.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Trick uff\'s klee Herts vun em Liid for\'s hier zu halle.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Trick uff „Liider tazu tun“ for aanzufange.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Trick uff\'s klee Herts vun em Liid for\'s hier zu halle.',
   'Tocar tudo': 'Alles schpiele',
   'Voltar': 'Zurick',
   'Registro': 'Protokoll',
@@ -100,12 +113,15 @@ const hrxStrings = <String, String>{
   'Copiar': 'Kopiire',
   'Copiado!': 'Kopiirt!',
   'Limpar': 'Lösche',
-  'Nada ainda. Toque uma música e volte aqui.': 'Noch nix. Schpiel e Liid un komm hier zurick.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Noch nix. Schpiel e Liid un komm hier zurick.',
   'Procurando a letra…': 'Ich suuch tie Text…',
   'Não consegui buscar a letra agora.': 'Ich hon tie Text yetz net kriet.',
   '♪  Música instrumental  ♪': '♪  Instrumental  ♪',
-  'Ainda não achei a letra desta música.': 'Ich hon tie Text vun tem Liid noch net kefun.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Tipp: Leech e .lrc-Datei mit em selwe Naame newer\'s Liid.',
+  'Ainda não achei a letra desta música.':
+      'Ich hon tie Text vun tem Liid noch net kefun.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Tipp: Leech e .lrc-Datei mit em selwe Naame newer\'s Liid.',
   'Fechar letra': 'Text zumache',
   'Letra: {source}': 'Text: {source}',
   'Guardada em "{name}"!': 'In „{name}“ gespeichert!',
@@ -128,14 +144,16 @@ const hrxStrings = <String, String>{
   'Timer de soneca': 'Schloof-Uhr',
   'Pôr numa playlist': 'In Playlist tun',
   'Apagar "{name}"?': '„{name}“ lösche?',
-  'As músicas continuam na sua biblioteca.': 'Tie Liider pleiwe in tayn Bibliotheek.',
+  'As músicas continuam na sua biblioteca.':
+      'Tie Liider pleiwe in tayn Bibliotheek.',
   'Tirada de "{name}".': 'Aus „{name}“ rausgeholl.',
   'Desfazer': 'Rickgängich',
   'Renomear playlist': 'Playlist umnenne',
   'Apagar playlist': 'Playlist lösche',
   'Playlist vazinha': 'Leer klee Playlist',
   'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Suuch uff Spotify orrer in tayn Bibliotheek un trick +, for hier Liider tazu zu tun.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Trick +, for hier Liider aus tayn Bibliotheek tazu zu tun.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Trick +, for hier Liider aus tayn Bibliotheek tazu zu tun.',
   'Arrastar para mudar a ordem': 'Ziehe for umzuordne',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} h {m} min',
@@ -143,7 +161,8 @@ const hrxStrings = <String, String>{
   'Sugestões para esta playlist': 'Vorschlääch for tie Playlist',
   'Outras sugestões': 'Anner Vorschlääch',
   'Parecidas com o que já está aqui.': 'So wie tas, was schun hier is.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Yetz nix. Trick uff ↻ for\'s noch mol zu prowiire.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Yetz nix. Trick uff ↻ for\'s noch mol zu prowiire.',
   'Tirar da playlist': 'Aus ter Playlist rausholle',
   'Pôr na playlist': 'In Playlist tun',
   'Suas curtidas': 'Tayn Kut kefun',
@@ -155,8 +174,10 @@ const hrxStrings = <String, String>{
   'Pronto': 'Ferdich',
   'Procurar na biblioteca': 'In tayn Bibliotheek suuche',
   'Procurar música ou artista': 'Suuch e Liid orrer Kinstler',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Tie Spotify-Suuch hot net geantwort. Prowiir\'s noch mol.',
-  'Digite o nome de uma música ou artista.': 'Schreib tie Naame vun em Liid orrer Kinstler.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Tie Spotify-Suuch hot net geantwort. Prowiir\'s noch mol.',
+  'Digite o nome de uma música ou artista.':
+      'Schreib tie Naame vun em Liid orrer Kinstler.',
   'Nada encontrado.': 'Nix kefun.',
   'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Ich hon Spotify net erreicht. Kuck mol\'s Internet un prowiir\'s noch mol.',
   'Buscar': 'Suuche',
@@ -168,10 +189,12 @@ const hrxStrings = <String, String>{
   'Buscas recentes': 'Letzt gesuucht',
   'Ideias': 'Idee',
   'O que vamos ouvir?': 'Was heere mir?',
-  'Busque na sua biblioteca e no Spotify.': 'Suuch in tayn Bibliotheek un uff Spotify.',
+  'Busque na sua biblioteca e no Spotify.':
+      'Suuch in tayn Bibliotheek un uff Spotify.',
   'Aparece na letra': 'Im Text kefun',
   'Nadinha encontrado': 'Nix kefun',
-  'Nada com "{q}". Tente outro nome?': 'Nix for „{q}“. Prowiire mir e annre Naame?',
+  'Nada com "{q}". Tente outro nome?':
+      'Nix for „{q}“. Prowiire mir e annre Naame?',
   'Ver tudo': 'Alles siehn',
   'Digite um pouquinho mais da letra…': 'Schreib noch e bissje meh vum Text…',
   'Procurando e conferindo as letras…': 'Ich suuch un kuck tie Texte noh…',
@@ -195,12 +218,14 @@ const hrxStrings = <String, String>{
   'Combina com várias que você ouve': 'Passt zu viel, was tu heerst',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify-Liider schpiele nur uff Android, mit ter Spotify-App installiirt.',
   'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Tie Spotify Client ID fehlt. Setz se in tie Instellunge (kuck docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Tie Spotify-App is net uff tem Telefon.',
+  'O app do Spotify não está instalado neste celular.':
+      'Tie Spotify-App is net uff tem Telefon.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify hot tie Verbinnung net erlaabt. Mach Spotify uff un mell tich aan; kuck aach tie Client ID noh un ob tayn E-Mail in „Users“ uff\'m Spotify-Dashboard is (kuck docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Ich hon „{title}“ uff Spotify net kefun.',
   'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify hot net geschpielt. For e bestimmt Liid zu wehle, brauchst tu Spotify Premium.',
   'O login do Spotify foi cancelado.': 'Tas Aanmelle bei Spotify is abgebroch.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify hot net geantwort. Prowiir\'s noch mol.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify hot net geantwort. Prowiir\'s noch mol.',
   'Coelhinha dançando': 'Tanzendes Hääsje',
   'Coelhinha do KawaiiSongs': 'KawaiiSongs-Hääsje',
   'Online': 'Online',
@@ -209,13 +234,16 @@ const hrxStrings = <String, String>{
   'Curtida ♡': 'Kut kefun ♡',
   'Tirada das curtidas': 'Aus kut kefun rausgeholl',
   'Adicionada à fila!': 'In tie Reih getun!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Aus ter Bibliotheek rausgeholl (tie Datei pleibt, wo se is).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Aus ter Bibliotheek rausgeholl (tie Datei pleibt, wo se is).',
   'Tocar depois': 'Spääter schpiele',
   'Tirar desta playlist': 'Aus tie Playlist rausholle',
   'Tirar da biblioteca': 'Aus ter Bibliotheek rausholle',
   'Tema: {name}': 'Thema: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Thema wechsle (yetz: {name}). Fest halle for zu wehle',
-  'Trocar tema (clique com o botão direito para escolher)': 'Thema wechsle (rechts klicke for zu wehle)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Thema wechsle (yetz: {name}). Fest halle for zu wehle',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Thema wechsle (rechts klicke for zu wehle)',
   'Tema': 'Thema',
   'Escolha o tema': 'Wehl e Thema',
   'Sonecas fofas': 'Gemietliche Schleefje',
@@ -224,7 +252,8 @@ const hrxStrings = <String, String>{
   'Estudando': 'Am Leere',
   'Favoritas da semana': 'Lieblinge vun ter Woch',
   'Dê um nome para a playlist.': 'Geb ter Playlist e Naame.',
-  'Já existe uma playlist com esse nome.': 'E Playlist mit tem Naame gebt\'s schun.',
+  'Já existe uma playlist com esse nome.':
+      'E Playlist mit tem Naame gebt\'s schun.',
   'Ex.: Sonecas fofas': 'Z. B.: Gemietliche Schleefje',
   'Ideias:': 'Idee:',
   'Criar': 'Mache',
@@ -235,18 +264,21 @@ const hrxStrings = <String, String>{
   'Já está nesta playlist': 'Schun in tie Playlist',
   'Uma música nova chegou!': 'E noyes Liid is kumm!',
   '{n} músicas novas chegaram!': '{n} noy Liider sin kumm!',
-  'Ops! Não consegui importar: {error}': 'Upa! Ich hon net importiire kenne: {error}',
+  'Ops! Não consegui importar: {error}':
+      'Upa! Ich hon net importiire kenne: {error}',
   'equalizador': 'Equalizer',
   'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Tes Telefon hot te Equalizer net erlaabt. Tie Musiik schpielt normal weiter.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'For yetz geht ter Equalizer uff Android. Uff Windows kannst tu te vum System nemme (Instellunge → Klang).',
   'Ligado': 'Aan',
   'Desligado (som original)': 'Aus (orrigineller Klang)',
   'Do meu jeito': 'Uff mayn Art',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Tie Bänder vun tayn Telefon komme, wenn\'s eerscht Liid schpielt.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Tie Bänder vun tayn Telefon komme, wenn\'s eerscht Liid schpielt.',
   'Abrir letra inteira': 'Ganze Text uffmache',
   'letrinha · ao vivo': 'Text · live',
   'letrinha': 'Text',
-  'Letra sem tempos · toque para ver inteira': 'Text net synchron · trick for alles zu siehn',
+  'Letra sem tempos · toque para ver inteira':
+      'Text net synchron · trick for alles zu siehn',
   'Ver artista': 'Kinstler siehn',
   'Melhor resultado': 'Peschtes Resultaat',
   'Abrir': 'Uffmache',
@@ -265,15 +297,19 @@ const hrxStrings = <String, String>{
   'Volume': 'Lautstärk',
   'Volume {n}%': 'Lautstärk {n}%',
   'tocando agora': 'yetz schpielt',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Noch schpielt nix.\nWie weer\'s, uff Spotify zu suuche?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Noch schpielt nix.\nWie weer\'s, uff Spotify zu suuche?',
   'A seguir': 'Als neekscht',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Tie Liider schpiele iwwer tie Spotify-App, mit ihrm Konto. Mit Premium: kee Werbung un jedes Liid. Uff Spotify Free gelle sayn Regle (Werbung un turichenanner).',
   'Client ID do Spotify': 'Spotify Client ID',
-  'do painel do Spotify (veja o guia)': 'vum Spotify-Dashboard (kuck tie Aanleitung)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Een mol instelle, umsonst: docs/SPOTIFY.md uff\'m GitHub vun ter App.',
+  'do painel do Spotify (veja o guia)':
+      'vum Spotify-Dashboard (kuck tie Aanleitung)',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Een mol instelle, umsonst: docs/SPOTIFY.md uff\'m GitHub vun ter App.',
   'Ver registro (log)': 'Protokoll siehn',
   'Conectado ao Spotify: {name}': 'Mit Spotify verbunn: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Mit Spotify verbunn: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Mit Spotify verbunn: {name} ({plan})',
   'Grátis': 'Free',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Tes Spotify-Konto is Free: Spotify wehlt tie Liider (turichenanner). For\'s richtich Liid zu heere, mell tich in ter Spotify-App mit em Premium-Konto aan un trick uff Noch mol aanmelle.',
   'Entrar com Spotify': 'Mit Spotify aanmelle',
@@ -287,15 +323,18 @@ const hrxStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Brasilianischer Pop',
   'Morango com Leite': 'Erdbeer-Milch',
-  'Rosa pastel, creme e bochechas coradas.': 'Pastell-rosa, Creme un rote Packe.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Pastell-rosa, Creme un rote Packe.',
   'Lavanda Sonhadora': 'Treemender Lavendel',
   'Lilás, azul-bebê e nuvens.': 'Lila, hellblau un Wolke.',
   'Menta & Pêssego': 'Minz un Pfersich',
-  'Verde-menta fresquinho com toques de pêssego.': 'Frisches Minzgrien mit e bissje Pfersich.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Frisches Minzgrien mit e bissje Pfersich.',
   'Bolinho de Mel': 'Honichkuche',
   'Amarelo-manteiga, mel e pêssego.': 'Puttergeel, Honich un Pfersich.',
   'Coelhinho da Meia-Noite': 'Mitternachtshääsje',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Tunkler Modus: lila Himmel, klee Sterne un Neon-Rosa.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Tunkler Modus: lila Himmel, klee Sterne un Neon-Rosa.',
   'Normal': 'Normal',
   'Grave fofinho': 'Weicher Bass',
   'Voz clarinha': 'Klor Stimm',
@@ -352,20 +391,25 @@ const hrxStrings = <String, String>{
   'mandaloriano': 'Mandalorianisch',
   'simlish': 'Simlish',
   'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Ich hon „{title}“ net schpiele kenne. Kuck mol\'s Internet un prowiir\'s noch mol.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Ich hon „{title}“ net schpiele kenne. Gebt\'s tie Datei noch?',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Ich hon „{title}“ net schpiele kenne. Gebt\'s tie Datei noch?',
   'Repetir ou seguir?': 'Widderhole orrer weiter?',
   'Seguir com parecidas': 'Weiter mit ähnliche Liider',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Wenn tie Reih fertich is, geht\'s weiter mit ähnliche Liider.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Wenn tie Reih fertich is, geht\'s weiter mit ähnliche Liider.',
   'Parar no fim': 'Am End uffheere',
   'Toca a fila uma vez e para.': 'Schpielt tie Reih een mol un heert uff.',
   'Repetir a fila': 'Tie Reih widderhole',
-  'Quando a fila acabar, volta para a primeira.': 'Wenn tie Reih fertich is, geht\'s zurick zum eerschte Liid.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Wenn tie Reih fertich is, geht\'s zurick zum eerschte Liid.',
   'Repetir esta música': 'Tes Liid widderhole',
   'A mesma música, de novo e de novo.': 'Tas selwe Liid, immer widder.',
   'Marshmallow de Unicórnio': 'Einhorn-Marshmallow',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Pastell-Reechebooe, klee Wolke un viel Glitzer.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastell-Reechebooe, klee Wolke un viel Glitzer.',
   'Céu de Algodão': 'Pammwoll-Himmel',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Hellblau, weiche Wolke un e scheenie klee Sunn.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Hellblau, weiche Wolke un e scheenie klee Sunn.',
   'Conchinha de Sereia': 'Meerjungfrau-Muschel',
   'Água-marinha, conchinhas e pérolas.': 'Aquamarin, klee Muschle un Perle.',
   'Algodão-Doce': 'Zuckerwatt',
@@ -377,29 +421,41 @@ const hrxStrings = <String, String>{
   'Limonada Rosa': 'Rosa Limonaad',
   'Limão-siciliano com morango.': 'Zitroon mit Erdbeer.',
   'Galáxia de Bolso': 'Täsche-Galaxie',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Tunkler Modus: Nachtblau, klee Planete un Zyan.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Tunkler Modus: Nachtblau, klee Planete un Zyan.',
   'Matcha Latte': 'Matcha Latte',
-  'Verde matcha, leitinho e doce de feijão.': 'Matchagrien, Milch un siese rote Pohne.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matchagrien, Milch un siese rote Pohne.',
   'Morceguinho Fofo': 'Sies klee Fledermaus',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Tunkler Modus: lila, Kerbis un viel Siesichkeit.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Tunkler Modus: lila, Kerbis un viel Siesichkeit.',
   '{n} temas': '{n} Theme',
   'Toque para ver os temas': 'Trick for tie Theme zu siehn',
   'Dragãozinho de Fogo': 'Kleener Feierdrach',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Dunkel Modus: schwarz, feierrot un gold, mit em kleene Drach.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Dunkel Modus: schwarz, feierrot un gold, mit em kleene Drach.',
   'Floresta que Brilha': 'Leichtender Wald',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Dunkel Modus: bloo Tierche un Planzcher, wo im Dunkle leichte.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Dunkel Modus: bloo Tierche un Planzcher, wo im Dunkle leichte.',
   'Rosa Gótica': 'Gotisch Ros',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Dunkel Modus: weinrot, schwarz un silwer, mit Rose un Fleddermeischje.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Dunkel Modus: weinrot, schwarz un silwer, mit Rose un Fleddermeischje.',
   'Galáxia Bem Distante': 'Weit Galaxie',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Dunkel Modus: Weltraum ohne End, Sternche un Neonglanz.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Dunkel Modus: Weltraum ohne End, Sternche un Neonglanz.',
   'Escola de Magia': 'Zauwerschul',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, weinrot un gold, mit Eilcher un Sternche.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Pergament, weinrot un gold, mit Eilcher un Sternche.',
   'Coelhinha Rebelde': 'Rewellisch Haasje',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Grooliches Lila, mit schwarz un rosa.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Grooliches Lila, mit schwarz un rosa.',
   'Capuzinho Rosa': 'Rosa Kappche',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Weiss un rosa, mit em Haasje mit Kapuz un Bliemche.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Weiss un rosa, mit em Haasje mit Kapuz un Bliemche.',
   'Sapinho do Lago': 'Weiherfröschje',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Froschgrün, weiss un weiherbloo, mit em Fröschje mit rosa Bäckelcher.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Froschgrün, weiss un weiherbloo, mit em Fröschje mit rosa Bäckelcher.',
   'Ver álbum': 'Album siehn',
-  'Não achei o álbum desta música.': 'Ich hon tes Album vun tem Liid net kefun.',
+  'Não achei o álbum desta música.':
+      'Ich hon tes Album vun tem Liid net kefun.',
 };

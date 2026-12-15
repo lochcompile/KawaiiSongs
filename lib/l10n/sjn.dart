@@ -5,7 +5,8 @@ const sjnStrings = <String, String>{
   '{n} músicas': '{n} glîr',
   '1 música': 'Er glîr',
   'Ops!': 'Ai!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Ú-edrannen sí. Tiro i raew a ad.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Ú-edrannen sí. Tiro i raew a ad.',
   'Tentar de novo': 'Ad',
   'Populares': 'Mell an pân',
   'Ver menos': 'Tiro pîn',
@@ -36,21 +37,25 @@ const sjnStrings = <String, String>{
   'Feito pra você': 'Anlen',
   'Tocar mix': 'Raeg linno',
   'Procurando músicas com a sua cara…': 'Tiron glîr sui le…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Ú-ennas. Lasto ui glîr a ad.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Ú-ennas. Lasto ui glîr a ad.',
   'Entendido! Vou sugerir menos assim.': 'Ma! Pîn sui hen.',
   'Ouvidas recentemente': 'Glîr gwain',
   'tocou 1 vez': 'linnen er',
   'tocou {n} vezes': 'linnen {n}',
   'Suas buscas': 'Tirad lín',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Pennas lín a meleth lín dar sí.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Pennas lín a meleth lín dar sí.',
   'Apagar histórico': 'Hado i pennas',
   'Apagar histórico?': 'Hado i pennas?',
-  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Hiro gerith ú-rennar. Mell a parf dar.',
+  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.':
+      'Hiro gerith ú-rennar. Mell a parf dar.',
   'Cancelar': 'Daro',
   'Apagar': 'Hado',
   'aprendendo seu gosto': 'ngolon meleth lín',
   'Ainda não sei do que você gosta!': 'Ú-iston i velich!',
-  'Ouça, curta e pesquise algumas músicas. Eu presto atenção no que você repete, no que pula e no que procura, e monto sugestões com a sua cara aqui.': 'Lasto, melo a tiro glîr. Tiron i lastach ad; sí tegin glîr sui le.',
+  'Ouça, curta e pesquise algumas músicas. Eu presto atenção no que você repete, no que pula e no que procura, e monto sugestões com a sua cara aqui.':
+      'Lasto, melo a tiro glîr. Tiron i lastach ad; sí tegin glîr sui le.',
   'seu gosto': 'meleth lín',
   'Artistas que você mais ouve': 'Linnor i lastach ui',
   'Você procura muito': 'Tirach ui',
@@ -66,15 +71,18 @@ const sjnStrings = <String, String>{
   'Climas no Spotify': 'Spotify: inc',
   'Climas': 'Inc',
   'Sua biblioteca está vazia': 'Bar-in-dêw lost',
-  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.': 'Tiro inc min lasto Spotify\nar anno glîr o tamm.',
+  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.':
+      'Tiro inc min lasto Spotify\nar anno glîr o tamm.',
   'Adicionar músicas': 'Anno glîr',
   'Adicionar pasta': 'Anno hoth',
   'Escolhas rápidas': 'Cîn lim',
   'Misturar tudo': 'Pân raeg',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Mabo i hûn glîr; sí tirach.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Mabo i hûn glîr; sí tirach.',
   'Toque uma musiquinha e ela aparece aqui.': 'Linno glîr a tôl sí.',
   'Suas playlists': 'Parf glîr lín',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Cero parf glîr mi Bar-in-dêw.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Cero parf glîr mi Bar-in-dêw.',
   'O que vamos ouvir hoje?': 'Man lastam sí?',
   'Oi, coelhinho': 'Suilad, pîn',
   'Adicionar músicas do aparelho': 'Anno glîr o tamm',
@@ -85,18 +93,21 @@ const sjnStrings = <String, String>{
   'Playlists ({n})': 'Parf glîr ({n})',
   'Artistas ({n})': 'Linnor ({n})',
   'Nenhum artista ainda': 'Ú-linnor',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Mi parf linnor, aphado a dar sí.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Mi parf linnor, aphado a dar sí.',
   'Nova playlist': 'Parf glîr cîw',
   'Nenhuma playlist': 'Ú-parf',
   'Crie a primeira e encha de músicas fofas!': 'Cero i mein a anno glîr vain!',
   'Nenhuma música ainda': 'Ú-glîr',
   'Nenhuma curtida ainda': 'Ú-mell',
   'Toque em "Adicionar músicas" para começar.': 'Mabo "Anno glîr".',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Mabo i hûn glîr hebi sí.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Mabo i hûn glîr hebi sí.',
   'Tocar tudo': 'Pân linno',
   'Voltar': 'Dan',
   'Registro': 'Pennas',
-  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.': 'I tamm ceri sí (cîw am). Teitho ad a dano i ngoth.',
+  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.':
+      'I tamm ceri sí (cîw am). Teitho ad a dano i ngoth.',
   'Copiar': 'Teitho ad',
   'Copiado!': 'Teithant ad!',
   'Limpar': 'Hado',
@@ -105,7 +116,8 @@ const sjnStrings = <String, String>{
   'Não consegui buscar a letra agora.': 'Pith ú-hirnen sí.',
   '♪  Música instrumental  ♪': '♪  Ú-pith  ♪',
   'Ainda não achei a letra desta música.': 'Pith glîr ú-hirnen.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Gweth: anno parf .lrc ah i eneth.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Gweth: anno parf .lrc ah i eneth.',
   'Fechar letra': 'Holo pith',
   'Letra: {source}': 'Pith: {source}',
   'Guardada em "{name}"!': 'Hebin mi "{name}"!',
@@ -134,8 +146,10 @@ const sjnStrings = <String, String>{
   'Renomear playlist': 'Eneth cîw',
   'Apagar playlist': 'Hado parf',
   'Playlist vazinha': 'Parf lost pîn',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Tiro mi Spotify ar Bar-in-dêw a mabo +.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Mabo + anno glîr o Bar-in-dêw.',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Tiro mi Spotify ar Bar-in-dêw a mabo +.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Mabo + anno glîr o Bar-in-dêw.',
   'Arrastar para mudar a ordem': 'Tuio',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} h {m} min',
@@ -158,13 +172,15 @@ const sjnStrings = <String, String>{
   'A busca no Spotify não respondeu. Tente de novo.': 'Spotify ú-aphed. Ad.',
   'Digite o nome de uma música ou artista.': 'Teitho eneth glîr egor linnor.',
   'Nada encontrado.': 'Ú-hirnen.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Spotify ú-hirnen. Tiro i raew a ad.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Spotify ú-hirnen. Tiro i raew a ad.',
   'Buscar': 'Tiro',
   'no Spotify e nas suas músicas': 'mi Spotify a glîr lín',
   'Um pedacinho da letra…': 'Peth pîn…',
   'Músicas, álbuns, artistas…': 'Glîr, parf, linnor…',
   'Lembra só de um pedaço?': 'Renich er ranc?',
-  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.': 'Teitho i bith i renich, sui linnach. Tiron a danon.',
+  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.':
+      'Teitho i bith i renich, sui linnach. Tiron a danon.',
   'Buscas recentes': 'Tirad gwain',
   'Ideias': 'Gweth',
   'O que vamos ouvir?': 'Man lastam?',
@@ -175,8 +191,10 @@ const sjnStrings = <String, String>{
   'Ver tudo': 'Tiro pân',
   'Digite um pouquinho mais da letra…': 'Teitho ui bith…',
   'Procurando e conferindo as letras…': 'Tiron a cenin…',
-  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Pith ú-hirnen. Ranc arall.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Pith ú-cennen, dan hirnen:',
+  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
+      'Pith ú-hirnen. Ranc arall.',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Pith ú-cennen, dan hirnen:',
   'Talvez seja uma destas': 'Ae hen?',
   'Ajustes': 'Echad',
   'temas, idioma e som': 'calad, lam a brui',
@@ -193,12 +211,16 @@ const sjnStrings = <String, String>{
   'Porque você curte {artist}': 'An melich {artist}',
   'Parecida com a sua busca "{q}"': 'Sui tirad lín "{q}"',
   'Combina com várias que você ouve': 'Sui glîr lín',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Glîr Spotify linnar mi Android, ah tamm Spotify.',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Client ID Spotify ú-ennas. Anno mi Echad (docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Tamm Spotify ú-ennas sí.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Glîr Spotify linnar mi Android, ah tamm Spotify.',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Client ID Spotify ú-ennas. Anno mi Echad (docs/SPOTIFY.md).',
+  'O app do Spotify não está instalado neste celular.':
+      'Tamm Spotify ú-ennas sí.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify ú-ngoren. Edro Spotify a minno; tiro Client ID a "Users" (docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': '"{title}" ú-hirnen mi Spotify.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify ú-linnant. Spotify Premium boe.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify ú-linnant. Spotify Premium boe.',
   'O login do Spotify foi cancelado.': 'Minnad Spotify dharnant.',
   'O Spotify não respondeu. Tente de novo.': 'Spotify ú-aphed. Ad.',
   'Coelhinha dançando': 'Pîn lilthol',
@@ -209,12 +231,14 @@ const sjnStrings = <String, String>{
   'Curtida ♡': 'Mell ♡',
   'Tirada das curtidas': 'Hadant o mell',
   'Adicionada à fila!': 'Annen na men!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Hadant o Bar-in-dêw (i parf dar).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Hadant o Bar-in-dêw (i parf dar).',
   'Tocar depois': 'Linno ab',
   'Tirar desta playlist': 'Hado o parf hen',
   'Tirar da biblioteca': 'Hado o Bar-in-dêw',
   'Tema: {name}': 'Calad: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Calad cîw (sí: {name}). Hebo cîno',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Calad cîw (sí: {name}). Hebo cîno',
   'Trocar tema (clique com o botão direito para escolher)': 'Calad cîw',
   'Tema': 'Calad',
   'Escolha o tema': 'Cîno calad',
@@ -237,12 +261,15 @@ const sjnStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} glîr cîw tôl!',
   'Ops! Não consegui importar: {error}': 'Ai! {error}',
   'equalizador': 'tamm brui',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Tamm hen ú-ngoren. Lind dar.',
-  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Sí mi Android. Mi Windows: Echad → Brui.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Tamm hen ú-ngoren. Lind dar.',
+  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).':
+      'Sí mi Android. Mi Windows: Echad → Brui.',
   'Ligado': 'Ma',
   'Desligado (som original)': 'Baw (brui mein)',
   'Do meu jeito': 'Ammen',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'I glîr mein linna, a tôl.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'I glîr mein linna, a tôl.',
   'Abrir letra inteira': 'Edro pân bith',
   'letrinha · ao vivo': 'pith · sí',
   'letrinha': 'pith',
@@ -265,21 +292,26 @@ const sjnStrings = <String, String>{
   'Volume': 'Brui',
   'Volume {n}%': 'Brui {n}%',
   'tocando agora': 'sí linnol',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Ú-linnol.\nTiro mi Spotify?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Ú-linnol.\nTiro mi Spotify?',
   'A seguir': 'Ab',
-  'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Glîr linnar trî Spotify. Premium: pân glîr. Spotify Free: Spotify cîn.',
+  'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).':
+      'Glîr linnar trî Spotify. Premium: pân glîr. Spotify Free: Spotify cîn.',
   'Client ID do Spotify': 'Spotify Client ID',
   'do painel do Spotify (veja o guia)': 'o Spotify (tiro i parf)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Er: docs/SPOTIFY.md (GitHub).',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Er: docs/SPOTIFY.md (GitHub).',
   'Ver registro (log)': 'Tiro pennas',
   'Conectado ao Spotify: {name}': 'Spotify: {name}',
   'Conectado ao Spotify: {name} ({plan})': 'Spotify: {name} ({plan})',
   'Grátis': 'Free',
-  'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Spotify Free: Spotify cîn glîr. Minno ah Premium a ad.',
+  'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.':
+      'Spotify Free: Spotify cîn glîr. Minno ah Premium a ad.',
   'Entrar com Spotify': 'Minno ah Spotify',
   'Entrar de novo': 'Minno ad',
   'Sair': 'Navaer',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'Dorthach; i minnad cîw.',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'Dorthach; i minnad cîw.',
   'Lo-fi fofinho': 'Lo-fi laich',
   'J-pop': 'J-pop',
   'K-pop': 'K-pop',
@@ -351,11 +383,14 @@ const sjnStrings = <String, String>{
   'sindarin': 'Edhellen (Sindarin)',
   'mandaloriano': 'Lam Mandalor',
   'simlish': 'Lam Simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': '"{title}" ú-linnant. Tiro i raew a ad.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': '"{title}" ú-linnant. Ennas i parf?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      '"{title}" ú-linnant. Tiro i raew a ad.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      '"{title}" ú-linnant. Ennas i parf?',
   'Repetir ou seguir?': 'Ad egor ab?',
   'Seguir com parecidas': 'Ab: glîr sui hen',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Ir i men meth, glîr sui hen.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Ir i men meth, glîr sui hen.',
   'Parar no fim': 'Daro mi meth',
   'Toca a fila uma vez e para.': 'Linna i men er a dar.',
   'Repetir a fila': 'Ad i men',
@@ -385,21 +420,29 @@ const sjnStrings = <String, String>{
   '{n} temas': '{n} calad',
   'Toque para ver os temas': 'Tiro i calad',
   'Dragãozinho de Fogo': 'Amlug Naur',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Môr: morn, naur caran ar mallen, ah amlug pen.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Môr: morn, naur caran ar mallen, ah amlug pen.',
   'Floresta que Brilha': 'Taur Galad',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Môr: lavan luin ar ylf i galar vi môr.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Môr: lavan luin ar ylf i galar vi môr.',
   'Rosa Gótica': 'Meril Morn',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Môr: caran, morn ar celeb, ah meril ar fileg.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Môr: caran, morn ar celeb, ah meril ar fileg.',
   'Galáxia Bem Distante': 'Gilith Hae',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Môr: menel ú-methed, gil pen ar galad.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Môr: menel ú-methed, gil pen ar galad.',
   'Escola de Magia': 'Lam Golodh',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Parf, caran ar mallen, ah ithil-fileg ar gil.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Parf, caran ar mallen, ah ithil-fileg ar gil.',
   'Coelhinha Rebelde': 'Lapsen Gorth',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lhain thind, ah morn ar lotheg.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Lhain thind, ah morn ar lotheg.',
   'Capuzinho Rosa': 'Thol Nimp',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Nimp ar lhain, ah lapsen thol ar lotheg.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Nimp ar lhain, ah lapsen thol ar lotheg.',
   'Sapinho do Lago': 'Cebin Lin',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Calen, nimp ar luin lin, ah cebin lotheg.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Calen, nimp ar luin lin, ah cebin lotheg.',
   'Ver álbum': 'Tiro i parf',
   'Não achei o álbum desta música.': 'Parf glîr ú-hirnen.',
 };

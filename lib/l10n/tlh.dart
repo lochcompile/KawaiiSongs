@@ -5,7 +5,8 @@ const tlhStrings = <String, String>{
   '{n} músicas': '{n} bom',
   '1 música': 'wa\' bom',
   'Ops!': 'Qagh!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'DaH vIpoSmoHlaHbe\'. Internet yInuD \'ej yInIDqa\'.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'DaH vIpoSmoHlaHbe\'. Internet yInuD \'ej yInIDqa\'.',
   'Tentar de novo': 'yInIDqa\'',
   'Populares': 'ghettaHghach',
   'Ver menos': 'puS yIlegh',
@@ -20,7 +21,8 @@ const tlhStrings = <String, String>{
   '{n} seguidores': '{n} tlha\'wI\'',
   'Seguindo': 'DatlhaptaH',
   'Seguir': 'yItlha\'',
-  'Seguindo {name}! Fica na Biblioteca.': 'DaH {name} Datlha\'! bommey ngeqDaq tu\'lu\'.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'DaH {name} Datlha\'! bommey ngeqDaq tu\'lu\'.',
   'Misturar': 'DuD',
   'Tocar': 'yIchu\'',
   'Músicas que você curtiu': 'bommey DaparHa\'bogh',
@@ -36,16 +38,19 @@ const tlhStrings = <String, String>{
   'Feito pra você': 'SoHvaD',
   'Tocar mix': 'DuD yIchu\'',
   'Procurando músicas com a sua cara…': 'bommey DaparHa\'bogh vInejtaH…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'qeS pagh. latlh bommey yIQoy \'ej yIchu\'qa\'.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'qeS pagh. latlh bommey yIQoy \'ej yIchu\'qa\'.',
   'Entendido! Vou sugerir menos assim.': 'jIyaj! puS qeSmey rap vIqeS.',
   'Ouvidas recentemente': 'ret Qoybogh bommey',
   'tocou 1 vez': 'wa\'logh Qoylu\'',
   'tocou {n} vezes': '{n}logh Qoylu\'',
   'Suas buscas': 'Danejbogh',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'qunlIj \'ej parHa\'ghachlIj jan naDev ratlh neH.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'qunlIj \'ej parHa\'ghachlIj jan naDev ratlh neH.',
   'Apagar histórico': 'qun yIQaw\'',
   'Apagar histórico?': 'qun DaQaw\'?',
-  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'qun lIjnIS yItu\'. bommey DaparHa\'bogh \'ej bom tetlhmey ratlh.',
+  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.':
+      'qun lIjnIS yItu\'. bommey DaparHa\'bogh \'ej bom tetlhmey ratlh.',
   'Cancelar': 'yIqIl',
   'Apagar': 'yIQaw\'',
   'aprendendo seu gosto': 'parHa\'ghachlIj vIghoj',
@@ -66,15 +71,18 @@ const tlhStrings = <String, String>{
   'Climas no Spotify': 'Spotify ghogh',
   'Climas': 'ghogh',
   'Sua biblioteca está vazia': 'bommey ngeqlIj chIm',
-  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.': 'Spotify yIQoymeH ghogh yIwIv\nqoj janlIj bommey yIchel.',
+  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.':
+      'Spotify yIQoymeH ghogh yIwIv\nqoj janlIj bommey yIchel.',
   'Adicionar músicas': 'bommey yIchel',
   'Adicionar pasta': '\'a\'baqa\' yIchel',
   'Escolhas rápidas': 'nom wIv',
   'Misturar tudo': 'Hoch yIDuD',
-  'Toque no coração de uma música para ela aparecer aqui.': 'bom tIq yI\'uy; naDev Dalegh.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'bom tIq yI\'uy; naDev Dalegh.',
   'Toque uma musiquinha e ela aparece aqui.': 'bom yIchu\'; naDev narghlu\'.',
   'Suas playlists': 'bom tetlhmeylIj',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'bom tetlh yIchenmoH: bommey ngeqDaq qoj bom HIDjolevDaq.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'bom tetlh yIchenmoH: bommey ngeqDaq qoj bom HIDjolevDaq.',
   'O que vamos ouvir hoje?': 'DaHjaj nuq wIQoy?',
   'Oi, coelhinho': 'nuqneH, Ha\'DIbaH mach',
   'Adicionar músicas do aparelho': 'jan bommey yIchel',
@@ -85,27 +93,33 @@ const tlhStrings = <String, String>{
   'Playlists ({n})': 'bom tetlhmey ({n})',
   'Artistas ({n})': 'bomwI\'pu\' ({n})',
   'Nenhum artista ainda': 'bomwI\' pagh',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'bomwI\' Dalegh; "yItlha\'" yI\'uy.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'bomwI\' Dalegh; "yItlha\'" yI\'uy.',
   'Nova playlist': 'chu\' bom tetlh',
   'Nenhuma playlist': 'bom tetlh pagh',
-  'Crie a primeira e encha de músicas fofas!': 'wa\'DIch yIchenmoH \'ej bommey QaQ yIteb!',
+  'Crie a primeira e encha de músicas fofas!':
+      'wa\'DIch yIchenmoH \'ej bommey QaQ yIteb!',
   'Nenhuma música ainda': 'bom pagh',
   'Nenhuma curtida ainda': 'parHa\' pagh',
   'Toque em "Adicionar músicas" para começar.': '"bommey yIchel" yI\'uy.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'bom tIq mach yI\'uy; naDev yIpol.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'bom tIq mach yI\'uy; naDev yIpol.',
   'Tocar tudo': 'Hoch yIchu\'',
   'Voltar': 'yIchegh',
   'Registro': 'ta',
-  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.': 'De\'wI\' ta (chu\'wI\' Dung). yIlI\'; ghogh yIlIH \'ej Qagh yIcha\'.',
+  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.':
+      'De\'wI\' ta (chu\'wI\' Dung). yIlI\'; ghogh yIlIH \'ej Qagh yIcha\'.',
   'Copiar': 'yIlI\'',
   'Copiado!': 'lI\'lu\'ta\'!',
   'Limpar': 'yISay\'moH',
-  'Nada ainda. Toque uma música e volte aqui.': 'pagh. bom yIchu\' \'ej yIchegh.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'pagh. bom yIchu\' \'ej yIchegh.',
   'Procurando a letra…': 'bom mu\' vInejtaH…',
   'Não consegui buscar a letra agora.': 'DaH bom mu\' vItu\'laHbe\'.',
   '♪  Música instrumental  ♪': '♪  mu\' Hutlh  ♪',
   'Ainda não achei a letra desta música.': 'bom mu\' vItu\'be\' \'ej.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'qeS: .lrc \'a\'baqa\' yIlan, pong rap.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'qeS: .lrc \'a\'baqa\' yIlan, pong rap.',
   'Fechar letra': 'bom mu\' yISoQmoH',
   'Letra: {source}': 'bom mu\': {source}',
   'Guardada em "{name}"!': '"{name}"Daq polta\'!',
@@ -134,8 +148,10 @@ const tlhStrings = <String, String>{
   'Renomear playlist': 'bom tetlh pong yIchoH',
   'Apagar playlist': 'bom tetlh yIQaw\'',
   'Playlist vazinha': 'bom tetlh mach chIm',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Spotify qoj bommey ngeq yInej; + yI\'uy.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'bommey ngeqvo\' bommey yIchelmeH + yI\'uy.',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Spotify qoj bommey ngeq yInej; + yI\'uy.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'bommey ngeqvo\' bommey yIchelmeH + yI\'uy.',
   'Arrastar para mudar a ordem': 'yIlallaw\'',
   '{m} min': '{m} tup',
   '{h} h {m} min': '{h} rep {m} tup',
@@ -143,7 +159,8 @@ const tlhStrings = <String, String>{
   'Sugestões para esta playlist': 'bom tetlhvam qeSmey',
   'Outras sugestões': 'latlh qeSmey',
   'Parecidas com o que já está aqui.': 'naDev bommey rur.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'DaH pagh. ↻ yI\'uy \'ej yInIDqa\'.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'DaH pagh. ↻ yI\'uy \'ej yInIDqa\'.',
   'Tirar da playlist': 'bom tetlhvo\' yIteq',
   'Pôr na playlist': 'bom tetlhDaq yIchel',
   'Suas curtidas': 'DaparHa\'bogh',
@@ -155,10 +172,12 @@ const tlhStrings = <String, String>{
   'Pronto': 'rInta\'',
   'Procurar na biblioteca': 'bommey ngeq yInej',
   'Procurar música ou artista': 'bom qoj bomwI\' yInej',
-  'A busca no Spotify não respondeu. Tente de novo.': 'jangbe\' Spotify. yInIDqa\'.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'jangbe\' Spotify. yInIDqa\'.',
   'Digite o nome de uma música ou artista.': 'bom qoj bomwI\' pong yIghItlh.',
   'Nada encontrado.': 'pagh tu\'lu\'.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Spotify vIrarlaHbe\'. Internet yInuD \'ej yInIDqa\'.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Spotify vIrarlaHbe\'. Internet yInuD \'ej yInIDqa\'.',
   'Buscar': 'yInej',
   'no Spotify e nas suas músicas': 'SpotifyDaq \'ej bommeylIjDaq',
   'Um pedacinho da letra…': 'bom mu\' mach…',
@@ -175,8 +194,10 @@ const tlhStrings = <String, String>{
   'Ver tudo': 'Hoch yIlegh',
   'Digite um pouquinho mais da letra…': 'bom mu\' law\' yIghItlh…',
   'Procurando e conferindo as letras…': 'bom mu\' vInejtaH \'ej vInuDtaH…',
-  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'bom mu\' vItu\'be\'. latlh yInID.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'bom mu\' vInuDlaHbe\', \'ach Dochmeyvam tu\'lu\':',
+  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
+      'bom mu\' vItu\'be\'. latlh yInID.',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'bom mu\' vInuDlaHbe\', \'ach Dochmeyvam tu\'lu\':',
   'Talvez seja uma destas': 'chaq Dochvam',
   'Ajustes': 'SeHlaw',
   'temas, idioma e som': 'qalmuS, Hol \'ej wab',
@@ -193,12 +214,16 @@ const tlhStrings = <String, String>{
   'Porque você curte {artist}': '{artist} DaparHa\' \'e\' vIQub',
   'Parecida com a sua busca "{q}"': '"{q}" Danejbogh rur',
   'Combina com várias que você ouve': 'bommey DaQoybogh law\' rur',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Androidvo\' neH chu\'lu\' Spotify bommey; Spotify ghun poQlu\'.',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Spotify Client ID Hutlh. SeHlawDaq yIchel (docs/SPOTIFY.md yIlaD).',
-  'O app do Spotify não está instalado neste celular.': 'ghogh HablI\'vamDaq Spotify ghun tu\'lu\'be\'.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Androidvo\' neH chu\'lu\' Spotify bommey; Spotify ghun poQlu\'.',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Spotify Client ID Hutlh. SeHlawDaq yIchel (docs/SPOTIFY.md yIlaD).',
+  'O app do Spotify não está instalado neste celular.':
+      'ghogh HablI\'vamDaq Spotify ghun tu\'lu\'be\'.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'rar Spotify \'e\' chaw\'be\'. Spotify yIpoSmoH \'ej yI\'el; Client ID yInuD \'ej "Users"Daq e-mail (docs/SPOTIFY.md yIlaD).',
   'Não achei "{title}" no Spotify.': 'SpotifyDaq "{title}" vItu\'be\'.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'chu\'be\' Spotify. bom wIvmeH Spotify Premium poQlu\'.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'chu\'be\' Spotify. bom wIvmeH Spotify Premium poQlu\'.',
   'O login do Spotify foi cancelado.': 'Spotify \'elghach qIllu\'ta\'.',
   'O Spotify não respondeu. Tente de novo.': 'jangbe\' Spotify. yInIDqa\'.',
   'Coelhinha dançando': 'Ha\'DIbaH mach mI\'',
@@ -209,13 +234,16 @@ const tlhStrings = <String, String>{
   'Curtida ♡': 'DaparHa\' ♡',
   'Tirada das curtidas': 'parHa\'vo\' teqta\'',
   'Adicionada à fila!': 'tetlhDaq chelta\'!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'bommey ngeqvo\' teqta\' (\'a\'baqa\' ratlh).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'bommey ngeqvo\' teqta\' (\'a\'baqa\' ratlh).',
   'Tocar depois': 'SIbI\'Ha\' yIchu\'',
   'Tirar desta playlist': 'bom tetlhvamvo\' yIteq',
   'Tirar da biblioteca': 'bommey ngeqvo\' yIteq',
   'Tema: {name}': 'qalmuS: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'qalmuS yIchoH (DaH: {name}). yIwIvmeH yIjun',
-  'Trocar tema (clique com o botão direito para escolher)': 'qalmuS yIchoH (nIH yI\'uy)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'qalmuS yIchoH (DaH: {name}). yIwIvmeH yIjun',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'qalmuS yIchoH (nIH yI\'uy)',
   'Tema': 'qalmuS',
   'Escolha o tema': 'qalmuS yIwIv',
   'Sonecas fofas': 'Qong QaQ',
@@ -237,16 +265,19 @@ const tlhStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} chu\' bommey paw!',
   'Ops! Não consegui importar: {error}': 'Qagh! vI\'ellaHbe\': {error}',
   'equalizador': 'wab SeHlaw',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'wab SeHlaw chaw\'be\' ghogh HablI\'vam. QoQ ratlh.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'wab SeHlaw chaw\'be\' ghogh HablI\'vam. QoQ ratlh.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'DaH Androidvo\' neH wab SeHlaw. Windowsvo\' pat wab SeHlaw yIlo\' (SeHlaw → wab).',
   'Ligado': 'chu\'',
   'Desligado (som original)': 'chu\'Ha\' (wab ngo\')',
   'Do meu jeito': 'jIH mIw',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'wa\'DIch bom chu\'lu\'DI\', ghogh HablI\' wab mI\' narghlu\'.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'wa\'DIch bom chu\'lu\'DI\', ghogh HablI\' wab mI\' narghlu\'.',
   'Abrir letra inteira': 'bom mu\' Hoch yIpoSmoH',
   'letrinha · ao vivo': 'bom mu\' · DaH',
   'letrinha': 'bom mu\'',
-  'Letra sem tempos · toque para ver inteira': 'poH Hutlh bom mu\' · Hoch yIlegh',
+  'Letra sem tempos · toque para ver inteira':
+      'poH Hutlh bom mu\' · Hoch yIlegh',
   'Ver artista': 'bomwI\' yIlegh',
   'Melhor resultado': 'QaQqu\'',
   'Abrir': 'yIpoSmoH',
@@ -265,12 +296,14 @@ const tlhStrings = <String, String>{
   'Volume': 'wab',
   'Volume {n}%': 'wab {n}%',
   'tocando agora': 'DaH chu\'lu\'',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'pagh chu\'lu\'.\nSpotify yInej!',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'pagh chu\'lu\'.\nSpotify yInej!',
   'A seguir': 'veb',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Spotify ghunvo\' chu\'lu\' bommey, mablIj lo\'. Premium: ghIch Hutlh, bom Hoch. Spotify Freevo\': chut ghaj Spotify (ghIch \'ej DuD).',
   'Client ID do Spotify': 'Spotify Client ID',
   'do painel do Spotify (veja o guia)': 'Spotify SeHlawvo\' (paq yIlaD)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'wa\'logh nobHa\'be\': docs/SPOTIFY.md, GitHub.',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'wa\'logh nobHa\'be\': docs/SPOTIFY.md, GitHub.',
   'Ver registro (log)': 'ta yIlegh',
   'Conectado ao Spotify: {name}': 'Spotify rarta\': {name}',
   'Conectado ao Spotify: {name} ({plan})': 'Spotify rarta\': {name} ({plan})',
@@ -279,7 +312,8 @@ const tlhStrings = <String, String>{
   'Entrar com Spotify': 'Spotify yI\'el',
   'Entrar de novo': 'yI\'elqa\'',
   'Sair': 'yImej',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'ghun DaSoQmoHDI\' rarlu\'taH; chu\'qa\' \'elghach.',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'ghun DaSoQmoHDI\' rarlu\'taH; chu\'qa\' \'elghach.',
   'Lo-fi fofinho': 'lo-fi QaQ',
   'J-pop': 'J-pop',
   'K-pop': 'K-pop',
@@ -295,7 +329,8 @@ const tlhStrings = <String, String>{
   'Bolinho de Mel': 'DayqIr Soj',
   'Amarelo-manteiga, mel e pêssego.': 'SuDqu\' wov, DayqIr \'ej naH.',
   'Coelhinho da Meia-Noite': 'ram Ha\'DIbaH mach',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Hurgh: chal SuDDoq, Hov mach \'ej Doq wov.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Hurgh: chal SuDDoq, Hov mach \'ej Doq wov.',
   'Normal': 'motlh',
   'Grave fofinho': 'wab \'ugh',
   'Voz clarinha': 'ghogh lugh',
@@ -351,23 +386,30 @@ const tlhStrings = <String, String>{
   'sindarin': 'SInDarIn Hol',
   'mandaloriano': 'manDalo\' Hol',
   'simlish': 'SImlIS Hol',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': '"{title}" vIchu\'laHbe\'. Internet yInuD \'ej yInIDqa\'.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': '"{title}" vIchu\'laHbe\'. \'a\'baqa\' tu\'lu\'\'a\'?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      '"{title}" vIchu\'laHbe\'. Internet yInuD \'ej yInIDqa\'.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      '"{title}" vIchu\'laHbe\'. \'a\'baqa\' tu\'lu\'\'a\'?',
   'Repetir ou seguir?': 'bomqa\' qoj ghoS?',
   'Seguir com parecidas': 'bommey rap yIghoS',
-  'Quando a fila acabar, continua com músicas parecidas.': 'tetlh rInDI\', bommey rap ghoS.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'tetlh rInDI\', bommey rap ghoS.',
   'Parar no fim': 'Dor yImev',
   'Toca a fila uma vez e para.': 'wa\'logh tetlh chu\' \'ej mev.',
   'Repetir a fila': 'tetlh yIbomqa\'',
-  'Quando a fila acabar, volta para a primeira.': 'tetlh rInDI\', wa\'DIch bom chegh.',
+  'Quando a fila acabar, volta para a primeira.':
+      'tetlh rInDI\', wa\'DIch bom chegh.',
   'Repetir esta música': 'bomvam yIbomqa\'',
   'A mesma música, de novo e de novo.': 'bom rap, nI\'qu\'.',
   'Marshmallow de Unicórnio': 'Ha\'DIbaH wa\' gheb',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'qalmuS Hoch, \'eng mach \'ej boch law\'.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'qalmuS Hoch, \'eng mach \'ej boch law\'.',
   'Céu de Algodão': '\'eng chal',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'SuD wov, \'eng \'ej pemHov mach.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'SuD wov, \'eng \'ej pemHov mach.',
   'Conchinha de Sereia': 'bIQ\'a\' Ha\'DIbaH',
-  'Água-marinha, conchinhas e pérolas.': 'SuD bIQ, Ha\'DIbaH \'aplo\' \'ej nagh boch.',
+  'Água-marinha, conchinhas e pérolas.':
+      'SuD bIQ, Ha\'DIbaH \'aplo\' \'ej nagh boch.',
   'Algodão-Doce': 'naQ \'eng',
   'Rosa e azul, como no parquinho.': 'Doq \'ej SuD, lop rur.',
   'Chuva de Sakura': 'SaqurI\' SIS',
@@ -377,29 +419,39 @@ const tlhStrings = <String, String>{
   'Limonada Rosa': 'tera\' na\'ran wIb Doq',
   'Limão-siciliano com morango.': 'tera\' na\'ran wIb \'ej Sutra\'ber naH.',
   'Galáxia de Bolso': 'qachDaq Hov',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Hurgh: ram SuD, yuQ mach \'ej SuD.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Hurgh: ram SuD, yuQ mach \'ej SuD.',
   'Matcha Latte': 'Matcha Latte',
   'Verde matcha, leitinho e doce de feijão.': 'Dargh SuD, nIm \'ej naH Doq.',
   'Morceguinho Fofo': 'ram Ha\'DIbaH puv',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Hurgh: SuDDoq, naH \'ej QaQ law\'.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Hurgh: SuDDoq, naH \'ej QaQ law\'.',
   '{n} temas': '{n} qalmuS',
   'Toque para ver os temas': 'qalmuSmey yIlegh',
   'Dragãozinho de Fogo': 'ghewlIj qul lan',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Hurgh: qIj, qul Doq, SuD; ghewlIj mach.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Hurgh: qIj, qul Doq, SuD; ghewlIj mach.',
   'Floresta que Brilha': 'ngem wov',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Hurgh: Ha\'DIbaH mach SuD, poch wov.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Hurgh: Ha\'DIbaH mach SuD, poch wov.',
   'Rosa Gótica': 'mergh rIn',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Hurgh: Doq, qIj, baS, mergh, vIlInHoD mach.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Hurgh: Doq, qIj, baS, mergh, vIlInHoD mach.',
   'Galáxia Bem Distante': 'qIb Hop',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Hurgh: logh Hop, Hov mach, wov neon.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Hurgh: logh Hop, Hov mach, wov neon.',
   'Escola de Magia': 'tlheghmey DuSaQ',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'ghIt, Doq, SuD, Hov mach.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'ghIt, Doq, SuD, Hov mach.',
   'Coelhinha Rebelde': 'chevwI\' mach',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'wov Doq, qIj, Doq mach.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'wov Doq, qIj, Doq mach.',
   'Capuzinho Rosa': 'mIv Doq mach',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'chIS, Doq; chevwI\' mach, ghIt mach.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'chIS, Doq; chevwI\' mach, ghIt mach.',
   'Sapinho do Lago': 'ngemDaq ghotI\' mach',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'SuD, chIS, bIQ SuD; ghotI\' mach.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'SuD, chIS, bIQ SuD; ghotI\' mach.',
   'Ver álbum': 'QoQ paq yIlegh',
   'Não achei o álbum desta música.': 'bomvam QoQ paq vItu\'be\'.',
 };

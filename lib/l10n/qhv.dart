@@ -5,7 +5,8 @@ const qhvStrings = <String, String>{
   '{n} músicas': '{n} elēnī',
   '1 música': 'Mēre elēnin',
   'Ops!': 'Daor!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Sīr daor nābēmagon. Internet ūndegon se sigligon.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Sīr daor nābēmagon. Internet ūndegon se sigligon.',
   'Tentar de novo': 'Sigligon',
   'Populares': 'Raqnon hen olvie',
   'Ver menos': 'Dorolvie ūndegon',
@@ -13,14 +14,16 @@ const qhvStrings = <String, String>{
   'Discografia': 'Elēnī teta',
   'Aparece em': 'Sesīr kesīr issa',
   'Nada por aqui': 'Daorion kesīr',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify elēnī daor ūndegon kesīr.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify elēnī daor ūndegon kesīr.',
   'Álbuns': 'Album',
   'Singles e EPs': 'Mēre elēnī se EP',
   'Coletâneas': 'Gierūlnon elēnio',
   '{n} seguidores': '{n} gierūlnon',
   'Seguindo': 'Memēbagon',
   'Seguir': 'Memēbagon',
-  'Seguindo {name}! Fica na Biblioteca.': 'Sīr {name} memēbagon! Pikībarys ūndegon.',
+  'Seguindo {name}! Fica na Biblioteca.':
+      'Sīr {name} memēbagon! Pikībarys ūndegon.',
   'Misturar': 'Elēnagon',
   'Tocar': 'Elēnin',
   'Músicas que você curtiu': 'Elēnī raqiros',
@@ -36,16 +39,19 @@ const qhvStrings = <String, String>{
   'Feito pra você': 'Aōha',
   'Tocar mix': 'Elēnin naena',
   'Procurando músicas com a sua cara…': 'Elēnī aōha laehurlion rhaenagon…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Iderennon daor. Olvie elēnī elēnin se sigligon.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Iderennon daor. Olvie elēnī elēnin se sigligon.',
   'Entendido! Vou sugerir menos assim.': 'Rhakitegon! Dorolvie heksīr.',
   'Ouvidas recentemente': 'Elēnī hembār',
   'tocou 1 vez': 'mēre elēnin',
   'tocou {n} vezes': '{n} elēnin',
   'Suas buscas': 'Aōha rhaenagon',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Vestriarzir se raqnon aōha kesīr vilagon.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Vestriarzir se raqnon aōha kesīr vilagon.',
   'Apagar histórico': 'Vestriarzir qeragon',
   'Apagar histórico?': 'Vestriarzir qeragon?',
-  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Rhaenagon vestriarzir qeragon. Raqnon se qogror vilagon.',
+  'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.':
+      'Rhaenagon vestriarzir qeragon. Raqnon se qogror vilagon.',
   'Cancelar': 'Keligon',
   'Apagar': 'Nektogon',
   'aprendendo seu gosto': 'aōha raqnon pikībagon',
@@ -54,7 +60,8 @@ const qhvStrings = <String, String>{
   'seu gosto': 'aōha raqnon',
   'Artistas que você mais ouve': 'Vestriros raqiros',
   'Você procura muito': 'Olvie rhaenagon',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Elēnin va mōriot, se nyke pikībagon ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Elēnin va mōriot, se nyke pikībagon ♡',
   'Boa madrugada!': 'Daor ēdrunon?',
   'Bom dia!': 'Rytsas!',
   'Boa tarde!': 'Rytsas!',
@@ -66,15 +73,18 @@ const qhvStrings = <String, String>{
   'Climas no Spotify': 'Spotify laehurlion',
   'Climas': 'Laehurlion',
   'Sua biblioteca está vazia': 'Pikībarys qeragon',
-  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.': 'Laehurlion derēbagon, Spotify elēnin,\nyn elēnī aōha naenākogon.',
+  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.':
+      'Laehurlion derēbagon, Spotify elēnin,\nyn elēnī aōha naenākogon.',
   'Adicionar músicas': 'Elēnī naenākogon',
   'Adicionar pasta': 'Igron naenākogon',
   'Escolhas rápidas': 'Iderennon hembār',
   'Misturar tudo': 'Teta elēnagon',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Raqītsos derēbagon, se kesīr ūndegon.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Raqītsos derēbagon, se kesīr ūndegon.',
   'Toque uma musiquinha e ela aparece aqui.': 'Elēnin, se kesīr amāzigon.',
   'Suas playlists': 'Aōha qogror',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Qogror lenagon: pikībarys yn elēnio udrin.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Qogror lenagon: pikībarys yn elēnio udrin.',
   'O que vamos ouvir hoje?': 'Skorion elēnin sīr?',
   'Oi, coelhinho': 'Rytsas, hunē!',
   'Adicionar músicas do aparelho': 'Elēnī hen kesy naenākogon',
@@ -85,27 +95,33 @@ const qhvStrings = <String, String>{
   'Playlists ({n})': 'Qogror ({n})',
   'Artistas ({n})': 'Vestriros ({n})',
   'Nenhum artista ainda': 'Vestriros daor',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Vestriros memēbagon, se kesīr vilagon.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Vestriros memēbagon, se kesīr vilagon.',
   'Nova playlist': 'Zākenka qogror',
   'Nenhuma playlist': 'Qogror daor',
-  'Crie a primeira e encha de músicas fofas!': 'Ēlie qogror lenagon, se olvie elēnī naenākogon!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Ēlie qogror lenagon, se olvie elēnī naenākogon!',
   'Nenhuma música ainda': 'Elēnī daor',
   'Nenhuma curtida ainda': 'Raqnon daor',
   'Toque em "Adicionar músicas" para começar.': '"Elēnī naenākogon" derēbagon.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Raqītsos derēbagon, se kesīr ōregon.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Raqītsos derēbagon, se kesīr ōregon.',
   'Tocar tudo': 'Teta elēnin',
   'Voltar': 'Inkon',
   'Registro': 'Vestriarzir',
-  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.': 'Skorion massigon (zākenka ēlie). Verdligon, se massinon ūndegon.',
+  'O que o app fez agora há pouco (o mais novo em cima). Toque em Copiar e cole na conversa para mostrar um problema.':
+      'Skorion massigon (zākenka ēlie). Verdligon, se massinon ūndegon.',
   'Copiar': 'Verdligon',
   'Copiado!': 'Verdligon!',
   'Limpar': 'Qeragon',
-  'Nada ainda. Toque uma música e volte aqui.': 'Daor sīr. Elēnin, se inkon amāzigon.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Daor sīr. Elēnin, se inkon amāzigon.',
   'Procurando a letra…': 'Udiri rhaenagon…',
   'Não consegui buscar a letra agora.': 'Udiri daor rhaenagon.',
   '♪  Música instrumental  ♪': '♪  Elēnin daor udiri  ♪',
   'Ainda não achei a letra desta música.': 'Kesy elēnio udiri daor rhaenagon.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Udrin: .lrc kesīr naenākogon, brōzi hen elēnin.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Udrin: .lrc kesīr naenākogon, brōzi hen elēnin.',
   'Fechar letra': 'Udiri keligon',
   'Letra: {source}': 'Udiri: {source}',
   'Guardada em "{name}"!': '"{name}" ōregon!',
@@ -134,8 +150,10 @@ const qhvStrings = <String, String>{
   'Renomear playlist': 'Brōzi verdligon',
   'Apagar playlist': 'Qogror nektogon',
   'Playlist vazinha': 'Qogror qeragon',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Spotify yn pikībarys rhaenagon, se + derēbagon.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': '+ derēbagon, se pikībarys elēnī kesīr.',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Spotify yn pikībarys rhaenagon, se + derēbagon.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      '+ derēbagon, se pikībarys elēnī kesīr.',
   'Arrastar para mudar a ordem': 'Qlādugon',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} h {m} min',
@@ -143,7 +161,8 @@ const qhvStrings = <String, String>{
   'Sugestões para esta playlist': 'Iderennon kesy qogror',
   'Outras sugestões': 'Tolion iderennon',
   'Parecidas com o que já está aqui.': 'Heksīr kesīr issa.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Daor sīr. ↻ derēbagon se sigligon.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Daor sīr. ↻ derēbagon se sigligon.',
   'Tirar da playlist': 'Qogror nektogon',
   'Pôr na playlist': 'Qogror naenākogon',
   'Suas curtidas': 'Aōha raqnon',
@@ -155,16 +174,19 @@ const qhvStrings = <String, String>{
   'Pronto': 'Teta',
   'Procurar na biblioteca': 'Pikībarys rhaenagon',
   'Procurar música ou artista': 'Elēnin yn vestriros rhaenagon',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Spotify daor udligon. Sigligon.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Spotify daor udligon. Sigligon.',
   'Digite o nome de uma música ou artista.': 'Elēnio yn vestriro brōzi.',
   'Nada encontrado.': 'Daor rhaenagon.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Spotify daor. Internet ūndegon se sigligon.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Spotify daor. Internet ūndegon se sigligon.',
   'Buscar': 'Rhaenagon',
   'no Spotify e nas suas músicas': 'Spotify se aōha elēnī',
   'Um pedacinho da letra…': 'Udiri dorolvie…',
   'Músicas, álbuns, artistas…': 'Elēnī, album, vestriros…',
   'Lembra só de um pedaço?': 'Udrin dorolvie?',
-  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.': 'Udiri aōha rhakitegon. Nyke rhaenagon se ūndegon.',
+  'Digite a parte da letra que você lembra, do jeitinho que cantaria. Eu procuro e mostro onde ela aparece na letra.':
+      'Udiri aōha rhakitegon. Nyke rhaenagon se ūndegon.',
   'Buscas recentes': 'Rhaenagon hembār',
   'Ideias': 'Iderennon',
   'O que vamos ouvir?': 'Skorion elēnin?',
@@ -175,8 +197,10 @@ const qhvStrings = <String, String>{
   'Ver tudo': 'Teta ūndegon',
   'Digite um pouquinho mais da letra…': 'Olvie udiri…',
   'Procurando e conferindo as letras…': 'Udiri rhaenagon se ūndegon…',
-  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Udiri daor rhaenagon. Tolion udrin sigligon.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Udiri daor, yn rhaenagon kesy:',
+  'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.':
+      'Udiri daor rhaenagon. Tolion udrin sigligon.',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Udiri daor, yn rhaenagon kesy:',
   'Talvez seja uma destas': 'Kesy?',
   'Ajustes': 'Iderennon',
   'temas, idioma e som': 'ñellyr, ēngos se rhova',
@@ -193,12 +217,16 @@ const qhvStrings = <String, String>{
   'Porque você curte {artist}': 'Kesrio syt {artist} raqagon',
   'Parecida com a sua busca "{q}"': 'Heksīr "{q}"',
   'Combina com várias que você ouve': 'Olvie aōha elēnī heksīr',
-  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify elēnī: Android se Spotify app.',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Client ID daor. Iderennon naenākogon (docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Spotify app daor kesīr.',
+  'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.':
+      'Spotify elēnī: Android se Spotify app.',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Client ID daor. Iderennon naenākogon (docs/SPOTIFY.md).',
+  'O app do Spotify não está instalado neste celular.':
+      'Spotify app daor kesīr.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify daor. Spotify nābēmagon; Client ID se "Users" ūndegon (docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': '"{title}" Spotify daor rhaenagon.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify daor elēnin. Spotify Premium iderennon.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify daor elēnin. Spotify Premium iderennon.',
   'O login do Spotify foi cancelado.': 'Spotify keligon.',
   'O Spotify não respondeu. Tente de novo.': 'Spotify daor udligon. Sigligon.',
   'Coelhinha dançando': 'Hunē elēnin',
@@ -209,13 +237,16 @@ const qhvStrings = <String, String>{
   'Curtida ♡': 'Raqnon ♡',
   'Tirada das curtidas': 'Raqnon nektogon',
   'Adicionada à fila!': 'Qogror naenākogon!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Pikībarys nektogon (.lrc vilagon).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Pikībarys nektogon (.lrc vilagon).',
   'Tocar depois': 'Hembār elēnin',
   'Tirar desta playlist': 'Kesy qogror nektogon',
   'Tirar da biblioteca': 'Pikībarys nektogon',
   'Tema: {name}': 'Ñellyr: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Ñellyr verdligon (sīr: {name}). Ōregon se derēbagon',
-  'Trocar tema (clique com o botão direito para escolher)': 'Ñellyr verdligon (derēbagon)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Ñellyr verdligon (sīr: {name}). Ōregon se derēbagon',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Ñellyr verdligon (derēbagon)',
   'Tema': 'Ñellyr',
   'Escolha o tema': 'Ñellyr derēbagon',
   'Sonecas fofas': 'Ilnītsos kirine',
@@ -237,12 +268,15 @@ const qhvStrings = <String, String>{
   '{n} músicas novas chegaram!': '{n} zākenka elēnī amāzigon!',
   'Ops! Não consegui importar: {error}': 'Daor! {error}',
   'equalizador': 'rhova se kempa',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'Rhova daor. Elēnin va mōriot.',
-  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Rhova: Android. Windows: Iderennon → Rhova.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'Rhova daor. Elēnin va mōriot.',
+  'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).':
+      'Rhova: Android. Windows: Iderennon → Rhova.',
   'Ligado': 'Kessa',
   'Desligado (som original)': 'Daor (elēnin beka)',
   'Do meu jeito': 'Nyke heksīr',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Ēlie elēnin, se rhova amāzigon.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Ēlie elēnin, se rhova amāzigon.',
   'Abrir letra inteira': 'Udiri teta',
   'letrinha · ao vivo': 'udiri · sīr',
   'letrinha': 'udiri',
@@ -265,21 +299,25 @@ const qhvStrings = <String, String>{
   'Volume': 'Rhova',
   'Volume {n}%': 'Rhova {n}%',
   'tocando agora': 'sīr elēnin',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Elēnin daor.\nSpotify rhaenagon?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Elēnin daor.\nSpotify rhaenagon?',
   'A seguir': 'Hembār',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Spotify app elēnin. Premium: teta elēnī. Spotify Free: Spotify derēbagon.',
   'Client ID do Spotify': 'Spotify Client ID',
   'do painel do Spotify (veja o guia)': 'Spotify (vestriarzir ūndegon)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Mēre: docs/SPOTIFY.md (GitHub).',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Mēre: docs/SPOTIFY.md (GitHub).',
   'Ver registro (log)': 'Vestriarzir ūndegon',
   'Conectado ao Spotify: {name}': 'Spotify: {name}',
   'Conectado ao Spotify: {name} ({plan})': 'Spotify: {name} ({plan})',
   'Grátis': 'Free',
-  'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'Spotify Free: Spotify elēnī derēbagon. Spotify Premium se sigligon.',
+  'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.':
+      'Spotify Free: Spotify elēnī derēbagon. Spotify Premium se sigligon.',
   'Entrar com Spotify': 'Spotify rhaenagon',
   'Entrar de novo': 'Sigligon',
   'Sair': 'Gerosilas',
-  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.': 'Va mōriot: Spotify vilagon.',
+  'Você continua conectado mesmo fechando o app; a entrada se renova sozinha.':
+      'Va mōriot: Spotify vilagon.',
   'Lo-fi fofinho': 'Lo-fi kirine',
   'J-pop': 'J-pop',
   'K-pop': 'K-pop',
@@ -287,7 +325,8 @@ const qhvStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Pop Brasil',
   'Morango com Leite': 'Jerde se Raqnon',
-  'Rosa pastel, creme e bochechas coradas.': 'Daema, albie se laehurlion kirine.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Daema, albie se laehurlion kirine.',
   'Lavanda Sonhadora': 'Daema Ēdrulion',
   'Lilás, azul-bebê e nuvens.': 'Daema, albie se jelmio.',
   'Menta & Pêssego': 'Zākon se Melvo',
@@ -295,7 +334,8 @@ const qhvStrings = <String, String>{
   'Bolinho de Mel': 'Havon Kirine',
   'Amarelo-manteiga, mel e pêssego.': 'Āeksion, kirimves se melvo.',
   'Coelhinho da Meia-Noite': 'Hunē Ēdrunon',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Ēdrunon: daema, zāeres se perzītsos.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Ēdrunon: daema, zāeres se perzītsos.',
   'Normal': 'Beka',
   'Grave fofinho': 'Kempa',
   'Voz clarinha': 'Albie ȳdrajos',
@@ -351,19 +391,24 @@ const qhvStrings = <String, String>{
   'sindarin': 'Ēngos Sindarin',
   'mandaloriano': 'Ēngos Mandalori',
   'simlish': 'Ēngos Simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': '"{title}" daor elēnin. Internet ūndegon se sigligon.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': '"{title}" daor elēnin. .lrc issa?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      '"{title}" daor elēnin. Internet ūndegon se sigligon.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      '"{title}" daor elēnin. .lrc issa?',
   'Repetir ou seguir?': 'Sigligon yn hembār?',
   'Seguir com parecidas': 'Hembār: heksīr elēnī',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Qogror tatagon, se heksīr elēnī amāzigon.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Qogror tatagon, se heksīr elēnī amāzigon.',
   'Parar no fim': 'Tolije keligon',
   'Toca a fila uma vez e para.': 'Mēre qogror, se keligon.',
   'Repetir a fila': 'Qogror sigligon',
-  'Quando a fila acabar, volta para a primeira.': 'Qogror tatagon, se ēlie elēnin.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Qogror tatagon, se ēlie elēnin.',
   'Repetir esta música': 'Kesy elēnin sigligon',
   'A mesma música, de novo e de novo.': 'Kesy elēnin, va mōriot.',
   'Marshmallow de Unicórnio': 'Hunē Daema',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Daema, albie, jelmio se olvie zāeres.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Daema, albie, jelmio se olvie zāeres.',
   'Céu de Algodão': 'Jelmio Albie',
   'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Albie, jelmio se vēzos.',
   'Conchinha de Sereia': 'Nekkisio Zāeres',
@@ -377,29 +422,39 @@ const qhvStrings = <String, String>{
   'Limonada Rosa': 'Jelo Daema',
   'Limão-siciliano com morango.': 'Jelo se jerde.',
   'Galáxia de Bolso': 'Igron Zāeres',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Ēdrunon: daema, zāeres se albie.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Ēdrunon: daema, zāeres se albie.',
   'Matcha Latte': 'Matcha Latte',
   'Verde matcha, leitinho e doce de feijão.': 'Zākon, parmon se kirimves.',
   'Morceguinho Fofo': 'Hontes Ēdrunon',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Ēdrunon: daema, perzītsos se kirimves.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Ēdrunon: daema, perzītsos se kirimves.',
   '{n} temas': '{n} ñellyr',
   'Toque para ver os temas': 'Ñellyr ūndegon',
   'Dragãozinho de Fogo': 'Zaldrīzes Perzītsos',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Ēdrunon: melos, āeksion se zaldrīzes perzītsos.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Ēdrunon: melos, āeksion se zaldrīzes perzītsos.',
   'Floresta que Brilha': 'Albie Kastūljapos',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Ēdrunon: hontes se kastūljapos albie.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Ēdrunon: hontes se kastūljapos albie.',
   'Rosa Gótica': 'Melos Kastūljapos',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Ēdrunon: melos, daema se albie.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Ēdrunon: melos, daema se albie.',
   'Galáxia Bem Distante': 'Olvie Zāeres',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Ēdrunon: olvie zāeres se albie.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Ēdrunon: olvie zāeres se albie.',
   'Escola de Magia': 'Hontes Bardulion',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Āeksion, melos se hontes.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Āeksion, melos se hontes.',
   'Coelhinha Rebelde': 'Hāedar Hontes',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Daema, zōbrie se jerde.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Daema, zōbrie se jerde.',
   'Capuzinho Rosa': 'Jerde Hontes',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Albie se jerde, kastūljapos se kirimves.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Albie se jerde, kastūljapos se kirimves.',
   'Sapinho do Lago': 'Qelbar Hontes',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Zākon, albie se qelbar, kirimves olvie.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Zākon, albie se qelbar, kirimves olvie.',
   'Ver álbum': 'Album ūndegon',
   'Não achei o álbum desta música.': 'Album daor rhaenagon.',
 };

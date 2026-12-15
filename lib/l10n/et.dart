@@ -5,7 +5,8 @@ const etStrings = <String, String>{
   '{n} músicas': '{n} laulu',
   '1 música': '1 laul',
   'Ops!': 'Oih!',
-  'Não consegui abrir agora. Confira a internet e tente de novo.': 'Praegu ei saanud avada. Kontrolli internetti ja proovi uuesti.',
+  'Não consegui abrir agora. Confira a internet e tente de novo.':
+      'Praegu ei saanud avada. Kontrolli internetti ja proovi uuesti.',
   'Tentar de novo': 'Proovi uuesti',
   'Populares': 'Populaarsed',
   'Ver menos': 'Näita vähem',
@@ -13,7 +14,8 @@ const etStrings = <String, String>{
   'Discografia': 'Diskograafia',
   'Aparece em': 'Esineb ka',
   'Nada por aqui': 'Siin pole midagi',
-  'O Spotify não mostrou músicas nesta página.': 'Spotify ei näidanud sellel lehel ühtegi laulu.',
+  'O Spotify não mostrou músicas nesta página.':
+      'Spotify ei näidanud sellel lehel ühtegi laulu.',
   'Álbuns': 'Albumid',
   'Singles e EPs': 'Singlid ja EP-d',
   'Coletâneas': 'Kogumikud',
@@ -36,13 +38,15 @@ const etStrings = <String, String>{
   'Feito pra você': 'Sulle tehtud',
   'Tocar mix': 'Esita miks',
   'Procurando músicas com a sua cara…': 'Otsin sulle sobivaid laule…',
-  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.': 'Soovitusi veel pole. Kuula veel mõnda laulu ja vajuta värskenda.',
+  'Ainda não achei sugestões. Ouça mais umas músicas e toque em atualizar.':
+      'Soovitusi veel pole. Kuula veel mõnda laulu ja vajuta värskenda.',
   'Entendido! Vou sugerir menos assim.': 'Selge! Soovitan selliseid vähem.',
   'Ouvidas recentemente': 'Hiljuti kuulatud',
   'tocou 1 vez': 'kuulatud üks kord',
   'tocou {n} vezes': 'kuulatud {n} korda',
   'Suas buscas': 'Sinu otsingud',
-  'O histórico e o seu gosto ficam só neste aparelho.': 'Sinu ajalugu ja maitse jäävad ainult sellesse seadmesse.',
+  'O histórico e o seu gosto ficam só neste aparelho.':
+      'Sinu ajalugu ja maitse jäävad ainult sellesse seadmesse.',
   'Apagar histórico': 'Tühjenda ajalugu',
   'Apagar histórico?': 'Kas tühjendada ajalugu?',
   'O Descobrir esquece o que você ouviu e pesquisou. Curtidas e playlists continuam.': 'Avasta unustab, mida kuulasid ja otsisid. Meeldimised ja esitusloendid jäävad.',
@@ -54,7 +58,8 @@ const etStrings = <String, String>{
   'seu gosto': 'sinu maitse',
   'Artistas que você mais ouve': 'Enim kuulatud artistid',
   'Você procura muito': 'Otsid sageli',
-  'Continue ouvindo que eu vou aprendendo ♡': 'Kuula edasi ja mina õpin edasi ♡',
+  'Continue ouvindo que eu vou aprendendo ♡':
+      'Kuula edasi ja mina õpin edasi ♡',
   'Boa madrugada!': 'Ikka veel üleval?',
   'Bom dia!': 'Tere hommikust!',
   'Boa tarde!': 'Tere päevast!',
@@ -66,15 +71,19 @@ const etStrings = <String, String>{
   'Climas no Spotify': 'Meeleolud Spotifys',
   'Climas': 'Meeleolud',
   'Sua biblioteca está vazia': 'Sinu kogu on tühi',
-  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.': 'Puuduta ülal meeleolu, et kuulata Spotifys,\nvõi too seadmest laule.',
+  'Toque num clima acima para ouvir do Spotify\nou traga as músicas do aparelho.':
+      'Puuduta ülal meeleolu, et kuulata Spotifys,\nvõi too seadmest laule.',
   'Adicionar músicas': 'Lisa laule',
   'Adicionar pasta': 'Lisa kaust',
   'Escolhas rápidas': 'Kiirvalikud',
   'Misturar tudo': 'Kõik segamini',
-  'Toque no coração de uma música para ela aparecer aqui.': 'Puuduta laulu südant, et see siin näha oleks.',
-  'Toque uma musiquinha e ela aparece aqui.': 'Pane üks laulukene mängima ja see ilmub siia.',
+  'Toque no coração de uma música para ela aparecer aqui.':
+      'Puuduta laulu südant, et see siin näha oleks.',
+  'Toque uma musiquinha e ela aparece aqui.':
+      'Pane üks laulukene mängima ja see ilmub siia.',
   'Suas playlists': 'Sinu esitusloendid',
-  'Crie playlists na Biblioteca ou pelo menu de cada música.': 'Loo esitusloendeid Kogus või iga laulu menüüst.',
+  'Crie playlists na Biblioteca ou pelo menu de cada música.':
+      'Loo esitusloendeid Kogus või iga laulu menüüst.',
   'O que vamos ouvir hoje?': 'Mida täna kuulame?',
   'Oi, coelhinho': 'Tere, jänkuke',
   'Adicionar músicas do aparelho': 'Lisa laule sellest seadmest',
@@ -85,14 +94,18 @@ const etStrings = <String, String>{
   'Playlists ({n})': 'Esitusloendid ({n})',
   'Artistas ({n})': 'Artistid ({n})',
   'Nenhum artista ainda': 'Artiste veel pole',
-  'Na página de um artista, toque em Seguir para guardar aqui.': 'Artisti lehel puuduta Jälgi, et ta siia jääks.',
+  'Na página de um artista, toque em Seguir para guardar aqui.':
+      'Artisti lehel puuduta Jälgi, et ta siia jääks.',
   'Nova playlist': 'Uus esitusloend',
   'Nenhuma playlist': 'Esitusloendeid pole',
-  'Crie a primeira e encha de músicas fofas!': 'Loo esimene ja täida see armsate lauludega!',
+  'Crie a primeira e encha de músicas fofas!':
+      'Loo esimene ja täida see armsate lauludega!',
   'Nenhuma música ainda': 'Laule veel pole',
   'Nenhuma curtida ainda': 'Meeldimisi veel pole',
-  'Toque em "Adicionar músicas" para começar.': 'Alustamiseks puuduta „Lisa laule”.',
-  'Toque no coraçãozinho de uma música para guardar aqui.': 'Puuduta laulu südamekest, et see siia jätta.',
+  'Toque em "Adicionar músicas" para começar.':
+      'Alustamiseks puuduta „Lisa laule”.',
+  'Toque no coraçãozinho de uma música para guardar aqui.':
+      'Puuduta laulu südamekest, et see siia jätta.',
   'Tocar tudo': 'Esita kõik',
   'Voltar': 'Tagasi',
   'Registro': 'Logi',
@@ -100,12 +113,15 @@ const etStrings = <String, String>{
   'Copiar': 'Kopeeri',
   'Copiado!': 'Kopeeritud!',
   'Limpar': 'Tühjenda',
-  'Nada ainda. Toque uma música e volte aqui.': 'Veel mitte midagi. Pane laul mängima ja tule siia tagasi.',
+  'Nada ainda. Toque uma música e volte aqui.':
+      'Veel mitte midagi. Pane laul mängima ja tule siia tagasi.',
   'Procurando a letra…': 'Otsin sõnu…',
   'Não consegui buscar a letra agora.': 'Praegu ei saanud sõnu kätte.',
   '♪  Música instrumental  ♪': '♪  Instrumentaal  ♪',
-  'Ainda não achei a letra desta música.': 'Ma pole selle laulu sõnu veel leidnud.',
-  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.': 'Nõuanne: pane laulu kõrvale sama nimega .lrc-fail.',
+  'Ainda não achei a letra desta música.':
+      'Ma pole selle laulu sõnu veel leidnud.',
+  'Dica: ponha um arquivo .lrc com o mesmo nome ao lado da música.':
+      'Nõuanne: pane laulu kõrvale sama nimega .lrc-fail.',
   'Fechar letra': 'Sulge sõnad',
   'Letra: {source}': 'Sõnad: {source}',
   'Guardada em "{name}"!': 'Salvestatud: „{name}”!',
@@ -134,8 +150,10 @@ const etStrings = <String, String>{
   'Renomear playlist': 'Nimeta esitusloend ümber',
   'Apagar playlist': 'Kustuta esitusloend',
   'Playlist vazinha': 'Tühi esitusloendike',
-  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.': 'Otsi Spotifyst või kogust ja puuduta +, et siia laule lisada.',
-  'Toque no + para pôr músicas da sua biblioteca aqui.': 'Puuduta +, et lisada siia laule kogust.',
+  'Procure músicas no Spotify ou na sua biblioteca e toque no + para pôr aqui.':
+      'Otsi Spotifyst või kogust ja puuduta +, et siia laule lisada.',
+  'Toque no + para pôr músicas da sua biblioteca aqui.':
+      'Puuduta +, et lisada siia laule kogust.',
   'Arrastar para mudar a ordem': 'Lohista järjekorra muutmiseks',
   '{m} min': '{m} min',
   '{h} h {m} min': '{h} t {m} min',
@@ -143,7 +161,8 @@ const etStrings = <String, String>{
   'Sugestões para esta playlist': 'Soovitused sellele esitusloendile',
   'Outras sugestões': 'Muud soovitused',
   'Parecidas com o que já está aqui.': 'Sarnased sellele, mis siin juba on.',
-  'Nada por agora. Toque em ↻ para tentar de novo.': 'Praegu mitte midagi. Puuduta ↻, et uuesti proovida.',
+  'Nada por agora. Toque em ↻ para tentar de novo.':
+      'Praegu mitte midagi. Puuduta ↻, et uuesti proovida.',
   'Tirar da playlist': 'Eemalda esitusloendist',
   'Pôr na playlist': 'Lisa esitusloendisse',
   'Suas curtidas': 'Sinu meeldimised',
@@ -155,10 +174,12 @@ const etStrings = <String, String>{
   'Pronto': 'Valmis',
   'Procurar na biblioteca': 'Otsi kogust',
   'Procurar música ou artista': 'Otsi laulu või artisti',
-  'A busca no Spotify não respondeu. Tente de novo.': 'Spotify otsing ei vastanud. Proovi uuesti.',
+  'A busca no Spotify não respondeu. Tente de novo.':
+      'Spotify otsing ei vastanud. Proovi uuesti.',
   'Digite o nome de uma música ou artista.': 'Kirjuta laulu või artisti nimi.',
   'Nada encontrado.': 'Midagi ei leitud.',
-  'Não consegui falar com o Spotify. Confira a internet e tente de novo.': 'Spotifyni ei jõudnud. Kontrolli internetti ja proovi uuesti.',
+  'Não consegui falar com o Spotify. Confira a internet e tente de novo.':
+      'Spotifyni ei jõudnud. Kontrolli internetti ja proovi uuesti.',
   'Buscar': 'Otsi',
   'no Spotify e nas suas músicas': 'Spotifys ja sinu lauludes',
   'Um pedacinho da letra…': 'Tükike laulusõnadest…',
@@ -171,12 +192,14 @@ const etStrings = <String, String>{
   'Busque na sua biblioteca e no Spotify.': 'Otsi kogust ja Spotifyst.',
   'Aparece na letra': 'Leitud sõnadest',
   'Nadinha encontrado': 'Midagi ei leitud',
-  'Nada com "{q}". Tente outro nome?': '„{q}” kohta midagi pole. Proovime teist nime?',
+  'Nada com "{q}". Tente outro nome?':
+      '„{q}” kohta midagi pole. Proovime teist nime?',
   'Ver tudo': 'Näita kõiki',
   'Digite um pouquinho mais da letra…': 'Kirjuta sõnu veel natuke…',
   'Procurando e conferindo as letras…': 'Otsin ja kontrollin sõnu…',
   'Não achei essa letra. Tente outro pedaço, ou do jeito que a música canta.': 'Neid sõnu ma ei leidnud. Proovi teist tükki või nii, nagu laulus lauldakse.',
-  'Não consegui conferir nas letras, mas a busca achou estas:': 'Sõnu ei saanud kontrollida, aga otsing leidis need:',
+  'Não consegui conferir nas letras, mas a busca achou estas:':
+      'Sõnu ei saanud kontrollida, aga otsing leidis need:',
   'Talvez seja uma destas': 'Võib-olla on see üks neist',
   'Ajustes': 'Seaded',
   'temas, idioma e som': 'teemad, keel ja heli',
@@ -194,13 +217,17 @@ const etStrings = <String, String>{
   'Parecida com a sua busca "{q}"': 'Nagu sinu otsing „{q}”',
   'Combina com várias que você ouve': 'Sobib paljuga, mida kuulad',
   'As músicas do Spotify só tocam no Android, com o app do Spotify instalado.': 'Spotify laulud mängivad ainult Androidis, kui Spotify rakendus on paigaldatud.',
-  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).': 'Spotify Client ID puudub. Lisa see seadetes (vt docs/SPOTIFY.md).',
-  'O app do Spotify não está instalado neste celular.': 'Spotify rakendus pole selles telefonis paigaldatud.',
+  'Falta o Client ID do Spotify. Coloque em Ajustes (veja docs/SPOTIFY.md).':
+      'Spotify Client ID puudub. Lisa see seadetes (vt docs/SPOTIFY.md).',
+  'O app do Spotify não está instalado neste celular.':
+      'Spotify rakendus pole selles telefonis paigaldatud.',
   'O Spotify não deixou conectar. Abra o Spotify e entre na conta; confira também o Client ID e se o seu e-mail está em "Users" no painel do Spotify (veja docs/SPOTIFY.md).': 'Spotify ei lubanud ühendust. Ava Spotify ja logi sisse; kontrolli ka Client ID-d ja et sinu e-post oleks Spotify juhtpaneelil jaotises „Users” (vt docs/SPOTIFY.md).',
   'Não achei "{title}" no Spotify.': 'Ma ei leidnud Spotifyst „{title}”.',
-  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.': 'Spotify ei mänginud. Kindla laulu valimiseks on vaja Spotify Premiumit.',
+  'O Spotify não tocou. Para escolher a música é preciso ter o Spotify Premium.':
+      'Spotify ei mänginud. Kindla laulu valimiseks on vaja Spotify Premiumit.',
   'O login do Spotify foi cancelado.': 'Spotifysse sisselogimine tühistati.',
-  'O Spotify não respondeu. Tente de novo.': 'Spotify ei vastanud. Proovi uuesti.',
+  'O Spotify não respondeu. Tente de novo.':
+      'Spotify ei vastanud. Proovi uuesti.',
   'Coelhinha dançando': 'Tantsiv jänkuke',
   'Coelhinha do KawaiiSongs': 'KawaiiSongsi jänkuke',
   'Online': 'Võrgus',
@@ -209,13 +236,16 @@ const etStrings = <String, String>{
   'Curtida ♡': 'Meeldib ♡',
   'Tirada das curtidas': 'Eemaldatud meeldimistest',
   'Adicionada à fila!': 'Lisatud järjekorda!',
-  'Tirada da biblioteca (o arquivo continua no lugar).': 'Eemaldatud kogust (fail jääb oma kohale).',
+  'Tirada da biblioteca (o arquivo continua no lugar).':
+      'Eemaldatud kogust (fail jääb oma kohale).',
   'Tocar depois': 'Esita hiljem',
   'Tirar desta playlist': 'Eemalda sellest esitusloendist',
   'Tirar da biblioteca': 'Eemalda kogust',
   'Tema: {name}': 'Teema: {name}',
-  'Trocar tema (agora: {name}). Segure para escolher': 'Vaheta teemat (praegu: {name}). Valimiseks hoia all',
-  'Trocar tema (clique com o botão direito para escolher)': 'Vaheta teemat (valimiseks paremklõps)',
+  'Trocar tema (agora: {name}). Segure para escolher':
+      'Vaheta teemat (praegu: {name}). Valimiseks hoia all',
+  'Trocar tema (clique com o botão direito para escolher)':
+      'Vaheta teemat (valimiseks paremklõps)',
   'Tema': 'Teema',
   'Escolha o tema': 'Vali teema',
   'Sonecas fofas': 'Hubased uinakud',
@@ -224,7 +254,8 @@ const etStrings = <String, String>{
   'Estudando': 'Õppimine',
   'Favoritas da semana': 'Nädala lemmikud',
   'Dê um nome para a playlist.': 'Anna esitusloendile nimi.',
-  'Já existe uma playlist com esse nome.': 'Selle nimega esitusloend on juba olemas.',
+  'Já existe uma playlist com esse nome.':
+      'Selle nimega esitusloend on juba olemas.',
   'Ex.: Sonecas fofas': 'Nt: Hubased uinakud',
   'Ideias:': 'Ideed:',
   'Criar': 'Loo',
@@ -237,16 +268,19 @@ const etStrings = <String, String>{
   '{n} músicas novas chegaram!': 'Saabus {n} uut laulu!',
   'Ops! Não consegui importar: {error}': 'Oih! Ei saanud importida: {error}',
   'equalizador': 'ekvalaiser',
-  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.': 'See telefon ei lubanud ekvalaiserit. Muusika mängib tavapäraselt edasi.',
+  'Este celular não deixou usar o equalizador. A música continua tocando normalmente.':
+      'See telefon ei lubanud ekvalaiserit. Muusika mängib tavapäraselt edasi.',
   'Por enquanto o equalizador funciona no Android. No Windows, dá para usar o do sistema (Configurações → Som).': 'Praegu töötab ekvalaiser Androidis. Windowsis saad kasutada süsteemi oma (Sätted → Heli).',
   'Ligado': 'Sees',
   'Desligado (som original)': 'Väljas (algne heli)',
   'Do meu jeito': 'Minu moodi',
-  'As faixas do seu celular aparecem quando a primeira música tocar.': 'Sinu telefoni ribad ilmuvad, kui esimene laul mängima hakkab.',
+  'As faixas do seu celular aparecem quando a primeira música tocar.':
+      'Sinu telefoni ribad ilmuvad, kui esimene laul mängima hakkab.',
   'Abrir letra inteira': 'Ava kõik sõnad',
   'letrinha · ao vivo': 'sõnad · otse',
   'letrinha': 'sõnad',
-  'Letra sem tempos · toque para ver inteira': 'Sünkroonimata sõnad · puuduta, et kõike näha',
+  'Letra sem tempos · toque para ver inteira':
+      'Sünkroonimata sõnad · puuduta, et kõike näha',
   'Ver artista': 'Vaata artisti',
   'Melhor resultado': 'Parim tulemus',
   'Abrir': 'Ava',
@@ -265,15 +299,18 @@ const etStrings = <String, String>{
   'Volume': 'Helitugevus',
   'Volume {n}%': 'Helitugevus {n}%',
   'tocando agora': 'praegu mängib',
-  'Nada tocando ainda.\nQue tal buscar algo no Spotify?': 'Veel ei mängi midagi.\nÄkki otsid Spotifyst?',
+  'Nada tocando ainda.\nQue tal buscar algo no Spotify?':
+      'Veel ei mängi midagi.\nÄkki otsid Spotifyst?',
   'A seguir': 'Järgmisena',
   'As músicas tocam pelo app do Spotify, com a conta dele. Com Premium: sem anúncios e qualquer música. No Spotify Grátis valem as regras dele (anúncios e modo aleatório).': 'Laulud mängivad Spotify rakenduse kaudu, selle kontoga. Premiumiga: ilma reklaamideta ja ükskõik milline laul. Spotify Free puhul kehtivad selle reeglid (reklaamid ja segamini).',
   'Client ID do Spotify': 'Spotify Client ID',
   'do painel do Spotify (veja o guia)': 'Spotify juhtpaneelilt (vt juhendit)',
-  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.': 'Ühekordne tasuta seadistus: docs/SPOTIFY.md rakenduse GitHubis.',
+  'Cadastro uma vez só, de graça: docs/SPOTIFY.md no GitHub do app.':
+      'Ühekordne tasuta seadistus: docs/SPOTIFY.md rakenduse GitHubis.',
   'Ver registro (log)': 'Vaata logi',
   'Conectado ao Spotify: {name}': 'Ühendatud Spotifyga: {name}',
-  'Conectado ao Spotify: {name} ({plan})': 'Ühendatud Spotifyga: {name} ({plan})',
+  'Conectado ao Spotify: {name} ({plan})':
+      'Ühendatud Spotifyga: {name} ({plan})',
   'Grátis': 'Free',
   'Esta conta do Spotify é Grátis: o Spotify escolhe as músicas (modo aleatório). Para tocar a música certa, entre no app do Spotify com a conta Premium e toque em Entrar de novo.': 'See Spotify konto on Free: Spotify valib laulud ise (segamini). Õige laulu kuulamiseks logi Spotify rakendusse Premium-kontoga ja puuduta Logi uuesti sisse.',
   'Entrar com Spotify': 'Logi sisse Spotifyga',
@@ -287,15 +324,18 @@ const etStrings = <String, String>{
   'City pop': 'City pop',
   'Pop BR': 'Brasiilia pop',
   'Morango com Leite': 'Maasikapiim',
-  'Rosa pastel, creme e bochechas coradas.': 'Pastellroosa, koorevärv ja roosad põsed.',
+  'Rosa pastel, creme e bochechas coradas.':
+      'Pastellroosa, koorevärv ja roosad põsed.',
   'Lavanda Sonhadora': 'Unistav Lavendel',
   'Lilás, azul-bebê e nuvens.': 'Lilla, helesinine ja pilved.',
   'Menta & Pêssego': 'Münt ja Virsik',
-  'Verde-menta fresquinho com toques de pêssego.': 'Värske mündiroheline virsikuvarjunditega.',
+  'Verde-menta fresquinho com toques de pêssego.':
+      'Värske mündiroheline virsikuvarjunditega.',
   'Bolinho de Mel': 'Meekook',
   'Amarelo-manteiga, mel e pêssego.': 'Võikollane, mesi ja virsik.',
   'Coelhinho da Meia-Noite': 'Kesköö Jänkuke',
-  'Modo escuro: céu roxo, estrelinhas e rosa neon.': 'Tume režiim: lilla taevas, tähekesed ja neoonroosa.',
+  'Modo escuro: céu roxo, estrelinhas e rosa neon.':
+      'Tume režiim: lilla taevas, tähekesed ja neoonroosa.',
   'Normal': 'Tavaline',
   'Grave fofinho': 'Kohev bass',
   'Voz clarinha': 'Selge hääl',
@@ -351,21 +391,27 @@ const etStrings = <String, String>{
   'sindarin': 'sindarin',
   'mandaloriano': 'mandalori',
   'simlish': 'simlish',
-  'Não consegui tocar "{title}". Confira a internet e tente de novo.': 'Ei saanud esitada „{title}”. Kontrolli internetti ja proovi uuesti.',
-  'Não consegui tocar "{title}". O arquivo ainda existe?': 'Ei saanud esitada „{title}”. Kas fail on veel olemas?',
+  'Não consegui tocar "{title}". Confira a internet e tente de novo.':
+      'Ei saanud esitada „{title}”. Kontrolli internetti ja proovi uuesti.',
+  'Não consegui tocar "{title}". O arquivo ainda existe?':
+      'Ei saanud esitada „{title}”. Kas fail on veel olemas?',
   'Repetir ou seguir?': 'Korrata või jätkata?',
   'Seguir com parecidas': 'Jätka sarnaste lauludega',
-  'Quando a fila acabar, continua com músicas parecidas.': 'Kui järjekord saab otsa, jätkab sarnaste lauludega.',
+  'Quando a fila acabar, continua com músicas parecidas.':
+      'Kui järjekord saab otsa, jätkab sarnaste lauludega.',
   'Parar no fim': 'Peatu lõpus',
   'Toca a fila uma vez e para.': 'Esitab järjekorra korra ja peatub.',
   'Repetir a fila': 'Korda järjekorda',
-  'Quando a fila acabar, volta para a primeira.': 'Kui järjekord saab otsa, läheb tagasi esimese laulu juurde.',
+  'Quando a fila acabar, volta para a primeira.':
+      'Kui järjekord saab otsa, läheb tagasi esimese laulu juurde.',
   'Repetir esta música': 'Korda seda laulu',
   'A mesma música, de novo e de novo.': 'Sama laul ikka ja jälle.',
   'Marshmallow de Unicórnio': 'Ükssarviku Vahukomm',
-  'Arco-íris pastel, nuvenzinhas e muito brilho.': 'Pastellne vikerkaar, pilvekesed ja palju sära.',
+  'Arco-íris pastel, nuvenzinhas e muito brilho.':
+      'Pastellne vikerkaar, pilvekesed ja palju sära.',
   'Céu de Algodão': 'Vatitaevas',
-  'Azul-bebê, nuvens fofinhas e um solzinho tímido.': 'Helesinine, kohevad pilved ja häbelik päikeseke.',
+  'Azul-bebê, nuvens fofinhas e um solzinho tímido.':
+      'Helesinine, kohevad pilved ja häbelik päikeseke.',
   'Conchinha de Sereia': 'Merineitsi Karp',
   'Água-marinha, conchinhas e pérolas.': 'Akvamariin, karbikesed ja pärlid.',
   'Algodão-Doce': 'Suhkruvatt',
@@ -377,29 +423,40 @@ const etStrings = <String, String>{
   'Limonada Rosa': 'Roosa Limonaad',
   'Limão-siciliano com morango.': 'Sidrun maasikaga.',
   'Galáxia de Bolso': 'Taskugalaktika',
-  'Modo escuro: azul-noite, planetinhas e ciano.': 'Tume režiim: öösinine, planeedikesed ja tsüaan.',
+  'Modo escuro: azul-noite, planetinhas e ciano.':
+      'Tume režiim: öösinine, planeedikesed ja tsüaan.',
   'Matcha Latte': 'Matcha Latte',
-  'Verde matcha, leitinho e doce de feijão.': 'Matcharoheline, piim ja magus punane uba.',
+  'Verde matcha, leitinho e doce de feijão.':
+      'Matcharoheline, piim ja magus punane uba.',
   'Morceguinho Fofo': 'Armas Nahkhiireke',
-  'Modo escuro: roxo, abóbora e muita fofura.': 'Tume režiim: lilla, kõrvits ja palju armsust.',
+  'Modo escuro: roxo, abóbora e muita fofura.':
+      'Tume režiim: lilla, kõrvits ja palju armsust.',
   '{n} temas': '{n} teemat',
   'Toque para ver os temas': 'Puuduta, et teemasid näha',
   'Dragãozinho de Fogo': 'Väike Tulelohe',
-  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.': 'Tume režiim: must, tulipunane ja kuld, väikese lohega.',
+  'Modo escuro: preto, vermelho-fogo e dourado, com um dragãozinho.':
+      'Tume režiim: must, tulipunane ja kuld, väikese lohega.',
   'Floresta que Brilha': 'Helendav Mets',
-  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.': 'Tume režiim: sinised loomakesed ja taimekesed, mis pimedas helendavad.',
+  'Modo escuro: bichinhos azuis e plantinhas que brilham no escuro.':
+      'Tume režiim: sinised loomakesed ja taimekesed, mis pimedas helendavad.',
   'Rosa Gótica': 'Gooti Roos',
-  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.': 'Tume režiim: veinipunane, must ja hõbe, rooside ja nahkhiirekestega.',
+  'Modo escuro: vinho, preto e prata, com rosas e morceguinhos.':
+      'Tume režiim: veinipunane, must ja hõbe, rooside ja nahkhiirekestega.',
   'Galáxia Bem Distante': 'Kauge Galaktika',
-  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Tume režiim: lõputu kosmos, tähekesed ja neoonikuma.',
+  'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.':
+      'Tume režiim: lõputu kosmos, tähekesed ja neoonikuma.',
   'Escola de Magia': 'Võluritekool',
-  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pärgament, veinipunane ja kuld, väikeste öökullide ja tähekestega.',
+  'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.':
+      'Pärgament, veinipunane ja kuld, väikeste öökullide ja tähekestega.',
   'Coelhinha Rebelde': 'Mässumeelne Jänku',
-  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Hallikaslilla, mustade ja roosade detailidega.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.':
+      'Hallikaslilla, mustade ja roosade detailidega.',
   'Capuzinho Rosa': 'Roosa Kapuuts',
-  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Valge ja roosa, kapuutsiga jänku ja lilleke.',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.':
+      'Valge ja roosa, kapuutsiga jänku ja lilleke.',
   'Sapinho do Lago': 'Tiigikonnake',
-  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Konnaroheline, valge ja tiigisinine, roosade põskedega konnakesega.',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.':
+      'Konnaroheline, valge ja tiigisinine, roosade põskedega konnakesega.',
   'Ver álbum': 'Vaata albumit',
   'Não achei o álbum desta música.': 'Ma ei leidnud selle laulu albumit.',
 };
