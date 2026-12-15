@@ -394,6 +394,10 @@ const roStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Mod întunecat: spațiu fără sfârșit, steluțe și strălucire de neon.',
   'Escola de Magia': 'Școala de Magie',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, vișiniu și auriu, cu bufnițe mici și steluțe.',
+  'Coelhinha Rebelde': 'Iepurașa Rebelă',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Mod întunecat: negru, liliachiu și alb, cu câteva detalii roz.',
+  'Capuzinho Rosa': 'Scufița Roz',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Alb și roz, cu o iepurașă cu glugă și o floricică.',
   'Ver álbum': 'Vezi albumul',
   'Não achei o álbum desta música.': 'Nu am găsit albumul acestei melodii.',
 };

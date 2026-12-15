@@ -394,6 +394,10 @@ const laStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Modus obscurus: spatium infinitum, stellulae et fulgor neonius.',
   'Escola de Magia': 'Schola Magiae',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Membrana, vinosus et aureus, cum noctuis parvulis et stellulis.',
+  'Coelhinha Rebelde': 'Cunicula Rebellis',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Modus obscurus: niger, lilacinus et albus, cum paucis roseis.',
+  'Capuzinho Rosa': 'Cucullus Roseus',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Albus et roseus, cum cunicula cucullata et flosculo.',
   'Ver álbum': 'Album vide',
   'Não achei o álbum desta música.': 'Album huius carminis non inveni.',
 };

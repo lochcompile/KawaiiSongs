@@ -394,6 +394,10 @@ const esStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Modo oscuro: espacio sin fin, estrellitas y brillo de neón.',
   'Escola de Magia': 'Escuela de Magia',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamino, vino y dorado, con buhitos y estrellitas.',
+  'Coelhinha Rebelde': 'Conejita Rebelde',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Modo oscuro: negro, lila y blanco, con unos detalles rosas.',
+  'Capuzinho Rosa': 'Caperucita Rosa',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Blanco y rosa, con una conejita de capucha y una florecita.',
   'Ver álbum': 'Ver álbum',
   'Não achei o álbum desta música.': 'No encontré el álbum de esta canción.',
 };

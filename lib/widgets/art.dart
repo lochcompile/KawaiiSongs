@@ -17,7 +17,8 @@ enum CritterKind {
   unicorn('unicórnio'),
   dragon('dragãozinho'),
   bat('morceguinho'),
-  owl('corujinha');
+  owl('corujinha'),
+  hoodBunny('coelhinha de capuz');
 
   const CritterKind(this.label);
   final String label;
@@ -99,6 +100,8 @@ class _CritterState extends State<Critter> with SingleTickerProviderStateMixin {
                 widget.kind,
                 ink: p.ink,
                 face: p.face,
+                hood: p.hood,
+                charm: p.charm,
                 blink: moving ? _blink((secs % 5) / 5) : 1,
                 ear: moving ? _wiggle((secs % 3.4) / 3.4) : 0,
               ),
@@ -137,6 +140,8 @@ class CritterPainter extends CustomPainter {
     this.kind, {
     required this.ink,
     required this.face,
+    this.hood,
+    this.charm,
     this.blink = 1,
     this.ear = 0,
   });
@@ -144,6 +149,8 @@ class CritterPainter extends CustomPainter {
   final CritterKind kind;
   final Color ink;
   final Color face;
+  final Color? hood;
+  final Color? charm;
   final double blink;
   final double ear;
 
@@ -152,6 +159,7 @@ class CritterPainter extends CustomPainter {
   static const _beak = Color(0xFFFFB259);
   static const _horn = Color(0xFFFFE89A);
   static const _owlRing = Color(0xFFFFE9C2);
+  static const _flowerMiddle = Color(0xFFFFD45C);
   static const _mane = [
     Color(0xFFFFB3CF),
     Color(0xFFFFD9A8),
@@ -222,6 +230,23 @@ class CritterPainter extends CustomPainter {
               ..cubicTo(33, 11, 32.5, 7, 30.5, 6),
             blush,
           );
+        });
+      case CritterKind.hoodBunny:
+        final hoodFill = Paint()..color = hood ?? ink;
+        ears(const Offset(24, 22), () {
+          for (final ear in [
+            Path()
+              ..moveTo(15, 23)
+              ..cubicTo(9, 12, 10, 3, 15.5, 3)
+              ..cubicTo(21, 3, 22, 13, 21, 22),
+            Path()
+              ..moveTo(33, 23)
+              ..cubicTo(39, 12, 38, 3, 32.5, 3)
+              ..cubicTo(27, 3, 26, 13, 27, 22),
+          ]) {
+            canvas.drawPath(ear, hoodFill);
+            canvas.drawPath(ear, stroke);
+          }
         });
       case CritterKind.cat:
         ears(const Offset(24, 27), () {
@@ -361,6 +386,36 @@ class CritterPainter extends CustomPainter {
     } else {
       shape(head);
     }
+    if (kind == CritterKind.hoodBunny) {
+      // O capuz cobre o alto da cabeça.
+      final edge = Path()
+        ..moveTo(0, 30)
+        ..quadraticBezierTo(24, 20, 48, 30);
+      canvas.save();
+      canvas.clipPath(head);
+      canvas.drawPath(
+        Path.from(edge)
+          ..lineTo(48, 0)
+          ..lineTo(0, 0)
+          ..close(),
+        Paint()..color = hood ?? ink,
+      );
+      canvas.drawPath(edge, stroke);
+      canvas.restore();
+      canvas.drawPath(head, stroke);
+      // Florzinha no capuz.
+      const c = Offset(32.5, 22.5);
+      final petal = Paint()..color = charm ?? Colors.white;
+      for (var i = 0; i < 5; i++) {
+        final a = i * 2 * math.pi / 5 - math.pi / 2;
+        canvas.drawCircle(
+          c + Offset(math.cos(a), math.sin(a)) * 2.1,
+          1.6,
+          petal,
+        );
+      }
+      canvas.drawCircle(c, 1.2, Paint()..color = _flowerMiddle);
+    }
     if (kind == CritterKind.unicorn) {
       // A franjinha de arco-íris.
       for (final (i, (x, y)) in const [
@@ -477,6 +532,8 @@ class CritterPainter extends CustomPainter {
       old.kind != kind ||
       old.ink != ink ||
       old.face != face ||
+      old.hood != hood ||
+      old.charm != charm ||
       old.blink != blink ||
       old.ear != ear;
 }

@@ -394,6 +394,10 @@ const faStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'حالت تاریک: فضای بی‌پایان، ستاره‌های کوچک و درخشش نئون.',
   'Escola de Magia': 'مدرسهٔ جادو',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'پوست‌نوشته، زرشکی و طلایی، با جغدهای کوچولو و ستاره‌ها.',
+  'Coelhinha Rebelde': 'خرگوشک سرکش',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'حالت تاریک: سیاه، یاسی و سفید، با کمی صورتی.',
+  'Capuzinho Rosa': 'کلاه‌قرمزی صورتی',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'سفید و صورتی، با خرگوشکی کلاه‌دار و یک گل کوچولو.',
   'Ver álbum': 'دیدن آلبوم',
   'Não achei o álbum desta música.': 'آلبوم این آهنگ را پیدا نکردم.',
 };

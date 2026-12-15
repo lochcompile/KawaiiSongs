@@ -394,6 +394,10 @@ const tlhStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Hurgh: logh Hop, Hov mach, wov neon.',
   'Escola de Magia': 'tlheghmey DuSaQ',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'ghIt, Doq, SuD, Hov mach.',
+  'Coelhinha Rebelde': 'chevwI\' mach',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Hurgh: qIj, wov, chIS; Doq mach.',
+  'Capuzinho Rosa': 'mIv Doq mach',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'chIS, Doq; chevwI\' mach, ghIt mach.',
   'Ver álbum': 'QoQ paq yIlegh',
   'Não achei o álbum desta música.': 'bomvam QoQ paq vItu\'be\'.',
 };

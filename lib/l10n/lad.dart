@@ -394,6 +394,10 @@ const ladStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Modo eskuro: espasio sin kavo, estreyikas i briyo de neon.',
   'Escola de Magia': 'Eskola de Majia',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamino, vino i oro, kon bukikos i estreyikas.',
+  'Coelhinha Rebelde': 'Konejika Rebelde',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Modo eskuro: preto, lila i blanko, kon unos detalyos rozas.',
+  'Capuzinho Rosa': 'Kapuchiko Roza',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Blanko i roza, kon una konejika de kapucho i una floriziko.',
   'Ver álbum': 'Ver album',
   'Não achei o álbum desta música.': 'No topi el album de esta kantika.',
 };

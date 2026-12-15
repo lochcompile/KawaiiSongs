@@ -394,6 +394,10 @@ const yiStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'טונקעלע מאָדע: אָנעקיקער קאָסמאָס, שטערנדלעך און נעאָן־שײַן.',
   'Escola de Magia': 'שול פֿון כּישוף',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'פּאַרמעט, ווײַן־רויט און גאָלד, מיט סאָוועלעך און שטערנדלעך.',
+  'Coelhinha Rebelde': 'בונטאַרישע קיניגל',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'טונקעלע מאָדע: שוואַרץ, לילאַ און ווײַס, מיט אַ ביסל ראָזע.',
+  'Capuzinho Rosa': 'ראָזע קאַפּטערל',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'ווײַס און ראָזע, מיט אַ קיניגל אין אַ קאַפּטער און אַ בלימעלע.',
   'Ver álbum': 'זען דעם אַלבאָם',
   'Não achei o álbum desta música.': 'כ׳האָב נישט געפֿונען דעם אַלבאָם פֿון דעם ליד.',
 };

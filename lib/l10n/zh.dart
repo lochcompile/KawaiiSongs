@@ -394,6 +394,10 @@ const zhStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': '深色模式：无尽的太空、小星星和霓虹光。',
   'Escola de Magia': '魔法学校',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': '羊皮纸、酒红和金色，还有小猫头鹰和小星星。',
+  'Coelhinha Rebelde': '叛逆小兔',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': '深色模式：黑色、淡紫和白色，加一点粉色。',
+  'Capuzinho Rosa': '粉红小兜帽',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': '白色和粉色，还有戴兜帽的小兔和小花。',
   'Ver álbum': '查看专辑',
   'Não achei o álbum desta música.': '没找到这首歌的专辑。',
 };

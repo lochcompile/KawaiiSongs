@@ -21,6 +21,8 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
     required this.covers,
     this.face = Colors.white,
     this.rainbow,
+    this.hood,
+    this.charm,
   });
 
   final String id;
@@ -59,6 +61,12 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
 
   /// Bolinhas do fundo em arco-íris (no lugar de [dot]), em diagonal.
   final List<Color>? rainbow;
+
+  /// Cor do capuz da coelhinha de capuz (nos temas que têm).
+  final Color? hood;
+
+  /// Cor das pétalas da florzinha do capuz.
+  final Color? charm;
 
   /// Bochechas coradas dos bichinhos.
   static const blush = Color(0xFFFF9BB8);
@@ -107,6 +115,8 @@ class KawaiiPalette extends ThemeExtension<KawaiiPalette> {
       ],
       face: c(face, other.face),
       rainbow: o.rainbow,
+      hood: o.hood,
+      charm: o.charm,
     );
   }
 }
@@ -558,6 +568,56 @@ class KawaiiThemes {
     ],
   );
 
+  /// Uma coelhinha rebelde de capuz preto (preto, lilás e branco).
+  static const rebelde = KawaiiPalette(
+    id: 'rebelde',
+    name: 'Coelhinha Rebelde',
+    tagline: 'Modo escuro: preto, lilás e branco, com uns detalhes rosa.',
+    isDark: true,
+    bg: Color(0xFF17141C),
+    dot: Color(0xFF241F2C),
+    paper: Color(0xFF201C27),
+    soft: Color(0xFF35294A),
+    ink: Color(0xFFC6A6FF),
+    text: Color(0xFFF8F4FF),
+    muted: Color(0xFFB9AEC9),
+    accent: Color(0xFFFF8FC0),
+    face: Color(0xFFFFFFFF),
+    hood: Color(0xFF2A2433),
+    charm: Color(0xFFFF8FC0),
+    covers: [
+      Color(0xFFC9B0FF),
+      Color(0xFFEDE8F5),
+      Color(0xFFFFB3D1),
+      Color(0xFFA99CC4),
+    ],
+  );
+
+  /// Uma coelhinha doce de capuz rosa (branco e rosa).
+  static const capuz = KawaiiPalette(
+    id: 'capuz',
+    name: 'Capuzinho Rosa',
+    tagline: 'Branco e rosa, com uma coelhinha de capuz e florzinha.',
+    isDark: false,
+    bg: Color(0xFFFFF0F5),
+    dot: Color(0xFFFFFFFF),
+    paper: Color(0xFFFFFFFF),
+    soft: Color(0xFFFFDCE8),
+    ink: Color(0xFFE0709A),
+    text: Color(0xFF5A2A3C),
+    muted: Color(0xFF9A6A7E),
+    accent: Color(0xFFFF9EC0),
+    face: Color(0xFFFFFFFF),
+    hood: Color(0xFFFFB6CF),
+    charm: Color(0xFFFFFFFF),
+    covers: [
+      Color(0xFFFFC4D8),
+      Color(0xFFFFFFFF),
+      Color(0xFFFFE3A8),
+      Color(0xFFE8D4F0),
+    ],
+  );
+
   static const all = [
     morango,
     lavanda,
@@ -579,6 +639,8 @@ class KawaiiThemes {
     gotico,
     saga,
     magia,
+    rebelde,
+    capuz,
   ];
 
   static KawaiiPalette byId(String? id) =>

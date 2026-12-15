@@ -394,6 +394,10 @@ const scoStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Daurk mode: endless space, wee starns an neon glow.',
   'Escola de Magia': 'Schuil o Magic',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Parchment, wine an gowd, wi wee howlets an starns.',
+  'Coelhinha Rebelde': 'Rebel Bunny',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Daurk mode: black, lilac an white, wi a wheen pink bits.',
+  'Capuzinho Rosa': 'Wee Pink Hood',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'White an pink, wi a hoodit bunny an a wee flouer.',
   'Ver álbum': 'See album',
   'Não achei o álbum desta música.': 'A couldnae find this sang\'s album.',
 };

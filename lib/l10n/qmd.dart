@@ -394,6 +394,10 @@ const qmdStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Dha sal: tra ures kyr, kara\'ika bal dral.',
   'Escola de Magia': 'Bajur be Haa\'it',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Gaid be miit, ge\'tal bal shi\'yayc, ti senaar\'ika bal kara\'ika.',
+  'Coelhinha Rebelde': 'Bun\'ika Verd\'yc',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Dha sal: ne\'tra, saviin bal cin, ti kih ge\'tal\'ika.',
+  'Capuzinho Rosa': 'Buy\'ce Ge\'tal\'ika',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Cin bal ge\'tal\'ika, ti bun\'ika ti buy\'ce bal sarad\'ika.',
   'Ver álbum': 'Haa\'taylir laar\'aliit',
   'Não achei o álbum desta música.': 'Ni nu mar\'eyi haar laar\'aliit be ibic laar.',
 };

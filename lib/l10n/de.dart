@@ -394,6 +394,10 @@ const deStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Dunkelmodus: endloser Weltraum, kleine Sterne und Neonglanz.',
   'Escola de Magia': 'Zauberschule',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, Weinrot und Gold, mit Eulchen und Sternchen.',
+  'Coelhinha Rebelde': 'Rebellisches Häschen',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Dunkelmodus: Schwarz, Flieder und Weiß, mit ein paar rosa Details.',
+  'Capuzinho Rosa': 'Rosa Käppchen',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Weiß und Rosa, mit einem Häschen mit Kapuze und Blümchen.',
   'Ver álbum': 'Album ansehen',
   'Não achei o álbum desta música.': 'Ich habe das Album zu diesem Song nicht gefunden.',
 };

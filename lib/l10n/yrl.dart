@@ -394,6 +394,10 @@ const yrlStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Pituna yawé: iwaka apira-ũ, yasitata mirĩ asui neon uberaba.',
   'Escola de Magia': 'Mbuesawa pajé',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pirera papera, pirangaíra asui itajuba, urukurea mirĩ asui yasitata irumu.',
+  'Coelhinha Rebelde': 'Tapiti mirĩ suaxara',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Pituna yawé: pixuna, lilás asui tinga, piranga mirĩ irumu.',
+  'Capuzinho Rosa': 'Akangaw piranga mirĩ',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Tinga asui piranga mirĩ, tapiti mirĩ akangaw irumu asui putira mirĩ.',
   'Ver álbum': 'Umã álbum',
   'Não achei o álbum desta música.': 'Ti arikuntai kuá purasei álbum.',
 };

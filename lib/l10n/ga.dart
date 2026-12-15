@@ -394,6 +394,10 @@ const gaStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Mód dorcha: spás gan teorainn, réaltaí beaga agus loinnir neon.',
   'Escola de Magia': 'Scoil Draíochta',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pár, fíondearg agus ór, le ulchabháin bheaga agus réaltaí.',
+  'Coelhinha Rebelde': 'Coinín Ceannairceach',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Mód dorcha: dubh, liathchorcra agus bán, le beagán bándearg.',
+  'Capuzinho Rosa': 'Cochall Beag Bándearg',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Bán agus bándearg, le coinín faoi chochall agus bláthín.',
   'Ver álbum': 'Féach ar an albam',
   'Não achei o álbum desta música.': 'Níor aimsigh mé albam an amhráin seo.',
 };

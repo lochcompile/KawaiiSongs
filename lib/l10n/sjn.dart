@@ -394,6 +394,10 @@ const sjnStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Môr: menel ú-methed, gil pen ar galad.',
   'Escola de Magia': 'Lam Golodh',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Parf, caran ar mallen, ah ithil-fileg ar gil.',
+  'Coelhinha Rebelde': 'Lapsen Gorth',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Môr: morn, lhain ar nimp, ah lotheg.',
+  'Capuzinho Rosa': 'Thol Nimp',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Nimp ar lhain, ah lapsen thol ar lotheg.',
   'Ver álbum': 'Tiro i parf',
   'Não achei o álbum desta música.': 'Parf glîr ú-hirnen.',
 };

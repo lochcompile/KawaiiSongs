@@ -394,6 +394,10 @@ const gnStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Pytũ: yvága opa\'ỹva, mbyja\'i ha neón hesape.',
   'Escola de Magia': 'Mbo\'ehao paje',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamino, vino ha kuarepotiju, urukure\'a\'i ha mbyja\'i ndive.',
+  'Coelhinha Rebelde': 'Tapiti\'i Ñembohory',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Pytũ: hũ, lila ha morotĩ, michĩmi pytã\'i ndive.',
+  'Capuzinho Rosa': 'Akãngao Pytã\'i',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Morotĩ ha pytã\'i, tapiti\'i akãngao ha poty\'i ndive.',
   'Ver álbum': 'Ehecha álbum',
   'Não achei o álbum desta música.': 'Ndajuhúi ko purahéi álbum.',
 };

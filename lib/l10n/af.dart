@@ -394,6 +394,10 @@ const afStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Donker modus: eindelose ruimte, sterretjies en neongloed.',
   'Escola de Magia': 'Towerskool',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Perkament, wynrooi en goud, met uiltjies en sterretjies.',
+  'Coelhinha Rebelde': 'Rebelse Hasie',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Donker modus: swart, lila en wit, met ’n bietjie pienk.',
+  'Capuzinho Rosa': 'Pienk Kappie',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Wit en pienk, met ’n hasie met ’n kappie en ’n blommetjie.',
   'Ver álbum': 'Sien album',
   'Não achei o álbum desta música.': 'Ek kon nie hierdie liedjie se album kry nie.',
 };

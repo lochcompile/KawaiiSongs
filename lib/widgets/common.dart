@@ -478,6 +478,7 @@ CritterKind critterFor(KawaiiPalette t) => switch (t.id) {
   'gotico' => CritterKind.bat,
   'saga' => CritterKind.bear,
   'magia' => CritterKind.owl,
+  'rebelde' || 'capuz' => CritterKind.hoodBunny,
   _ => CritterKind.panda,
 };
 

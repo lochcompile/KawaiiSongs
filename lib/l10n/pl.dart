@@ -394,6 +394,10 @@ const plStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Tryb ciemny: nieskończony kosmos, gwiazdki i neonowy blask.',
   'Escola de Magia': 'Szkoła Magii',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamin, bordo i złoto, z sówkami i gwiazdkami.',
+  'Coelhinha Rebelde': 'Buntownicza Króliczka',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Tryb ciemny: czerń, liliowy i biel, z odrobiną różu.',
+  'Capuzinho Rosa': 'Różowy Kapturek',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Biel i róż, z króliczką w kapturku i kwiatuszkiem.',
   'Ver álbum': 'Zobacz album',
   'Não achei o álbum desta música.': 'Nie znalazłam albumu tego utworu.',
 };

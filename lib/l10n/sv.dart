@@ -394,6 +394,10 @@ const svStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Mörkt läge: oändlig rymd, små stjärnor och neonsken.',
   'Escola de Magia': 'Trollkarlsskola',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, vinrött och guld, med små ugglor och stjärnor.',
+  'Coelhinha Rebelde': 'Rebellisk kanin',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Mörkt läge: svart, lila och vitt, med några rosa detaljer.',
+  'Capuzinho Rosa': 'Lilla rosa luvan',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Vitt och rosa, med en kanin i luva och en liten blomma.',
   'Ver álbum': 'Visa album',
   'Não achei o álbum desta música.': 'Jag hittade inte albumet till den här låten.',
 };

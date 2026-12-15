@@ -394,6 +394,10 @@ const mnStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Харанхуй горим: хязгааргүй сансар, жижиг од, неон гэрэл.',
   'Escola de Magia': 'Ид шидийн сургууль',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Илгэн цаас, дарсны улаан, алт, бяцхан шар шувуу, одтой.',
+  'Coelhinha Rebelde': 'Тэрслүү туулай',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Харанхуй горим: хар, голт бор, цагаан, бага зэрэг ягаан.',
+  'Capuzinho Rosa': 'Ягаан малгайт',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Цагаан, ягаан, малгайтай туулай, жижиг цэцэгтэй.',
   'Ver álbum': 'Цомгийг харах',
   'Não achei o álbum desta música.': 'Энэ дууны цомгийг олсонгүй.',
 };

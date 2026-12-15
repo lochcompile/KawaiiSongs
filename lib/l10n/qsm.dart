@@ -394,6 +394,10 @@ const qsmStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Moodlie nooba: spacey blarg, starbops e neon glowly.',
   'Escola de Magia': 'Magicoo Schooloo',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Paperoo, winoo e goldy, wa owlies e starbops.',
+  'Coelhinha Rebelde': 'Bunbun Rebelloo',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Moodlie nooba: blackoo, lilazoo e whitey, wa pinkoo shmoosh.',
+  'Capuzinho Rosa': 'Pinkoo Hoodaloo',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Whitey e pinkoo, wa bunbun hoodaloo e floofy flowee.',
   'Ver álbum': 'Hoob grubbadoo',
   'Não achei o álbum desta música.': 'Nooba grubbadoo di soobly.',
 };

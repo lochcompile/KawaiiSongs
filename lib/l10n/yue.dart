@@ -394,6 +394,10 @@ const yueStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': '深色模式：無邊無際嘅太空、小星星同霓虹光。',
   'Escola de Magia': '魔法學校',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': '羊皮紙、酒紅同金色，仲有小貓頭鷹同小星星。',
+  'Coelhinha Rebelde': '反叛小兔',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': '深色模式：黑色、淡紫同白色，加少少粉紅。',
+  'Capuzinho Rosa': '粉紅小頭巾',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': '白色同粉紅，仲有戴頭巾嘅小兔同小花。',
   'Ver álbum': '睇專輯',
   'Não achei o álbum desta música.': '搵唔到呢首歌嘅專輯。',
 };

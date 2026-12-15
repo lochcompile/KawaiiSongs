@@ -394,6 +394,10 @@ const hyStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Մուգ ռեժիմ՝ անվերջ տիեզերք, աստղիկներ և նեոնային փայլ։',
   'Escola de Magia': 'Կախարդանքի դպրոց',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Մագաղաթ, գինեգույն և ոսկի, բվիկներով և աստղիկներով։',
+  'Coelhinha Rebelde': 'Ըմբոստ նապաստակ',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Մուգ ռեժիմ՝ սև, յասամանագույն և սպիտակ, մի քիչ վարդագույնով։',
+  'Capuzinho Rosa': 'Վարդագույն գլխարկիկ',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Սպիտակ և վարդագույն, գլխարկով նապաստակով և ծաղկիկով։',
   'Ver álbum': 'Տեսնել ալբոմը',
   'Não achei o álbum desta música.': 'Այս երգի ալբոմը չգտա։',
 };

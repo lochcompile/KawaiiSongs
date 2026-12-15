@@ -394,6 +394,10 @@ const jaStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'ダークモード：はてしない宇宙、ちいさな星、ネオンのひかり。',
   'Escola de Magia': '魔法の学校',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': '羊皮紙、ワインレッド、金色、ちびフクロウと星。',
+  'Coelhinha Rebelde': 'はんこううさぎ',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'ダークモード：黒、ライラック、白に、ちょっぴりピンク。',
+  'Capuzinho Rosa': 'ピンクずきん',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': '白とピンク、ずきんをかぶったうさぎと小さなお花。',
   'Ver álbum': 'アルバムを見る',
   'Não achei o álbum desta música.': 'この曲のアルバムが見つかりませんでした。',
 };

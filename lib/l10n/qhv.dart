@@ -394,6 +394,10 @@ const qhvStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Ēdrunon: olvie zāeres se albie.',
   'Escola de Magia': 'Hontes Bardulion',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Āeksion, melos se hontes.',
+  'Coelhinha Rebelde': 'Hāedar Hontes',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Ēdrunon: daema, albie se olvie kirimves.',
+  'Capuzinho Rosa': 'Jerde Hontes',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Albie se jerde, kastūljapos se kirimves.',
   'Ver álbum': 'Album ūndegon',
   'Não achei o álbum desta música.': 'Album daor rhaenagon.',
 };

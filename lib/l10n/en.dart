@@ -394,6 +394,10 @@ const enStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Dark mode: endless space, little stars and neon glow.',
   'Escola de Magia': 'School of Magic',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Parchment, wine and gold, with little owls and stars.',
+  'Coelhinha Rebelde': 'Rebel Bunny',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Dark mode: black, lilac and white, with a few pink touches.',
+  'Capuzinho Rosa': 'Little Pink Hood',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'White and pink, with a hooded bunny and a little flower.',
   'Ver álbum': 'See album',
   'Não achei o álbum desta música.': 'I couldn\'t find this song\'s album.',
 };

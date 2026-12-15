@@ -394,6 +394,10 @@ const koStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': '다크 모드: 끝없는 우주, 작은 별, 네온 빛.',
   'Escola de Magia': '마법 학교',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': '양피지, 와인색, 금색, 꼬마 부엉이와 별.',
+  'Coelhinha Rebelde': '반항아 토끼',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': '다크 모드: 검정, 라일락, 하양에 핑크 조금.',
+  'Capuzinho Rosa': '핑크 두건',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': '하양과 핑크, 두건 쓴 토끼와 작은 꽃.',
   'Ver álbum': '앨범 보기',
   'Não achei o álbum desta música.': '이 노래의 앨범을 찾지 못했어요.',
 };

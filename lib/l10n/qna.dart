@@ -394,6 +394,10 @@ const qnaStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Tsrul: tseng Tsahey, tanhì hì\'i, neon ìlva.',
   'Escola de Magia': 'Ftxozä Tsahìk',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pepa, tusaw, hu tanhì hì\'i.',
+  'Coelhinha Rebelde': 'Skxawng Hì\'i',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Tsrul: layu, ean, ìlva, txampay.',
+  'Capuzinho Rosa': 'Tsko Lanu',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Ìlva, ean, ioang hì\'i, pumtsyo.',
   'Ver álbum': 'Album-it tse\'a',
   'Não achei o álbum desta música.': 'Album-it fìtìrolä ke rìmun.',
 };

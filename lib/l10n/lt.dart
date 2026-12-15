@@ -394,6 +394,10 @@ const ltStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Tamsus režimas: begalinis kosmosas, žvaigždutės ir neoninis švytėjimas.',
   'Escola de Magia': 'Magijos Mokykla',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamentas, vyšninė ir auksas, su pelėdžiukais ir žvaigždutėmis.',
+  'Coelhinha Rebelde': 'Maištinga Kiškytė',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Tamsus režimas: juoda, alyvinė ir balta, su trupučiu rožinės.',
+  'Capuzinho Rosa': 'Rožinė Kepuraitė',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Balta ir rožinė, su kiškyte su gobtuvu ir gėlyte.',
   'Ver álbum': 'Žiūrėti albumą',
   'Não achei o álbum desta música.': 'Neradau šios dainos albumo.',
 };

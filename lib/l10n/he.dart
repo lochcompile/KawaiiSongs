@@ -394,6 +394,10 @@ const heStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'מצב כהה: חלל אינסופי, כוכבונים וזוהר ניאון.',
   'Escola de Magia': 'בית ספר לקסמים',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'קלף, יין וזהב, עם ינשופונים וכוכבונים.',
+  'Coelhinha Rebelde': 'ארנבונת מורדת',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'מצב כהה: שחור, לילך ולבן, עם קצת ורוד.',
+  'Capuzinho Rosa': 'כיפה ורודה',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'לבן וורוד, עם ארנבונת בקפוצ׳ון ופרח קטן.',
   'Ver álbum': 'לאלבום',
   'Não achei o álbum desta música.': 'לא מצאתי את האלבום של השיר הזה.',
 };

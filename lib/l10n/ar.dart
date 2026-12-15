@@ -394,6 +394,10 @@ const arStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'الوضع الداكن: فضاء لا نهاية له، نجوم صغيرة وتوهج نيون.',
   'Escola de Magia': 'مدرسة السحر',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'رَقّ، نبيذي وذهبي، مع بومات صغيرة ونجوم.',
+  'Coelhinha Rebelde': 'الأرنبة المتمرّدة',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'الوضع الداكن: أسود، ليلكي وأبيض، مع لمسات وردية قليلة.',
+  'Capuzinho Rosa': 'القلنسوة الوردية',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'أبيض ووردي، مع أرنبة بقلنسوة وزهرة صغيرة.',
   'Ver álbum': 'عرض الألبوم',
   'Não achei o álbum desta música.': 'لم أجد ألبوم هذه الأغنية.',
 };

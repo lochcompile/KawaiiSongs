@@ -394,6 +394,10 @@ const itStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Modalità scura: spazio infinito, stelline e bagliore al neon.',
   'Escola de Magia': 'Scuola di Magia',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamena, bordeaux e oro, con civettine e stelline.',
+  'Coelhinha Rebelde': 'Coniglietta Ribelle',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Modalità scura: nero, lilla e bianco, con qualche tocco rosa.',
+  'Capuzinho Rosa': 'Cappuccetto Rosa',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Bianco e rosa, con una coniglietta col cappuccio e un fiorellino.',
   'Ver álbum': 'Vedi l\'album',
   'Não achei o álbum desta música.': 'Non ho trovato l\'album di questo brano.',
 };

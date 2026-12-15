@@ -394,6 +394,10 @@ const hrxStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Dunkel Modus: Weltraum ohne End, Sternche un Neonglanz.',
   'Escola de Magia': 'Zauwerschul',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, weinrot un gold, mit Eilcher un Sternche.',
+  'Coelhinha Rebelde': 'Rewellisch Haasje',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Dunkel Modus: schwarz, lila un weiss, mit e bissje rosa.',
+  'Capuzinho Rosa': 'Rosa Kappche',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Weiss un rosa, mit em Haasje mit Kapuz un Bliemche.',
   'Ver álbum': 'Album siehn',
   'Não achei o álbum desta música.': 'Ich hon tes Album vun tem Liid net kefun.',
 };

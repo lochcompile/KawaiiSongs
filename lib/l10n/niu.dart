@@ -394,6 +394,10 @@ const niuStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Lanu pouli: lagi nakai fakaoti, tau fetu tote mo e kikila neon.',
   'Escola de Magia': 'Aoga Mana',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pepa motua, kula uaina mo e lanu auro, mo e tau lulu tote mo e tau fetu.',
+  'Coelhinha Rebelde': 'Lapiti Tote Fakatikitiki',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Lanu pouli: uli, lanu lilaki mo e lanu tea, mo e lanu pigi tote.',
+  'Capuzinho Rosa': 'Tapulu Ulu Pigi',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Lanu tea mo e lanu pigi, mo e lapiti tote mo e tapulu ulu mo e fiti tote.',
   'Ver álbum': 'Kitia e albuma',
   'Não achei o álbum desta música.': 'Nakai moua e au e albuma he lologo nei.',
 };

@@ -394,6 +394,10 @@ const ruStrings = <String, String>{
   'Modo escuro: espaço sem fim, estrelinhas e brilho de neon.': 'Тёмный режим: бесконечный космос, звёздочки и неоновое сияние.',
   'Escola de Magia': 'Школа магии',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Пергамент, бордовый и золото, с совушками и звёздочками.',
+  'Coelhinha Rebelde': 'Зайка-бунтарка',
+  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Тёмный режим: чёрный, сиреневый и белый, с капелькой розового.',
+  'Capuzinho Rosa': 'Розовый капюшончик',
+  'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Белый и розовый, с зайкой в капюшоне и цветочком.',
   'Ver álbum': 'Открыть альбом',
   'Não achei o álbum desta música.': 'Не удалось найти альбом этой песни.',
 };
