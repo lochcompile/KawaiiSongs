@@ -395,9 +395,11 @@ const esStrings = <String, String>{
   'Escola de Magia': 'Escuela de Magia',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamino, vino y dorado, con buhitos y estrellitas.',
   'Coelhinha Rebelde': 'Conejita Rebelde',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Modo oscuro: negro, lila y blanco, con unos detalles rosas.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lila grisáceo, con detalles negros y rosas.',
   'Capuzinho Rosa': 'Caperucita Rosa',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Blanco y rosa, con una conejita de capucha y una florecita.',
+  'Sapinho do Lago': 'Ranita del Lago',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Verde ranita, blanco y azul laguna, con una ranita de mejillas rosadas.',
   'Ver álbum': 'Ver álbum',
   'Não achei o álbum desta música.': 'No encontré el álbum de esta canción.',
 };

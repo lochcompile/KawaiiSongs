@@ -187,7 +187,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      tester.getRect(find.text('Capuzinho Rosa')).bottom,
+      tester.getRect(find.text('Sapinho do Lago')).bottom,
       lessThan(tester.getRect(find.byType(KawaiiNavBar)).top),
     );
     await tester.ensureVisible(find.text('Coelhinho da Meia-Noite'));

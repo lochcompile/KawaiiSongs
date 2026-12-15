@@ -395,9 +395,11 @@ const scoStrings = <String, String>{
   'Escola de Magia': 'Schuil o Magic',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Parchment, wine an gowd, wi wee howlets an starns.',
   'Coelhinha Rebelde': 'Rebel Bunny',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Daurk mode: black, lilac an white, wi a wheen pink bits.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Greyish lilac, wi black an pink bits.',
   'Capuzinho Rosa': 'Wee Pink Hood',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'White an pink, wi a hoodit bunny an a wee flouer.',
+  'Sapinho do Lago': 'Puddock o the Pond',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Puddock green, white an pond blue, wi a rosy-cheekit puddock.',
   'Ver álbum': 'See album',
   'Não achei o álbum desta música.': 'A couldnae find this sang\'s album.',
 };

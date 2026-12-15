@@ -395,9 +395,11 @@ const hrxStrings = <String, String>{
   'Escola de Magia': 'Zauwerschul',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, weinrot un gold, mit Eilcher un Sternche.',
   'Coelhinha Rebelde': 'Rewellisch Haasje',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Dunkel Modus: schwarz, lila un weiss, mit e bissje rosa.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Grooliches Lila, mit schwarz un rosa.',
   'Capuzinho Rosa': 'Rosa Kappche',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Weiss un rosa, mit em Haasje mit Kapuz un Bliemche.',
+  'Sapinho do Lago': 'Weiherfröschje',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Froschgrün, weiss un weiherbloo, mit em Fröschje mit rosa Bäckelcher.',
   'Ver álbum': 'Album siehn',
   'Não achei o álbum desta música.': 'Ich hon tes Album vun tem Liid net kefun.',
 };

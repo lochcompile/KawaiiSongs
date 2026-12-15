@@ -395,9 +395,11 @@ const hyStrings = <String, String>{
   'Escola de Magia': 'Կախարդանքի դպրոց',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Մագաղաթ, գինեգույն և ոսկի, բվիկներով և աստղիկներով։',
   'Coelhinha Rebelde': 'Ըմբոստ նապաստակ',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Մուգ ռեժիմ՝ սև, յասամանագույն և սպիտակ, մի քիչ վարդագույնով։',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Մոխրագույն յասամանագույն, սև և վարդագույն մանրուքներով։',
   'Capuzinho Rosa': 'Վարդագույն գլխարկիկ',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Սպիտակ և վարդագույն, գլխարկով նապաստակով և ծաղկիկով։',
+  'Sapinho do Lago': 'Լճակի գորտիկ',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Գորտի կանաչ, սպիտակ և լճակի կապույտ, վարդագույն այտերով գորտիկով։',
   'Ver álbum': 'Տեսնել ալբոմը',
   'Não achei o álbum desta música.': 'Այս երգի ալբոմը չգտա։',
 };

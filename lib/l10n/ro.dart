@@ -395,9 +395,11 @@ const roStrings = <String, String>{
   'Escola de Magia': 'Școala de Magie',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, vișiniu și auriu, cu bufnițe mici și steluțe.',
   'Coelhinha Rebelde': 'Iepurașa Rebelă',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Mod întunecat: negru, liliachiu și alb, cu câteva detalii roz.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Liliachiu cenușiu, cu detalii negre și roz.',
   'Capuzinho Rosa': 'Scufița Roz',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Alb și roz, cu o iepurașă cu glugă și o floricică.',
+  'Sapinho do Lago': 'Broscuța din Iaz',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Verde de broscuță, alb și albastru de iaz, cu o broscuță cu obraji roz.',
   'Ver álbum': 'Vezi albumul',
   'Não achei o álbum desta música.': 'Nu am găsit albumul acestei melodii.',
 };

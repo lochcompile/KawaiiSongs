@@ -395,9 +395,11 @@ const qyaStrings = <String, String>{
   'Escola de Magia': 'Ñóleryë Mírë',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Parma, carnë ar laurëa, as pitye huor ar eleni.',
   'Coelhinha Rebelde': 'Lapsë Avaquétala',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Morë lé: morë, mirë ar ninquë, as nótë fanyalossë.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Mirë ar sindë, as morë ar fanyalossë.',
   'Capuzinho Rosa': 'Telmë Lossëa',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Ninquë ar fanyalossë, as lapsë telmëo ar lotsë.',
+  'Sapinho do Lago': 'Quácë Ailinwa',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Laica, ninquë ar luinë ailinwa, as quácë fanyalossë.',
   'Ver álbum': 'Cenë i parma',
   'Não achei o álbum desta música.': 'Parma lírëo ua hirna.',
 };

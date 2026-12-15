@@ -395,9 +395,11 @@ const etStrings = <String, String>{
   'Escola de Magia': 'Võluritekool',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pärgament, veinipunane ja kuld, väikeste öökullide ja tähekestega.',
   'Coelhinha Rebelde': 'Mässumeelne Jänku',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Tume režiim: must, lilla ja valge, natuke roosaga.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Hallikaslilla, mustade ja roosade detailidega.',
   'Capuzinho Rosa': 'Roosa Kapuuts',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Valge ja roosa, kapuutsiga jänku ja lilleke.',
+  'Sapinho do Lago': 'Tiigikonnake',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Konnaroheline, valge ja tiigisinine, roosade põskedega konnakesega.',
   'Ver álbum': 'Vaata albumit',
   'Não achei o álbum desta música.': 'Ma ei leidnud selle laulu albumit.',
 };

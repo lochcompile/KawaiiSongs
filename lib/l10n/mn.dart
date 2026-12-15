@@ -395,9 +395,11 @@ const mnStrings = <String, String>{
   'Escola de Magia': 'Ид шидийн сургууль',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Илгэн цаас, дарсны улаан, алт, бяцхан шар шувуу, одтой.',
   'Coelhinha Rebelde': 'Тэрслүү туулай',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Харанхуй горим: хар, голт бор, цагаан, бага зэрэг ягаан.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Саарал голт бор, хар, ягаан чимэглэлтэй.',
   'Capuzinho Rosa': 'Ягаан малгайт',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Цагаан, ягаан, малгайтай туулай, жижиг цэцэгтэй.',
+  'Sapinho do Lago': 'Нуурын мэлхийчэй',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Мэлхийн ногоон, цагаан, нуурын цэнхэр, ягаан хацартай мэлхий.',
   'Ver álbum': 'Цомгийг харах',
   'Não achei o álbum desta música.': 'Энэ дууны цомгийг олсонгүй.',
 };

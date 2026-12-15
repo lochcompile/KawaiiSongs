@@ -395,9 +395,11 @@ const jaStrings = <String, String>{
   'Escola de Magia': '魔法の学校',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': '羊皮紙、ワインレッド、金色、ちびフクロウと星。',
   'Coelhinha Rebelde': 'はんこううさぎ',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'ダークモード：黒、ライラック、白に、ちょっぴりピンク。',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'グレーがかったライラックに、黒とピンクのアクセント。',
   'Capuzinho Rosa': 'ピンクずきん',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': '白とピンク、ずきんをかぶったうさぎと小さなお花。',
+  'Sapinho do Lago': 'いけのカエルちゃん',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'カエルのみどり、白、池のブルー、ほっぺがピンクのカエル。',
   'Ver álbum': 'アルバムを見る',
   'Não achei o álbum desta música.': 'この曲のアルバムが見つかりませんでした。',
 };

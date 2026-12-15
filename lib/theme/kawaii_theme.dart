@@ -568,28 +568,28 @@ class KawaiiThemes {
     ],
   );
 
-  /// Uma coelhinha rebelde de capuz preto (preto, lilás e branco).
+  /// Uma coelhinha rebelde de capuz preto, em lilás-acinzentado.
   static const rebelde = KawaiiPalette(
     id: 'rebelde',
     name: 'Coelhinha Rebelde',
-    tagline: 'Modo escuro: preto, lilás e branco, com uns detalhes rosa.',
-    isDark: true,
-    bg: Color(0xFF17141C),
-    dot: Color(0xFF241F2C),
-    paper: Color(0xFF201C27),
-    soft: Color(0xFF35294A),
-    ink: Color(0xFFC6A6FF),
-    text: Color(0xFFF8F4FF),
-    muted: Color(0xFFB9AEC9),
+    tagline: 'Lilás-acinzentado, com detalhes pretos e rosinha.',
+    isDark: false,
+    bg: Color(0xFFD8D1E2),
+    dot: Color(0xFFE6E1EE),
+    paper: Color(0xFFF5F2F9),
+    soft: Color(0xFFC8BDD9),
+    ink: Color(0xFF2A2433),
+    text: Color(0xFF221D29),
+    muted: Color(0xFF675D75),
     accent: Color(0xFFFF8FC0),
     face: Color(0xFFFFFFFF),
     hood: Color(0xFF2A2433),
     charm: Color(0xFFFF8FC0),
     covers: [
-      Color(0xFFC9B0FF),
-      Color(0xFFEDE8F5),
-      Color(0xFFFFB3D1),
-      Color(0xFFA99CC4),
+      Color(0xFFC4B8D8),
+      Color(0xFFFFC2DA),
+      Color(0xFFF2EEF7),
+      Color(0xFFDCCBEE),
     ],
   );
 
@@ -618,6 +618,29 @@ class KawaiiThemes {
     ],
   );
 
+  /// Um sapinho verde de olhos no alto da cabeça e bochechas rosadas.
+  static const sapinho = KawaiiPalette(
+    id: 'sapinho',
+    name: 'Sapinho do Lago',
+    tagline: 'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.',
+    isDark: false,
+    bg: Color(0xFFE2F4DA),
+    dot: Color(0xFFF3FBEF),
+    paper: Color(0xFFFFFFFF),
+    soft: Color(0xFFD0ECC3),
+    ink: Color(0xFF3E8F4A),
+    text: Color(0xFF22422A),
+    muted: Color(0xFF5E7E63),
+    accent: Color(0xFF79CF68),
+    face: Color(0xFF9EDB8A),
+    covers: [
+      Color(0xFFC6EBB8),
+      Color(0xFFBFE3F5),
+      Color(0xFFFFD6E0),
+      Color(0xFFFFF1B0),
+    ],
+  );
+
   static const all = [
     morango,
     lavanda,
@@ -641,6 +664,7 @@ class KawaiiThemes {
     magia,
     rebelde,
     capuz,
+    sapinho,
   ];
 
   static KawaiiPalette byId(String? id) =>

@@ -395,9 +395,11 @@ const eoStrings = <String, String>{
   'Escola de Magia': 'Magia Lernejo',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergameno, vinruĝo kaj oro, kun strigetoj kaj steletoj.',
   'Coelhinha Rebelde': 'Ribela Kunikleto',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Malhela reĝimo: nigra, lila kaj blanka, kun iom da rozo.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Grizeca lila, kun nigraj kaj rozaj detaloj.',
   'Capuzinho Rosa': 'Roza Kapuĉeto',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Blanka kaj roza, kun kapuĉa kunikleto kaj floreto.',
+  'Sapinho do Lago': 'Rano de la Lageto',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Ranverda, blanka kaj lagetblua, kun raneto kun rozaj vangoj.',
   'Ver álbum': 'Vidi albumon',
   'Não achei o álbum desta música.': 'Mi ne trovis la albumon de ĉi tiu kanto.',
 };

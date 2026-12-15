@@ -395,9 +395,11 @@ const yrlStrings = <String, String>{
   'Escola de Magia': 'Mbuesawa pajé',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pirera papera, pirangaíra asui itajuba, urukurea mirĩ asui yasitata irumu.',
   'Coelhinha Rebelde': 'Tapiti mirĩ suaxara',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Pituna yawé: pixuna, lilás asui tinga, piranga mirĩ irumu.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lilás tuíra, pixuna asui piranga mirĩ irumu.',
   'Capuzinho Rosa': 'Akangaw piranga mirĩ',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Tinga asui piranga mirĩ, tapiti mirĩ akangaw irumu asui putira mirĩ.',
+  'Sapinho do Lago': 'Kururu mirĩ ipawa upé',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Iakira kururu, tinga asui sũiwa ipawa, kururu mirĩ sitiwa piranga irumu.',
   'Ver álbum': 'Umã álbum',
   'Não achei o álbum desta música.': 'Ti arikuntai kuá purasei álbum.',
 };

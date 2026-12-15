@@ -395,9 +395,11 @@ const tokStrings = <String, String>{
   'Escola de Magia': 'tomo sona pi wawa nasa',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'lipu soweli, loje pimeja, jelo mani, waso lili pi lukin suli, mun lili.',
   'Coelhinha Rebelde': 'soweli lili pi utala',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'nasin pimeja: pimeja, laso loje, walo, li jo e loje walo lili.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'laso loje pi walo pimeja, li jo e pimeja e loje walo.',
   'Capuzinho Rosa': 'len lawa loje walo',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'walo en loje walo, soweli lili li jo e len lawa e kasi kule lili.',
+  'Sapinho do Lago': 'akesi lili pi telo lili',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'laso kasi, walo, laso telo, li jo e akesi lili pi sinpin loje.',
   'Ver álbum': 'o lukin e kulupu musi',
   'Não achei o álbum desta música.': 'mi ken ala alasa e kulupu musi pi kalama ni.',
 };

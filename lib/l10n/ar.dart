@@ -395,9 +395,11 @@ const arStrings = <String, String>{
   'Escola de Magia': 'مدرسة السحر',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'رَقّ، نبيذي وذهبي، مع بومات صغيرة ونجوم.',
   'Coelhinha Rebelde': 'الأرنبة المتمرّدة',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'الوضع الداكن: أسود، ليلكي وأبيض، مع لمسات وردية قليلة.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'ليلكي رمادي، مع لمسات سوداء ووردية.',
   'Capuzinho Rosa': 'القلنسوة الوردية',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'أبيض ووردي، مع أرنبة بقلنسوة وزهرة صغيرة.',
+  'Sapinho do Lago': 'ضفدع البركة الصغير',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'أخضر الضفدع، أبيض وأزرق البركة، مع ضفدع صغير بخدود وردية.',
   'Ver álbum': 'عرض الألبوم',
   'Não achei o álbum desta música.': 'لم أجد ألبوم هذه الأغنية.',
 };

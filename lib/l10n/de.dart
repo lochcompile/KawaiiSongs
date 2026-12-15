@@ -395,9 +395,11 @@ const deStrings = <String, String>{
   'Escola de Magia': 'Zauberschule',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, Weinrot und Gold, mit Eulchen und Sternchen.',
   'Coelhinha Rebelde': 'Rebellisches Häschen',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Dunkelmodus: Schwarz, Flieder und Weiß, mit ein paar rosa Details.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Gräuliches Flieder, mit schwarzen und rosa Details.',
   'Capuzinho Rosa': 'Rosa Käppchen',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Weiß und Rosa, mit einem Häschen mit Kapuze und Blümchen.',
+  'Sapinho do Lago': 'Teichfröschchen',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Froschgrün, Weiß und Teichblau, mit einem Fröschchen mit rosa Bäckchen.',
   'Ver álbum': 'Album ansehen',
   'Não achei o álbum desta música.': 'Ich habe das Album zu diesem Song nicht gefunden.',
 };

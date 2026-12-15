@@ -18,7 +18,8 @@ enum CritterKind {
   dragon('dragãozinho'),
   bat('morceguinho'),
   owl('corujinha'),
-  hoodBunny('coelhinha de capuz');
+  hoodBunny('coelhinha de capuz'),
+  frog('sapinho');
 
   const CritterKind(this.label);
   final String label;
@@ -248,6 +249,14 @@ class CritterPainter extends CustomPainter {
             canvas.drawPath(ear, stroke);
           }
         });
+      case CritterKind.frog:
+        head = oval(24, 31, 17.5, 12.5);
+        // Os montinhos dos olhos, no alto da cabeça.
+        ears(const Offset(24, 24), () {
+          for (final x in [15.0, 33.0]) {
+            shape(oval(x, 18, 6.8, 6.6));
+          }
+        });
       case CritterKind.cat:
         ears(const Offset(24, 27), () {
           shape(tri(const [Offset(10, 27), Offset(11, 11), Offset(21, 19)]));
@@ -386,6 +395,21 @@ class CritterPainter extends CustomPainter {
     } else {
       shape(head);
     }
+    if (kind == CritterKind.frog) {
+      for (final x in [15.0, 33.0]) {
+        canvas.drawCircle(Offset(x, 17.5), 4.4, Paint()..color = Colors.white);
+        canvas.drawCircle(Offset(x, 17.5), 4.4, stroke..strokeWidth = 1.5);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(x + (x < 24 ? 0.6 : -0.6), 18),
+            width: 3.4,
+            height: 4.4 * blink,
+          ),
+          Paint()..color = _dark,
+        );
+      }
+      stroke.strokeWidth = 2.3;
+    }
     if (kind == CritterKind.hoodBunny) {
       // O capuz cobre o alto da cabeça.
       final edge = Path()
@@ -482,7 +506,8 @@ class CritterPainter extends CustomPainter {
         ? Colors.white
         : _dark;
     final eye = Paint()..color = eyeColor;
-    for (final x in [18.0, 30.0]) {
+    for (final x
+        in kind == CritterKind.frog ? const <double>[] : [18.0, 30.0]) {
       canvas.drawOval(
         Rect.fromCenter(
           center: Offset(x, 30.5),
@@ -511,7 +536,19 @@ class CritterPainter extends CustomPainter {
         );
       }
     }
-    if (kind != CritterKind.chick && kind != CritterKind.owl) {
+    if (kind == CritterKind.frog) {
+      // Sorrisão de sapinho.
+      canvas.drawPath(
+        Path()
+          ..moveTo(18, 34)
+          ..quadraticBezierTo(24, 39.5, 30, 34),
+        Paint()
+          ..color = _dark
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..strokeCap = StrokeCap.round,
+      );
+    } else if (kind != CritterKind.chick && kind != CritterKind.owl) {
       canvas.drawPath(
         Path()
           ..moveTo(21, 35)

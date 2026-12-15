@@ -395,9 +395,11 @@ const yiStrings = <String, String>{
   'Escola de Magia': 'שול פֿון כּישוף',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'פּאַרמעט, ווײַן־רויט און גאָלד, מיט סאָוועלעך און שטערנדלעך.',
   'Coelhinha Rebelde': 'בונטאַרישע קיניגל',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'טונקעלע מאָדע: שוואַרץ, לילאַ און ווײַס, מיט אַ ביסל ראָזע.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'גראָלעכער לילאַ, מיט שוואַרצע און ראָזע פּרטים.',
   'Capuzinho Rosa': 'ראָזע קאַפּטערל',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'ווײַס און ראָזע, מיט אַ קיניגל אין אַ קאַפּטער און אַ בלימעלע.',
+  'Sapinho do Lago': 'זשאַבקעלע פֿון טײַכל',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'זשאַבע־גרין, ווײַס און טײַך־בלוי, מיט אַ זשאַבקעלע מיט ראָזע בעקלעך.',
   'Ver álbum': 'זען דעם אַלבאָם',
   'Não achei o álbum desta música.': 'כ׳האָב נישט געפֿונען דעם אַלבאָם פֿון דעם ליד.',
 };

@@ -395,9 +395,11 @@ const plStrings = <String, String>{
   'Escola de Magia': 'Szkoła Magii',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamin, bordo i złoto, z sówkami i gwiazdkami.',
   'Coelhinha Rebelde': 'Buntownicza Króliczka',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Tryb ciemny: czerń, liliowy i biel, z odrobiną różu.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Szaroliliowy, z czarnymi i różowymi detalami.',
   'Capuzinho Rosa': 'Różowy Kapturek',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Biel i róż, z króliczką w kapturku i kwiatuszkiem.',
+  'Sapinho do Lago': 'Żabka ze Stawu',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Żabia zieleń, biel i błękit stawu, z żabką o różowych policzkach.',
   'Ver álbum': 'Zobacz album',
   'Não achei o álbum desta música.': 'Nie znalazłam albumu tego utworu.',
 };

@@ -395,9 +395,11 @@ const qsmStrings = <String, String>{
   'Escola de Magia': 'Magicoo Schooloo',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Paperoo, winoo e goldy, wa owlies e starbops.',
   'Coelhinha Rebelde': 'Bunbun Rebelloo',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Moodlie nooba: blackoo, lilazoo e whitey, wa pinkoo shmoosh.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lilazoo grayboo, wa blackoo e pinkoo.',
   'Capuzinho Rosa': 'Pinkoo Hoodaloo',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Whitey e pinkoo, wa bunbun hoodaloo e floofy flowee.',
+  'Sapinho do Lago': 'Froggaloo Pondoo',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Greeny froggoo, whitey e pondoo blooboo, wa froggaloo blushy.',
   'Ver álbum': 'Hoob grubbadoo',
   'Não achei o álbum desta música.': 'Nooba grubbadoo di soobly.',
 };

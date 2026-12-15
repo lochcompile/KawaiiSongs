@@ -395,9 +395,11 @@ const isStrings = <String, String>{
   'Escola de Magia': 'Galdraskóli',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Bókfell, vínrautt og gull, með litlum uglum og stjörnum.',
   'Coelhinha Rebelde': 'Uppreisnarkanína',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Dökk stilling: svart, lillablátt og hvítt, með smá bleiku.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Gráleitt lillablátt, með svörtu og bleiku.',
   'Capuzinho Rosa': 'Bleika hettan',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Hvítt og bleikt, með kanínu með hettu og lítið blóm.',
+  'Sapinho do Lago': 'Tjarnarfroskur',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Froskagrænt, hvítt og tjarnarblátt, með rjóðum froski.',
   'Ver álbum': 'Sjá plötu',
   'Não achei o álbum desta música.': 'Ég fann ekki plötuna með þessu lagi.',
 };

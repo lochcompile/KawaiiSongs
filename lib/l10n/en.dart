@@ -395,9 +395,11 @@ const enStrings = <String, String>{
   'Escola de Magia': 'School of Magic',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Parchment, wine and gold, with little owls and stars.',
   'Coelhinha Rebelde': 'Rebel Bunny',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Dark mode: black, lilac and white, with a few pink touches.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Grayish lilac, with black and pink touches.',
   'Capuzinho Rosa': 'Little Pink Hood',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'White and pink, with a hooded bunny and a little flower.',
+  'Sapinho do Lago': 'Pond Froggy',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Froggy green, white and pond blue, with a rosy-cheeked frog.',
   'Ver álbum': 'See album',
   'Não achei o álbum desta música.': 'I couldn\'t find this song\'s album.',
 };

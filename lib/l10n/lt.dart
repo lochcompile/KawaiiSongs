@@ -395,9 +395,11 @@ const ltStrings = <String, String>{
   'Escola de Magia': 'Magijos Mokykla',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamentas, vyšninė ir auksas, su pelėdžiukais ir žvaigždutėmis.',
   'Coelhinha Rebelde': 'Maištinga Kiškytė',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Tamsus režimas: juoda, alyvinė ir balta, su trupučiu rožinės.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Pilkšvai alyvinė, su juodomis ir rožinėmis detalėmis.',
   'Capuzinho Rosa': 'Rožinė Kepuraitė',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Balta ir rožinė, su kiškyte su gobtuvu ir gėlyte.',
+  'Sapinho do Lago': 'Tvenkinio Varliukas',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Varlių žalia, balta ir tvenkinio mėlyna, su rausvaskruosčiu varliuku.',
   'Ver álbum': 'Žiūrėti albumą',
   'Não achei o álbum desta música.': 'Neradau šios dainos albumo.',
 };

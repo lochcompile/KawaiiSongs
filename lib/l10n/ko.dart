@@ -395,9 +395,11 @@ const koStrings = <String, String>{
   'Escola de Magia': '마법 학교',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': '양피지, 와인색, 금색, 꼬마 부엉이와 별.',
   'Coelhinha Rebelde': '반항아 토끼',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': '다크 모드: 검정, 라일락, 하양에 핑크 조금.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': '회색빛 라일락에 검정과 핑크 포인트.',
   'Capuzinho Rosa': '핑크 두건',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': '하양과 핑크, 두건 쓴 토끼와 작은 꽃.',
+  'Sapinho do Lago': '연못 개구리',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': '개구리 초록, 하양, 연못 파랑, 볼이 발그레한 개구리.',
   'Ver álbum': '앨범 보기',
   'Não achei o álbum desta música.': '이 노래의 앨범을 찾지 못했어요.',
 };

@@ -395,9 +395,11 @@ const heStrings = <String, String>{
   'Escola de Magia': 'בית ספר לקסמים',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'קלף, יין וזהב, עם ינשופונים וכוכבונים.',
   'Coelhinha Rebelde': 'ארנבונת מורדת',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'מצב כהה: שחור, לילך ולבן, עם קצת ורוד.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'לילך אפרפר, עם פרטים שחורים וורודים.',
   'Capuzinho Rosa': 'כיפה ורודה',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'לבן וורוד, עם ארנבונת בקפוצ׳ון ופרח קטן.',
+  'Sapinho do Lago': 'צפרדעון הבריכה',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'ירוק צפרדע, לבן וכחול בריכה, עם צפרדעון ורוד לחיים.',
   'Ver álbum': 'לאלבום',
   'Não achei o álbum desta música.': 'לא מצאתי את האלבום של השיר הזה.',
 };

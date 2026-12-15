@@ -395,9 +395,11 @@ const qnaStrings = <String, String>{
   'Escola de Magia': 'Ftxozä Tsahìk',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pepa, tusaw, hu tanhì hì\'i.',
   'Coelhinha Rebelde': 'Skxawng Hì\'i',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Tsrul: layu, ean, ìlva, txampay.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Ean ìlva, layu, txampay.',
   'Capuzinho Rosa': 'Tsko Lanu',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Ìlva, ean, ioang hì\'i, pumtsyo.',
+  'Sapinho do Lago': 'Tsko Payfya',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Ean, ìlva, payfya ean; tsko hì\'i.',
   'Ver álbum': 'Album-it tse\'a',
   'Não achei o álbum desta música.': 'Album-it fìtìrolä ke rìmun.',
 };

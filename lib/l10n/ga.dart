@@ -395,9 +395,11 @@ const gaStrings = <String, String>{
   'Escola de Magia': 'Scoil Draíochta',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pár, fíondearg agus ór, le ulchabháin bheaga agus réaltaí.',
   'Coelhinha Rebelde': 'Coinín Ceannairceach',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Mód dorcha: dubh, liathchorcra agus bán, le beagán bándearg.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Liathchorcra liathghlas, le mionsonraí dubha agus bándearga.',
   'Capuzinho Rosa': 'Cochall Beag Bándearg',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Bán agus bándearg, le coinín faoi chochall agus bláthín.',
+  'Sapinho do Lago': 'Froigín an Locháin',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Glas froige, bán agus gorm locháin, le froigín le leicne bándearga.',
   'Ver álbum': 'Féach ar an albam',
   'Não achei o álbum desta música.': 'Níor aimsigh mé albam an amhráin seo.',
 };

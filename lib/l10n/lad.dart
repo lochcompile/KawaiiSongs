@@ -395,9 +395,11 @@ const ladStrings = <String, String>{
   'Escola de Magia': 'Eskola de Majia',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergamino, vino i oro, kon bukikos i estreyikas.',
   'Coelhinha Rebelde': 'Konejika Rebelde',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Modo eskuro: preto, lila i blanko, kon unos detalyos rozas.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lila grizo, kon detalyos pretos i rozikas.',
   'Capuzinho Rosa': 'Kapuchiko Roza',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Blanko i roza, kon una konejika de kapucho i una floriziko.',
+  'Sapinho do Lago': 'Kurbagika del Lago',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Verde de kurbaga, blanko i azul de lago, kon una kurbagika de karas rozas.',
   'Ver álbum': 'Ver album',
   'Não achei o álbum desta música.': 'No topi el album de esta kantika.',
 };

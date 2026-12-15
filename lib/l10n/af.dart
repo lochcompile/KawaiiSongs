@@ -395,9 +395,11 @@ const afStrings = <String, String>{
   'Escola de Magia': 'Towerskool',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Perkament, wynrooi en goud, met uiltjies en sterretjies.',
   'Coelhinha Rebelde': 'Rebelse Hasie',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Donker modus: swart, lila en wit, met ’n bietjie pienk.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Grysperslila, met swart en pienk detail.',
   'Capuzinho Rosa': 'Pienk Kappie',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Wit en pienk, met ’n hasie met ’n kappie en ’n blommetjie.',
+  'Sapinho do Lago': 'Dampadda',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Paddagroen, wit en dambloue, met ’n paddatjie met pienk wangetjies.',
   'Ver álbum': 'Sien album',
   'Não achei o álbum desta música.': 'Ek kon nie hierdie liedjie se album kry nie.',
 };

@@ -395,9 +395,11 @@ const niuStrings = <String, String>{
   'Escola de Magia': 'Aoga Mana',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pepa motua, kula uaina mo e lanu auro, mo e tau lulu tote mo e tau fetu.',
   'Coelhinha Rebelde': 'Lapiti Tote Fakatikitiki',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Lanu pouli: uli, lanu lilaki mo e lanu tea, mo e lanu pigi tote.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Lanu lilaki efuefu, mo e lanu uli mo e lanu pigi.',
   'Capuzinho Rosa': 'Tapulu Ulu Pigi',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Lanu tea mo e lanu pigi, mo e lapiti tote mo e tapulu ulu mo e fiti tote.',
+  'Sapinho do Lago': 'Lokua Tote he Vai',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Lanu laukou lokua, lanu tea mo e lanu moana vai, mo e lokua tote kula e tau kofuaga.',
   'Ver álbum': 'Kitia e albuma',
   'Não achei o álbum desta música.': 'Nakai moua e au e albuma he lologo nei.',
 };

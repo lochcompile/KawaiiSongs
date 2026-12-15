@@ -395,9 +395,11 @@ const ruStrings = <String, String>{
   'Escola de Magia': 'Школа магии',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Пергамент, бордовый и золото, с совушками и звёздочками.',
   'Coelhinha Rebelde': 'Зайка-бунтарка',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Тёмный режим: чёрный, сиреневый и белый, с капелькой розового.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Серовато-сиреневый, с чёрными и розовыми деталями.',
   'Capuzinho Rosa': 'Розовый капюшончик',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Белый и розовый, с зайкой в капюшоне и цветочком.',
+  'Sapinho do Lago': 'Лягушонок из пруда',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Лягушачий зелёный, белый и цвет пруда, с румяным лягушонком.',
   'Ver álbum': 'Открыть альбом',
   'Não achei o álbum desta música.': 'Не удалось найти альбом этой песни.',
 };

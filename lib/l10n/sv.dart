@@ -395,9 +395,11 @@ const svStrings = <String, String>{
   'Escola de Magia': 'Trollkarlsskola',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'Pergament, vinrött och guld, med små ugglor och stjärnor.',
   'Coelhinha Rebelde': 'Rebellisk kanin',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Mörkt läge: svart, lila och vitt, med några rosa detaljer.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'Gråaktigt lila, med svarta och rosa detaljer.',
   'Capuzinho Rosa': 'Lilla rosa luvan',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'Vitt och rosa, med en kanin i luva och en liten blomma.',
+  'Sapinho do Lago': 'Dammens grodbarn',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Grodgrönt, vitt och dammblått, med en groda med rosa kinder.',
   'Ver álbum': 'Visa album',
   'Não achei o álbum desta música.': 'Jag hittade inte albumet till den här låten.',
 };

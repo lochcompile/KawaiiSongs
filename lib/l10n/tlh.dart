@@ -395,9 +395,11 @@ const tlhStrings = <String, String>{
   'Escola de Magia': 'tlheghmey DuSaQ',
   'Pergaminho, vinho e dourado, com corujinhas e estrelinhas.': 'ghIt, Doq, SuD, Hov mach.',
   'Coelhinha Rebelde': 'chevwI\' mach',
-  'Modo escuro: preto, lilás e branco, com uns detalhes rosa.': 'Hurgh: qIj, wov, chIS; Doq mach.',
+  'Lilás-acinzentado, com detalhes pretos e rosinha.': 'wov Doq, qIj, Doq mach.',
   'Capuzinho Rosa': 'mIv Doq mach',
   'Branco e rosa, com uma coelhinha de capuz e florzinha.': 'chIS, Doq; chevwI\' mach, ghIt mach.',
+  'Sapinho do Lago': 'ngemDaq ghotI\' mach',
+  'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'SuD, chIS, bIQ SuD; ghotI\' mach.',
   'Ver álbum': 'QoQ paq yIlegh',
   'Não achei o álbum desta música.': 'bomvam QoQ paq vItu\'be\'.',
 };
