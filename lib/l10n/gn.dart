@@ -460,4 +460,21 @@ const gnStrings = <String, String>{
       'Hovy ju\'i, morotĩ ha hovy ypa\'ũ, ju\'i tova pytã\'i ndive.',
   'Ver álbum': 'Ehecha álbum',
   'Não achei o álbum desta música.': 'Ndajuhúi ko purahéi álbum.',
+  'Fontes': 'Taiporã',
+  'Toque para ver as fontes': 'Ejopy ehecha hag̃ua taiporãkuéra',
+  '{n} fontes': '{n} taiporã',
+  'Fofinhas': 'Porãite',
+  'Pixeladas': 'Píxel',
+  'Fonte atual': 'Taiporã ko\'ág̃agua',
+  'Tamanho da interface': 'Pantalla tuichakue',
+  'Botões, ícones e letras, tudo junto.':
+      'Votõ, ta\'ãnga\'i ha tai, opavave oñondive.',
+  'Padrão': 'Jepiguáva',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify ohechauka tapia ijehegui marandu. Ehejaséramo KawaiiSongs mba\'e añónte, embogue Spotify marandu pumbyry ñemboheko rupi (purahéi osegíta).',
+  'Esconder a notificação do Spotify': 'Emokañy Spotify marandu',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Ndaikatúi ajepe\'a Spotify ñemboheko.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

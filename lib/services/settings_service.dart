@@ -2,17 +2,49 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
+import '../theme/fonts.dart';
 import '../theme/kawaii_theme.dart';
 
 class SettingsService extends ChangeNotifier {
   SettingsService(this._prefs)
     : _palette = KawaiiThemes.byId(_prefs.getString(_kTheme)),
       _language = AppLanguage.byCode(_prefs.getString(_kLanguage)),
-      _spotifyClientId = _prefs.getString(_kSpotifyId) ?? '';
+      _spotifyClientId = _prefs.getString(_kSpotifyId) ?? '',
+      _font = AppFonts.byId(_prefs.getString(_kFont)),
+      _uiSize = UiSize.byId(_prefs.getString(_kUiSize)) {
+    AppFonts.current = _font;
+  }
 
   static const _kTheme = 'settings.theme';
   static const _kLanguage = 'settings.language';
   static const _kSpotifyId = 'settings.spotifyClientId';
+  static const _kFont = 'settings.font';
+  static const _kUiSize = 'settings.uiSize';
+
+  AppFont _font;
+  UiSize _uiSize;
+
+  /// A fonte do app.
+  AppFont get font => _font;
+
+  /// O tamanho da interface.
+  UiSize get uiSize => _uiSize;
+
+  void setFont(AppFont f) {
+    if (f.id == _font.id) return;
+    _font = f;
+    AppFonts.current = f;
+    _prefs.setString(_kFont, f.id);
+    notifyListeners();
+  }
+
+  void setUiSize(UiSize s) {
+    if (s == _uiSize) return;
+    _uiSize = s;
+    _prefs.setString(_kUiSize, s.id);
+    notifyListeners();
+  }
+
   String _spotifyClientId;
 
   /// O Client ID guardado (para quem não tem o SettingsService por perto).

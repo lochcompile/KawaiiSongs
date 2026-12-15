@@ -45,6 +45,8 @@ com músicas do Spotify e das suas pastas.**
 - **Busca** na sua biblioteca e no Spotify ao mesmo tempo, com as buscas recentes à mão
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
 - **23 temas fofos** (à mostra em Ajustes) com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
+- **15 fontes** numa pastinha em Ajustes: 9 fofinhas (Fredoka, Baloo, Comfortaa, Quicksand, Mali, Sniglet, Grandstander, Patrick Hand, Chewy) e 6 pixeladas (Pixelify Sans, Press Start 2P, VT323, Silkscreen, Jersey 10, DotGothic16). Cada uma aparece escrita nela mesma
+- **Tamanho da interface**: Smol, Padrão, Comfy ou Big. Botões, ícones e letras mudam juntos
 - **Visual kawaii com traço (*lineart*)**: caixas contornadas com sombra carimbada, fundo de bolinhas que desliza, rabisquinhos flutuando, polaroides com fita adesiva e janelinhas com barra de título; no player, o fundo puxa para a cor da capinha
 - **Capinhas**: a do Spotify quando a música é online; nas locais, uma cor pastel e um desenho (coração, estrela, nuvem, lua ou cereja)
 - **Bichinhos em traço** (coelhinha, gatinho, ursinho, pandinha e pintinho, desenhos originais) que piscam, mexem as orelhas e pulam enquanto a música toca; cada música ganha o seu, e o botão de tocar tem orelhinhas de coelho
@@ -83,6 +85,14 @@ Windows o KawaiiSongs toca as músicas do computador.
 
 O app do Spotify só conta a posição da música quando algo muda (pausa, pulo); entre uma notícia e
 outra o KawaiiSongs conta o tempo sozinho, para a letra andar junto.
+
+Para a música começar mais rápido, o KawaiiSongs já conversa com o Spotify assim que abre (e quando
+volta para a frente), desde que a conta esteja conectada.
+
+**A notificação do Spotify.** Enquanto toca, o Spotify sempre mostra a notificação dele, e nenhum outro
+app consegue esconder. Para ficar só a do KawaiiSongs, toque em **Ajustes › Esconder a notificação do
+Spotify**: abre a tela do Android onde dá para desligar as notificações do Spotify. A música continua
+tocando normalmente.
 
 ## Os 23 temas
 
@@ -177,7 +187,8 @@ são **copiadas** para a pasta do app. No Windows elas são tocadas de onde est�
 ```
 lib/
   main.dart                    # liga tudo (Provider)
-  theme/kawaii_theme.dart      # os 23 temas e as fontes
+  theme/kawaii_theme.dart      # os 23 temas
+  theme/fonts.dart             # as 15 fontes e os tamanhos da interface
   models/song.dart             # música, leitura do nome do arquivo, capinha
   models/music.dart            # álbum, artista, playlist e busca do catálogo
   services/
@@ -194,7 +205,7 @@ lib/
     history_service.dart       # o que foi ouvido, pulado e pesquisado (no aparelho)
     discover_service.dart      # o algoritmo do Descobrir
     lyrics_search.dart         # "Aparece na letra"
-    settings_service.dart      # tema, idioma e Client ID do Spotify
+    settings_service.dart      # tema, fonte, tamanho, idioma e Client ID do Spotify
   l10n/                        # traduções: o texto em português é a chave (en.dart, ja.dart, ko.dart…)
   screens/                     # início, descobrir, buscar, biblioteca, ajustes, playlist, player,
                                # registro, álbum do Spotify (music_page.dart),
@@ -220,4 +231,5 @@ Ideias para as próximas versões:
 
 ## Licença
 
-[MIT](LICENSE). As fontes Fredoka e Nunito usam a SIL Open Font License.
+[MIT](LICENSE). As fontes ficam em [`assets/fonts`](assets/fonts), cada uma com a sua licença ao
+lado: quase todas usam a SIL Open Font License; a Chewy usa a Apache License 2.0.

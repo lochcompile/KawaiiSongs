@@ -459,4 +459,21 @@ const plStrings = <String, String>{
       'Żabia zieleń, biel i błękit stawu, z żabką o różowych policzkach.',
   'Ver álbum': 'Zobacz album',
   'Não achei o álbum desta música.': 'Nie znalazłam albumu tego utworu.',
+  'Fontes': 'Czcionki',
+  'Toque para ver as fontes': 'Dotknij, aby zobaczyć czcionki',
+  '{n} fontes': 'Czcionki: {n}',
+  'Fofinhas': 'Słodkie',
+  'Pixeladas': 'Pikselowe',
+  'Fonte atual': 'Obecna czcionka',
+  'Tamanho da interface': 'Rozmiar interfejsu',
+  'Botões, ícones e letras, tudo junto.':
+      'Przyciski, ikony i litery, wszystko razem.',
+  'Padrão': 'Domyślny',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify zawsze pokazuje własne powiadomienie. Aby zostało tylko powiadomienie KawaiiSongs, wyłącz powiadomienia Spotify w ustawieniach telefonu (muzyka gra dalej).',
+  'Esconder a notificação do Spotify': 'Ukryj powiadomienie Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Nie udało się otworzyć ustawień Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

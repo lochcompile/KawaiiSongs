@@ -460,4 +460,21 @@ const ladStrings = <String, String>{
   'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Verde de kurbaga, blanko i azul de lago, kon una kurbagika de karas rozas.',
   'Ver álbum': 'Ver album',
   'Não achei o álbum desta música.': 'No topi el album de esta kantika.',
+  'Fontes': 'Letras',
+  'Toque para ver as fontes': 'Toka para ver las letras',
+  '{n} fontes': '{n} letras',
+  'Fofinhas': 'Dulses',
+  'Pixeladas': 'Pikseladas',
+  'Fonte atual': 'Letra de agora',
+  'Tamanho da interface': 'Grandor de la interfas',
+  'Botões, ícones e letras, tudo junto.':
+      'Botones, ikones i letras, todo endjuntos.',
+  'Padrão': 'Normal',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify syempre amostra su propia notifikasion. Para ke kede solo la de KawaiiSongs, amata las notifikasiones de Spotify en los adjustamientos del telefon (la muzika sige).',
+  'Esconder a notificação do Spotify': 'Eskonder la notifikasion de Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'No pude avrir los adjustamientos de Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

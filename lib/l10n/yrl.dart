@@ -458,4 +458,21 @@ const yrlStrings = <String, String>{
   'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Iakira kururu, tinga asui sũiwa ipawa, kururu mirĩ sitiwa piranga irumu.',
   'Ver álbum': 'Umã álbum',
   'Não achei o álbum desta música.': 'Ti arikuntai kuá purasei álbum.',
+  'Fontes': 'Kuatiasawa',
+  'Toque para ver as fontes': 'Repuka remaã arama kuatiasawa itá',
+  '{n} fontes': '{n} kuatiasawa',
+  'Fofinhas': 'Puranga',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Kuatiasawa kuiriwara',
+  'Tamanho da interface': 'Tela turususawa',
+  'Botões, ícones e letras, tudo junto.':
+      'Butãu, sangawa asui letra, panhe yepewé.',
+  'Padrão': 'Yepiwara',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify ahiramé umukameẽ i nheengarisawa. Remaã arama KawaiiSongs nhuntu, remupiwasu Spotify nheengarisawa ne telefoni upé (muraki usegi).',
+  'Esconder a notificação do Spotify': 'Rumime Spotify nheengarisawa',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Ti asuaxara amupiri Spotify ajustu itá.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

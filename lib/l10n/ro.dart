@@ -456,4 +456,21 @@ const roStrings = <String, String>{
       'Verde de broscuță, alb și albastru de iaz, cu o broscuță cu obraji roz.',
   'Ver álbum': 'Vezi albumul',
   'Não achei o álbum desta música.': 'Nu am găsit albumul acestei melodii.',
+  'Fontes': 'Fonturi',
+  'Toque para ver as fontes': 'Atinge ca să vezi fonturile',
+  '{n} fontes': '{n} fonturi',
+  'Fofinhas': 'Drăguțe',
+  'Pixeladas': 'Pixelate',
+  'Fonte atual': 'Fontul actual',
+  'Tamanho da interface': 'Mărimea interfeței',
+  'Botões, ícones e letras, tudo junto.':
+      'Butoane, pictograme și litere, toate împreună.',
+  'Padrão': 'Implicit',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify arată mereu propria notificare. Ca să rămână doar cea de la KawaiiSongs, dezactivează notificările Spotify din setările telefonului (muzica merge mai departe).',
+  'Esconder a notificação do Spotify': 'Ascunde notificarea Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Nu am putut deschide setările Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

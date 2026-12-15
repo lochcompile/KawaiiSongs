@@ -459,4 +459,21 @@ const isStrings = <String, String>{
       'Froskagrænt, hvítt og tjarnarblátt, með rjóðum froski.',
   'Ver álbum': 'Sjá plötu',
   'Não achei o álbum desta música.': 'Ég fann ekki plötuna með þessu lagi.',
+  'Fontes': 'Letur',
+  'Toque para ver as fontes': 'Ýttu til að sjá letrin',
+  '{n} fontes': '{n} letur',
+  'Fofinhas': 'Krúttleg',
+  'Pixeladas': 'Pixla',
+  'Fonte atual': 'Núverandi letur',
+  'Tamanho da interface': 'Stærð viðmóts',
+  'Botões, ícones e letras, tudo junto.':
+      'Hnappar, tákn og stafir, allt saman.',
+  'Padrão': 'Sjálfgefið',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify sýnir alltaf sína eigin tilkynningu. Til að hafa bara tilkynningu KawaiiSongs skaltu slökkva á tilkynningum Spotify í stillingum símans (tónlistin heldur áfram).',
+  'Esconder a notificação do Spotify': 'Fela tilkynningu Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Gat ekki opnað stillingar Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

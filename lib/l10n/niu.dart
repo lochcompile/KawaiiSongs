@@ -462,4 +462,21 @@ const niuStrings = <String, String>{
   'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Lanu laukou lokua, lanu tea mo e lanu moana vai, mo e lokua tote kula e tau kofuaga.',
   'Ver álbum': 'Kitia e albuma',
   'Não achei o álbum desta música.': 'Nakai moua e au e albuma he lologo nei.',
+  'Fontes': 'Tau mataitohi',
+  'Toque para ver as fontes': 'Pa ke kitia e tau mataitohi',
+  '{n} fontes': '{n} e mataitohi',
+  'Fofinhas': 'Fulufuluola',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Mataitohi he magaaho nei',
+  'Tamanho da interface': 'Lahi he kupega',
+  'Botões, ícones e letras, tudo junto.':
+      'Tau patene, tau fakatino mo e tau mataitohi, oti fakalataha.',
+  'Padrão': 'Fakamaama',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Fakakite tumau e Spotify hana fakailoaaga. Ke toe ni e fakailoaaga he KawaiiSongs, tapuni e tau fakailoaaga he Spotify he tau fakatokaaga he telefoni (tumau e leo fakatagi).',
+  'Esconder a notificação do Spotify': 'Fakagalo e fakailoaaga he Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Nakai maeke ke fakaave e tau fakatokaaga he Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

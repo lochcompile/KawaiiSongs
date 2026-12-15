@@ -459,4 +459,21 @@ const ltStrings = <String, String>{
       'Varlių žalia, balta ir tvenkinio mėlyna, su rausvaskruosčiu varliuku.',
   'Ver álbum': 'Žiūrėti albumą',
   'Não achei o álbum desta música.': 'Neradau šios dainos albumo.',
+  'Fontes': 'Šriftai',
+  'Toque para ver as fontes': 'Paliesk, kad pamatytum šriftus',
+  '{n} fontes': 'Šriftų: {n}',
+  'Fofinhas': 'Mieli',
+  'Pixeladas': 'Pikseliniai',
+  'Fonte atual': 'Dabartinis šriftas',
+  'Tamanho da interface': 'Sąsajos dydis',
+  'Botões, ícones e letras, tudo junto.':
+      'Mygtukai, piktogramos ir raidės – viskas kartu.',
+  'Padrão': 'Numatytasis',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify visada rodo savo pranešimą. Kad liktų tik KawaiiSongs pranešimas, išjunk Spotify pranešimus telefono nustatymuose (muzika gros toliau).',
+  'Esconder a notificação do Spotify': 'Slėpti Spotify pranešimą',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Nepavyko atidaryti Spotify nustatymų.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

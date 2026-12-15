@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
 import '../services/settings_service.dart';
+import '../theme/fonts.dart';
 import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
@@ -35,6 +36,14 @@ class ThemesPage extends StatelessWidget {
         SectionTitle(context.tr('Equalizador')),
         const SizedBox(height: 8),
         const EqualizerPanel(),
+        const SizedBox(height: 22),
+        SectionTitle(context.tr('Fontes')),
+        const SizedBox(height: 8),
+        const FontFolder(),
+        const SizedBox(height: 22),
+        SectionTitle(context.tr('Tamanho da interface')),
+        const SizedBox(height: 8),
+        const UiSizePicker(),
         const SizedBox(height: 22),
         SectionTitle(context.tr('Temas')),
         const SizedBox(height: 14),
@@ -401,6 +410,155 @@ class LanguageFolder extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// As fontes, guardadinhas numa pastinha: as fofinhas e as pixeladas.
+class FontFolder extends StatelessWidget {
+  const FontFolder({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsService>();
+    final p = context.kp;
+    final current = settings.font;
+    Widget group(String title, bool pixel, VoidCallback close) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
+          child: Text(title, style: kStyle(13, weight: 800, color: p.muted)),
+        ),
+        for (final f in AppFonts.all.where((f) => f.pixel == pixel))
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: _FontTile(
+              font: f,
+              selected: f.id == current.id,
+              onTap: () {
+                settings.setFont(f);
+                close();
+              },
+            ),
+          ),
+      ],
+    );
+    return KawaiiFolder(
+      title: current.name,
+      closedHint: context.tr('Toque para ver as fontes'),
+      openHint: context.tr('{n} fontes', {'n': AppFonts.all.length}),
+      builder: (context, close) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          group(context.tr('Fofinhas'), false, close),
+          group(context.tr('Pixeladas'), true, close),
+        ],
+      ),
+    );
+  }
+}
+
+/// Uma fonte da lista, escrita nela mesma.
+class _FontTile extends StatelessWidget {
+  const _FontTile({
+    required this.font,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final AppFont font;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.kp;
+    return Material(
+      color: selected ? p.soft : p.paper,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: p.ink, width: selected ? 2.5 : 1.5),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'KawaiiSongs ♡',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: font.display,
+                        fontSize: 20 * font.displayScale,
+                        fontWeight: FontWeight.w700,
+                        fontVariations: const [FontVariation('wght', 700)],
+                        color: p.text,
+                      ),
+                    ),
+                    Text(
+                      '${font.name} · Aa Bb 123',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: font.body,
+                        fontSize: 13.5 * font.bodyScale,
+                        color: p.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (selected)
+                Icon(
+                  Icons.check_circle_rounded,
+                  color: p.ink,
+                  semanticLabel: context.tr('Fonte atual'),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// O tamanho da interface: smol, padrão, comfy ou big.
+class UiSizePicker extends StatelessWidget {
+  const UiSizePicker({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsService>();
+    final p = context.kp;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final s in UiSize.values)
+              KawaiiChip(
+                label: context.tr(s.ptName),
+                selected: settings.uiSize == s,
+                onTap: () => settings.setUiSize(s),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(
+          context.tr('Botões, ícones e letras, tudo junto.'),
+          style: kStyle(12.5, weight: 700, color: p.muted),
+        ),
+      ],
     );
   }
 }

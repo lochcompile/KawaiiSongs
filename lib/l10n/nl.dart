@@ -462,4 +462,21 @@ const nlStrings = <String, String>{
   'Ver álbum': 'Album bekijken',
   'Não achei o álbum desta música.':
       'Ik kon het album van dit nummer niet vinden.',
+  'Fontes': 'Lettertypes',
+  'Toque para ver as fontes': 'Tik om de lettertypes te zien',
+  '{n} fontes': '{n} lettertypes',
+  'Fofinhas': 'Schattig',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Huidig lettertype',
+  'Tamanho da interface': 'Grootte van de interface',
+  'Botões, ícones e letras, tudo junto.':
+      'Knoppen, pictogrammen en letters, allemaal samen.',
+  'Padrão': 'Standaard',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify toont altijd een eigen melding. Wil je alleen die van KawaiiSongs, zet dan de meldingen van Spotify uit in de instellingen van je telefoon (de muziek blijft spelen).',
+  'Esconder a notificação do Spotify': 'Melding van Spotify verbergen',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Kon de instellingen van Spotify niet openen.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

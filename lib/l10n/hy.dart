@@ -455,4 +455,21 @@ const hyStrings = <String, String>{
       'Գորտի կանաչ, սպիտակ և լճակի կապույտ, վարդագույն այտերով գորտիկով։',
   'Ver álbum': 'Տեսնել ալբոմը',
   'Não achei o álbum desta música.': 'Այս երգի ալբոմը չգտա։',
+  'Fontes': 'Տառատեսակներ',
+  'Toque para ver as fontes': 'Սեղմեք՝ տառատեսակները տեսնելու համար',
+  '{n} fontes': '{n} տառատեսակ',
+  'Fofinhas': 'Սիրունիկ',
+  'Pixeladas': 'Պիքսելային',
+  'Fonte atual': 'Ընթացիկ տառատեսակ',
+  'Tamanho da interface': 'Միջերեսի չափը',
+  'Botões, ícones e letras, tudo junto.':
+      'Կոճակներ, պատկերակներ և տառեր, բոլորը միասին։',
+  'Padrão': 'Սովորական',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify-ը միշտ ցույց է տալիս իր ծանուցումը։ Որպեսզի մնա միայն KawaiiSongs-ինը, անջատեք Spotify-ի ծանուցումները հեռախոսի կարգավորումներում (երաժշտությունը շարունակում է հնչել)։',
+  'Esconder a notificação do Spotify': 'Թաքցնել Spotify-ի ծանուցումը',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Չհաջողվեց բացել Spotify-ի կարգավորումները։',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

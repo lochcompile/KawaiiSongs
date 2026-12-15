@@ -17,6 +17,7 @@ import 'package:kawaii_songs/services/remote_player.dart';
 import 'package:kawaii_songs/services/settings_service.dart';
 import 'package:kawaii_songs/models/song.dart';
 import 'package:kawaii_songs/theme/kawaii_theme.dart';
+import 'package:kawaii_songs/theme/fonts.dart';
 import 'package:kawaii_songs/widgets/common.dart';
 import 'package:kawaii_songs/widgets/doodle.dart';
 import 'package:material_ui/material_ui.dart';
@@ -61,6 +62,21 @@ Future<void> pumpApp(
 }
 
 const phone = Size(400, 860);
+
+/// Rola os Ajustes do topo até achar [f].
+Future<void> scrollSettingsTo(WidgetTester tester, Finder f) async {
+  final list = find
+      .descendant(
+        of: find.byType(ThemesPage),
+        matching: find.byType(Scrollable),
+      )
+      .first;
+  await tester.fling(list, const Offset(0, 30000), 4000);
+  await tester.pumpAndSettle();
+  await tester.scrollUntilVisible(f, 250, scrollable: list);
+  await tester.pumpAndSettle();
+}
+
 const desktop = Size(1366, 860);
 
 void main() {
@@ -172,7 +188,7 @@ void main() {
     await tester.pumpAndSettle();
     // Os temas ficam à mostra, sem pastinha.
     expect(find.text('Toque para ver os temas'), findsNothing);
-    expect(find.text('Marshmallow de Unicórnio'), findsOneWidget);
+    await scrollSettingsTo(tester, find.text('Marshmallow de Unicórnio'));
     // Rolando até o fim, o último tema fica acima do menu de baixo (dá para
     // tocar nele).
     await tester.fling(
@@ -224,6 +240,48 @@ void main() {
         expect(tester.takeException(), isNull);
       }
     }
+  });
+
+  testWidgets('todas as fontes e tamanhos desenham sem erro', (tester) async {
+    for (final f in AppFonts.all) {
+      await pumpApp(tester, phone, prefs: {'settings.font': f.id});
+      expect(tester.takeException(), isNull, reason: f.id);
+    }
+    for (final s in UiSize.values) {
+      for (final size in [phone, desktop]) {
+        await pumpApp(tester, size, prefs: {'settings.uiSize': s.id});
+        expect(tester.takeException(), isNull, reason: s.id);
+      }
+    }
+    AppFonts.current = AppFonts.all.first;
+  });
+
+  testWidgets('a pastinha de fontes e o tamanho da interface ficam salvos', (
+    tester,
+  ) async {
+    await pumpApp(tester, phone);
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    await scrollSettingsTo(tester, find.text('Toque para ver as fontes'));
+    await tester.tap(find.text('Toque para ver as fontes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pixeladas'), findsOneWidget);
+    final pixel = find.text('VT323 · Aa Bb 123');
+    await scrollSettingsTo(tester, pixel);
+    await tester.tap(pixel);
+    await tester.pumpAndSettle();
+    final ctx = tester.element(find.byType(KawaiiNavBar));
+    expect(ctx.read<SettingsService>().font.id, 'vt323');
+    expect(AppFonts.current.id, 'vt323');
+    await scrollSettingsTo(tester, find.text('Big'));
+    await tester.tap(find.text('Big'));
+    await tester.pumpAndSettle();
+    expect(ctx.read<SettingsService>().uiSize, UiSize.big);
+    expect(tester.takeException(), isNull);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('settings.font'), 'vt323');
+    expect(prefs.getString('settings.uiSize'), 'big');
+    AppFonts.current = AppFonts.all.first;
   });
 
   testWidgets('o botão de tema troca para o próximo tema', (tester) async {
@@ -531,8 +589,8 @@ void main() {
     expect(find.text('English · inglês'), findsNothing);
     expect(
       find.byIcon(Icons.folder_rounded),
-      findsOneWidget,
-    ); // idiomas e temas
+      findsNWidgets(2),
+    ); // idiomas e fontes
 
     await tester.tap(find.text('Toque para ver os idiomas'));
     await tester.pumpAndSettle();
@@ -718,7 +776,7 @@ void main() {
     await pumpApp(tester, phone, spotify: FakeRemote());
     await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Ver registro (log)'));
+    await scrollSettingsTo(tester, find.text('Ver registro (log)'));
     await tester.tap(find.text('Ver registro (log)'));
     await tester.pumpAndSettle();
     expect(

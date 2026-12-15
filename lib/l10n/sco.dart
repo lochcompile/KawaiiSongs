@@ -460,4 +460,21 @@ const scoStrings = <String, String>{
       'Puddock green, white an pond blue, wi a rosy-cheekit puddock.',
   'Ver álbum': 'See album',
   'Não achei o álbum desta música.': 'A couldnae find this sang\'s album.',
+  'Fontes': 'Fonts',
+  'Toque para ver as fontes': 'Tap tae see the fonts',
+  '{n} fontes': '{n} fonts',
+  'Fofinhas': 'Couthie',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Current font',
+  'Tamanho da interface': 'Interface size',
+  'Botões, ícones e letras, tudo junto.':
+      'Buttons, icons an letters, aw thegither.',
+  'Padrão': 'Staunart',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify aye shows its ain notification. Tae keep jist the KawaiiSongs ane, turn aff Spotify’s notifications in yer phone settins (the music keeps playin).',
+  'Esconder a notificação do Spotify': 'Hide Spotify’s notification',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Couldna open Spotify’s settins.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

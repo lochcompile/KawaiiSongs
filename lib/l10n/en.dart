@@ -461,4 +461,21 @@ const enStrings = <String, String>{
       'Froggy green, white and pond blue, with a rosy-cheeked frog.',
   'Ver álbum': 'See album',
   'Não achei o álbum desta música.': 'I couldn\'t find this song\'s album.',
+  'Fontes': 'Fonts',
+  'Toque para ver as fontes': 'Tap to see the fonts',
+  '{n} fontes': '{n} fonts',
+  'Fofinhas': 'Cute',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Current font',
+  'Tamanho da interface': 'Interface size',
+  'Botões, ícones e letras, tudo junto.':
+      'Buttons, icons and letters, all together.',
+  'Padrão': 'Default',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify always shows its own notification. To keep only KawaiiSongs’ one, turn off Spotify’s notifications in your phone settings (the music keeps playing).',
+  'Esconder a notificação do Spotify': 'Hide Spotify’s notification',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Couldn’t open Spotify’s settings.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

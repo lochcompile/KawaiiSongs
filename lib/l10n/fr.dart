@@ -460,4 +460,21 @@ const frStrings = <String, String>{
   'Ver álbum': 'Voir l\'album',
   'Não achei o álbum desta música.':
       'Je n\'ai pas trouvé l\'album de cette chanson.',
+  'Fontes': 'Polices',
+  'Toque para ver as fontes': 'Touche pour voir les polices',
+  '{n} fontes': '{n} polices',
+  'Fofinhas': 'Mignonnes',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Police actuelle',
+  'Tamanho da interface': 'Taille de l’interface',
+  'Botões, ícones e letras, tudo junto.':
+      'Boutons, icônes et lettres, tout ensemble.',
+  'Padrão': 'Normal',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify affiche toujours sa propre notification. Pour ne garder que celle de KawaiiSongs, désactive les notifications de Spotify dans les réglages du téléphone (la musique continue).',
+  'Esconder a notificação do Spotify': 'Masquer la notification de Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Impossible d’ouvrir les réglages de Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

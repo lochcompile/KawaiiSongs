@@ -459,4 +459,21 @@ const gaStrings = <String, String>{
       'Glas froige, bán agus gorm locháin, le froigín le leicne bándearga.',
   'Ver álbum': 'Féach ar an albam',
   'Não achei o álbum desta música.': 'Níor aimsigh mé albam an amhráin seo.',
+  'Fontes': 'Clónna',
+  'Toque para ver as fontes': 'Tapáil chun na clónna a fheiceáil',
+  '{n} fontes': '{n} cló',
+  'Fofinhas': 'Gleoite',
+  'Pixeladas': 'Picteilín',
+  'Fonte atual': 'An cló reatha',
+  'Tamanho da interface': 'Méid an chomhéadain',
+  'Botões, ícones e letras, tudo junto.':
+      'Cnaipí, deilbhíní agus litreacha, le chéile.',
+  'Padrão': 'Réamhshocrú',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Taispeánann Spotify a fhógra féin i gcónaí. Chun fógra KawaiiSongs amháin a choinneáil, múch fógraí Spotify i socruithe an fhóin (leanann an ceol ar aghaidh).',
+  'Esconder a notificação do Spotify': 'Folaigh fógra Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Níorbh fhéidir socruithe Spotify a oscailt.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

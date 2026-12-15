@@ -460,4 +460,21 @@ const yiStrings = <String, String>{
   'Ver álbum': 'זען דעם אַלבאָם',
   'Não achei o álbum desta música.':
       'כ׳האָב נישט געפֿונען דעם אַלבאָם פֿון דעם ליד.',
+  'Fontes': 'שריפֿטן',
+  'Toque para ver as fontes': 'דריק צו זען די שריפֿטן',
+  '{n} fontes': '{n} שריפֿטן',
+  'Fofinhas': 'זיסע',
+  'Pixeladas': 'פּיקסל',
+  'Fonte atual': 'די איצטיקע שריפֿט',
+  'Tamanho da interface': 'גרייס פֿון דעם אינטערפֿייס',
+  'Botões, ícones e letras, tudo junto.':
+      'קנעפּלעך, בילדלעך און אותיות, אַלץ צוזאַמען.',
+  'Padrão': 'געוויינטלעך',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify ווײַזט שטענדיק זײַן אייגענע מעלדונג. כּדי עס זאָל בלײַבן נאָר די פֿון KawaiiSongs, לעש אויס די מעלדונגען פֿון Spotify אין די טעלעפֿאָן־באַשטימונגען (די מוזיק שפּילט ווײַטער).',
+  'Esconder a notificação do Spotify': 'באַהאַלטן די מעלדונג פֿון Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'האָב נישט געקענט עפֿענען די Spotify־באַשטימונגען.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

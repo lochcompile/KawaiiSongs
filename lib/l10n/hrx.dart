@@ -458,4 +458,22 @@ const hrxStrings = <String, String>{
   'Ver álbum': 'Album siehn',
   'Não achei o álbum desta música.':
       'Ich hon tes Album vun tem Liid net kefun.',
+  'Fontes': 'Schrifte',
+  'Toque para ver as fontes': 'Trick for tie Schrifte zu siehn',
+  '{n} fontes': '{n} Schrifte',
+  'Fofinhas': 'Siess',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Tie Schrift yetz',
+  'Tamanho da interface': 'Kreess vum Bildschirm',
+  'Botões, ícones e letras, tudo junto.':
+      'Knepp, Bildcher un Buchstawe, alles zusamme.',
+  'Padrão': 'Normal',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify zeigt immer sei eeche Benachrichtichung. For nur tie vum KawaiiSongs zu hon, mach tie Benachrichtichunge vum Spotify in tie Instellunge vum Handy aus (tie Musik speelt weiter).',
+  'Esconder a notificação do Spotify':
+      'Benachrichtichung vum Spotify verstecke',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Ich hon tie Instellunge vum Spotify net uffmache kenne.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

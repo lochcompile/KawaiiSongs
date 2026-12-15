@@ -460,4 +460,21 @@ const qmdStrings = <String, String>{
   'Ver álbum': 'Haa\'taylir laar\'aliit',
   'Não achei o álbum desta música.':
       'Ni nu mar\'eyi haar laar\'aliit be ibic laar.',
+  'Fontes': 'Miitil',
+  'Toque para ver as fontes': 'Gaanader par haa\'taylir miitil',
+  '{n} fontes': '{n} miitil',
+  'Fofinhas': 'Copikla',
+  'Pixeladas': 'Kih gaid',
+  'Fonte atual': 'Miitil be jii',
+  'Tamanho da interface': 'Ori\'shya ra kih\'shya',
+  'Botões, ícones e letras, tudo junto.':
+      'Ke\'gyce, kih sal bal miitil, an tome.',
+  'Padrão': 'Hayc',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify ratiin tengaan bic. Par KawaiiSongs shi, kyrdir Spotify tengaanar o\'r ame be haar gota (bes\'laar su laarar).',
+  'Esconder a notificação do Spotify': 'Haaranovor tengaanar be Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Ni nu liser tenn ame be Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

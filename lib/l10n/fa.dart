@@ -461,4 +461,21 @@ const faStrings = <String, String>{
       'سبز قورباغه‌ای، سفید و آبی برکه، با قورباغه‌ای با لپ‌های صورتی.',
   'Ver álbum': 'دیدن آلبوم',
   'Não achei o álbum desta música.': 'آلبوم این آهنگ را پیدا نکردم.',
+  'Fontes': 'فونت‌ها',
+  'Toque para ver as fontes': 'برای دیدن فونت‌ها بزنید',
+  '{n} fontes': '{n} فونت',
+  'Fofinhas': 'بامزه',
+  'Pixeladas': 'پیکسلی',
+  'Fonte atual': 'فونت فعلی',
+  'Tamanho da interface': 'اندازهٔ رابط',
+  'Botões, ícones e letras, tudo junto.':
+      'دکمه‌ها، آیکون‌ها و حروف، همه با هم.',
+  'Padrão': 'پیش‌فرض',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'اسپاتیفای همیشه اعلان خودش را نشان می‌دهد. برای اینکه فقط اعلان KawaiiSongs بماند، اعلان‌های اسپاتیفای را در تنظیمات گوشی خاموش کنید (موسیقی پخش می‌شود).',
+  'Esconder a notificação do Spotify': 'پنهان کردن اعلان اسپاتیفای',
+  'Não deu para abrir os ajustes do Spotify.':
+      'نتوانستم تنظیمات اسپاتیفای را باز کنم.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

@@ -460,4 +460,21 @@ const esStrings = <String, String>{
       'Verde ranita, blanco y azul laguna, con una ranita de mejillas rosadas.',
   'Ver álbum': 'Ver álbum',
   'Não achei o álbum desta música.': 'No encontré el álbum de esta canción.',
+  'Fontes': 'Fuentes',
+  'Toque para ver as fontes': 'Toca para ver las fuentes',
+  '{n} fontes': '{n} fuentes',
+  'Fofinhas': 'Tiernas',
+  'Pixeladas': 'Pixeladas',
+  'Fonte atual': 'Fuente actual',
+  'Tamanho da interface': 'Tamaño de la interfaz',
+  'Botões, ícones e letras, tudo junto.':
+      'Botones, íconos y letras, todo junto.',
+  'Padrão': 'Normal',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify siempre muestra su propia notificación. Para que quede solo la de KawaiiSongs, apaga las notificaciones de Spotify en los ajustes del móvil (la música sigue sonando).',
+  'Esconder a notificação do Spotify': 'Ocultar la notificación de Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'No se pudieron abrir los ajustes de Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

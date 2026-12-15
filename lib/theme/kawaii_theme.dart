@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'fonts.dart';
+
 /// Um tema fofo do KawaiiSongs, no estilo "traço" (lineart): papel claro,
 /// contorno colorido, fundo de bolinhas e bichinhos. As cores são as mesmas
 /// do protótipo.
@@ -680,9 +682,10 @@ TextStyle kStyle(
   double? height,
   double? letterSpacing,
 }) {
+  final font = AppFonts.current;
   return TextStyle(
-    fontFamily: display ? 'Fredoka' : 'Nunito',
-    fontSize: size,
+    fontFamily: display ? font.display : font.body,
+    fontSize: size * (display ? font.displayScale : font.bodyScale),
     fontWeight: FontWeight.lerp(
       FontWeight.w100,
       FontWeight.w900,
@@ -715,7 +718,7 @@ ThemeData buildKawaiiTheme(KawaiiPalette p) {
     colorScheme: scheme,
     scaffoldBackgroundColor: Colors.transparent,
     canvasColor: p.surface,
-    fontFamily: 'Nunito',
+    fontFamily: AppFonts.current.body,
     extensions: [p],
   );
   return base.copyWith(

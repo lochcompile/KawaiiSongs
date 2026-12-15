@@ -461,4 +461,21 @@ const deStrings = <String, String>{
   'Ver álbum': 'Album ansehen',
   'Não achei o álbum desta música.':
       'Ich habe das Album zu diesem Song nicht gefunden.',
+  'Fontes': 'Schriften',
+  'Toque para ver as fontes': 'Tippen, um die Schriften zu sehen',
+  '{n} fontes': '{n} Schriften',
+  'Fofinhas': 'Süß',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Aktuelle Schrift',
+  'Tamanho da interface': 'Größe der Oberfläche',
+  'Botões, ícones e letras, tudo junto.':
+      'Knöpfe, Symbole und Buchstaben, alles zusammen.',
+  'Padrão': 'Standard',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify zeigt immer seine eigene Benachrichtigung. Damit nur die von KawaiiSongs bleibt, schalte die Benachrichtigungen von Spotify in den Handy-Einstellungen aus (die Musik läuft weiter).',
+  'Esconder a notificação do Spotify': 'Spotify-Benachrichtigung ausblenden',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Die Spotify-Einstellungen ließen sich nicht öffnen.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

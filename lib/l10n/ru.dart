@@ -460,4 +460,21 @@ const ruStrings = <String, String>{
       'Лягушачий зелёный, белый и цвет пруда, с румяным лягушонком.',
   'Ver álbum': 'Открыть альбом',
   'Não achei o álbum desta música.': 'Не удалось найти альбом этой песни.',
+  'Fontes': 'Шрифты',
+  'Toque para ver as fontes': 'Нажмите, чтобы увидеть шрифты',
+  '{n} fontes': 'Шрифтов: {n}',
+  'Fofinhas': 'Милые',
+  'Pixeladas': 'Пиксельные',
+  'Fonte atual': 'Текущий шрифт',
+  'Tamanho da interface': 'Размер интерфейса',
+  'Botões, ícones e letras, tudo junto.':
+      'Кнопки, значки и буквы — всё вместе.',
+  'Padrão': 'Обычный',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify всегда показывает своё уведомление. Чтобы осталось только уведомление KawaiiSongs, отключите уведомления Spotify в настройках телефона (музыка продолжит играть).',
+  'Esconder a notificação do Spotify': 'Скрыть уведомление Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Не удалось открыть настройки Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

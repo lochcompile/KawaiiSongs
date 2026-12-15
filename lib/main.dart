@@ -18,6 +18,7 @@ import 'services/library_service.dart';
 import 'services/lyrics_service.dart';
 import 'services/media_handler.dart';
 import 'services/session_keeper.dart';
+import 'widgets/ui_scale.dart';
 import 'services/online_music.dart';
 import 'services/player_service.dart';
 import 'services/remote_player.dart';
@@ -84,6 +85,13 @@ Future<void> main() async {
       lyricsSources: [const LocalLrcSource(), LrcLibSource()],
     ),
   );
+  // Acorda o Spotify por trás logo que o app abre (e quando volta para
+  // ele), para a música começar rápido quando a pessoa tocar.
+  if (spotify != null) {
+    final s = spotify;
+    Future<void>.delayed(const Duration(seconds: 2), s.warmUp);
+    AppLifecycleListener(onResume: () => s.warmUp().ignore());
+  }
 }
 
 class KawaiiSongsApp extends StatelessWidget {
@@ -177,11 +185,19 @@ class KawaiiSongsApp extends StatelessWidget {
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
             builder: (context, child) {
               final rtl = AppLanguage.byCode(code).rtl;
-              return LangScope(
-                code: code,
-                child: Directionality(
-                  textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-                  child: child!,
+              return UiScale(
+                scale: settings.uiSize.scale,
+                child: FontRefresh(
+                  fontId: settings.font.id,
+                  child: LangScope(
+                    code: code,
+                    child: Directionality(
+                      textDirection: rtl
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                      child: child!,
+                    ),
+                  ),
                 ),
               );
             },

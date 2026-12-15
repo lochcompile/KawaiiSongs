@@ -461,4 +461,21 @@ const itStrings = <String, String>{
   'Verde-sapinho, branco e azul-lagoa, com um sapinho de bochechas rosadas.': 'Verde rana, bianco e azzurro stagno, con una ranocchietta dalle guance rosa.',
   'Ver álbum': 'Vedi l\'album',
   'Não achei o álbum desta música.': 'Non ho trovato l\'album di questo brano.',
+  'Fontes': 'Caratteri',
+  'Toque para ver as fontes': 'Tocca per vedere i caratteri',
+  '{n} fontes': '{n} caratteri',
+  'Fofinhas': 'Carini',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Carattere attuale',
+  'Tamanho da interface': 'Dimensione dell’interfaccia',
+  'Botões, ícones e letras, tudo junto.':
+      'Pulsanti, icone e lettere, tutto insieme.',
+  'Padrão': 'Predefinita',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify mostra sempre la sua notifica. Per tenere solo quella di KawaiiSongs, disattiva le notifiche di Spotify nelle impostazioni del telefono (la musica continua).',
+  'Esconder a notificação do Spotify': 'Nascondi la notifica di Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Non sono riuscito ad aprire le impostazioni di Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

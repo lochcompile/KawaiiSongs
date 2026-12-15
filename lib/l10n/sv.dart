@@ -464,4 +464,21 @@ const svStrings = <String, String>{
   'Ver álbum': 'Visa album',
   'Não achei o álbum desta música.':
       'Jag hittade inte albumet till den här låten.',
+  'Fontes': 'Typsnitt',
+  'Toque para ver as fontes': 'Tryck för att se typsnitten',
+  '{n} fontes': '{n} typsnitt',
+  'Fofinhas': 'Gulliga',
+  'Pixeladas': 'Pixel',
+  'Fonte atual': 'Nuvarande typsnitt',
+  'Tamanho da interface': 'Gränssnittets storlek',
+  'Botões, ícones e letras, tudo junto.':
+      'Knappar, ikoner och bokstäver, allt tillsammans.',
+  'Padrão': 'Standard',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify visar alltid sin egen avisering. För att bara ha KawaiiSongs avisering, stäng av Spotifys aviseringar i telefonens inställningar (musiken fortsätter spela).',
+  'Esconder a notificação do Spotify': 'Dölj Spotifys avisering',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Kunde inte öppna Spotifys inställningar.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

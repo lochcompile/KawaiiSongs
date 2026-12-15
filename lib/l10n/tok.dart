@@ -462,4 +462,21 @@ const tokStrings = <String, String>{
   'Ver álbum': 'o lukin e kulupu musi',
   'Não achei o álbum desta música.':
       'mi ken ala alasa e kulupu musi pi kalama ni.',
+  'Fontes': 'sitelen',
+  'Toque para ver as fontes': 'o pilin tawa lukin e sitelen',
+  '{n} fontes': 'sitelen {n}',
+  'Fofinhas': 'suwi',
+  'Pixeladas': 'leko lili',
+  'Fonte atual': 'sitelen ni',
+  'Tamanho da interface': 'suli lukin',
+  'Botões, ícones e letras, tudo junto.':
+      'nena en sitelen en sitelen lili, ale.',
+  'Padrão': 'meso',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'ilo Spotify li toki e toki ona lon tenpo ale. sina wile e toki KawaiiSongs taso la, o pini e toki Spotify lon nasin ilo (kalama musi li awen).',
+  'Esconder a notificação do Spotify': 'o len e toki Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'mi ken ala open e nasin Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

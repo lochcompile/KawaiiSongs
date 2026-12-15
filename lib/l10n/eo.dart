@@ -458,4 +458,21 @@ const eoStrings = <String, String>{
       'Ranverda, blanka kaj lagetblua, kun raneto kun rozaj vangoj.',
   'Ver álbum': 'Vidi albumon',
   'Não achei o álbum desta música.': 'Mi ne trovis la albumon de ĉi tiu kanto.',
+  'Fontes': 'Tiparoj',
+  'Toque para ver as fontes': 'Tuŝu por vidi la tiparojn',
+  '{n} fontes': '{n} tiparoj',
+  'Fofinhas': 'Ĉarmaj',
+  'Pixeladas': 'Rastrumeroj',
+  'Fonte atual': 'Nuna tiparo',
+  'Tamanho da interface': 'Grandeco de la interfaco',
+  'Botões, ícones e letras, tudo junto.':
+      'Butonoj, piktogramoj kaj literoj, ĉio kune.',
+  'Padrão': 'Defaŭlta',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify ĉiam montras sian propran sciigon. Por teni nur tiun de KawaiiSongs, malŝaltu la sciigojn de Spotify en la agordoj de la telefono (la muziko daŭras).',
+  'Esconder a notificação do Spotify': 'Kaŝi la sciigon de Spotify',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Ne eblis malfermi la agordojn de Spotify.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

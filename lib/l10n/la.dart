@@ -459,4 +459,21 @@ const laStrings = <String, String>{
       'Viridis ranae, albus et caeruleus stagni, cum ranula genis roseis.',
   'Ver álbum': 'Album vide',
   'Não achei o álbum desta música.': 'Album huius carminis non inveni.',
+  'Fontes': 'Litterae',
+  'Toque para ver as fontes': 'Tange ut litteras videas',
+  '{n} fontes': '{n} genera litterarum',
+  'Fofinhas': 'Bellulae',
+  'Pixeladas': 'Punctatae',
+  'Fonte atual': 'Litterae hodiernae',
+  'Tamanho da interface': 'Magnitudo faciei',
+  'Botões, ícones e letras, tudo junto.':
+      'Bullae, imagunculae et litterae, omnia simul.',
+  'Padrão': 'Solitum',
+  'O Spotify sempre mostra a notificação dele. Para ficar só a do KawaiiSongs, desligue as notificações do Spotify nos ajustes do celular (a música continua tocando).': 'Spotify semper suam notitiam ostendit. Ut sola KawaiiSongs maneat, notitias Spotify in optionibus telephoni exstingue (musica pergit).',
+  'Esconder a notificação do Spotify': 'Notitiam Spotify celare',
+  'Não deu para abrir os ajustes do Spotify.':
+      'Optiones Spotify aperire non potui.',
+  'Smol': 'Smol',
+  'Comfy': 'Comfy',
+  'Big': 'Big',
 };

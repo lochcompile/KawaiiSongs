@@ -268,6 +268,20 @@ class SpotifyRemote extends TrackingRemote {
     }
   }
 
+  /// Conecta ao app do Spotify antes de a pessoa tocar uma música: acordar
+  /// o Spotify por trás é a parte que mais demora. Só com a conta já
+  /// conectada; se não der, tudo bem (tenta de novo na hora de tocar).
+  Future<void> warmUp() async {
+    if (_connected || !loggedIn || _clientId().trim().isEmpty) return;
+    final wasFront = inFront?.call() ?? false;
+    try {
+      await _connect(_id());
+    } catch (_) {
+      return;
+    }
+    await _keepFront(wasFront);
+  }
+
   /// Cada pedido de tocar ganha um número; um pedido antigo não insiste
   /// por cima de uma música escolhida depois.
   int _playing = 0;

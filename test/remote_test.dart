@@ -903,6 +903,22 @@ void main() {
       }),
     );
 
+    test(
+      'já conecta ao Spotify antes de tocar (só com a conta conectada)',
+      () async {
+        final r = make();
+        await r.warmUp();
+        expect(bridge.log.where((l) => l.startsWith('connect')), isEmpty);
+        await r.login();
+        final again = make();
+        await again.warmUp();
+        expect(bridge.log.where((l) => l.startsWith('connect')), hasLength(1));
+        // Já conectado: não conecta de novo.
+        await again.warmUp();
+        expect(bridge.log.where((l) => l.startsWith('connect')), hasLength(1));
+      },
+    );
+
     test('entra uma vez e continua conectada ao abrir de novo', () async {
       final r = make();
       await r.login();
