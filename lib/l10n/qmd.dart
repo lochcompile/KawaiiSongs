@@ -335,7 +335,6 @@ const qmdStrings = <String, String>{
   'toki pona': 'Toki Pona',
   'polonês': 'Polski',
   'italiano': 'Italiano',
-  'pomerano': 'Pomerish',
   'hunsrik': 'Hunsrik',
   'lituano': 'Lietuviu',
   'farsi': 'Farsi',

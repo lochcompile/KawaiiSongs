@@ -335,7 +335,6 @@ const qnaStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'lì\'fya Polska',
   'italiano': 'lì\'fya Italia',
-  'pomerano': 'lì\'fya Pomerisch',
   'hunsrik': 'lì\'fya Hunsrik',
   'lituano': 'lì\'fya Lietuva',
   'farsi': 'lì\'fya Parsi',

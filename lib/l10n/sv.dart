@@ -335,7 +335,6 @@ const svStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'polska',
   'italiano': 'italienska',
-  'pomerano': 'pommerska',
   'hunsrik': 'hunsrik',
   'lituano': 'litauiska',
   'farsi': 'persiska',

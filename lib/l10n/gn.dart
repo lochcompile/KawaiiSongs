@@ -335,7 +335,6 @@ const gnStrings = <String, String>{
   'toki pona': 'Toki pona',
   'polonês': 'polaco',
   'italiano': 'italiano',
-  'pomerano': 'pomerano',
   'hunsrik': 'hunsrik',
   'lituano': 'lituano',
   'farsi': 'persa',

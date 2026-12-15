@@ -335,7 +335,6 @@ const scoStrings = <String, String>{
   'toki pona': 'Toki Pona',
   'polonês': 'Pols',
   'italiano': 'Italian',
-  'pomerano': 'Pomeranian',
   'hunsrik': 'Hunsrik',
   'lituano': 'Lithuanian',
   'farsi': 'Persian',

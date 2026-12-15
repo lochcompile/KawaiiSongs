@@ -335,7 +335,6 @@ const niuStrings = <String, String>{
   'toki pona': 'Toki Pona',
   'polonês': 'vagahau Polani',
   'italiano': 'vagahau Italia',
-  'pomerano': 'vagahau Pomerania',
   'hunsrik': 'vagahau Hunsrik',
   'lituano': 'vagahau Lituania',
   'farsi': 'vagahau Pesia',

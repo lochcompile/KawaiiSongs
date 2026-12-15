@@ -32,7 +32,6 @@ import 'lt.dart';
 import 'et.dart';
 import 'hy.dart';
 import 'fa.dart';
-import 'nds.dart';
 import 'hrx.dart';
 import 'qhv.dart';
 import 'af.dart';
@@ -96,7 +95,6 @@ enum AppLanguage {
   niu('niu', 'Vagahau Niuē', 'niueano', Locale('en')),
   gn('gn', 'Avañe\'ẽ', 'guarani', Locale('es')),
   yrl('yrl', 'Nheengatu', 'nheengatu', Locale('pt')),
-  nds('nds', 'Pomerisch', 'pomerano', Locale('pt')),
   hrx('hrx', 'Hunsrik', 'hunsrik', Locale('pt')),
   tok('tok', 'toki pona', 'toki pona', Locale('en')),
 
@@ -203,7 +201,6 @@ const translationTables = <String, Map<String, String>>{
   'et': etStrings,
   'hy': hyStrings,
   'fa': faStrings,
-  'nds': ndsStrings,
   'hrx': hrxStrings,
   'qhv': qhvStrings,
   'af': afStrings,

@@ -335,7 +335,6 @@ const tlhStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'polSqa\' Hol',
   'italiano': '\'Italya\' Hol',
-  'pomerano': 'pomerISch Hol',
   'hunsrik': 'hunSrIq Hol',
   'lituano': 'lIytuva\' Hol',
   'farsi': 'parSI\' Hol',

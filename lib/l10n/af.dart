@@ -335,7 +335,6 @@ const afStrings = <String, String>{
   'toki pona': 'Toki Pona',
   'polonês': 'Pools',
   'italiano': 'Italiaans',
-  'pomerano': 'Pommers',
   'hunsrik': 'Hunsrik',
   'lituano': 'Litaus',
   'farsi': 'Persies',

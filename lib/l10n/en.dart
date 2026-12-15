@@ -335,7 +335,6 @@ const enStrings = <String, String>{
   'toki pona': 'Toki Pona',
   'polonês': 'Polish',
   'italiano': 'Italian',
-  'pomerano': 'Pomeranian',
   'hunsrik': 'Hunsrik',
   'lituano': 'Lithuanian',
   'farsi': 'Persian (Farsi)',

@@ -335,7 +335,6 @@ const qyaStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'Polska lambë',
   'italiano': 'Italia lambë',
-  'pomerano': 'Pomerisch lambë',
   'hunsrik': 'Hunsrik lambë',
   'lituano': 'Lietuva lambë',
   'farsi': 'Parsa lambë',

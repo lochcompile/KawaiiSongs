@@ -335,7 +335,6 @@ const arStrings = <String, String>{
   'toki pona': 'توكي بونا',
   'polonês': 'البولندية',
   'italiano': 'الإيطالية',
-  'pomerano': 'البوميرانية',
   'hunsrik': 'الهونسريك',
   'lituano': 'الليتوانية',
   'farsi': 'الفارسية',

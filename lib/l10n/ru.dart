@@ -335,7 +335,6 @@ const ruStrings = <String, String>{
   'toki pona': 'токипона',
   'polonês': 'польский',
   'italiano': 'итальянский',
-  'pomerano': 'померанский',
   'hunsrik': 'хунсрик',
   'lituano': 'литовский',
   'farsi': 'персидский',

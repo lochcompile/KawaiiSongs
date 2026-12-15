@@ -335,7 +335,6 @@ const hyStrings = <String, String>{
   'toki pona': 'տոկի պոնա',
   'polonês': 'լեհերեն',
   'italiano': 'իտալերեն',
-  'pomerano': 'պոմերաներեն',
   'hunsrik': 'հունսրիկ',
   'lituano': 'լիտվերեն',
   'farsi': 'պարսկերեն',

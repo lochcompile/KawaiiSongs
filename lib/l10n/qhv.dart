@@ -335,7 +335,6 @@ const qhvStrings = <String, String>{
   'toki pona': 'Toki Pona',
   'polonês': 'Ēngos Polski',
   'italiano': 'Ēngos Italia',
-  'pomerano': 'Ēngos Pomerisch',
   'hunsrik': 'Ēngos Hunsrik',
   'lituano': 'Ēngos Lietuva',
   'farsi': 'Ēngos Farsi',

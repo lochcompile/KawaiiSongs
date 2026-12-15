@@ -335,7 +335,6 @@ const ladStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'polako',
   'italiano': 'italiano',
-  'pomerano': 'pomerano',
   'hunsrik': 'hunsrik',
   'lituano': 'lituanyano',
   'farsi': 'persiano',

@@ -335,7 +335,6 @@ const koStrings = <String, String>{
   'toki pona': '도키 포나',
   'polonês': '폴란드어',
   'italiano': '이탈리아어',
-  'pomerano': '포메라니아어',
   'hunsrik': '훈스리크어',
   'lituano': '리투아니아어',
   'farsi': '페르시아어',

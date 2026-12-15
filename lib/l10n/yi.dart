@@ -335,7 +335,6 @@ const yiStrings = <String, String>{
   'toki pona': 'טאָקי פּאָנאַ',
   'polonês': 'פּויליש',
   'italiano': 'איטאַליעניש',
-  'pomerano': 'פּאָמערניש',
   'hunsrik': 'הונסריק',
   'lituano': 'ליטוויש',
   'farsi': 'פּערסיש',

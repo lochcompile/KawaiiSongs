@@ -335,7 +335,6 @@ const gaStrings = <String, String>{
   'toki pona': 'Toki Pona',
   'polonês': 'Polainnis',
   'italiano': 'Iodáilis',
-  'pomerano': 'Pomeráinis',
   'hunsrik': 'Hunsrik',
   'lituano': 'Liotuáinis',
   'farsi': 'Peirsis',

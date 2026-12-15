@@ -335,7 +335,6 @@ const jaStrings = <String, String>{
   'toki pona': 'トキポナ',
   'polonês': 'ポーランド語',
   'italiano': 'イタリア語',
-  'pomerano': 'ポメラニア語',
   'hunsrik': 'フンスリク語',
   'lituano': 'リトアニア語',
   'farsi': 'ペルシア語',

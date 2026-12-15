@@ -335,7 +335,6 @@ const yueStrings = <String, String>{
   'toki pona': '道本語',
   'polonês': '波蘭話',
   'italiano': '意大利話',
-  'pomerano': '波美拉尼亞話',
   'hunsrik': '洪斯呂克話',
   'lituano': '立陶宛話',
   'farsi': '波斯話',

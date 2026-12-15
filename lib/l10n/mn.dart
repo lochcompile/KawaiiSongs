@@ -335,7 +335,6 @@ const mnStrings = <String, String>{
   'toki pona': 'токи пона',
   'polonês': 'польш',
   'italiano': 'итали',
-  'pomerano': 'помераны',
   'hunsrik': 'хунсрик',
   'lituano': 'литва',
   'farsi': 'перс',

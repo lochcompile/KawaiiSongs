@@ -335,7 +335,6 @@ const heStrings = <String, String>{
   'toki pona': 'טוקי פונה',
   'polonês': 'פולנית',
   'italiano': 'איטלקית',
-  'pomerano': 'פומרנית',
   'hunsrik': 'הונסריק',
   'lituano': 'ליטאית',
   'farsi': 'פרסית',

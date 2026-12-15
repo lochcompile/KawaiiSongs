@@ -335,7 +335,6 @@ const qsmStrings = <String, String>{
   'toki pona': 'Toki Ponoo',
   'polonês': 'Polishoo',
   'italiano': 'Italianoo',
-  'pomerano': 'Pomeranoo',
   'hunsrik': 'Hunsrikoo',
   'lituano': 'Lithuanoo',
   'farsi': 'Persianoo',

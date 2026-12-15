@@ -335,7 +335,6 @@ const deStrings = <String, String>{
   'toki pona': 'Toki Pona',
   'polonês': 'Polnisch',
   'italiano': 'Italienisch',
-  'pomerano': 'Pommersch',
   'hunsrik': 'Hunsrik',
   'lituano': 'Litauisch',
   'farsi': 'Persisch',

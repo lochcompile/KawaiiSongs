@@ -335,7 +335,6 @@ const roStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'poloneză',
   'italiano': 'italiană',
-  'pomerano': 'pomerană',
   'hunsrik': 'hunsrik',
   'lituano': 'lituaniană',
   'farsi': 'persană',

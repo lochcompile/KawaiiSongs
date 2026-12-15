@@ -335,7 +335,6 @@ const sjnStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'Lam Polska',
   'italiano': 'Lam Italia',
-  'pomerano': 'Lam Pomerisch',
   'hunsrik': 'Lam Hunsrik',
   'lituano': 'Lam Lietuva',
   'farsi': 'Lam Parsa',

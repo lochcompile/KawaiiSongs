@@ -335,7 +335,6 @@ const faStrings = <String, String>{
   'toki pona': 'توکی پونا',
   'polonês': 'لهستانی',
   'italiano': 'ایتالیایی',
-  'pomerano': 'پومرانی',
   'hunsrik': 'هونسریک',
   'lituano': 'لیتوانیایی',
   'farsi': 'فارسی',

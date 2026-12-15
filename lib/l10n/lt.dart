@@ -335,7 +335,6 @@ const ltStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'lenkų',
   'italiano': 'italų',
-  'pomerano': 'pomeranų',
   'hunsrik': 'hunsrikų',
   'lituano': 'lietuvių',
   'farsi': 'persų',

@@ -335,7 +335,6 @@ const tokStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'toki Posuka',
   'italiano': 'toki Italija',
-  'pomerano': 'toki Pomelanija',
   'hunsrik': 'toki Unsuli',
   'lituano': 'toki Lijetuwa',
   'farsi': 'toki Pasi',

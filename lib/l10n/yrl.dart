@@ -335,7 +335,6 @@ const yrlStrings = <String, String>{
   'toki pona': 'Toki pona',
   'polonês': 'puluneisa',
   'italiano': 'italianu',
-  'pomerano': 'pumeranu',
   'hunsrik': 'hunsrik',
   'lituano': 'lituanu',
   'farsi': 'pérsia',

@@ -335,7 +335,6 @@ const eoStrings = <String, String>{
   'toki pona': 'tokipona',
   'polonês': 'pola',
   'italiano': 'itala',
-  'pomerano': 'pomera',
   'hunsrik': 'hunsrika',
   'lituano': 'litova',
   'farsi': 'persa',

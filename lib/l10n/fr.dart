@@ -335,7 +335,6 @@ const frStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'polonais',
   'italiano': 'italien',
-  'pomerano': 'poméranien',
   'hunsrik': 'hunsrik',
   'lituano': 'lituanien',
   'farsi': 'persan',

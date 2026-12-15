@@ -335,7 +335,6 @@ const isStrings = <String, String>{
   'toki pona': 'toki pona',
   'polonês': 'pólska',
   'italiano': 'ítalska',
-  'pomerano': 'pommerska',
   'hunsrik': 'hunsrik',
   'lituano': 'litháíska',
   'farsi': 'persneska',

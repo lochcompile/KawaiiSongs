@@ -335,7 +335,6 @@ const hrxStrings = <String, String>{
   'toki pona': 'Toki Pona',
   'polonês': 'Polnisch',
   'italiano': 'Italienisch',
-  'pomerano': 'Pommerisch',
   'hunsrik': 'Hunsrik',
   'lituano': 'Litauisch',
   'farsi': 'Persisch',

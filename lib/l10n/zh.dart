@@ -335,7 +335,6 @@ const zhStrings = <String, String>{
   'toki pona': '道本语',
   'polonês': '波兰语',
   'italiano': '意大利语',
-  'pomerano': '波美拉尼亚语',
   'hunsrik': '洪斯吕克语',
   'lituano': '立陶宛语',
   'farsi': '波斯语',
