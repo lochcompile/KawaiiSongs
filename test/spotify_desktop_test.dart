@@ -72,31 +72,40 @@ void main() {
       expect(bridge.authorize('cid'), throwsA(isA<SpotifyLoginCancelled>()));
     });
 
-    test('escolhe onde tocar: o ativo, senão o computador', () {
+    test('toca só num computador, de preferência este', () {
+      // Uma caixinha de som da conta nunca é escolhida.
       expect(
         pickSpotifyDevice({
           'devices': [
-            {'id': 'tel', 'name': 'Celular', 'type': 'Smartphone'},
-            {'id': 'pc', 'name': 'PC', 'type': 'Computer'},
-          ],
-        }),
-        ('pc', 'PC'),
-      );
-      expect(
-        pickSpotifyDevice({
-          'devices': [
-            {'id': 'pc', 'name': 'PC', 'type': 'Computer'},
             {
-              'id': 'tel',
-              'name': 'Cel',
-              'type': 'Smartphone',
+              'id': 'echo',
+              'name': '2º Echo',
+              'type': 'Speaker',
               'is_active': true,
             },
           ],
         }),
-        ('tel', 'Cel'),
+        isNull,
       );
+      final two = {
+        'devices': [
+          {'id': 'echo', 'name': 'Echo', 'type': 'Speaker'},
+          {
+            'id': 'outro',
+            'name': 'NOTEBOOK',
+            'type': 'Computer',
+            'is_active': true,
+          },
+          {'id': 'pc', 'name': 'DESKTOP-ABC', 'type': 'Computer'},
+        ],
+      };
+      expect(pickSpotifyDevice(two, host: 'desktop-abc'), (
+        'pc',
+        'DESKTOP-ABC',
+      ));
+      expect(pickSpotifyDevice(two), ('outro', 'NOTEBOOK'));
       expect(pickSpotifyDevice({'devices': []}), isNull);
+      expect(describeSpotifyDevices(two), contains('Echo (Speaker)'));
     });
 
     test('lê o que está tocando', () {
@@ -155,6 +164,7 @@ void main() {
               '/v1/me/player/devices' => http.Response(
                 jsonEncode({
                   'devices': [
+                    {'id': 'echo', 'name': 'Echo', 'type': 'Speaker'},
                     if (started > 0)
                       {'id': 'pc', 'name': 'PC', 'type': 'Computer'},
                   ],

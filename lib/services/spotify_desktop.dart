@@ -162,19 +162,11 @@ class DesktopSpotifyBridge implements SpotifyBridge {
 
   @override
   Future<void> play(String uri) async {
-    var device = await _pickDevice();
-    var res = await _send(
-      'PUT',
-      '/v1/me/player/play',
-      {'device_id': device},
-      {
-        'uris': [uri],
-      },
-    );
-    if (res.statusCode == 404) {
-      // O aparelho sumiu (o Spotify foi fechado): procura de novo.
-      _device = null;
-      device = await _pickDevice();
+    // O Spotify do computador acabou de abrir: às vezes ele aparece na
+    // lista um pouquinho antes de aceitar ordens. Tenta mais umas vezes.
+    late http.Response res;
+    for (var attempt = 0; attempt < 5; attempt++) {
+      final device = await _pickDevice();
       res = await _send(
         'PUT',
         '/v1/me/player/play',
@@ -183,6 +175,10 @@ class DesktopSpotifyBridge implements SpotifyBridge {
           'uris': [uri],
         },
       );
+      if (res.statusCode != 404) break;
+      appLog.add('Spotify', 'o Spotify do computador ainda não respondeu');
+      _device = null;
+      await Future<void>.delayed(wait * 2);
     }
     _check(res, 'play');
   }
@@ -252,19 +248,30 @@ class DesktopSpotifyBridge implements SpotifyBridge {
   Future<String> _pickDevice() async {
     final known = _device;
     if (known != null) return known;
-    for (var i = 0; i < 20; i++) {
+    String? seen;
+    for (var i = 0; i < 25; i++) {
       final res = await _send('GET', '/v1/me/player/devices');
       if (res.statusCode == 200) {
-        final pick = pickSpotifyDevice(jsonDecode(utf8.decode(res.bodyBytes)));
+        final json = jsonDecode(utf8.decode(res.bodyBytes));
+        final pick = pickSpotifyDevice(json, host: _host());
         if (pick != null) {
           appLog.add('Spotify', 'vai tocar em: ${pick.$2}');
           return _device = pick.$1;
+        }
+        final all = describeSpotifyDevices(json);
+        if (all != seen) {
+          seen = all;
+          appLog.add(
+            'Spotify',
+            'aparelhos da conta: ${all.isEmpty ? 'nenhum' : all} '
+                '(nenhum é este computador)',
+          );
         }
       } else {
         _check(res, 'devices');
       }
       if (i == 0) {
-        appLog.add('Spotify', 'nenhum Spotify aberto; abrindo o do computador');
+        appLog.add('Spotify', 'abrindo o Spotify do computador');
         if (!await _startSpotify()) break;
       }
       await Future<void>.delayed(wait);
@@ -275,6 +282,14 @@ class DesktopSpotifyBridge implements SpotifyBridge {
         'de novo.',
       ),
     );
+  }
+
+  static String? _host() {
+    try {
+      return Platform.localHostname;
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<http.Response> _send(
@@ -351,20 +366,39 @@ class DesktopSpotifyBridge implements SpotifyBridge {
   }
 }
 
-/// O aparelho que vai tocar: o que já está tocando, senão o computador,
-/// senão o primeiro que aceita ordens. (id, nome)
-(String, String)? pickSpotifyDevice(Object? json) {
+/// O aparelho que vai tocar: só o app do Spotify de um computador (nunca
+/// uma caixinha de som ou o celular de alguém da conta). De preferência o
+/// deste computador ([host]), senão o que já está tocando. (id, nome)
+(String, String)? pickSpotifyDevice(Object? json, {String? host}) {
   final list = [
     for (final d in ((json as Map?)?['devices'] as List? ?? const []))
-      if (d is Map && d['id'] is String && d['is_restricted'] != true) d,
+      if (d is Map &&
+          d['id'] is String &&
+          d['is_restricted'] != true &&
+          d['type'] == 'Computer')
+        d,
   ];
   if (list.isEmpty) return null;
+  final me = host?.trim().toLowerCase();
   final pick =
+      (me == null || me.isEmpty
+          ? null
+          : list
+                .where(
+                  (d) =>
+                      (d['name'] as String? ?? '').trim().toLowerCase() == me,
+                )
+                .firstOrNull) ??
       list.where((d) => d['is_active'] == true).firstOrNull ??
-      list.where((d) => d['type'] == 'Computer').firstOrNull ??
       list.first;
   return (pick['id'] as String, pick['name'] as String? ?? 'Spotify');
 }
+
+/// Os aparelhos da conta, para o registro: "Echo da sala (Speaker), …".
+String describeSpotifyDevices(Object? json) => [
+  for (final d in ((json as Map?)?['devices'] as List? ?? const []))
+    if (d is Map) '${d['name']} (${d['type']})',
+].join(', ');
 
 /// O que o Spotify conta que está tocando (GET /v1/me/player).
 RemoteState parseSpotifyPlayer(Object? json) {
