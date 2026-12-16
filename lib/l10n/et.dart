@@ -475,4 +475,18 @@ const etStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Žanrid',
+  'Para estudar': 'Õppimiseks',
+  'Games': 'Mängud',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Arvutis mängib muusika arvuti Spotify rakenduse kaudu (see avaneb ise, minimeeritult). Sisselogimine avaneb brauseris.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Arvuti port {port} on hõivatud. Sulge teine KawaiiSongs ja proovi uuesti.',
+  'Não deu para abrir o navegador.': 'Brauserit ei õnnestunud avada.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Spotify sisselogimine ei õnnestunud. Proovi uuesti.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Ava arvutis Spotify rakendus ja logi sisse. Siis vajuta uuesti esita.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

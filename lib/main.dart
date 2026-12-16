@@ -23,6 +23,7 @@ import 'services/online_music.dart';
 import 'services/player_service.dart';
 import 'services/remote_player.dart';
 import 'services/spotify_catalog.dart';
+import 'services/spotify_desktop.dart';
 import 'services/spotify_remote.dart';
 import 'services/settings_service.dart';
 import 'theme/kawaii_theme.dart';
@@ -52,11 +53,22 @@ Future<void> main() async {
     }
   }
 
-  // Músicas online: o catálogo do Spotify, tocando pelo app do Spotify (só
-  // no Android, onde existe o kit oficial).
+  // Músicas online: o catálogo do Spotify, tocando pelo app do Spotify. No
+  // Android pelo kit oficial; no Windows pela API oficial (o app do Spotify
+  // do computador toca e o KawaiiSongs manda).
+  String clientId() {
+    final id = SettingsService.spotifyClientIdIn(prefs);
+    return id.isNotEmpty ? id : spotifyDefaultClientId;
+  }
+
   SpotifyRemote? spotify;
   OnlineMusic? online;
-  if (android) {
+  if (!kIsWeb && Platform.isWindows) {
+    final bridge = DesktopSpotifyBridge();
+    spotify = SpotifyRemote(clientId: clientId, bridge: bridge, prefs: prefs);
+    bridge.remote = spotify;
+    online = SpotifyCatalog(spotify);
+  } else if (android) {
     spotify = SpotifyRemote(
       prefs: prefs,
       inFront: () =>
@@ -66,10 +78,7 @@ Future<void> main() async {
           await const MethodChannel('kawaii/app').invokeMethod('toFront');
         } catch (_) {}
       },
-      clientId: () {
-        final id = SettingsService.spotifyClientIdIn(prefs);
-        return id.isNotEmpty ? id : spotifyDefaultClientId;
-      },
+      clientId: clientId,
     );
     online = SpotifyCatalog(spotify);
   }
@@ -87,7 +96,7 @@ Future<void> main() async {
   );
   // Acorda o Spotify por trás logo que o app abre (e quando volta para
   // ele), para a música começar rápido quando a pessoa tocar.
-  if (spotify != null) {
+  if (spotify != null && android) {
     final s = spotify;
     Future<void>.delayed(const Duration(seconds: 2), s.warmUp);
     AppLifecycleListener(onResume: () => s.warmUp().ignore());

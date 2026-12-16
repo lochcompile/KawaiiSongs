@@ -478,4 +478,17 @@ const deStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Genres',
+  'Para estudar': 'Zum Lernen',
+  'Games': 'Games',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Am Computer laufen die Lieder über die Spotify-App des Computers (sie öffnet sich von selbst, minimiert). Die Anmeldung öffnet sich im Browser.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Port {port} am Computer ist belegt. Schließe das andere KawaiiSongs und versuch es noch mal.',
+  'Não deu para abrir o navegador.': 'Der Browser ließ sich nicht öffnen.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Die Spotify-Anmeldung hat nicht geklappt. Versuch es noch mal.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Öffne die Spotify-App am Computer und melde dich an. Dann tippe noch mal auf Abspielen.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

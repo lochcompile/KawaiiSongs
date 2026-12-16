@@ -450,4 +450,19 @@ const zhStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': '曲风',
+  'Para estudar': '学习时听',
+  'Games': '游戏音乐',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.':
+      '在电脑上，音乐通过电脑上的 Spotify 应用播放（它会自己以最小化方式打开）。登录会在浏览器中打开。',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.':
+      '电脑的 {port} 端口被占用了。请关闭另一个 KawaiiSongs 后再试。',
+  'Não deu para abrir o navegador.': '打不开浏览器。',
+  'O login do Spotify não deu certo. Tente de novo.': 'Spotify 登录没有成功，请再试一次。',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      '请在电脑上打开 Spotify 应用并登录，然后再点播放。',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

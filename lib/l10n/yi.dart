@@ -477,4 +477,17 @@ const yiStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'זשאַנערן',
+  'Para estudar': 'צום לערנען',
+  'Games': 'שפּילן',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'אויפֿן קאָמפּיוטער שפּילט די מוזיק דורך דער Spotify־אַפּ פֿונעם קאָמפּיוטער (זי עפֿנט זיך אַליין, קליין געמאַכט). דאָס אַרײַנלאָגירן עפֿנט זיך אין בלעטערער.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'דער פּאָרט {port} פֿונעם קאָמפּיוטער איז פֿאַרנומען. מאַך צו דעם אַנדערן KawaiiSongs און פּרוּוו נאָך אַ מאָל.',
+  'Não deu para abrir o navegador.': 'האָב נישט געקענט עפֿענען דעם בלעטערער.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'דאָס אַרײַנלאָגירן אין Spotify איז נישט געלונגען. פּרוּוו נאָך אַ מאָל.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'עפֿן די Spotify־אַפּ אויפֿן קאָמפּיוטער און לאָגיר אַרײַן. דערנאָך דריק נאָך אַ מאָל שפּילן.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

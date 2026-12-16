@@ -481,4 +481,18 @@ const svStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Genrer',
+  'Para estudar': 'För att plugga',
+  'Games': 'Spel',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'På datorn spelas musiken i datorns Spotify-app (den öppnas själv, minimerad). Inloggningen öppnas i webbläsaren.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Port {port} på datorn är upptagen. Stäng det andra KawaiiSongs och försök igen.',
+  'Não deu para abrir o navegador.': 'Kunde inte öppna webbläsaren.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Inloggningen till Spotify fungerade inte. Försök igen.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Öppna Spotify-appen på datorn och logga in. Tryck sedan på spela igen.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

@@ -475,4 +475,17 @@ const eoStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Ĝenroj',
+  'Para estudar': 'Por studi',
+  'Games': 'Ludoj',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'En la komputilo, la muziko ludas per la Spotify-aplikaĵo de la komputilo (ĝi malfermiĝas mem, minimumigita). La ensaluto malfermiĝas en la retumilo.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'La pordo {port} de la komputilo estas okupata. Fermu la alian KawaiiSongs kaj reprovu.',
+  'Não deu para abrir o navegador.': 'Ne eblis malfermi la retumilon.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'La ensaluto al Spotify ne sukcesis. Reprovu.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Malfermu la Spotify-aplikaĵon en la komputilo kaj ensalutu. Poste denove ludigu.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

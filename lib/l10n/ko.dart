@@ -459,4 +459,20 @@ const koStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': '장르',
+  'Para estudar': '공부할 때',
+  'Games': '게임 음악',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.':
+      '컴퓨터에서는 컴퓨터의 Spotify 앱으로 음악이 나와요(알아서 최소화된 채로 열려요). 로그인은 브라우저에서 열려요.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.':
+      '컴퓨터의 {port}번 포트가 사용 중이에요. 다른 KawaiiSongs를 닫고 다시 해 보세요.',
+  'Não deu para abrir o navegador.': '브라우저를 열 수 없었어요.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Spotify 로그인이 되지 않았어요. 다시 해 보세요.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      '컴퓨터에서 Spotify 앱을 열고 로그인하세요. 그다음 다시 재생해 주세요.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

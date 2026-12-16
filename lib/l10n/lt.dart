@@ -476,4 +476,17 @@ const ltStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Žanrai',
+  'Para estudar': 'Mokytis',
+  'Games': 'Žaidimai',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Kompiuteryje muzika groja per kompiuterio Spotify programėlę (ji atsidaro pati, sumažinta). Prisijungimas atsidaro naršyklėje.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Kompiuterio prievadas {port} užimtas. Uždaryk kitą KawaiiSongs ir bandyk dar kartą.',
+  'Não deu para abrir o navegador.': 'Nepavyko atidaryti naršyklės.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Prisijungti prie Spotify nepavyko. Bandyk dar kartą.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Atidaryk Spotify programėlę kompiuteryje ir prisijunk. Tada vėl spausk groti.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

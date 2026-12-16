@@ -479,4 +479,17 @@ const afStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Genres',
+  'Para estudar': 'Om te studeer',
+  'Games': 'Speletjies',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Op die rekenaar speel die musiek deur die rekenaar se Spotify-toep (dit maak self oop, geminimeer). Aanmeld maak in die blaaier oop.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Poort {port} op die rekenaar is besig. Maak die ander KawaiiSongs toe en probeer weer.',
+  'Não deu para abrir o navegador.': 'Kon nie die blaaier oopmaak nie.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Die Spotify-aanmelding het nie gewerk nie. Probeer weer.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Maak die Spotify-toep op die rekenaar oop en meld aan. Tik dan weer op speel.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

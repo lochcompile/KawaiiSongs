@@ -479,4 +479,18 @@ const tokStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'kulupu kalama',
+  'Para estudar': 'tawa kama sona',
+  'Games': 'kalama musi pi musi ilo',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'lon ilo sona, kalama musi li tan ilo Spotify lon ilo sona (ona li open e ona, lili). open sina li lon ilo lukin lipu.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'nasin {port} pi ilo sona li kepeken. o pini e KawaiiSongs ante, o pali sin.',
+  'Não deu para abrir o navegador.': 'mi ken ala open e ilo lukin lipu.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'open sina lon Spotify li pakala. o pali sin.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'o open e ilo Spotify lon ilo sona, o open e sina. ni la o kalama sin.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

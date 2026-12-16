@@ -17,6 +17,7 @@ import '../theme/kawaii_theme.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
+import '../widgets/genres.dart';
 import '../widgets/music_widgets.dart';
 
 /// As abas da busca: tudo, só músicas, álbuns...
@@ -294,7 +295,12 @@ class _SearchPageState extends State<SearchPage> {
                   ),
               ],
             ),
-            if (recent.isEmpty)
+            if (context.watch<OnlineMusic?>() != null) ...[
+              const SizedBox(height: 18),
+              SectionTitle(context.tr('Gêneros')),
+              const SizedBox(height: 8),
+              GenreGrid(onTap: _setQuery),
+            ] else if (recent.isEmpty)
               EmptyBunny(
                 title: context.tr('O que vamos ouvir?'),
                 message: context.tr('Busque na sua biblioteca e no Spotify.'),

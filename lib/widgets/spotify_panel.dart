@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -11,7 +12,7 @@ import '../theme/kawaii_theme.dart';
 import 'common.dart';
 
 /// Ajustes › Spotify: Client ID, entrar com a conta e o registro (log).
-/// Só aparece no Android (onde existe o app do Spotify).
+/// Aparece no Android e no Windows (onde dá para tocar pelo Spotify).
 class SpotifyPanel extends StatefulWidget {
   const SpotifyPanel({super.key});
 
@@ -87,33 +88,43 @@ class _SpotifyPanelState extends State<SpotifyPanel> {
         const SizedBox(height: 12),
         const SpotifyLoginButton(),
         const SizedBox(height: 12),
-        note(
-          context.tr(
-            'O Spotify sempre mostra a notificação dele. Para ficar só a do '
-            'KawaiiSongs, desligue as notificações do Spotify nos ajustes do '
-            'celular (a música continua tocando).',
+        if (defaultTargetPlatform != TargetPlatform.android)
+          note(
+            context.tr(
+              'No computador, as músicas tocam pelo app do Spotify do '
+              'computador (ele abre sozinho, minimizado). O login abre no '
+              'navegador.',
+            ),
+          )
+        else ...[
+          note(
+            context.tr(
+              'O Spotify sempre mostra a notificação dele. Para ficar só a do '
+              'KawaiiSongs, desligue as notificações do Spotify nos ajustes do '
+              'celular (a música continua tocando).',
+            ),
           ),
-        ),
-        const SizedBox(height: 10),
-        PillButton(
-          icon: Icons.notifications_off_rounded,
-          label: context.tr('Esconder a notificação do Spotify'),
-          onPressed: () async {
-            var ok = false;
-            try {
-              ok =
-                  await const MethodChannel('kawaii/app')
-                      .invokeMethod<bool>('spotifyNotifications') ??
-                  false;
-            } catch (_) {}
-            if (!ok && context.mounted) {
-              showCuteSnack(
-                context,
-                context.tr('Não deu para abrir os ajustes do Spotify.'),
-              );
-            }
-          },
-        ),
+          const SizedBox(height: 10),
+          PillButton(
+            icon: Icons.notifications_off_rounded,
+            label: context.tr('Esconder a notificação do Spotify'),
+            onPressed: () async {
+              var ok = false;
+              try {
+                ok =
+                    await const MethodChannel('kawaii/app')
+                        .invokeMethod<bool>('spotifyNotifications') ??
+                    false;
+              } catch (_) {}
+              if (!ok && context.mounted) {
+                showCuteSnack(
+                  context,
+                  context.tr('Não deu para abrir os ajustes do Spotify.'),
+                );
+              }
+            },
+          ),
+        ],
         const SizedBox(height: 12),
         PillButton(
           icon: Icons.receipt_long_rounded,

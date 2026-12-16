@@ -478,4 +478,17 @@ const faStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'ژانرها',
+  'Para estudar': 'برای درس خواندن',
+  'Games': 'بازی‌ها',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'در کامپیوتر، آهنگ‌ها با اپ اسپاتیفای کامپیوتر پخش می‌شوند (خودش کوچک‌شده باز می‌شود). ورود در مرورگر باز می‌شود.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'پورت {port} کامپیوتر مشغول است. KawaiiSongs دیگر را ببندید و دوباره امتحان کنید.',
+  'Não deu para abrir o navegador.': 'نتوانستم مرورگر را باز کنم.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'ورود به اسپاتیفای انجام نشد. دوباره امتحان کنید.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'اپ اسپاتیفای را در کامپیوتر باز کنید و وارد شوید. بعد دوباره پخش را بزنید.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

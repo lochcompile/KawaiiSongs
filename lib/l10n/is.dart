@@ -476,4 +476,17 @@ const isStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Tónlistarstefnur',
+  'Para estudar': 'Til að læra',
+  'Games': 'Leikir',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Í tölvunni spilast tónlistin í Spotify-appi tölvunnar (það opnast sjálft, lágmarkað). Innskráning opnast í vafranum.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Gátt {port} í tölvunni er upptekin. Lokaðu hinu KawaiiSongs og reyndu aftur.',
+  'Não deu para abrir o navegador.': 'Gat ekki opnað vafrann.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Innskráning í Spotify tókst ekki. Reyndu aftur.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Opnaðu Spotify-appið í tölvunni og skráðu þig inn. Ýttu svo aftur á spila.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

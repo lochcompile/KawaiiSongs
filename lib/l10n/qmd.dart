@@ -477,4 +477,20 @@ const qmdStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Ram\'ika',
+  'Para estudar': 'Par ganar',
+  'Games': 'Ram\'ika ka\'ra',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.':
+      'Be holocron, bes\'laar su Spotify (aru\'ein). Kyr\'ram ner navegador.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.':
+      'Port {port} gotal\'ar. KawaiiSongs kyr.',
+  'Não deu para abrir o navegador.': 'Ni nu liser navegador.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Spotify ni nu liser. Bal ret.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Spotify aru be holocron, kyr\'ram. Bal ret.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

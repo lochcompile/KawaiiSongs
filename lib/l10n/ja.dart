@@ -459,4 +459,20 @@ const jaStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'ジャンル',
+  'Para estudar': '勉強用',
+  'Games': 'ゲーム音楽',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.':
+      'パソコンでは、パソコンのSpotifyアプリで曲が流れます（自動で最小化して開きます）。ログインはブラウザで開きます。',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.':
+      'パソコンのポート{port}が使用中です。ほかのKawaiiSongsを閉じて、もう一度ためしてください。',
+  'Não deu para abrir o navegador.': 'ブラウザをひらけませんでした。',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Spotifyのログインがうまくいきませんでした。もう一度ためしてください。',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'パソコンでSpotifyアプリをひらいてログインしてから、もう一度再生してください。',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

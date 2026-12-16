@@ -469,4 +469,18 @@ const tlhStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Segh',
+  'Para estudar': 'ghoj',
+  'Games': 'Quj',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'De’wI’Daq, Spotify De’wI’ ghun bom (poSmoH’eghmo’, mach). yIn’el ghun poSmoH.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'De’wI’ lojmIt {port} lo’lu’taH. latlh KawaiiSongs yISoQmoH ’ej yInIDqa’.',
+  'Não deu para abrir o navegador.': 'ghun poSmoHlaHbe’.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Spotify ’el Qapbe’. yInIDqa’.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'De’wI’Daq Spotify yIpoSmoH ’ej yI’el. vaj bom yItaghqa’.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

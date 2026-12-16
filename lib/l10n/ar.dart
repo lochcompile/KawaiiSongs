@@ -469,4 +469,18 @@ const arStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'الأنواع',
+  'Para estudar': 'للمذاكرة',
+  'Games': 'ألعاب',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'على الكمبيوتر، تعمل الموسيقى عبر تطبيق Spotify على الكمبيوتر (يفتح وحده مصغّرًا). يفتح تسجيل الدخول في المتصفح.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'المنفذ {port} على الكمبيوتر مشغول. أغلق KawaiiSongs الآخر وحاول مرة أخرى.',
+  'Não deu para abrir o navegador.': 'تعذّر فتح المتصفح.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'لم ينجح تسجيل الدخول إلى Spotify. حاول مرة أخرى.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'افتح تطبيق Spotify على الكمبيوتر وسجّل الدخول. ثم اضغط تشغيل مرة أخرى.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

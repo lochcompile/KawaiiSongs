@@ -450,4 +450,19 @@ const yueStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': '曲風',
+  'Para estudar': '溫書聽',
+  'Games': '遊戲音樂',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.':
+      '喺電腦度，音樂會經電腦嘅 Spotify app 播（佢會自己細細咁開）。登入會喺瀏覽器度開。',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.':
+      '電腦嘅 {port} 埠俾人用緊。熄咗另一個 KawaiiSongs 再試吓。',
+  'Não deu para abrir o navegador.': '開唔到瀏覽器。',
+  'O login do Spotify não deu certo. Tente de novo.': 'Spotify 登入唔成功，再試吓。',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      '喺電腦開 Spotify app 登入，跟住再撳播放。',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

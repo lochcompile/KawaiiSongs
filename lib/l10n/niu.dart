@@ -479,4 +479,18 @@ const niuStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Tau vahega',
+  'Para estudar': 'Ma e fakaako',
+  'Games': 'Tau fakafiafia',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'He komipiuta, kua tā e leo fakatagi he Spotify he komipiuta (kua fakaave ni a ia, fakaikiiki). Kua fakaave e huhu ki loto he browser.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Kua fakaaoga e port {port} he komipiuta. Tapuni e taha KawaiiSongs mo e lali foki.',
+  'Não deu para abrir o navegador.': 'Nakai maeke ke fakaave e browser.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Nakai kautū e huhu ki loto he Spotify. Lali foki.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Fakaave e Spotify he komipiuta mo e huhu ki loto. Ti pa foki ke tā.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

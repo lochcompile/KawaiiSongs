@@ -28,6 +28,8 @@ const spotifyScopes = 'app-remote-control,user-read-private';
 
 /// O que o KawaiiSongs usa do kit oficial do Spotify. Separado para os testes.
 abstract class SpotifyBridge {
+  /// O endereço de volta do login (cadastrado no painel do Spotify).
+  String get redirectUrl;
   Future<bool> isInstalled();
   Future<void> connect(String clientId);
 
@@ -70,6 +72,9 @@ class SpotifyLoginCancelled implements Exception {
 
 /// O kit oficial de verdade (Spotify App Remote + login do Spotify).
 class SdkSpotifyBridge implements SpotifyBridge {
+  @override
+  String get redirectUrl => spotifyRedirectUrl;
+
   @override
   Future<bool> isInstalled() => SpotifySdk.isSpotifyInstalled();
 
@@ -446,6 +451,8 @@ class SpotifyRemote extends TrackingRemote {
       g = await _bridge.authorize(id);
     } on SpotifyLoginCancelled {
       throw RemoteUnavailable(const Msg('O login do Spotify foi cancelado.'));
+    } on RemoteUnavailable {
+      rethrow;
     } catch (e) {
       appLog.add(
         'Spotify',
@@ -462,7 +469,7 @@ class SpotifyRemote extends TrackingRemote {
     final res = await _tokenPost({
       'grant_type': 'authorization_code',
       'code': code,
-      'redirect_uri': spotifyRedirectUrl,
+      'redirect_uri': _bridge.redirectUrl,
       'client_id': id,
       'code_verifier': verifier,
     });
@@ -618,6 +625,43 @@ class SpotifyRemote extends TrackingRemote {
       const Msg('O Spotify não respondeu. Tente de novo.'),
       '$path 401',
     );
+  }
+
+  /// Manda um pedido à API oficial do Spotify (tocar, pausar…) e devolve a
+  /// resposta como veio. Se a chave venceu, renova e tenta de novo.
+  Future<http.Response> webSend(
+    String method,
+    String path, {
+    Map<String, String>? query,
+    Object? body,
+  }) async {
+    final id = _id();
+    late http.Response res;
+    for (var attempt = 0; attempt < 2; attempt++) {
+      final token = await _accessToken(id);
+      final req = http.Request(
+        method,
+        Uri.https('api.spotify.com', path, query),
+      )..headers['Authorization'] = 'Bearer $token';
+      if (body != null) {
+        req.headers['Content-Type'] = 'application/json';
+        req.body = jsonEncode(body);
+      }
+      try {
+        res = await http.Response.fromStream(
+          await _http.send(req).timeout(const Duration(seconds: 12)),
+        );
+      } catch (e) {
+        throw RemoteUnavailable(
+          const Msg('O Spotify não respondeu. Tente de novo.'),
+          _short(e),
+        );
+      }
+      if (res.statusCode != 401) return res;
+      _token = null;
+      _expires = null;
+    }
+    return res;
   }
 
   /// O endereço da mesma música no Spotify (pela busca oficial dele).

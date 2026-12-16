@@ -479,4 +479,17 @@ const nlStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Genres',
+  'Para estudar': 'Om te studeren',
+  'Games': 'Games',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Op de computer speelt de muziek via de Spotify-app van de computer (die opent vanzelf, geminimaliseerd). Inloggen gaat in de browser.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Poort {port} van de computer is bezet. Sluit de andere KawaiiSongs en probeer het opnieuw.',
+  'Não deu para abrir o navegador.': 'Kon de browser niet openen.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Inloggen bij Spotify is niet gelukt. Probeer het opnieuw.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Open de Spotify-app op de computer en log in. Tik daarna opnieuw op afspelen.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

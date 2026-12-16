@@ -473,4 +473,19 @@ const heStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'ז׳אנרים',
+  'Para estudar': 'ללימודים',
+  'Games': 'משחקים',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'במחשב, המוזיקה מתנגנת דרך אפליקציית ספוטיפיי של המחשב (היא נפתחת לבד, ממוזערת). ההתחברות נפתחת בדפדפן.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.':
+      'הפורט {port} במחשב תפוס. סגרו את ה-KawaiiSongs השני ונסו שוב.',
+  'Não deu para abrir o navegador.': 'לא הצלחתי לפתוח את הדפדפן.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'ההתחברות לספוטיפיי לא הצליחה. נסו שוב.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'פתחו את אפליקציית ספוטיפיי במחשב והתחברו. אחר כך הפעילו שוב.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

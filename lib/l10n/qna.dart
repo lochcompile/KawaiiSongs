@@ -466,4 +466,20 @@ const qnaStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Säfpìl',
+  'Para estudar': 'Fte nolume',
+  'Games': 'Uniltìranyu',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.':
+      'Ne pamtseo, Spotify pamtseo si (sì sìltsan). Tsun’ivong ne navegador.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.':
+      'Port {port} kaw. KawaiiSongs alu ftang.',
+  'Não deu para abrir o navegador.': 'Navegador ke tsun.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Spotify ke tsun. Ftxivey.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Spotify ftang sì frapo.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

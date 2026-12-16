@@ -477,4 +477,18 @@ const scoStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Genres',
+  'Para estudar': 'Fir studyin',
+  'Games': 'Games',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'On the computer, the music plays throu the Spotify app on the computer (it opens by itsel, minimised). Login opens in the brouser.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Port {port} on the computer is thrang. Close the ither KawaiiSongs an try again.',
+  'Não deu para abrir o navegador.': 'Couldna open the brouser.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'The Spotify login didna wirk. Try again.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Open the Spotify app on the computer an sign in. Then tap play again.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

@@ -476,4 +476,17 @@ const laStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Genera',
+  'Para estudar': 'Ad studendum',
+  'Games': 'Ludi',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'In computatro, musica per applicationem Spotify computatri sonat (sua sponte aperitur, minuta). Introitus in navigatro aperitur.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Portus {port} computatri occupatus est. Alterum KawaiiSongs claude et iterum tempta.',
+  'Não deu para abrir o navegador.': 'Navigatrum aperire non potui.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Introitus Spotify non successit. Iterum tempta.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Applicationem Spotify in computatro aperi et intra. Deinde iterum tange.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

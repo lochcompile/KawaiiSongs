@@ -477,4 +477,17 @@ const ruStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Жанры',
+  'Para estudar': 'Для учёбы',
+  'Games': 'Игры',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'На компьютере музыка играет через приложение Spotify на компьютере (оно откроется само, свёрнутым). Вход откроется в браузере.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Порт {port} на компьютере занят. Закройте другой KawaiiSongs и попробуйте снова.',
+  'Não deu para abrir o navegador.': 'Не удалось открыть браузер.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Вход в Spotify не удался. Попробуйте снова.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Откройте приложение Spotify на компьютере и войдите в аккаунт. Потом нажмите «играть» ещё раз.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

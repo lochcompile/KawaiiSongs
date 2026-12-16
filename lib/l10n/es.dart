@@ -477,4 +477,17 @@ const esStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Géneros',
+  'Para estudar': 'Para estudiar',
+  'Games': 'Videojuegos',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'En la computadora, la música suena en la app de Spotify de la computadora (se abre sola, minimizada). El inicio de sesión se abre en el navegador.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'El puerto {port} de la computadora está ocupado. Cierra el otro KawaiiSongs e inténtalo de nuevo.',
+  'Não deu para abrir o navegador.': 'No se pudo abrir el navegador.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'El inicio de sesión de Spotify no funcionó. Inténtalo de nuevo.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Abre la app de Spotify en la computadora e inicia sesión. Luego vuelve a tocar.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

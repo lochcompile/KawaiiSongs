@@ -61,6 +61,8 @@ RemoteState st(
 );
 
 class FakeBridge implements SpotifyBridge {
+  @override
+  String get redirectUrl => spotifyRedirectUrl;
   bool installed = true;
   bool connectFails = false;
   final List<String> log = [];

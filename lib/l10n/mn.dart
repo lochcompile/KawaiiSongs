@@ -481,4 +481,17 @@ const mnStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Төрөл',
+  'Para estudar': 'Хичээл хийхэд',
+  'Games': 'Тоглоом',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Компьютер дээр дуу компьютерийн Spotify апп-аар тоглоно (өөрөө жижигрэн нээгдэнэ). Нэвтрэх хэсэг хөтөч дээр нээгдэнэ.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Компьютерийн {port} порт завгүй байна. Нөгөө KawaiiSongs-ийг хаагаад дахин оролдоно уу.',
+  'Não deu para abrir o navegador.': 'Хөтчийг нээж чадсангүй.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Spotify-д нэвтэрч чадсангүй. Дахин оролдоно уу.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Компьютер дээрээ Spotify апп-ыг нээж нэвтэрнэ үү. Дараа нь дахин тоглуулна уу.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

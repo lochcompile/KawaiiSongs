@@ -476,4 +476,17 @@ const hrxStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Arte',
+  'Para estudar': 'For lerne',
+  'Games': 'Spiele',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Am Computer speelt tie Musik iwer tie Spotify-App vum Computer (sie macht sich selwer uff, klee). Tas Ahnmelle macht sich im Browser uff.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Tie Port {port} vum Computer is besetzt. Mach tas anre KawaiiSongs zu un probier’s noch mol.',
+  'Não deu para abrir o navegador.': 'Ich hon tie Browser net uffmache kenne.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Tas Ahnmelle beim Spotify hot net geklappt. Probier’s noch mol.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Mach tie Spotify-App am Computer uff un meld dich ahn. Dann trick noch mol uff Speele.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

@@ -5,6 +5,7 @@ import '../models/song.dart';
 import '../services/library_service.dart';
 import '../services/player_service.dart';
 import '../theme/kawaii_theme.dart';
+import '../widgets/genres.dart';
 import '../widgets/art.dart';
 import '../widgets/common.dart';
 import '../widgets/doodle.dart';
@@ -327,17 +328,10 @@ class _Discover extends StatelessWidget {
   const _Discover({required this.onExplore, required this.grid});
   final ValueChanged<String> onExplore;
 
-  /// No Windows as polaroides ficam lado a lado, quebrando a linha.
+  /// No computador as polaroides ocupam a largura toda, em fileiras.
   final bool grid;
 
-  static const moods = [
-    ('Lo-fi fofinho', 'lofi cute', CritterKind.bunny, 0),
-    ('J-pop', 'j-pop hits', CritterKind.cat, 1),
-    ('K-pop', 'k-pop hits', CritterKind.bear, 2),
-    ('Anime', 'anime opening songs', CritterKind.panda, 3),
-    ('City pop', 'japanese city pop', CritterKind.chick, 0),
-    ('Pop BR', 'pop brasileiro hits', CritterKind.cat, 2),
-  ];
+  static const moods = spotifyGenres;
 
   Widget _card(BuildContext context, int i, double width) {
     final p = context.kp;
@@ -358,14 +352,26 @@ class _Discover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (grid) {
+      // Ocupa a largura toda, sempre com as fileiras completas.
       return Padding(
         padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
-        child: Wrap(
-          spacing: 14,
-          runSpacing: 22,
-          children: [
-            for (var i = 0; i < moods.length; i++) _card(context, i, 118),
-          ],
+        child: LayoutBuilder(
+          builder: (context, c) {
+            const gap = 14.0;
+            final w = c.maxWidth - 4;
+            final cols = genreColumns(w, gap: gap);
+            final card = ((w - (cols - 1) * gap) / cols)
+                .clamp(0.0, 230.0)
+                .floorToDouble();
+            return Wrap(
+              spacing: gap,
+              runSpacing: 22,
+              alignment: WrapAlignment.center,
+              children: [
+                for (var i = 0; i < moods.length; i++) _card(context, i, card),
+              ],
+            );
+          },
         ),
       );
     }

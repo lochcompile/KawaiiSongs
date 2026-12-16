@@ -466,4 +466,19 @@ const qyaStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Nostar',
+  'Para estudar': 'Paryien',
+  'Games': 'Tyalier',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Mi notamma, lindalë tule Spotify-llo (panya inse, pitya). Mittarië panya ve hendië.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.':
+      'Ando {port} nu namba. Á pusta i exe KawaiiSongs.',
+  'Não deu para abrir o navegador.': 'Ua pollen latya.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Mittarië Spotify-nna ua mára.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Á latya Spotify mi notamma ar á mitta.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

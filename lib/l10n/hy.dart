@@ -472,4 +472,17 @@ const hyStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Ժանրեր',
+  'Para estudar': 'Սովորելու համար',
+  'Games': 'Խաղեր',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Համակարգչում երաժշտությունը հնչում է համակարգչի Spotify հավելվածով (այն ինքն է բացվում՝ փոքրացված)։ Մուտքը բացվում է դիտարկիչում։',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Համակարգչի {port} պորտը զբաղված է։ Փակեք մյուս KawaiiSongs-ը և նորից փորձեք։',
+  'Não deu para abrir o navegador.': 'Չհաջողվեց բացել դիտարկիչը։',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Spotify մուտքը չստացվեց։ Նորից փորձեք։',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Բացեք Spotify հավելվածը համակարգչում և մուտք գործեք։ Հետո նորից սեղմեք նվագարկել։',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

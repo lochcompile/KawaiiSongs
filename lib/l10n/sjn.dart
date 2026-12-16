@@ -460,4 +460,19 @@ const sjnStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Nûr',
+  'Para estudar': 'Ned nolwen',
+  'Games': 'Tyl',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.':
+      'Vi nediad, lind dartha Spotify (edra, pen). Minna edra vi navegador.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.':
+      'Annon {port} pathra. Dartho i KawaiiSongs hae.',
+  'Não deu para abrir o navegador.': 'Ú-bant navegador.',
+  'O login do Spotify não deu certo. Tente de novo.': 'Minna Spotify ú-maer.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Edro Spotify vi nediad ar minno.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

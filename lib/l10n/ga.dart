@@ -476,4 +476,17 @@ const gaStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Seánraí',
+  'Para estudar': 'Le haghaidh staidéir',
+  'Games': 'Cluichí',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Ar an ríomhaire, seinntear an ceol san aip Spotify ar an ríomhaire (osclaíonn sí léi féin, íoslaghdaithe). Osclaíonn an logáil isteach sa bhrabhsálaí.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Tá port {port} ar an ríomhaire gafa. Dún an KawaiiSongs eile agus bain triail eile as.',
+  'Não deu para abrir o navegador.': 'Níorbh fhéidir an brabhsálaí a oscailt.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Níor éirigh leis an logáil isteach i Spotify. Bain triail eile as.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Oscail an aip Spotify ar an ríomhaire agus logáil isteach. Ansin seinn arís.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

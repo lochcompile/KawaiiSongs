@@ -478,4 +478,18 @@ const enStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Genres',
+  'Para estudar': 'For studying',
+  'Games': 'Games',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'On the computer, songs play through the Spotify app on the computer (it opens by itself, minimized). Login opens in the browser.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Port {port} on the computer is busy. Close the other KawaiiSongs and try again.',
+  'Não deu para abrir o navegador.': 'Couldn’t open the browser.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'The Spotify login didn’t work. Try again.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Open the Spotify app on the computer and sign in. Then tap play again.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

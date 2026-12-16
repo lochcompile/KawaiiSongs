@@ -477,4 +477,18 @@ const gnStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Purahéi rehegua',
+  'Para estudar': 'Ñemoarandu hag̃ua',
+  'Games': 'Ñembosarái',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Mohendaha’ípe, purahéi oñehendu mohendaha Spotify rupive (ojepe’a ijehegui, michĩmi). Jeike ojepe’a kundahárape.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Mohendaha puerta {port} ojeporupáma. Emboty ambue KawaiiSongs ha eha’ã jey.',
+  'Não deu para abrir o navegador.': 'Ndaikatúi ajepe’a kundaha.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Ndoikói jeike Spotify-pe. Eha’ã jey.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Ejepe’a Spotify mohendaha’ípe ha eike. Upéi epoko jey.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

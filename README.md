@@ -46,6 +46,7 @@ com músicas do Spotify e das suas pastas.**
 - **Timer de soneca**: 5 a 60 minutos e a música pausa sozinha
 - **23 temas fofos** (à mostra em Ajustes) com um **botão de tema** no topo: tocar troca para o próximo (com animação suave das cores), segurar abre a lista. Fica salvo
 - **15 fontes** numa pastinha em Ajustes: 9 fofinhas (Fredoka, Baloo, Comfortaa, Quicksand, Mali, Sniglet, Grandstander, Patrick Hand, Chewy) e 6 pixeladas (Pixelify Sans, Press Start 2P, VT323, Silkscreen, Jersey 10, DotGothic16). Cada uma aparece escrita nela mesma
+- **12 climas/gêneros** no Início e na Busca (lo-fi, J-pop, K-pop, anime, city pop, pop BR, Vocaloid, indie, rock, MPB, games e para estudar), ocupando a tela toda no computador
 - **Tamanho da interface**: Smol, Padrão, Comfy ou Big. Botões, ícones e letras mudam juntos
 - **Visual kawaii com traço (*lineart*)**: caixas contornadas com sombra carimbada, fundo de bolinhas que desliza, rabisquinhos flutuando, polaroides com fita adesiva e janelinhas com barra de título; no player, o fundo puxa para a cor da capinha
 - **Capinhas**: a do Spotify quando a música é online; nas locais, uma cor pastel e um desenho (coração, estrela, nuvem, lua ou cereja)
@@ -80,8 +81,10 @@ O KawaiiSongs usa só caminhos oficiais do Spotify: o kit
 [spotify_sdk](https://pub.dev/packages/spotify_sdk) (App Remote) para mandar o app do Spotify tocar,
 pausar e pular, e a [Web API](https://developer.spotify.com/documentation/web-api) para a busca, os
 álbuns, os artistas e as playlists. O som vem do app do Spotify: o Spotify não entrega o áudio para
-outros apps. Por isso as músicas online tocam só no **Android** com o app do Spotify instalado; no
-Windows o KawaiiSongs toca as músicas do computador.
+outros apps. No **Android** o KawaiiSongs usa o kit oficial; no **Windows**, o login abre no navegador
+e a música toca no app do Spotify do computador (aberto sozinho, minimizado), comandado pela
+[API oficial](https://developer.spotify.com/documentation/web-api/reference/start-a-users-playback).
+Para escolher a música é preciso ter Premium. Veja [docs/SPOTIFY.md](docs/SPOTIFY.md).
 
 O app do Spotify só conta a posição da música quando algo muda (pausa, pulo); entre uma notícia e
 outra o KawaiiSongs conta o tempo sozinho, para a letra andar junto.

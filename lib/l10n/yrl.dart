@@ -475,4 +475,18 @@ const yrlStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Muraki suí',
+  'Para estudar': 'Remuãtá arama',
+  'Games': 'Musaraita',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Kumputadur upé, muraki usikari kumputadur Spotify upé (upiri i yupé, mirĩ). Remiké upiri navegadur upé.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Kumputadur purta {port} ukuawa. Rembutima amu KawaiiSongs asui resikari ambiré.',
+  'Não deu para abrir o navegador.': 'Ti asuaxara amupiri navegadur.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Remiké Spotify upé ti umunhã. Resikari ambiré.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.':
+      'Remupiri Spotify kumputadur upé asui reiké. Upé riré remupuraky ambiré.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };

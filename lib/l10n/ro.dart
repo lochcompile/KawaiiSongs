@@ -473,4 +473,17 @@ const roStrings = <String, String>{
   'Smol': 'Smol',
   'Comfy': 'Comfy',
   'Big': 'Big',
+  'Gêneros': 'Genuri',
+  'Para estudar': 'Pentru învățat',
+  'Games': 'Jocuri',
+  'No computador, as músicas tocam pelo app do Spotify do computador (ele abre sozinho, minimizado). O login abre no navegador.': 'Pe calculator, muzica merge prin aplicația Spotify de pe calculator (se deschide singură, minimizată). Autentificarea se deschide în browser.',
+  'A porta {port} do computador está ocupada. Feche o outro KawaiiSongs e tente de novo.': 'Portul {port} al calculatorului e ocupat. Închide celălalt KawaiiSongs și încearcă din nou.',
+  'Não deu para abrir o navegador.': 'Nu am putut deschide browserul.',
+  'O login do Spotify não deu certo. Tente de novo.':
+      'Autentificarea în Spotify nu a reușit. Încearcă din nou.',
+  'Abra o app do Spotify no computador e entre na conta. Depois toque de novo.': 'Deschide aplicația Spotify pe calculator și conectează-te. Apoi apasă din nou redare.',
+  'Vocaloid': 'Vocaloid',
+  'Indie': 'Indie',
+  'Rock': 'Rock',
+  'MPB': 'MPB',
 };
